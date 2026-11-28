@@ -32,8 +32,9 @@
       {#if imageCount}
         <span
           class="font-mono text-base font-bold mb-2 bg-[red] self-start leading-[1cap] size-14 flex items-center justify-center rounded-full text-white"
-          >{imageCount}</span
         >
+          {imageCount}
+        </span>
       {/if}
       <Headline
         text={_headline}

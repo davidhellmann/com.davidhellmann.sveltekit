@@ -68,11 +68,11 @@
     {#if showCamera}
       <div class={slotCamera({ spacing })}>
         {#if exifParsed?.cameraMake && exifParsed.cameraModel && exifParsed.lensModel}
-          <span
-            >{#if exifParsed.lensModel.includes(exifParsed.cameraModel)}{exifParsed.cameraMake}
+          <span>
+            {#if exifParsed.lensModel.includes(exifParsed.cameraModel)}{exifParsed.cameraMake}
             {/if}
-            {exifParsed.cameraModel}</span
-          >
+            {exifParsed.cameraModel}
+          </span>
           <!-- {#if !exifParsed.lensModel.includes(exifParsed.cameraModel)}<span>{exifParsed.lensModel}</span>{/if} -->
         {/if}
       </div>

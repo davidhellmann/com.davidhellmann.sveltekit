@@ -114,18 +114,22 @@
 
   <div class={slotInner()}>
     <div class={slotBigText()} use:useFullWidthText>
-      <span class="leading-[1]!"
-        >LÄUFT
+      <span class="leading-[1]!">
+        LÄUFT
         <div class="absolute left-1/2 -translate-x-1/2 bottom-0 text-neutral-500/5 inline">
           <span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">L</span><span
             data-waypoint-target
-            class="is-blurInLeftDown -translate-y-[1.75cap]">Ä</span
-          ><span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">U</span><span
+            class="is-blurInLeftDown -translate-y-[1.75cap]"
+          >
+            Ä
+          </span><span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">U</span><span
             data-waypoint-target
-            class="is-blurInLeftDown -translate-y-[1.75cap]">F</span
-          ><span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">T</span>
-        </div></span
-      >
+            class="is-blurInLeftDown -translate-y-[1.75cap]"
+          >
+            F
+          </span><span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">T</span>
+        </div>
+      </span>
     </div>
   </div>
 </footer>
