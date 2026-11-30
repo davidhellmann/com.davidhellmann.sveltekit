@@ -74,7 +74,7 @@
     "svgo": "^4.1.0",
     "tailwind-merge": "^3.7.1",
     "tailwind-variants": "^4.1.0",
-    "unlazy": "^2.0.1"
+    "unlazy": "^3.0.1"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
