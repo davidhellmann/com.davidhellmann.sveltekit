@@ -22,10 +22,10 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@graphql-codegen/cli": "^7.4.6",
-    "@graphql-codegen/typescript": "^6.1.2",
-    "@graphql-codegen/typescript-graphql-request": "^7.1.0",
-    "@graphql-codegen/typescript-operations": "^6.2.0",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typescript": "^7.0.1",
+    "@graphql-codegen/typescript-graphql-request": "^8.0.2",
+    "@graphql-codegen/typescript-operations": "^7.0.3",
     "@sveltejs/adapter-node": "^6.0.6",
     "@sveltejs/kit": "^3.4.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
@@ -74,7 +74,7 @@
     "svgo": "^4.1.0",
     "tailwind-merge": "^3.7.1",
     "tailwind-variants": "^4.1.0",
-    "unlazy": "^2.0.1"
+    "unlazy": "^3.0.1"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
