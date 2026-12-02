@@ -24,3 +24,6 @@ vite.config.ts.timestamp-*
 .zed
 .vsc
 .pi/attachments/
+
+# Local security audit output
+/.scratch/security-audit/

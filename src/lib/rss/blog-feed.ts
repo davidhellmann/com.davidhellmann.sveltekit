@@ -304,7 +304,7 @@ export function renderBlogRssItem(entry: BlogFeedEntry): string {
 }
 
 function sortEntriesByPostDate(entries: readonly BlogFeedEntry[]): BlogFeedEntry[] {
-  return [...entries].sort((a, b) => {
+  return entries.toSorted((a, b) => {
     const aDate = new Date(String(a.postDate ?? "")).getTime();
     const bDate = new Date(String(b.postDate ?? "")).getTime();
     return (Number.isNaN(bDate) ? 0 : bDate) - (Number.isNaN(aDate) ? 0 : aDate);

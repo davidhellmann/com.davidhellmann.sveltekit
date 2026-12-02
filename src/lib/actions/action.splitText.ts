@@ -53,8 +53,8 @@ export function useSplitText(
     const charactersByLine = lines.map((line) => characters.filter((character) => line.contains(character)));
     const lineStep = lines.length > 1 ? lines[1].getBoundingClientRect().top - lines[0].getBoundingClientRect().top : 0;
     const directionMultiplier = direction === "fromTop" ? -1 : 1;
-    const linesInAnimationOrder = direction === "fromTop" ? [...lines].reverse() : lines;
-    const charactersInAnimationOrder = direction === "fromTop" ? [...charactersByLine].reverse() : charactersByLine;
+    const linesInAnimationOrder = direction === "fromTop" ? lines.toReversed() : lines;
+    const charactersInAnimationOrder = direction === "fromTop" ? charactersByLine.toReversed() : charactersByLine;
     const jumpTargets: HTMLElement[] = [];
 
     if (canJump) {
