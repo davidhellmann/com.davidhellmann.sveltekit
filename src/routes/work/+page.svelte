@@ -39,7 +39,7 @@
 
   @layer utilities {
     :global(.work-bento-list) {
-      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      margin-block-end: calc(var(--spacing) * 24);
       z-index: 10;
     }
   }
