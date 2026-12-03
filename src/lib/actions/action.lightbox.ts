@@ -38,6 +38,8 @@ export const useLightbox = (node: HTMLElement, initialParams: LightboxParams) =>
         import("lightgallery/css/lg-thumbnail.css")
       ]);
 
+      await import("#lib/styles/lightbox.css");
+
       if (isDestroyed) return undefined;
 
       dynamicGallery = lightGallery(node, {

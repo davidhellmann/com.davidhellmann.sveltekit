@@ -4,7 +4,6 @@
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
-  import "#lib/styles/lightbox.css";
 
   type LightboxPhotosProps = {
     compName?: string;

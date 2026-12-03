@@ -4,7 +4,6 @@
   import { cx } from "#lib/utils/classNames.js";
   import Grid from "#lib/components/containers/Grid.svelte";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
-  import "#lib/styles/lightbox.css";
 
   type LightboxWorkProps = {
     compName?: string;
