@@ -1,36 +1,17 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import IconSprite from "#lib/components/media/IconSprite.svelte";
   import { page } from "$app/state";
 
-  const tvNavigationMain = tv({
-    slots: {
-      slotNav: "h-full",
-      slotList: "flex sm:gap-2 xl:gap-4 rounded-full px-2 sm:px-4 xl:px-8 shadow-sm isolote backdrop-blur-sm h-full",
-      slotLink:
-        "inline-flex px-2.5 sm:pt-1 !leading-none flex-col justify-center xl:flex-row items-center text-2xs xs:text-xs sm:text-sm xl:text-base gap-x-2.5 gap-y-1 font-bold md:font-normal font-sans md:font-decorative h-full relative transition-none",
-      slotIcon: "size-6 xs:size-5 xl:-translate-y-0.5"
-    },
-    variants: {
-      theme: {
-        default: {
-          slotList:
-            "text-accent-purple-100 ring-white/50 bg-accent-purple-500/50 ring-1 shadow-[0_20px_80px] shadow-neutral-900/30"
-        },
-        photos: {
-          slotList: "bg-white/50 text-black ring-1 ring-black/5 shadow-md"
-        }
-      }
-    }
-  });
+  type NavigationMainTheme = "default" | "photos";
 
   type NavigationMainProps = {
     compName?: string;
     className?: string;
-  } & VariantProps<typeof tvNavigationMain>;
+    theme?: NavigationMainTheme;
+  };
 
   const { compName = "NavigationMain", className, theme = "default" }: NavigationMainProps = $props();
-  const { slotNav, slotList, slotLink, slotIcon } = tvNavigationMain();
 
   const navigationItems = [
     { href: "/", label: "home.", icon: "home-modern-outline" },
@@ -58,13 +39,13 @@
   };
 </script>
 
-<nav class={slotNav({ theme, className })} data-comp={compName}>
-  <ul class={slotList({ theme })}>
+<nav class={cx("nav-main", className)} data-comp={compName} data-theme={theme}>
+  <ul class="nav-list">
     {#each navigationItems as item (item.href)}
       <li data-waypoint-target class="is-zoomInDown">
-        <a class={slotLink({ theme })} aria-current={isCurrentPage(item.href)} href={item.href}>
-          <IconSprite className={slotIcon()} size={20} icon={item.icon} />
-          <span class="inline-block whitespace-pre">{item.label}</span>
+        <a class="nav-link" aria-current={isCurrentPage(item.href)} href={item.href}>
+          <IconSprite className="nav-icon" size={20} icon={item.icon} />
+          <span class="nav-label">{item.label}</span>
         </a>
       </li>
     {/each}
@@ -72,16 +53,113 @@
 </nav>
 
 <style>
-  a[aria-current="page"]::before {
-    content: "";
-    position: absolute;
-    width: calc(100% - 20px);
-    height: 3px;
-    border-radius: 8px;
-    background-color: currentColor;
-    bottom: 0;
-    left: 50%;
-    translate: -50% 2px;
-    view-transition-name: active-page;
+  @layer components {
+    .nav-main {
+      block-size: 100%;
+
+      &[data-theme="default"] .nav-list {
+        color: var(--color-accent-purple-100);
+        background-color: color-mix(in oklch, var(--color-accent-purple-500) 50%, transparent);
+        box-shadow:
+          inset 0 0 0 1px color-mix(in oklch, var(--color-white) 50%, transparent),
+          0 20px 80px color-mix(in oklch, var(--color-neutral-900) 30%, transparent);
+      }
+
+      &[data-theme="photos"] .nav-list {
+        background-color: color-mix(in oklch, var(--color-white) 50%, transparent);
+        color: var(--color-black);
+        box-shadow:
+          inset 0 0 0 1px color-mix(in oklch, var(--color-black) 5%, transparent),
+          var(--shadow-md);
+      }
+    }
+
+    .nav-list {
+      display: flex;
+      border-radius: var(--radius-full);
+      padding-inline: calc(var(--spacing) * 2);
+      backdrop-filter: blur(var(--blur-sm));
+      block-size: 100%;
+
+      @media (width >= 40rem) {
+        gap: calc(var(--spacing) * 2);
+        padding-inline: calc(var(--spacing) * 4);
+      }
+
+      @media (width >= 80rem) {
+        gap: calc(var(--spacing) * 4);
+        padding-inline: calc(var(--spacing) * 8);
+      }
+    }
+
+    .nav-link {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-inline: calc(var(--spacing) * 2.5);
+      line-height: 1;
+      font-size: var(--text-2xs);
+      column-gap: calc(var(--spacing) * 2.5);
+      row-gap: calc(var(--spacing) * 1);
+      font-weight: var(--font-weight-bold);
+      font-family: var(--font-sans);
+      block-size: 100%;
+      position: relative;
+      transition: none;
+
+      @media (width >= 30rem) {
+        font-size: var(--text-xs);
+      }
+
+      @media (width >= 40rem) {
+        padding-block-start: calc(var(--spacing) * 1);
+        font-size: var(--text-sm);
+      }
+
+      @media (width >= 48rem) {
+        font-weight: var(--font-weight-normal);
+        font-family: var(--font-decorative);
+      }
+
+      @media (width >= 80rem) {
+        flex-direction: row;
+        font-size: var(--text-base);
+      }
+    }
+
+    .nav-label {
+      display: inline-block;
+      white-space: pre;
+    }
+
+    a[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      width: calc(100% - 20px);
+      height: 3px;
+      border-radius: 8px;
+      background-color: currentColor;
+      bottom: 0;
+      left: 50%;
+      translate: -50% 2px;
+      view-transition-name: active-page;
+    }
+  }
+
+  @layer utilities {
+    .nav-main :global(.nav-icon) {
+      inline-size: calc(var(--spacing) * 6);
+      block-size: calc(var(--spacing) * 6);
+
+      @media (width >= 30rem) {
+        inline-size: calc(var(--spacing) * 5);
+        block-size: calc(var(--spacing) * 5);
+      }
+
+      @media (width >= 80rem) {
+        translate: 0 calc(var(--spacing) * -0.5);
+      }
+    }
   }
 </style>

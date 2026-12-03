@@ -1,37 +1,49 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
 
-  const baseClasses = {
-    size: "fixed h-screen w-full max-w-[2000px]  pointer-events-none",
-    position: "left-1/2 top-0 -translate-x-1/2 z-[9999] px-fluid",
-    spacing: ""
-  };
-
-  const tvGridLines = tv({
-    base: `
-      ${baseClasses.size}
-      ${baseClasses.position}
-      ${baseClasses.spacing}
-    `,
-    variants: {
-      context: {
-        blog: "border-neutral-500",
-        home: "bg-[blue]"
-      }
-    }
-  });
+  type GridLinesContext = "blog" | "home";
 
   type GridLinesProps = {
     compName?: string;
     className?: string;
-  } & VariantProps<typeof tvGridLines>;
+    context?: GridLinesContext;
+  };
 
   let { compName = "GridLines", className, context = "blog" }: GridLinesProps = $props();
-
-  const border = "border-x border-dashed border-neutral-400";
-  const positon = "absolute inset-y-0 inset-x-fluid";
 </script>
 
-<div data-comp={compName} class={tvGridLines({ context, className })}>
-  <div class={`${border} ${positon}`}>aa</div>
+<div data-comp={compName} data-context={context} class={cx("grid-lines", className)}>
+  <div class="inner">aa</div>
 </div>
+
+<style>
+  @layer components {
+    .grid-lines {
+      position: fixed;
+      block-size: 100vh;
+      inline-size: 100%;
+      max-inline-size: 2000px;
+      pointer-events: none;
+      inset-inline-start: 50%;
+      inset-block-start: 0;
+      translate: -50% 0;
+      z-index: 9999;
+      padding-inline: var(--spacing-fluid);
+
+      &[data-context="blog"] {
+        border-color: var(--color-neutral-500);
+      }
+
+      &[data-context="home"] {
+        background-color: blue;
+      }
+    }
+
+    .inner {
+      border-inline: 1px dashed var(--color-neutral-400);
+      position: absolute;
+      inset-block: 0;
+      inset-inline: var(--spacing-fluid);
+    }
+  }
+</style>

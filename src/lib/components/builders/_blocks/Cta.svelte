@@ -13,7 +13,7 @@
     headline?: string;
     description?: string;
     icon?: HeroiconsIcons;
-    links: (Hyperlink | null)[];
+    links: (Hyperlink | null | undefined)[];
   };
 
   const { compName = "BlockCta", headline, description, icon = "face-smile-outline", links }: BlockCta = $props();
@@ -25,7 +25,7 @@
 </script>
 
 {#if links}
-  <CtaWrapper className="span-popout stack-space-24" {compName}>
+  <CtaWrapper className="cta-block span-popout stack-space-24" {compName}>
     {#if headline}
       <Headline text={headline} />
     {/if}
@@ -33,15 +33,36 @@
       <RichText html={description} />
     {/if}
     {#if links}
-      <!--TODO: Create Link Group Component (Or Grid) -->
-      <div class="flex flex-col xs:flex-row flex-wrap gap-4 stack-space-8 @container">
+      <div class="cta-links stack-space-8 cq-container">
         {#each renderableLinks as link, index (index)}
-          {#if "linkStyle" in link}
+          {#if "linkStyle" in link && link.url}
             <Link text={link.text} variant={link.linkStyle as ComponentProps<typeof Link>["variant"]} href={link.url} />
           {/if}
         {/each}
       </div>
     {/if}
-    <IconSprite size={96} className="absolute right-10 top-10 no-space-y opacity-40" {icon} />
+    <IconSprite size={96} className="cta-icon no-space-y" {icon} />
   </CtaWrapper>
 {/if}
+
+<style>
+  @layer components {
+    .cta-links {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      gap: calc(var(--spacing) * 4);
+
+      @media (width >= 30rem) {
+        flex-direction: row;
+      }
+    }
+
+    :global(.cta-block .cta-icon) {
+      position: absolute;
+      inset-inline-end: calc(var(--spacing) * 10);
+      inset-block-start: calc(var(--spacing) * 10);
+      opacity: 0.4;
+    }
+  }
+</style>

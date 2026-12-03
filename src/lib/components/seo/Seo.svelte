@@ -8,7 +8,7 @@
   }
 
   let { seo }: Props = $props();
-  const seomatic: ISEO = parseSEO(seo);
+  const seomatic: ISEO = $derived(parseSEO(seo));
 
   // Markdown alternate for LLM/agent consumers.
   const markdownAlternate = $derived.by(() => {

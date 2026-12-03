@@ -13,15 +13,15 @@ describe("Image loading controls", () => {
     expect(source).toContain("lazy = true");
     expect(source).toContain('fetchPriority = "auto"');
     expect(source).toContain("preload = false");
-    expect(source).toContain('loading={lazy ? "lazy" : "eager"}');
+    expect(source).toContain('loading={resolvedLazy ? "lazy" : "eager"}');
     expect(source).toContain("fetchpriority={fetchPriority}");
   });
 
   it("shares responsive sizing between the optional preload and image", () => {
     const source = imageSource();
 
-    expect(source).toContain("{#if preload && src}");
-    expect(source).toContain("imagesrcset={srcset}");
+    expect(source).toContain("{#if preload && resolvedSrc}");
+    expect(source).toContain("imagesrcset={resolvedSrcset}");
     expect(source).toContain("imagesizes={resolvedSizes}");
     expect(source).toContain("sizes={resolvedSizes}");
   });

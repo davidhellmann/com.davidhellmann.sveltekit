@@ -28,7 +28,6 @@
 <PrevNext prev={entry?.prev} next={entry?.next} theme="work" className="span-content" />
 
 <style>
-  @reference "../../../lib/styles/app.css";
   :global(.lg-container .lg-content) {
     top: 0 !important;
   }

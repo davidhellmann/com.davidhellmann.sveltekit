@@ -1,12 +1,6 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Pill from "#lib/components/text/Pill.svelte";
-
-  const tvAsideBlogSingle = tv({
-    slots: {
-      slotWrapper: "sticky top-12"
-    }
-  });
 
   type AsideBlogSingleProps = {
     compName?: string;
@@ -15,17 +9,24 @@
       title?: string;
       url?: string;
     };
-  } & VariantProps<typeof tvAsideBlogSingle>;
+  };
 
   const { compName = "AsideBlogSingle", className, category }: AsideBlogSingleProps = $props();
-
-  const { slotWrapper } = tvAsideBlogSingle();
 </script>
 
 {#if category}
-  <div data-comp={compName} class={slotWrapper({ className })}>
+  <div data-comp={compName} class={cx("aside-blog-single", className)}>
     {#if category?.title}
       <Pill text={category?.title} url={category?.url} />
     {/if}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .aside-blog-single {
+      position: sticky;
+      inset-block-start: calc(var(--spacing) * 12);
+    }
+  }
+</style>

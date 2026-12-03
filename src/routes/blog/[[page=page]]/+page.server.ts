@@ -1,16 +1,18 @@
 import type { PageServerLoad } from "./$types";
 import { redirect } from "@sveltejs/kit";
-import { getBlogList, getBlogPosts } from "#lib/graphql/cms-content.js";
+import { getBlogArchivePage } from "#lib/graphql/cms-content.js";
 import {
   getCanonicalFirstPageRedirect,
   getOutOfRangeRedirect,
   getTotalPages,
   parseArchivePage
 } from "#lib/routes/archive.js";
+import { setPublicCache } from "#lib/server/cache-headers.js";
 
 const limit = 24;
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
+  setPublicCache(setHeaders);
   const page = parseArchivePage(params.page);
   const canonicalRedirect = getCanonicalFirstPageRedirect(page, params.page, "/blog");
 
@@ -19,10 +21,7 @@ export const load: PageServerLoad = async ({ params }) => {
   }
 
   const offset = (page - 1) * limit;
-  const [{ entries, entryCount }, blogEntry] = await Promise.all([
-    getBlogPosts({ limit, offset, fullContent: false }),
-    getBlogList()
-  ]);
+  const { blogEntry, entries, entryCount } = await getBlogArchivePage({ limit, offset });
   const totalPages = getTotalPages(entryCount, limit);
   const outOfRangeRedirect = getOutOfRangeRedirect(page, totalPages, "/blog");
 

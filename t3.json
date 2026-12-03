@@ -21,8 +21,20 @@
     },
     {
       "name": "Test",
-      "command": "pnpm test",
+      "command": "pnpm test --run",
       "icon": "test",
+      "runOnWorktreeCreate": false
+    },
+    {
+      "name": "Verify Quick",
+      "command": "pnpm verify:quick",
+      "icon": "lint",
+      "runOnWorktreeCreate": false
+    },
+    {
+      "name": "Verify",
+      "command": "pnpm verify",
+      "icon": "lint",
       "runOnWorktreeCreate": false
     },
     {

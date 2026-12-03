@@ -1,26 +1,22 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import type { CurriculumVitaeEntry } from "#lib/types/content.js";
   import CardCV from "#lib/components/cards/CV.svelte";
-
-  const tvCurriculumVitae = tv({
-    base: "flex flex-col gap-1"
-  });
 
   type CurriculumVitaeProps = {
     compName?: string;
     className?: string;
-    items: CurriculumVitaeEntry[];
-  } & VariantProps<typeof tvCurriculumVitae>;
+    items: (CurriculumVitaeEntry | undefined)[];
+  };
 
   let { compName = "CurriculumVitae", className, items, ...rest }: CurriculumVitaeProps = $props();
 </script>
 
 {#if items}
-  <div class={tvCurriculumVitae({ className })} data-comp={compName} {...rest}>
-    {#each items as item (item.id)}
-      {#if item.__typename === "block_curriculumVitae_Entry"}
-        {#if item?.company?.[0].__typename === "page_company_Entry" && item.company?.[0]}
+  <div class={cx("curriculum-vitae", className)} data-comp={compName} {...rest}>
+    {#each items as item (item?.id)}
+      {#if item && item.__typename === "block_curriculumVitae_Entry"}
+        {#if item?.company?.[0]?.__typename === "page_company_Entry" && item.company?.[0]}
           <CardCV
             position={item?.position ?? ""}
             dateStart={item?.dateStart}
@@ -36,3 +32,13 @@
     {/each}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .curriculum-vitae {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing);
+    }
+  }
+</style>

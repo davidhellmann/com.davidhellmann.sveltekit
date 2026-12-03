@@ -1,26 +1,5 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
-
-  const tvExif = tv({
-    slots: {
-      slotRoot: "text-2xs @xs:text-xs font-mono flex flex-col justify-between",
-      slotCamera: "",
-      slotSettings:
-        "grid grid-cols-2 border-l-1 border-t-1 *:border-b-1 *:border-r-1 *:px-1.5 *:py-0.5 border-neutral-200 *:border-neutral-200"
-    },
-    variants: {
-      spacing: {
-        default: {
-          slotRoot: "gap-x-8",
-          slotCamera: "flex gap-x-4"
-        },
-        compact: {
-          slotRoot: "gap-x-4",
-          slotCamera: "flex gap-x-2"
-        }
-      }
-    }
-  });
+  import { cx } from "#lib/utils/classNames.js";
 
   type Exif =
     | {
@@ -42,9 +21,10 @@
     compName?: string;
     className?: string;
     exif?: string;
+    spacing?: "default" | "compact";
     showCamera?: boolean;
     showSettings?: boolean;
-  } & VariantProps<typeof tvExif>;
+  };
 
   const {
     compName = "Exif",
@@ -54,31 +34,25 @@
     showCamera = true,
     showSettings = true
   }: ExifProps = $props();
-  let exifParsed: Exif = $state(undefined);
 
-  if (exif) {
-    exifParsed = JSON.parse(exif);
-  }
-
-  const { slotRoot, slotCamera, slotSettings } = tvExif();
+  const exifParsed = $derived<Exif>(exif ? JSON.parse(exif) : undefined);
 </script>
 
 {#if exif}
-  <div data-comp={compName} class={slotRoot({ spacing, className })}>
+  <div data-comp={compName} data-spacing={spacing} class={cx("exif", className)}>
     {#if showCamera}
-      <div class={slotCamera({ spacing })}>
+      <div class="camera">
         {#if exifParsed?.cameraMake && exifParsed.cameraModel && exifParsed.lensModel}
           <span>
             {#if exifParsed.lensModel.includes(exifParsed.cameraModel)}{exifParsed.cameraMake}
             {/if}
             {exifParsed.cameraModel}
           </span>
-          <!-- {#if !exifParsed.lensModel.includes(exifParsed.cameraModel)}<span>{exifParsed.lensModel}</span>{/if} -->
         {/if}
       </div>
     {/if}
     {#if showSettings}
-      <div class={slotSettings({ spacing })}>
+      <div class="settings">
         {#if exifParsed?.focalLength}
           <span>{exifParsed?.focalLength}</span>
         {/if}
@@ -95,3 +69,49 @@
     {/if}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .exif {
+      font-family: var(--font-mono);
+      font-size: var(--text-2xs);
+      line-height: var(--text-2xs--line-height);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      column-gap: calc(var(--spacing) * 8);
+
+      @container (width >= 20rem) {
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+      }
+
+      &[data-spacing="compact"] {
+        column-gap: calc(var(--spacing) * 4);
+      }
+    }
+
+    .camera {
+      display: flex;
+      column-gap: calc(var(--spacing) * 4);
+
+      [data-spacing="compact"] & {
+        column-gap: calc(var(--spacing) * 2);
+      }
+    }
+
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-inline-start: 1px solid var(--color-neutral-200);
+      border-block-start: 1px solid var(--color-neutral-200);
+
+      & > :global(*) {
+        border-inline-end: 1px solid var(--color-neutral-200);
+        border-block-end: 1px solid var(--color-neutral-200);
+        padding-inline: calc(var(--spacing) * 1.5);
+        padding-block: calc(var(--spacing) * 0.5);
+      }
+    }
+  }
+</style>

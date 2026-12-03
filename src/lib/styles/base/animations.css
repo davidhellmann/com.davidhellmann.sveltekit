@@ -1,5 +1,4 @@
-@theme {
-  --animate-letter: letter 1500ms 1 alternate forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+@layer animations {
   @keyframes letter {
     0%,
     100% {
@@ -14,5 +13,9 @@
     50% {
       transform: matrix(0.8, 0, 0, 1.1, 0, 0) translateY(-5px);
     }
+  }
+
+  .animate-letter {
+    animation: letter 1500ms 1 alternate forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 }

@@ -1,30 +1,10 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Headline from "#lib/components/text/Headline.svelte";
   import PlainText from "#lib/components/text/PlainText.svelte";
-  // import Link from "#lib/components/text/Link.svelte";
-
-  const tvCaption = tv({
-    slots: {
-      slotFigcaption: "flex flex-col gap-1",
-      slotHeadline: "",
-      slotText: "",
-      slotSource: "font-semibold",
-      textSize: ""
-    },
-    variants: {
-      size: {
-        sm: {
-          textSize: "text-xs"
-        },
-        base: {
-          textSize: "text-base"
-        }
-      }
-    }
-  });
 
   type CaptionTags = "figcaption" | "div";
+  type CaptionSize = "sm" | "base";
 
   type FigcaptionProps = {
     compName?: string;
@@ -32,9 +12,10 @@
     headline?: string | undefined;
     text: string;
     tag?: CaptionTags;
+    size?: CaptionSize;
     source?: string | undefined;
     sourceUrl?: string | undefined;
-  } & VariantProps<typeof tvCaption>;
+  };
 
   const {
     compName = "Caption",
@@ -42,33 +23,46 @@
     headline,
     text,
     tag = "figcaption",
+    size,
     source,
     sourceUrl
   }: FigcaptionProps = $props();
-
-  const { slotFigcaption, slotHeadline, slotText, slotSource, textSize } = tvCaption();
 </script>
 
 {#if text}
-  <svelte:element this={tag} data-comp={compName} class={`${slotFigcaption({ className })} ${textSize()}`}>
+  <svelte:element this={tag} data-comp={compName} data-size={size} class={cx("caption", className)}>
     {#if headline}
-      <Headline text={headline} tag="h3" className={slotHeadline()} />
+      <Headline text={headline} tag="h3" className="caption-headline" />
     {/if}
 
-    <PlainText className={slotText()} {text} />
+    <PlainText className="caption-text" {text} />
 
     {#if source && !sourceUrl}
-      <PlainText className={slotSource()} text={source} />
+      <PlainText className="caption-source" text={source} />
     {/if}
-
-    <!-- TODO: Add Link Component -->
-    <!--{#if source && sourceUrl}-->
-    <!--  <Link-->
-    <!--    variant={"inlineSecondary"}-->
-    <!--    icon={"heroicon/arrow-right-outline"}-->
-    <!--    text={source}-->
-    <!--    href={sourceUrl}-->
-    <!--  />-->
-    <!--{/if}-->
   </svelte:element>
 {/if}
+
+<style>
+  @layer components {
+    .caption {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing);
+
+      &[data-size="sm"] {
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+      }
+
+      &[data-size="base"] {
+        font-size: var(--text-base);
+        line-height: var(--text-base--line-height);
+      }
+    }
+
+    .caption :global(.caption-source) {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+</style>

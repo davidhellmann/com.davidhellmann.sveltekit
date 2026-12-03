@@ -3,13 +3,11 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vitest/config";
 import ViteSvgSpriteWrapper from "vite-svg-sprite-wrapper";
-import tailwindcss from "@tailwindcss/vite";
 
-const IconSpritss = ["heroicons"];
+const iconSprites = ["heroicons"];
 
 export default defineConfig({
   plugins: [
-    tailwindcss(),
     sveltekit({
       // Consult https://kit.svelte.dev/docs/integrations#preprocessors
       // for more information about preprocessors
@@ -18,11 +16,11 @@ export default defineConfig({
       compilerOptions: {
         warningFilter: (warning) => !warning.code.startsWith("state_referenced_locally")
       },
-      adapter: adapter({ out: "build", precompress: false }),
-      inlineStyleThreshold: 100000
+      adapter: adapter({ out: "build", precompress: true }),
+      inlineStyleThreshold: 4096
     }),
 
-    ...IconSpritss.map((icon) => {
+    ...iconSprites.map((icon) => {
       return ViteSvgSpriteWrapper({
         icons: `static/icons/${icon}/*.svg`,
         outputDir: `static/icons/sprites/${icon}/`,

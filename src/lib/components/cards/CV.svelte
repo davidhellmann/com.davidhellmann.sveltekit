@@ -1,25 +1,9 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Headline from "#lib/components/text/Headline.svelte";
   import PlainText from "#lib/components/text/PlainText.svelte";
   import Time from "#lib/components/text/Time.svelte";
   import InlineSvg from "#lib/components/media/InlineSvg.svelte";
-
-  const tvCardCV = tv({
-    slots: {
-      slotBase: `
-        group hover:bg-neutral-50 hover:text-neutral-950 rounded-2xl flex flex-col
-        items-center md:items-start md:flex-row p-12 lg:p-fluid gap-12 lg:gap-fluid text-neutral-50 bg-neutral-950
-
-      `,
-      slotLogo:
-        "size-32 aspect-square bg-neutral-50 text-neutral-950 group-hover:text-neutral-50 group-hover:bg-neutral-950 px-4 flex items-center rounded-xl transition-all",
-      slotContent: "flex flex-col text-center gap-y-4 md:gap-y-0 md:text-left",
-      slotMeta:
-        "flex items-center flex-wrap justify-center md:justify-start gap-x-4 text-neon-green group-hover:text-neutral-950",
-      slotLink: "text-neon-green group-hover:text-neutral-950 underline font-mono text-sm"
-    }
-  });
 
   type CardCVProps = {
     compName?: string;
@@ -32,7 +16,7 @@
     companyUrl?: string;
     location?: string;
     logoSvgCode?: string;
-  } & VariantProps<typeof tvCardCV>;
+  };
 
   let {
     compName = "CardCV",
@@ -46,18 +30,16 @@
     location,
     logoSvgCode
   }: CardCVProps = $props();
-
-  const { slotBase, slotLogo, slotContent, slotMeta, slotLink } = tvCardCV({ className });
 </script>
 
 {#if position && logoSvgCode}
-  <div class={slotBase({ className })} data-comp={compName} data-waypoint-target>
-    <InlineSvg className={slotLogo()} svgCode={logoSvgCode} />
+  <div class={cx("card-cv", className)} data-comp={compName} data-waypoint-target>
+    <InlineSvg className="cv-logo" svgCode={logoSvgCode} />
 
-    <div class={slotContent()}>
-      <Headline preset="h2" className="group-hover:text-neutral-950" text={position} />
-      <div class={slotMeta()}>
-        <div class="flex gap-[1ch]">
+    <div class="content">
+      <Headline preset="h2" className="cv-headline" text={position} />
+      <div class="meta">
+        <div class="dates">
           <Time timestamp={dateStart} format="MM/YYYY" icon={false} />
           {#if dateEnd && !currentPosition}
             &mdash; <Time timestamp={dateEnd} format="MM/YYYY" icon={false} />
@@ -69,13 +51,112 @@
         </div>
 
         {#if location}
-          / <PlainText className="font-mono text-sm" text={location} />
+          / <PlainText className="cv-location" text={location} />
         {/if}
 
         {#if company && companyUrl}
-          / <a class={slotLink()} title={company} href={companyUrl}>{companyUrl}</a>
+          / <a class="cv-link" title={company} href={companyUrl}>{companyUrl}</a>
         {/if}
       </div>
     </div>
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .card-cv {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(var(--spacing) * 12);
+      gap: calc(var(--spacing) * 12);
+      border-radius: var(--radius-2xl);
+      color: var(--color-neutral-50);
+      background-color: var(--color-neutral-950);
+
+      @media (width >= 48rem) {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+
+      @media (width >= 64rem) {
+        padding: var(--spacing-fluid);
+        gap: var(--spacing-fluid);
+      }
+
+      &:hover {
+        background-color: var(--color-neutral-50);
+        color: var(--color-neutral-950);
+
+        & :global(.cv-logo) {
+          color: var(--color-neutral-50);
+          background-color: var(--color-neutral-950);
+        }
+
+        & :global(.cv-headline),
+        & .meta,
+        & .cv-link {
+          color: var(--color-neutral-950);
+        }
+      }
+    }
+
+    .card-cv :global(.cv-logo) {
+      inline-size: calc(var(--spacing) * 32);
+      block-size: calc(var(--spacing) * 32);
+      aspect-ratio: 1 / 1;
+      background-color: var(--color-neutral-50);
+      color: var(--color-neutral-950);
+      padding-inline: calc(var(--spacing) * 4);
+      display: flex;
+      align-items: center;
+      border-radius: var(--radius-xl);
+      flex-shrink: 0;
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      row-gap: calc(var(--spacing) * 4);
+
+      @media (width >= 48rem) {
+        row-gap: 0;
+        text-align: start;
+      }
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: calc(var(--spacing) * 4);
+      color: var(--color-neon-green);
+
+      @media (width >= 48rem) {
+        justify-content: flex-start;
+      }
+    }
+
+    .dates {
+      display: flex;
+      gap: 1ch;
+    }
+
+    .card-cv :global(.cv-location) {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm--line-height);
+    }
+
+    .cv-link {
+      color: var(--color-neon-green);
+      text-decoration: underline;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm--line-height);
+    }
+  }
+</style>

@@ -1,10 +1,11 @@
 import type { PageServerLoad } from "./$types";
 import { error } from "@sveltejs/kit";
-import { getWorkProjects } from "#lib/graphql/cms-content.js";
+import { getWorkProject } from "#lib/graphql/cms-content.js";
+import { setPublicCache } from "#lib/server/cache-headers.js";
 
-export const load: PageServerLoad = async ({ params }) => {
-  const { entries } = await getWorkProjects({ slug: [params.slug], limit: 1, fullContent: true });
-  const entry = entries[0];
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
+  setPublicCache(setHeaders);
+  const entry = await getWorkProject(params.slug);
   if (!entry) error(404, "Work entry not found");
   return { entry };
 };

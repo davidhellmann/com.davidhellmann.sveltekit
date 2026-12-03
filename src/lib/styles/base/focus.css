@@ -6,7 +6,7 @@
     --focus-outline-style: dashed;
     --focus-form-outline-width: 3px;
     --focus-form-outline-offset: 0;
-    --focus-form-outline-color: --alpha(var(--color-primary-500) / 50%);
+    --focus-form-outline-color: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
     --focus-form-outline-style: solid;
   }
 

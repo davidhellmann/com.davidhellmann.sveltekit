@@ -1,7 +1,5 @@
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-
-gsap.registerPlugin(SplitText);
+import type { gsap as GsapInstance } from "gsap";
+import type { SplitText as SplitTextPlugin } from "gsap/SplitText";
 
 type SplitTextDirection = "fromTop" | "fromBottom";
 
@@ -10,26 +8,58 @@ export type SplitTextOptions = {
   jumpingLetters?: boolean;
 };
 
+type GsapModules = {
+  gsap: typeof GsapInstance;
+  SplitText: typeof SplitTextPlugin;
+};
+
+let gsapModulesPromise: Promise<GsapModules> | undefined;
+
+const loadGsap = (): Promise<GsapModules> => {
+  if (!gsapModulesPromise) {
+    gsapModulesPromise = Promise.all([import("gsap"), import("gsap/SplitText")])
+      .then(([{ gsap }, { SplitText }]) => {
+        gsap.registerPlugin(SplitText);
+        return { gsap, SplitText };
+      })
+      .catch((error) => {
+        gsapModulesPromise = undefined;
+        throw error;
+      });
+  }
+
+  return gsapModulesPromise;
+};
+
 export function useSplitText(
   node: HTMLElement,
   { direction = "fromBottom", jumpingLetters = true }: SplitTextOptions = {}
 ) {
   let timeline: gsap.core.Timeline | undefined;
-  let split: SplitText | undefined;
+  let split: SplitTextPlugin | undefined;
   let observer: IntersectionObserver | undefined;
   let removeJumpListeners: (() => void) | undefined;
+  let loadedGsap: typeof GsapInstance | undefined;
   let destroyed = false;
 
   const canJump = jumpingLetters && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reveal = () => node.removeAttribute("hidden");
+  const reveal = () => {
+    node.removeAttribute("hidden");
+    node.setAttribute("data-split-text-ready", "");
+  };
 
   const restore = () => {
     if (split?.isSplit) split.revert();
-    gsap.set(node, { clearProps: "height,opacity" });
+    if (loadedGsap) {
+      loadedGsap.set(node, { clearProps: "height,opacity" });
+    } else {
+      node.style?.removeProperty?.("height");
+      node.style?.removeProperty?.("opacity");
+    }
     reveal();
   };
 
-  const play = () => {
+  const play = (gsap: typeof GsapInstance, SplitText: typeof SplitTextPlugin) => {
     if (destroyed) return;
 
     // Svelte can leave empty text nodes after client-side navigation. SplitText's
@@ -103,7 +133,10 @@ export function useSplitText(
     gsap.set(node, { height: naturalHeight });
 
     timeline = gsap.timeline({
-      onStart: () => gsap.set(node, { opacity: 1 }),
+      onStart: () => {
+        reveal();
+        gsap.set(node, { opacity: 1 });
+      },
       onComplete: () => {
         gsap.set(lines, {
           clearProps: "boxSizing,height,marginBottom,overflow,paddingBottom,paddingTop,position,top"
@@ -180,16 +213,15 @@ export function useSplitText(
     return;
   }
 
-  // The SSR markup stays hidden until the client has applied its transparent
-  // initial state. Both operations are synchronous, so there is no visible
-  // frame between revealing the layout and starting SplitText.
-  gsap.set(node, { opacity: 0 });
-  reveal();
+  // Keep layout visible for LCP measurement while hiding pre-split paint synchronously.
+  if (node.style) node.style.opacity = "0";
+  node.removeAttribute("hidden");
 
-  document.fonts.ready
-    .then(() => {
+  Promise.all([document.fonts.ready, loadGsap()])
+    .then(([, { gsap, SplitText }]) => {
       if (destroyed) return;
 
+      loadedGsap = gsap;
       observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
@@ -197,7 +229,7 @@ export function useSplitText(
           observer?.disconnect();
 
           try {
-            play();
+            play(gsap, SplitText);
           } catch {
             restore();
           }

@@ -1,7 +1,7 @@
-# Installs the locked dependencies and runs lint (Prettier and ESLint), check (svelte-check), the Vitest suite
-# and the production build, on every pull request and on pushes to main.
-# Left out: `pnpm codegen`, which needs a running Craft CMS; the generated GraphQL SDK and the icon sprite are
-# committed. The build needs no CMS env vars: GQL_API_URL and GQL_API_TOKEN are only read at request time.
+# Installs locked dependencies and runs the canonical verification gate
+# (`pnpm lint`, `pnpm check`, `pnpm test --run`, static guardrails, `pnpm build`, and bundle budgets).
+# `pnpm gql:schema` is omitted because it requires a running Craft CMS; the committed schema + Turbo types cover CI.
+# The build needs no CMS env vars: GQL_API_URL and GQL_API_TOKEN are only read at request time.
 
 name: CI
 
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   checks:
-    name: Lint, check, test and build
+    name: Verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,7 +30,4 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm check
-      - run: pnpm test --run
-      - run: pnpm build
+      - run: pnpm verify

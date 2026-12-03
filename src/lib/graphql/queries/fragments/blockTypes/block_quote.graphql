@@ -1,8 +1,0 @@
-fragment block_quote on block_quote_Entry {
-  ...entry_data
-  quote
-  source
-  hyperLink {
-    ...hyper_data
-  }
-}

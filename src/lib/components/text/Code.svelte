@@ -1,15 +1,6 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
-  import { useShiki } from "#lib/actions/action.shiki.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Figure from "#lib/components/blocks/Figure.svelte";
-
-  const tvCode = tv({
-    slots: {
-      slotWrapper: "mt-10",
-      slotCode:
-        "flex items-center gap-3 label text-xs text-neutral-200 px-4 !-mb-8 md:!-mb-fluid -mt-10 py-2 ml-fluid rounded-t-xl self-start after:size-2 after:bg-accent-purple-400 after:rounded-full"
-    }
-  });
 
   type CodeProps = {
     compName?: string;
@@ -18,71 +9,106 @@
     language: string;
     name?: string;
     html?: string;
-  } & VariantProps<typeof tvCode>;
+    highlightedHtml?: string;
+  };
 
-  const { compName = "Code", className, code, language = "js", name, html }: CodeProps = $props();
-
-  const { slotWrapper, slotCode } = tvCode({ className });
+  const { compName = "Code", className, code, language = "js", name, html, highlightedHtml }: CodeProps = $props();
 </script>
 
 {#if code && language}
-  <div data-comp={compName} class={slotWrapper({ className })}>
+  <div data-comp={compName} class={cx("code-block", className)}>
     <Figure {html}>
       {#if name}
-        <span class={slotCode()}>{name}</span>
+        <span class="label">{name}</span>
       {/if}
-      <div use:useShiki={{ code, language }}></div>
+      {#if highlightedHtml}
+        <div>
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+          {@html highlightedHtml}
+        </div>
+      {:else}
+        <pre><code>{code}</code></pre>
+      {/if}
     </Figure>
   </div>
 {/if}
 
 <style>
-  @reference "../../styles/app.css";
-  [data-comp="Code"] .label {
-    background-color: #262335;
-  }
-
-  [data-comp="Code"] :global(pre) {
-    padding: 0;
-    overflow-x: scroll;
-    border-radius: 0.875rem;
-  }
-
-  [data-comp="Code"] :global(code) {
-    counter-reset: step;
-    width: 100%;
-    counter-increment: step calc(var(--start, 1) - 1);
-    font-size: 15px;
-    line-height: 1.5;
-    display: flex;
-    flex-flow: column wrap;
-  }
-
-  [data-comp="Code"] :global(code .line::before) {
-    content: counter(step);
-    counter-increment: step;
-    width: 3rem;
-    text-align: right;
-    margin-right: 0.5rem;
-    padding-right: 0.5rem;
-    display: inline-block;
-    color: rgba(255, 255, 255, 0.2);
-  }
-
-  @media (width >= theme(--breakpoint-lg)) {
-    [data-comp="Code"] :global(code .line::before) {
-      border-right: 1px solid rgba(255, 255, 255, 0.2);
-      width: 5rem;
-      margin-right: 1.5rem;
-      padding-right: 1rem;
+  @layer components {
+    .code-block {
+      margin-block-start: calc(var(--spacing) * 10);
     }
-  }
 
-  [data-comp="Code"] :global(code .line:first-of-type::before) {
-    padding-top: 1rem;
-  }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 3);
+      align-self: flex-start;
+      background-color: #262335;
+      color: var(--color-neutral-200);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+      padding-inline: calc(var(--spacing) * 4);
+      padding-block: calc(var(--spacing) * 2);
+      margin-block: calc(var(--spacing) * -10) calc(var(--spacing) * -8);
+      margin-inline-start: var(--spacing-fluid);
+      border-top-left-radius: var(--radius-xl);
+      border-top-right-radius: var(--radius-xl);
 
-  [data-comp="Code"] :global(code .line:last-of-type::before) {
-    padding-bottom: 1rem;
+      @media (width >= 48rem) {
+        margin-block-end: calc(var(--spacing-fluid) * -1);
+      }
+
+      &::after {
+        content: "";
+        display: block;
+        inline-size: calc(var(--spacing) * 2);
+        block-size: calc(var(--spacing) * 2);
+        background-color: var(--color-accent-purple-400);
+        border-radius: var(--radius-full);
+      }
+    }
+
+    .code-block :global(pre) {
+      padding: 0;
+      overflow-x: auto;
+      border-radius: 0.875rem;
+    }
+
+    .code-block :global(code) {
+      counter-reset: step;
+      inline-size: 100%;
+      counter-increment: step calc(var(--start, 1) - 1);
+      font-size: 15px;
+      line-height: 1.5;
+      display: flex;
+      flex-flow: column wrap;
+    }
+
+    .code-block :global(code .line::before) {
+      content: counter(step);
+      counter-increment: step;
+      inline-size: 3rem;
+      text-align: end;
+      margin-inline-end: 0.5rem;
+      padding-inline-end: 0.5rem;
+      display: inline-block;
+      color: rgb(255 255 255 / 0.2);
+
+      @media (width >= 64rem) {
+        border-inline-end: 1px solid rgb(255 255 255 / 0.2);
+        inline-size: 5rem;
+        margin-inline-end: 1.5rem;
+        padding-inline-end: 1rem;
+      }
+    }
+
+    .code-block :global(code .line:first-of-type::before) {
+      padding-block-start: 1rem;
+    }
+
+    .code-block :global(code .line:last-of-type::before) {
+      padding-block-end: 1rem;
+    }
   }
 </style>

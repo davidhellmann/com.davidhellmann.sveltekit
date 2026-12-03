@@ -1,37 +1,29 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
 
-  const tvPill = tv({
-    base: "tracking-widest text-xs rounded-full",
-    variants: {
-      color: {
-        pink: "bg-accent-pink-500 text-white"
-      },
-      size: {
-        sm: "px-2 py-1",
-        base: "px-3 py-1.5",
-        lg: "px-4 py-2"
-      },
-      textTransform: {
-        uppercase: "uppercase",
-        normal: "normal-case"
-      }
-    },
-    defaultVariants: {
-      color: "pink",
-      size: "lg",
-      textTransform: "uppercase"
-    }
-  });
+  type PillColor = "pink";
+  type PillSize = "sm" | "base" | "lg";
+  type PillTextTransform = "uppercase" | "normal";
 
   type PillProps = {
     compName?: string;
     className?: string;
     text: string;
     url?: string;
-  } & VariantProps<typeof tvPill>;
+    color?: PillColor;
+    size?: PillSize;
+    textTransform?: PillTextTransform;
+  };
 
-  const { compName = "Pill", className, text, url, color, size, textTransform }: PillProps = $props();
+  const {
+    compName = "Pill",
+    className,
+    text,
+    url,
+    color = "pink",
+    size = "lg",
+    textTransform = "uppercase"
+  }: PillProps = $props();
 </script>
 
 {#if text}
@@ -39,8 +31,51 @@
     this={url ? "a" : "span"}
     href={url ? url : undefined}
     data-comp={compName}
-    class={tvPill({ color, size, textTransform, className })}
+    data-color={color}
+    data-size={size}
+    data-transform={textTransform}
+    class={cx("pill", className)}
   >
     {text}
   </svelte:element>
 {/if}
+
+<style>
+  @layer components {
+    .pill {
+      display: inline-block;
+      letter-spacing: var(--tracking-widest);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+      border-radius: var(--radius-full);
+
+      &[data-color="pink"] {
+        background-color: var(--color-accent-pink-500);
+        color: var(--color-white);
+      }
+
+      &[data-size="sm"] {
+        padding-inline: calc(var(--spacing) * 2);
+        padding-block: calc(var(--spacing) * 1);
+      }
+
+      &[data-size="base"] {
+        padding-inline: calc(var(--spacing) * 3);
+        padding-block: calc(var(--spacing) * 1.5);
+      }
+
+      &[data-size="lg"] {
+        padding-inline: calc(var(--spacing) * 4);
+        padding-block: calc(var(--spacing) * 2);
+      }
+
+      &[data-transform="uppercase"] {
+        text-transform: uppercase;
+      }
+
+      &[data-transform="normal"] {
+        text-transform: none;
+      }
+    }
+  }
+</style>

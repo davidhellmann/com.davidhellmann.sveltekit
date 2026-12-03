@@ -10,17 +10,17 @@ A guide to the existing UI, not a redesign brief. The components and CSS are the
 
 ## Typography and tokens
 
-- `src/lib/styles/app.css` is the stylesheet entry point.
-- `src/lib/styles/theme/` defines colors, spacing, breakpoints, typography, and transitions. Prefer those tokens over new hard-coded values.
+- `src/lib/styles/app.css` is the stylesheet entry point and establishes the cascade layer order: `@layer reset, tokens, base, components, layout, utilities, animations`.
+- `src/lib/styles/tokens.css` defines CSS custom properties for colors, fluid spacing, breakpoints, typography, radii, shadows, blurs, and transitions. Prefer those tokens over new hard-coded values.
 - Font families: Poppins (`sans`), Bitter Variable (`serif`), JetBrains Mono Variable (`mono`), Geomanist (`decorative`). Loading is configured in `src/routes/+layout.svelte` and `src/lib/styles/webfonts.css`.
 - Typography uses fluid sizes. `src/lib/components/text/Headline.svelte` separates semantic heading `tag` from visual `preset` and `family`; preserve correct heading order independently of appearance.
 
 ## Layout and components
 
-- `src/lib/styles/components/fluid-grid.css`: responsive 12-column grid, named lines, and `span-*` utilities. Reuse these for page alignment.
-- `src/lib/styles/utilities/stacks.css`: `stack-*` vertical spacing and per-item overrides.
-- `src/lib/styles/variants/themes.css`: `theme-dark` responds to `data-theme="dark"`.
-- `src/lib/utils/classNames.ts`: shared `cn`/`tv` helpers; follow nearby component variant patterns.
+- `src/lib/styles/layout.css`: responsive 12-column `.fluid-grid`, named grid lines, `.span-*` alignment classes, `.stack-*` / `.stack-space-*` vertical spacing helpers, `.aspect-*` ratios, and `.cq-container` containment helpers. Because `layout` and `utilities` follow `components` in the cascade, parent layout/utility classes override component defaults cleanly.
+- Components use Svelte 5 scoped `<style>` blocks wrapped inside `@layer components` (with parent-to-child class overrides placed in `@layer utilities` using scoped `:global(...)` selectors) and data attributes (`data-variant`, `data-size`, `data-theme`, `data-preset`) for variants.
+- Dark theme sections set `data-theme="dark"` (styled in `src/lib/styles/base/global.css` and component styles via `:global(:where([data-theme="dark"], [data-theme="dark"] *))`).
+- `src/lib/utils/classNames.ts`: shared `cx` / `cn` helpers (`clsx`); compose classes without adding Tailwind dependencies.
 - `src/lib/components/media/Image.svelte`: shared image handling. Preserve responsive sources, dimensions/aspect ratios, and intentional loading priority.
 - Use relative asset paths in CSS; do not use the removed `$lib` alias for fonts or backgrounds.
 
@@ -28,4 +28,4 @@ A guide to the existing UI, not a redesign brief. The components and CSS are the
 
 For visual changes, check narrow and wide viewports plus the affected section's theme. Verify readable text, heading order, image cropping, keyboard focus, and overflow. Preserve reduced-motion support when changing animation; do not make essential content depend on animation completing.
 
-Typechecks and builds do not prove visual correctness. State explicitly when browser verification was not performed.
+Typechecks and builds do not prove visual correctness. For CSS or layout changes, prefer an independent browser verification pass against `pnpm preview` across narrow and wide viewports plus light/dark routes (`/`, `/work`, `/blog`, `/photos`, `/about`), and state explicitly whenever browser verification was not performed.

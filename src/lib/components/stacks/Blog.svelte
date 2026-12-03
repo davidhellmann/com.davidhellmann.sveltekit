@@ -1,17 +1,10 @@
 <script lang="ts">
   import type { BlogEntry } from "#lib/types/content.js";
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Pagination from "#lib/components/navigation/Pagination.svelte";
   import CardBlog from "#lib/components/cards/Blog.svelte";
   import { type ComponentProps } from "svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
-
-  const tvStackBlog = tv({
-    slots: {
-      slotWrapper: "",
-      slotList: "grid grid-cols-1 @3xl:grid-cols-2 @6xl:grid-cols-3 gap-fluid"
-    }
-  });
 
   type StackBlogProps = {
     compName?: string;
@@ -22,7 +15,7 @@
     totalItems?: number;
     totalPages?: number;
     page?: number;
-  } & VariantProps<typeof tvStackBlog>;
+  };
 
   let {
     compName = "StackBlog",
@@ -35,21 +28,19 @@
     page
   }: StackBlogProps = $props();
 
-  const { slotWrapper, slotList } = tvStackBlog({ className });
-
-  const getColWidth = (
+  const getCardMeta = (
     index: number,
-    page: number = 1
+    currentPage: number = 1
   ): {
-    colSpan: string;
+    featured: boolean;
     theme: ComponentProps<typeof CardBlog>["theme"];
     size: ComponentProps<typeof CardBlog>["size"];
   } => {
-    let colSpan;
+    let featured = false;
     let theme: ComponentProps<typeof CardBlog>["theme"] = "default";
     let size: ComponentProps<typeof CardBlog>["size"] = "default";
-    if (page === 1) {
-      colSpan = index <= 2 ? "col-span-1 @3xl:col-span-2 @6xl:col-span-3" : "col-span-1";
+    if (currentPage === 1) {
+      featured = index <= 2;
       if (index === 0) {
         theme = "high";
         size = "large";
@@ -60,12 +51,10 @@
         theme = "low";
         size = "large";
       }
-    } else {
-      colSpan = "col-span-1";
     }
 
     return {
-      colSpan,
+      featured,
       theme,
       size
     };
@@ -73,33 +62,26 @@
 </script>
 
 {#if entries}
-  <div class={slotWrapper({ className })} data-comp={compName}>
-    <!-- {#if showPagination && totalItems && totalPages && page && page > 1}
-      <Pagination
-        {totalItems}
-        {totalPages}
-        currentPage={page}
-        yPosition="top"
-        simple={true}
-        uri={paginationUri}
-        className="-mt-28 pt-2 md:pt-0 md:-mt-32"
-      />
-    {/if} -->
-
+  <div class={cx("stack-blog", className)} data-comp={compName}>
     {#key page}
-      <ul class={slotList({ className })} use:useWaypoint data-waypoint>
+      <ul class="stack-list" use:useWaypoint data-waypoint>
         {#each entries as entry, i (entry.id)}
           {#if entry?.__typename === "page_blogSingle_Entry"}
             {#if entry?.title && entry?.url && entry?.postDate && entry.category[0]?.title}
-              <li class={`${getColWidth(i, page).colSpan} is-zoomInUp`} data-waypoint-target>
+              {@const cardMeta = getCardMeta(i, page)}
+              <li
+                class="stack-item is-zoomInUp"
+                data-featured={cardMeta.featured ? "" : undefined}
+                data-waypoint-target
+              >
                 <CardBlog
                   headline={entry.title}
                   url={entry?.url}
                   postDate={entry?.postDate}
                   categoryTitle={entry.category[0].title}
-                  className="h-full"
-                  theme={getColWidth(i, page).theme}
-                  size={getColWidth(i, page).size}
+                  className="stack-card"
+                  theme={cardMeta.theme}
+                  size={cardMeta.size}
                 />
               </li>
             {/if}
@@ -113,3 +95,45 @@
     {/if}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .stack-blog {
+      container-type: inline-size;
+    }
+
+    .stack-list {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--spacing-fluid);
+
+      @container (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @container (width >= 72rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .stack-item {
+      grid-column: span 1 / span 1;
+
+      &[data-featured] {
+        @container (width >= 48rem) {
+          grid-column: span 2 / span 2;
+        }
+
+        @container (width >= 72rem) {
+          grid-column: span 3 / span 3;
+        }
+      }
+    }
+  }
+
+  @layer utilities {
+    .stack-blog :global(.stack-card) {
+      block-size: 100%;
+    }
+  }
+</style>

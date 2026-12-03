@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-`AGENTS.md` is the shared source of project guidance, including links to design conventions and AI Hero skill integrations. Keep project instructions there rather than duplicating them here.
+`AGENTS.md` is the single source of truth for project guidance, verification commands, and context pointers. Keep instructions there rather than duplicating them here.

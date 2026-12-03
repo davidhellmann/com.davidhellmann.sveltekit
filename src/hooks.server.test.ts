@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shouldPreloadAsset } from "./hooks.server";
+import { serverTiming, shouldPreloadAsset } from "./hooks.server";
 
 describe("server asset preloads", () => {
   it.each([
@@ -23,5 +23,15 @@ describe("server asset preloads", () => {
   it("keeps JavaScript and CSS preloading unchanged", () => {
     expect(shouldPreloadAsset("js", "/_app/app.js")).toBe(true);
     expect(shouldPreloadAsset("css", "/_app/app.css")).toBe(true);
+  });
+
+  it("attaches a Server-Timing header to handled responses", async () => {
+    const response = await serverTiming({
+      event: { url: new URL("https://davidhellmann.com/") } as never,
+      resolve: async () => new Response("ok", { status: 200 })
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Server-Timing")).toContain("total;dur=");
   });
 });

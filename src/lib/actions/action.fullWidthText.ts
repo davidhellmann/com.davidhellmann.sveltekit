@@ -1,9 +1,12 @@
 export const useFullWidthText = (node: HTMLElement) => {
+  let rafId = 0;
   let destroyed = false;
   let lastWidth = -1;
 
-  const fwt = () => {
+  const measureAndApply = () => {
+    rafId = 0;
     if (destroyed) return;
+
     const textHolder = node.querySelector("span");
     if (!textHolder) return;
 
@@ -18,10 +21,18 @@ export const useFullWidthText = (node: HTMLElement) => {
     // Read everything before writing to avoid extra reflows.
     const containerWidth = node.getBoundingClientRect().width;
     const textHolderWidth = textHolder.getBoundingClientRect().width;
-    const fontSize = parseFloat(getComputedStyle(textHolder).fontSize);
-    if (!textHolderWidth) return;
+    const fontSize = Number.parseFloat(getComputedStyle(textHolder).fontSize);
+    if (!Number.isFinite(fontSize) || containerWidth <= 0 || textHolderWidth <= 0) return;
 
-    textHolder.style.fontSize = `${(containerWidth / textHolderWidth) * fontSize}px`;
+    const newFontSize = (containerWidth / textHolderWidth) * fontSize;
+    if (!Number.isFinite(newFontSize) || newFontSize <= 0) return;
+
+    textHolder.style.fontSize = `${newFontSize}px`;
+  };
+
+  const schedule = () => {
+    if (destroyed || rafId) return;
+    rafId = requestAnimationFrame(measureAndApply);
   };
 
   // Observe the container itself: it covers viewport resizes and layout changes,
@@ -31,17 +42,18 @@ export const useFullWidthText = (node: HTMLElement) => {
     const width = entry.contentRect.width;
     if (width === lastWidth) return;
     lastWidth = width;
-    fwt();
+    schedule();
   });
   observer.observe(node);
 
   // Web fonts change the text width without resizing the container.
-  void document.fonts?.ready.then(fwt);
+  void document.fonts?.ready.then(schedule);
 
   return {
     destroy() {
       destroyed = true;
       observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
     }
   };
 };

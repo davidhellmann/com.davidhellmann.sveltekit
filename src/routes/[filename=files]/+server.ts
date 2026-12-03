@@ -1,5 +1,6 @@
 import type { RequestHandler } from "./$types";
 import { getSeomaticData } from "#lib/graphql/cms-content.js";
+import { PUBLIC_FEED_CACHE_HEADERS } from "#lib/server/cache-headers.js";
 
 export const GET: RequestHandler = async ({ params }) => {
   const { filename } = params;
@@ -16,14 +17,17 @@ export const GET: RequestHandler = async ({ params }) => {
       ...(seomatic.sitemapStyles?.filename ? [seomatic.sitemapStyles] : [])
     ];
 
-    const template = templates.find((item) => item.filename === filename);
+    const template = templates.find((item) => item?.filename === filename);
     const contentType = ["xsl", "xml"].includes(filename.split(".").pop()?.toLowerCase() || "")
       ? "application/xml"
       : "text/plain";
 
-    if (template) {
+    if (template?.contents) {
       return new Response(template.contents, {
-        headers: { "Content-Type": contentType }
+        headers: {
+          "Content-Type": contentType,
+          ...PUBLIC_FEED_CACHE_HEADERS
+        }
       });
     }
   }

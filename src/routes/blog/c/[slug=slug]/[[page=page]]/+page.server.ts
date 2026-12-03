@@ -1,33 +1,26 @@
 import type { PageServerLoad } from "./$types";
 import { error, redirect } from "@sveltejs/kit";
-import { getBlogCategory, getBlogPosts } from "#lib/graphql/cms-content.js";
+import { getBlogCategoryPage } from "#lib/graphql/cms-content.js";
 import {
   getCanonicalFirstPageRedirect,
   getOutOfRangeRedirect,
   getTotalPages,
   parseArchivePage
 } from "#lib/routes/archive.js";
+import { setPublicCache } from "#lib/server/cache-headers.js";
 
 const limit = 48;
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
+  setPublicCache(setHeaders);
   const page = parseArchivePage(params.page);
   const offset = (page - 1) * limit || 0;
 
-  const [{ entries, entryCount }, categoryEntry] = await Promise.all([
-    getBlogPosts({
-      relatedToEntries: [
-        {
-          section: ["categories"],
-          slug: [params?.slug]
-        }
-      ],
-      limit,
-      offset,
-      fullContent: false
-    }),
-    getBlogCategory(params.slug)
-  ]);
+  const { categoryEntry, entries, entryCount } = await getBlogCategoryPage({
+    slug: params.slug,
+    limit,
+    offset
+  });
 
   if (!categoryEntry) error(404, "Blog category not found");
 

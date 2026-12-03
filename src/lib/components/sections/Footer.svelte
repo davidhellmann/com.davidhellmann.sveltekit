@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { useFullWidthText } from "#lib/actions/action.fullWidthText.js";
 
@@ -10,22 +10,6 @@
     icon: FooterServiceIcon;
     planned?: boolean;
   };
-
-  const tvFooter = tv({
-    slots: {
-      slotBase:
-        "fluid-grid w-full lg:max-w-[min(calc(100%-4vw),2000px)] left-1/2 -translate-x-1/2 mt-40 z-20 relative overflow-hidden bg-[rgba(255,255,255,0.025)] border-t border-neutral-500/20",
-      slotContent:
-        "span-content relative z-10 flex min-h-52 flex-col items-center justify-center gap-6 py-20 md:min-h-64 md:py-24",
-      slotLinks: "flex flex-wrap items-center justify-center gap-3",
-      slotLink:
-        "group inline-flex items-center gap-2 rounded-full border border-neutral-500/20 bg-neutral-950/10 px-4 py-2 font-mono text-xs font-semibold text-neutral-700 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-neutral-500/40 hover:bg-white/20 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-purple-700 theme-dark:text-neutral-300 theme-dark:hover:text-white",
-      slotLinkPlanned: "pointer-events-none border-dashed opacity-45 grayscale",
-      slotIcon: "size-4 shrink-0",
-      slotInner: "span-full pointer-events-none inset-x-0 bottom-0 z-0 is-zoomInUp overflow-clip",
-      slotBigText: "translate-y-1/4 scale-105 uppercase font-decorative font-extrabold text-transparent text-center"
-    }
-  });
 
   const serviceLinks: FooterServiceLink[] = [
     { label: "GitHub", href: "https://github.com/davidhellmann/", icon: "github" },
@@ -39,17 +23,13 @@
     compName?: string;
     className?: string;
     isPhotos?: boolean;
-  } & VariantProps<typeof tvFooter>;
+  };
 
   let { compName = "Footer", className, isPhotos = false }: FooterProps = $props();
-
-  const { slotBase, slotContent, slotLinks, slotLink, slotLinkPlanned, slotIcon, slotInner, slotBigText } = tvFooter({
-    className
-  });
 </script>
 
 {#snippet serviceIcon(icon: FooterServiceIcon)}
-  <svg viewBox="0 0 24 24" class={slotIcon()} aria-hidden="true">
+  <svg viewBox="0 0 24 24" class="service-icon" aria-hidden="true">
     {#if icon === "github"}
       <path
         fill="currentColor"
@@ -83,14 +63,15 @@
 {/snippet}
 
 <footer
-  class={`${slotBase({ className })} ${isPhotos ? "border-t-0" : ""}`}
+  class={cx("footer fluid-grid", className)}
   data-comp={compName}
+  data-photos={isPhotos ? "" : undefined}
   use:useWaypoint
   data-waypoint
 >
-  <div class={slotContent()}>
+  <div class="content span-content">
     <nav aria-label="Footer service links">
-      <ul class={slotLinks()}>
+      <ul class="links">
         {#each serviceLinks as item (item.label)}
           <li>
             <svelte:element
@@ -101,7 +82,8 @@
               aria-disabled={item.planned ? "true" : undefined}
               title={item.planned ? "RSS feed planned" : undefined}
               data-waypoint-target
-              class={`${slotLink()} ${item.planned ? slotLinkPlanned() : ""}`}
+              data-planned={item.planned ? "" : undefined}
+              class="service-link"
             >
               {@render serviceIcon(item.icon)}
               <span>{item.label}</span>
@@ -112,24 +94,159 @@
     </nav>
   </div>
 
-  <div class={slotInner()}>
-    <div class={slotBigText()} use:useFullWidthText>
-      <span class="leading-[1]!">
+  <div class="inner span-full is-zoomInUp">
+    <div class="big-text" use:useFullWidthText>
+      <span class="big-text-base">
         LÄUFT
-        <div class="absolute left-1/2 -translate-x-1/2 bottom-0 text-neutral-500/5 inline">
-          <span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">L</span><span
+        <div class="big-text-overlay">
+          <span data-waypoint-target class="big-text-letter is-blurInLeftDown">L</span><span
             data-waypoint-target
-            class="is-blurInLeftDown -translate-y-[1.75cap]"
+            class="big-text-letter is-blurInLeftDown"
           >
             Ä
-          </span><span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">U</span><span
+          </span><span data-waypoint-target class="big-text-letter is-blurInLeftDown">U</span><span
             data-waypoint-target
-            class="is-blurInLeftDown -translate-y-[1.75cap]"
+            class="big-text-letter is-blurInLeftDown"
           >
             F
-          </span><span data-waypoint-target class="is-blurInLeftDown -translate-y-[1.75cap]">T</span>
+          </span><span data-waypoint-target class="big-text-letter is-blurInLeftDown">T</span>
         </div>
       </span>
     </div>
   </div>
 </footer>
+
+<style>
+  @layer components {
+    .footer {
+      inline-size: 100%;
+      position: relative;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      margin-block-start: calc(var(--spacing) * 40);
+      z-index: 20;
+      overflow: hidden;
+      background-color: rgba(255, 255, 255, 0.025);
+      border-block-start: 1px solid color-mix(in oklch, var(--color-neutral-500) 20%, transparent);
+
+      @media (width >= 64rem) {
+        max-inline-size: min(calc(100% - 4vw), 2000px);
+      }
+
+      &[data-photos] {
+        border-block-start-width: 0;
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      min-block-size: calc(var(--spacing) * 52);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--spacing) * 6);
+      padding-block: calc(var(--spacing) * 20);
+
+      @media (width >= 48rem) {
+        min-block-size: calc(var(--spacing) * 64);
+        padding-block: calc(var(--spacing) * 24);
+      }
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--spacing) * 3);
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 2);
+      border-radius: var(--radius-full);
+      border: 1px solid color-mix(in oklch, var(--color-neutral-500) 20%, transparent);
+      background-color: color-mix(in oklch, var(--color-neutral-950) 10%, transparent);
+      padding-inline: calc(var(--spacing) * 4);
+      padding-block: calc(var(--spacing) * 2);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-neutral-700);
+      backdrop-filter: blur(var(--blur-sm));
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+      &:hover {
+        translate: 0 calc(var(--spacing) * -0.5);
+        border-color: color-mix(in oklch, var(--color-neutral-500) 40%, transparent);
+        background-color: color-mix(in oklch, var(--color-white) 20%, transparent);
+        color: var(--color-neutral-950);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-accent-purple-700);
+        outline-offset: 4px;
+      }
+
+      :global(:where([data-theme="dark"], [data-theme="dark"] *)) & {
+        color: var(--color-neutral-300);
+
+        &:hover {
+          color: var(--color-white);
+        }
+      }
+
+      &[data-planned] {
+        pointer-events: none;
+        border-style: dashed;
+        opacity: 0.45;
+        filter: grayscale(100%);
+      }
+    }
+
+    .service-icon {
+      inline-size: calc(var(--spacing) * 4);
+      block-size: calc(var(--spacing) * 4);
+      flex-shrink: 0;
+    }
+
+    .inner {
+      pointer-events: none;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 0;
+      overflow: clip;
+    }
+
+    .big-text {
+      translate: 0 25%;
+      scale: 1.05;
+      text-transform: uppercase;
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+      color: transparent;
+      text-align: center;
+    }
+
+    .big-text-base {
+      line-height: 1;
+    }
+
+    .big-text-overlay {
+      position: absolute;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      inset-block-end: 0;
+      color: color-mix(in oklch, var(--color-neutral-500) 5%, transparent);
+      display: inline;
+    }
+
+    .big-text-letter {
+      translate: 0 -1.75cap;
+    }
+  }
+</style>

@@ -1,27 +1,72 @@
-import type { Asset_CustomFieldsFragment, Asset_DataFragment, Asset_TransformsFragment } from "#lib/graphql/graphql.js";
+import type { NullToUndefined } from "#lib/graphql/client.server.js";
+import type {
+  AboutEntryFragment,
+  AssetCustomFieldsFragment,
+  AssetImageFragment,
+  BlogCardFragment,
+  BlogFeedEntryFragment,
+  BlogListEntryFragment,
+  BlogSingleFragment,
+  CategoryEntryFragment,
+  ContentBuilderFragment,
+  ContentPageFragment,
+  CurriculumVitaeFragment,
+  EntryDataFragment,
+  EntrySeoFragment,
+  HomeEntryFragment,
+  HyperDataFragment,
+  PhotoCardFragment,
+  PhotoListItemFragment,
+  PhotoSingleFragment,
+  PhotosListEntryFragment,
+  TopicEntryFragment,
+  WorkCardFragment,
+  WorkListEntryFragment,
+  WorkSingleFragment
+} from "#lib/graphql/fragments.js";
+import type { ResultOf } from "#lib/graphql/tada.js";
 
-export type {
-  Entry_DataFragment as ContentLink,
-  Entry_DatesFragment as ContentDates,
-  Entry_SeoFragment as ContentSeo,
-  Hyper_DataFragment as Hyperlink,
-  Matrix_ContentBuilderFragment as ContentBlock,
-  Matrix_CurriculumVitaeFragment as CurriculumVitaeEntry,
-  Page_AboutFragment as AboutEntry,
-  Page_BlogListFragment as BlogListEntry,
-  Page_BlogSingleFragment as BlogEntry,
-  Page_CategoryFragment as BlogCategoryEntry,
-  Page_ContentBuilderFragment as ContentPageEntry,
-  Page_HomeFragment as HomeEntry,
-  Page_PhotosListFragment as PhotosListEntry,
-  Page_PhotosSingleFragment as PhotosEntry,
-  Page_TopicFragment as BlogTopicEntry,
-  Page_WorkListFragment as WorkListEntry,
-  Page_WorkSingleFragment as WorkEntry
-} from "#lib/graphql/graphql.js";
+type Unmasked<TFragment> = NullToUndefined<ResultOf<TFragment>>;
 
-export type ImageAsset = Asset_DataFragment &
-  Partial<Asset_TransformsFragment> &
-  Partial<Asset_CustomFieldsFragment> & {
-    __typename?: string;
+export type ContentLink = Extract<Unmasked<typeof EntryDataFragment>, { __typename: string }>;
+export type ContentSeo = Unmasked<typeof EntrySeoFragment>;
+export type Hyperlink = Extract<Unmasked<typeof HyperDataFragment>, { __typename: string }>;
+export type ContentBlock = Extract<Unmasked<typeof ContentBuilderFragment>, { __typename: string }>;
+export type CurriculumVitaeEntry = Extract<Unmasked<typeof CurriculumVitaeFragment>, { __typename: string }>;
+
+export type AboutEntry = Unmasked<typeof AboutEntryFragment>;
+export type BlogListEntry = Unmasked<typeof BlogListEntryFragment>;
+export type BlogCardEntry = Unmasked<typeof BlogCardFragment>;
+export type BlogFeedEntry = Unmasked<typeof BlogFeedEntryFragment>;
+export type BlogSingleEntry = Unmasked<typeof BlogSingleFragment>;
+export type BlogEntry = BlogCardEntry & Partial<BlogSingleEntry> & Partial<BlogFeedEntry>;
+
+export type BlogCategoryEntry = Unmasked<typeof CategoryEntryFragment>;
+export type BlogTopicEntry = Unmasked<typeof TopicEntryFragment>;
+export type ContentPageEntry = Unmasked<typeof ContentPageFragment>;
+export type HomeEntry = Unmasked<typeof HomeEntryFragment>;
+export type PhotosListEntry = Unmasked<typeof PhotosListEntryFragment>;
+export type PhotoCardEntry = Unmasked<typeof PhotoCardFragment>;
+export type PhotoListItemEntry = Unmasked<typeof PhotoListItemFragment>;
+export type PhotoSingleEntry = Unmasked<typeof PhotoSingleFragment>;
+export type PhotosEntry = Omit<PhotoCardEntry, "image"> &
+  Partial<Omit<PhotoListItemEntry, "image">> &
+  Partial<Omit<PhotoSingleEntry, "image">> & {
+    image?: (ImageAsset | undefined)[];
+  };
+
+export type WorkListEntry = Unmasked<typeof WorkListEntryFragment>;
+export type WorkCardEntry = Unmasked<typeof WorkCardFragment>;
+export type WorkSingleEntry = Unmasked<typeof WorkSingleFragment>;
+export type WorkEntry = Omit<WorkCardEntry, "image"> &
+  Partial<Omit<WorkSingleEntry, "image">> & {
+    image?: (ImageAsset | undefined)[];
+  };
+
+type BaseAssetImage = Extract<Unmasked<typeof AssetImageFragment>, { __typename: string }>;
+type BaseAssetCustomFields = Omit<Extract<Unmasked<typeof AssetCustomFieldsFragment>, { exif: unknown }>, "__typename">;
+
+export type ImageAsset = BaseAssetImage &
+  Partial<BaseAssetCustomFields> & {
+    svgCode?: string;
   };

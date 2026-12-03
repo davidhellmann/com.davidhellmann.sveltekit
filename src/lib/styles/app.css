@@ -1,30 +1,9 @@
-@import "tailwindcss";
+@layer reset, tokens, base, components, layout, utilities, animations;
 
-@import "./animations.css";
-
-@import "./theme/aspect-ratio.css";
-@import "./theme/breakpoints.css";
-@import "./theme/colors.css";
-@import "./theme/spacings.css";
-@import "./theme/transitions.css";
-@import "./theme/typography.css";
-
-/* Variants */
-@import "./variants/themes.css";
-
-/* Base */
-@import "./base/animations.css";
+@import "./reset.css";
+@import "./tokens.css";
 @import "./base/global.css";
 @import "./base/focus.css";
-
-/* Utilities */
-@import "./utilities/gradients.css";
-@import "./utilities/grid-columns.css";
-@import "./utilities/grover.css";
-@import "./utilities/stacks.css";
-
-/* Components  */
-@import "./components/fluid-grid.css";
-
-/*@source "../components!**!*.svelte";*/
-/*@source "../../routes!**!*.svelte";*/
+@import "./base/animations.css";
+@import "./layout.css";
+@import "./animations.css";

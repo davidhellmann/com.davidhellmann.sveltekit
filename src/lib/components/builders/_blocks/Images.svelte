@@ -30,7 +30,7 @@
 </script>
 
 {#if images}
-  <div data-comp={compName} class="span-content lg:span-popout @container">
+  <div data-comp={compName} class="span-popout-lg cq-container">
     {#if imagesViewMode && imagesViewMode.startsWith("grid-cols-")}
       <Grid columns={getColumns()}>
         {#each images as image (image)}

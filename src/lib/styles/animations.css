@@ -1,127 +1,169 @@
-@layer utilities {
-  [data-waypoint-target] {
-    @apply transition duration-500 ease-out;
-    will-change: transform, opacity;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-
-  /* Only add blur to will-change on desktop where it's used */
-  /*@media (width >= theme(--breakpoint-lg)) {
-    [data-waypoint-target].is-blurInLeftDown {
-      will-change: transform, opacity, filter;
+@layer animations {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js [data-split-text]:not([data-split-text-ready]) {
+      opacity: 0;
     }
-  }*/
 
-  /* Respect reduced motion preferences */
-  @media (prefers-reduced-motion: reduce) {
     [data-waypoint-target] {
-      @apply transition-none;
-      will-change: auto;
+      transition-property:
+        color,
+        background-color,
+        border-color,
+        outline-color,
+        text-decoration-color,
+        fill,
+        stroke,
+        opacity,
+        box-shadow,
+        transform,
+        translate,
+        scale,
+        rotate,
+        filter,
+        -webkit-backdrop-filter,
+        backdrop-filter,
+        display,
+        content-visibility,
+        overlay,
+        pointer-events;
+      transition-duration: 500ms;
+      transition-timing-function: var(--ease-out);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
 
-    [data-waypoint-target][data-waypoint-animated] {
-      @apply opacity-100 translate-x-0 translate-y-0 scale-100 blur-none;
+    html.js [data-waypoint-target]:not([data-waypoint-animated]) {
+      will-change: transform, opacity;
     }
-  }
 
-  [data-waypoint-target].is-fadeIn {
-    @apply opacity-0;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-fadeIn {
-    @apply opacity-100;
-  }
-
-  [data-waypoint-target].is-fadeInUp {
-    @apply opacity-0 transform-gpu translate-y-12;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-fadeInUp {
-    @apply opacity-100 translate-y-0;
-  }
-
-  [data-waypoint-target].is-zoomInUp {
-    @apply opacity-0 transform-gpu translate-y-12 scale-75;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-zoomInUp {
-    @apply opacity-100 translate-y-0 scale-100 duration-500;
-    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  [data-waypoint-target].is-zoomInDown {
-    @apply opacity-0 transform-gpu -translate-y-12 scale-75;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-zoomInDown {
-    @apply opacity-100 translate-y-0 scale-100;
-    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  [data-waypoint-target].is-fadeInDown {
-    @apply opacity-0 transform-gpu -translate-y-12;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-fadeInDown {
-    @apply opacity-100 translate-y-0;
-  }
-
-  [data-waypoint-target].is-fadeInLeft {
-    @apply opacity-0 transform-gpu translate-x-12;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-fadeInLeft {
-    @apply opacity-100 translate-x-0;
-  }
-
-  [data-waypoint-target].is-fadeInLeftDown {
-    @apply opacity-0 transform-gpu translate-x-12 -translate-y-[10vw] scale-75;
-  }
-
-  [data-waypoint-target][data-waypoint-animated].is-fadeInLeftDown {
-    @apply opacity-100 translate-x-0 translate-y-0 scale-100;
-  }
-
-  [data-waypoint-target].is-blurInLeftDown {
-    @apply opacity-0 transform-gpu translate-x-12 -translate-y-[10vw] scale-75;
-  }
-
-  @media (width < theme(--breakpoint-sm)) {
-    main [data-waypoint-target].is-blurInLeftDown {
-      @apply translate-x-0 translate-y-0 scale-100 opacity-100 blur-none transition-none;
-      will-change: auto;
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeIn {
+      opacity: 0;
     }
-  }
 
-  /*@media (width < theme(--breakpoint-md)) {
-    main [data-waypoint-target].is-blurInLeftDown {
-      @apply translate-x-0 translate-y-0 scale-100 opacity-100 blur-none transition-none;
-      will-change: auto;
+    [data-waypoint-target][data-waypoint-animated].is-fadeIn {
+      opacity: 1;
     }
-  }*/
 
-  [data-waypoint-target][data-waypoint-animated].is-blurInLeftDown {
-    @apply opacity-100 translate-x-0 translate-y-0 scale-100;
-  }
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInUp {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 0 3rem;
+    }
 
-  /* Desktop-only blur for better mobile performance */
-  @media (width >= theme(--breakpoint-lg)) {
-    [data-waypoint-target].is-blurInLeftDown {
-      will-change: transform, opacity, filter;
-      @apply blur-3xl;
+    [data-waypoint-target][data-waypoint-animated].is-fadeInUp {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-zoomInUp {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 0 3rem;
+      scale: 0.75;
+    }
+
+    [data-waypoint-target][data-waypoint-animated].is-zoomInUp {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      transition-duration: 500ms;
+      transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-zoomInDown {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 0 -3rem;
+      scale: 0.75;
+    }
+
+    [data-waypoint-target][data-waypoint-animated].is-zoomInDown {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInDown {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 0 -3rem;
+    }
+
+    [data-waypoint-target][data-waypoint-animated].is-fadeInDown {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInLeft {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 3rem 0;
+    }
+
+    [data-waypoint-target][data-waypoint-animated].is-fadeInLeft {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInLeftDown {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 3rem -10vw;
+      scale: 0.75;
+    }
+
+    [data-waypoint-target][data-waypoint-animated].is-fadeInLeftDown {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-blurInLeftDown {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: 3rem -10vw;
+      scale: 0.75;
+    }
+
+    @media (width < 40rem) {
+      html.js main [data-waypoint-target]:not([data-waypoint-animated]).is-blurInLeftDown {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        filter: none;
+        transition: none;
+        will-change: auto;
+      }
     }
 
     [data-waypoint-target][data-waypoint-animated].is-blurInLeftDown {
-      @apply blur-none;
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
     }
-  }
 
-  [data-waypoint-target].is-fadeInRight {
-    @apply opacity-0 transform-gpu -translate-x-12;
-  }
+    /* Desktop-only blur for better mobile performance */
+    @media (width >= 64rem) {
+      html.js [data-waypoint-target]:not([data-waypoint-animated]).is-blurInLeftDown {
+        will-change: transform, opacity, filter;
+        filter: blur(var(--blur-3xl));
+      }
 
-  [data-waypoint-target][data-waypoint-animated].is-fadeInRight {
-    @apply opacity-100 translate-x-0;
+      [data-waypoint-target][data-waypoint-animated].is-blurInLeftDown {
+        filter: none;
+      }
+    }
+
+    html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInRight {
+      opacity: 0;
+      transform: translateZ(0);
+      translate: -3rem 0;
+    }
+
+    [data-waypoint-target][data-waypoint-animated].is-fadeInRight {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 }

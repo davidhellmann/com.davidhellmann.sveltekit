@@ -18,31 +18,16 @@
   let blogEntries = $derived(data.blogEntries);
   let workEntries = $derived(data.workEntries);
   let photoEntries = $derived(data.photoEntries);
-
-  const cc = {
-    main: "w-full lg:max-w-[min(calc(100%-4vw),2000px)] mx-auto relative z-10 stack-24 pt-40 lg:pt-80 overflow-auto",
-    heroImage: "absolute inset-x-0 top-0 z-10",
-    heroHeadline:
-      "font-decorative text-7xl font-extrabold !leading-[0.85] [font-size:min(12vw,13.5rem)] text-neon-green -translate-y-[1.75cap] -mb-[1.25cap]",
-    heroRichText: "is-fadeInUp span-content lg:col-start-2 lg:col-end-10 text-white text-3xl max-w-prose",
-    glass: "span-popout px-fluid relative z-20  mt-[16vw] pb-32",
-    bigTextWrapper: "span-full px-4 -mt-48 z-20 pointer-events-none ",
-    bigText:
-      "uppercase font-extrabold font-decorative bg-gradient-to-b from-neutral-400/10 to-neutral-700/5 py-12 opacity-70 text-transparent bg-clip-text text-center translate-y-full",
-    bigTextOverlay: "span-lg z-30 text-neutral-700 -mt-16 pt-4 sm:pt-0 sm:-mt-6 lg:mt-12 -translate-y-full text-4xl",
-    cardGrid: "span-content grid gap-8 lg:gap-fluid -mt-6 mb-24 z-10",
-    cardGridPhotos: "grid-cols-2 lg:grid-cols-4 lg:gap-8 items-center"
-  };
 </script>
 
 {#if entry?.seomatic}
   <Seo seo={entry.seomatic} />
 {/if}
 
-<main class={cc.main}>
+<main class="home-main stack-24">
   {#if entry?.heroImage}
     <Image
-      className={cc.heroImage}
+      className="hero-image"
       lazy={false}
       fetchPriority="high"
       preload={true}
@@ -53,9 +38,9 @@
   {/if}
 
   <div class="fluid-grid">
-    <Glass preset="glass-home" className={cc.glass}>
+    <Glass preset="glass-home" className="home-glass span-popout">
       {#if entry?.customTitle}
-        <h1 data-split-text hidden class={cc.heroHeadline} use:useSplitText={{ direction: "fromTop" }}>
+        <h1 data-split-text class="hero-headline" use:useSplitText={{ direction: "fromTop" }}>
           {#each entry.customTitle.split("$") as line, index (`${line}-${index}`)}
             {#if index > 0}<br />{/if}
             {line}
@@ -64,8 +49,8 @@
       {/if}
 
       {#if entry?.description}
-        <div use:useWaypoint={{ delay: 600 }} data-waypoint class="grid grid-cols-12">
-          <RichText data-waypoint-target className={cc.heroRichText} html={entry?.description} />
+        <div use:useWaypoint={{ delay: 600 }} data-waypoint class="hero-copy-grid">
+          <RichText data-waypoint-target className="is-fadeInUp span-content hero-richtext" html={entry?.description} />
         </div>
       {/if}
     </Glass>
@@ -73,12 +58,12 @@
 
   {#if blogEntries}
     <div class="fluid-grid">
-      <div class={cc.bigTextWrapper}>
-        <div class={cc.bigText} use:useFullWidthText><span>writing</span></div>
+      <div class="big-text-wrapper span-full">
+        <div class="big-text" use:useFullWidthText><span>writing</span></div>
       </div>
-      <Headline className={cc.bigTextOverlay} text="blog." />
+      <Headline className="big-text-overlay span-lg" text="blog." />
 
-      <div class="span-content grid grid-cols-1 gap-fluid -mt-6 mb-24 z-10" use:useWaypoint data-waypoint>
+      <div class="blog-cards span-content" use:useWaypoint data-waypoint>
         {#each blogEntries as entry, i (entry.id)}
           {#if entry?.title && entry?.url && entry?.postDate && entry.category[0]?.title}
             <!--TODO: fix typing-->
@@ -99,21 +84,21 @@
 
   {#if workEntries}
     <div class="fluid-grid">
-      <div class={cc.bigTextWrapper}>
-        <div class={cc.bigText} use:useFullWidthText><span>working</span></div>
+      <div class="big-text-wrapper span-full">
+        <div class="big-text" use:useFullWidthText><span>working</span></div>
       </div>
-      <Headline className={cc.bigTextOverlay} text="work." />
-      <GridBentoWork className="span-content -mt-6 mb-24 z-10" entries={workEntries} imageFetchPriority="low" />
+      <Headline className="big-text-overlay span-lg" text="work." />
+      <GridBentoWork className="work-bento-grid span-content" entries={workEntries} imageFetchPriority="low" />
     </div>
   {/if}
 
   {#if photoEntries}
     <div class="fluid-grid">
-      <div class={cc.bigTextWrapper}>
-        <div class={cc.bigText} use:useFullWidthText><span>shooting</span></div>
+      <div class="big-text-wrapper span-full">
+        <div class="big-text" use:useFullWidthText><span>shooting</span></div>
       </div>
-      <Headline className={cc.bigTextOverlay} text="photos." />
-      <div class={`${cc.cardGrid} ${cc.cardGridPhotos}`} use:useWaypoint data-waypoint>
+      <Headline className="big-text-overlay span-lg" text="photos." />
+      <div class="photos-cards span-content" use:useWaypoint data-waypoint>
         {#each photoEntries as entry (entry.id)}
           {#if entry?.title && entry?.url && entry?.image}
             <CardPhotos
@@ -126,37 +111,158 @@
           {/if}
         {/each}
       </div>
-      <!--        <div class="span-full px-8 -mt-24 -translate-y-2">-->
-      <!--          <div-->
-      <!--            class="w-full mx-auto h-4 bg-gradient-to-b from-neutral-800 to-neutral-800"-->
-      <!--            style="clip-path: polygon(2% 0, 98% 0, 100% 100%, 0% 100%); translate: 0 -2spx;"></div>-->
-      <!--          <div class="w-full mx-auto h-8 bg-neutral-700  shadow-2xl shadow-neutral-950"></div>-->
-      <!--        </div>-->
     </div>
   {/if}
 </main>
 
 <style>
-  @reference "../lib/styles/app.css";
+  @layer components {
+    .home-main {
+      inline-size: 100%;
+      margin-inline: auto;
+      position: relative;
+      z-index: 10;
+      padding-block-start: calc(var(--spacing) * 40);
+      overflow: auto;
 
-  main::after {
-    content: "";
-    isolation: isolate;
-    background-color: var(--color-neutral-900);
-    box-shadow:
-      rgba(255, 255, 255, 1) 0 0 0 0,
-      rgba(255, 255, 255, 1) 0 0 0 1px,
-      rgba(0, 0, 0, 0) 0 0 0 0;
-    position: fixed;
-    top: 0;
-    height: 100dvh;
-    z-index: -1;
-    width: 100%;
-    left: 50%;
-    transform: translateX(-50%);
+      @media (width >= 64rem) {
+        max-inline-size: min(calc(100% - 4vw), 2000px);
+        padding-block-start: calc(var(--spacing) * 80);
+      }
 
-    @media (width >= theme(--breakpoint-lg)) {
-      max-width: min(calc(100% - 4vw), 2000px);
+      &::after {
+        content: "";
+        isolation: isolate;
+        background-color: var(--color-neutral-900);
+        box-shadow:
+          rgba(255, 255, 255, 1) 0 0 0 0,
+          rgba(255, 255, 255, 1) 0 0 0 1px,
+          rgba(0, 0, 0, 0) 0 0 0 0;
+        position: fixed;
+        inset-block-start: 0;
+        block-size: 100dvh;
+        z-index: -1;
+        inline-size: 100%;
+        inset-inline-start: 50%;
+        translate: -50% 0;
+
+        @media (width >= 64rem) {
+          max-inline-size: min(calc(100% - 4vw), 2000px);
+        }
+      }
+    }
+
+    .hero-headline {
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+      line-height: 0.85;
+      font-size: min(12vw, 13.5rem);
+      color: var(--color-neon-green);
+      translate: 0 -1.75cap;
+      margin-block-end: -1.25cap;
+    }
+
+    .hero-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .big-text-wrapper {
+      padding-inline: calc(var(--spacing) * 4);
+      margin-block-start: calc(var(--spacing) * -48);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .big-text {
+      text-transform: uppercase;
+      font-weight: var(--font-weight-extrabold);
+      font-family: var(--font-decorative);
+      background-image: linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--color-neutral-400) 10%, transparent),
+        color-mix(in oklch, var(--color-neutral-700) 5%, transparent)
+      );
+      padding-block: calc(var(--spacing) * 12);
+      opacity: 0.7;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      text-align: center;
+      translate: 0 100%;
+    }
+
+    .blog-cards {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: var(--spacing-fluid);
+      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      z-index: 10;
+    }
+
+    .photos-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(var(--spacing) * 8);
+      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      z-index: 10;
+      align-items: center;
+
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  }
+
+  @layer utilities {
+    .home-main :global(.hero-image) {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+
+    .home-main :global(.home-glass) {
+      padding-inline: var(--spacing-fluid);
+      position: relative;
+      z-index: 20;
+      margin-block-start: 16vw;
+      padding-block-end: calc(var(--spacing) * 32);
+    }
+
+    .home-main :global(.hero-richtext) {
+      color: var(--color-white);
+      font-size: var(--text-3xl);
+      line-height: var(--text-3xl--line-height);
+      max-inline-size: 65ch;
+
+      @media (width >= 64rem) {
+        grid-column: 2 / 10;
+      }
+    }
+
+    .home-main :global(.big-text-overlay) {
+      z-index: 30;
+      color: var(--color-neutral-700);
+      margin-block-start: calc(var(--spacing) * -16);
+      padding-block-start: calc(var(--spacing) * 4);
+      translate: 0 -100%;
+      font-size: var(--text-4xl);
+      line-height: var(--text-4xl--line-height);
+
+      @media (width >= 40rem) {
+        padding-block-start: 0;
+        margin-block-start: calc(var(--spacing) * -6);
+      }
+
+      @media (width >= 64rem) {
+        margin-block-start: calc(var(--spacing) * 12);
+      }
+    }
+
+    .home-main :global(.work-bento-grid) {
+      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      z-index: 10;
     }
   }
 </style>

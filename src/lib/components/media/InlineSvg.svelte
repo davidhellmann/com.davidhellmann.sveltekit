@@ -1,22 +1,27 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
-
-  const tvInlineSvg = tv({
-    base: "[&>svg]:w-full [&>svg]:h-auto"
-  });
+  import { cx } from "#lib/utils/classNames.js";
 
   type InlineSvgProps = {
     compName?: string;
     className?: string;
     svgCode: string;
-  } & VariantProps<typeof tvInlineSvg>;
+  };
 
   const { compName = "InlineSvg", className, svgCode = "" }: InlineSvgProps = $props();
 </script>
 
 {#if svgCode}
-  <div class={tvInlineSvg({ className })} data-comp={compName} data-waypoint-target>
+  <div class={cx("inline-svg", className)} data-comp={compName} data-waypoint-target>
     <!-- eslint-disable-next-line -->
     {@html svgCode}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .inline-svg :global(svg) {
+      inline-size: 100%;
+      block-size: auto;
+    }
+  }
+</style>

@@ -1,12 +1,13 @@
-@reference "./app.css";
 .lg-next,
 .lg-prev {
   color: var(--color-neon-orange);
   background-color: var(--color-neutral-50);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px color-mix(in oklch, var(--color-white) 5%, transparent);
   border-radius: var(--radius-lg);
   backdrop-filter: blur(var(--blur-sm));
-  @apply ring-1 ring-white/5 transition-all;
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
 }
 
 .is-photos .lg-content {
@@ -40,12 +41,18 @@
 }
 
 .lg-toolbar {
-  @apply right-5 top-5 left-auto w-auto px-2;
+  right: 1.25rem;
+  top: 1.25rem;
+  left: auto;
+  width: auto;
+  padding-inline: 0.5rem;
   background-color: var(--color-neutral-50);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px color-mix(in oklch, var(--color-white) 5%, transparent);
   border-radius: var(--radius-lg);
   backdrop-filter: blur(var(--blur-sm));
-  @apply ring-1 ring-white/5 transition-all;
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
 }
 
 .lg-container.is-dark .lg-toolbar {
@@ -74,7 +81,6 @@
   line-height: var(--leading-tight);
   color: var(--color-neutral-500);
   font-size: var(--text-xs);
-
   background-color: transparent;
 }
 
@@ -88,16 +94,17 @@
 
 .lg-backdrop {
   isolation: isolate;
-  background-color: --alpha(var(--color-white) / 80%);
-  box-shadow: var(--shadow-md);
+  background-color: color-mix(in oklch, var(--color-white) 80%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px color-mix(in oklch, var(--color-black) 5%, transparent);
   backdrop-filter: blur(var(--blur-sm));
-  @apply ring-1 ring-black/5;
 }
 
 .lg-container .lg-img-wrap {
   padding: 20px;
 
-  @media (min-width: theme(--breakpoint-md)) {
+  @media (width >= 48rem) {
     padding: 42px;
   }
 
@@ -108,10 +115,11 @@
 
 .lg-container.is-dark .lg-backdrop {
   isolation: isolate;
-  background-color: --alpha(var(--color-neutral-950) / 80%);
-  box-shadow: var(--shadow-md);
+  background-color: color-mix(in oklch, var(--color-neutral-950) 80%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px color-mix(in oklch, var(--color-black) 5%, transparent);
   backdrop-filter: blur(var(--blur-sm));
-  @apply ring-1 ring-black/5;
 }
 
 /* Thumb */

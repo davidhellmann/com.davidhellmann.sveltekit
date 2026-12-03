@@ -14,12 +14,6 @@
   let entries = $derived(data.entries);
   let page = $derived(data.page);
 
-  const cc = {
-    heading: "span-content text-neon-pink is-zoomInDown text-6xl font-decorative font-extrabold flex flex-wrap",
-    text: "span-content xl:col-start-[col-3] xl:col-end-[col-10] text-2xl is-zoomInDown [&_*_strong]:decoration-wavy [&_*_strong]:underline [&_*_strong]:decoration-4 [&_*_strong]:decoration-accent-purple-400",
-    list: "span-popout z-10 @container"
-  };
-
   let letters = $derived(splitTextIntoDivs(topicEntry?.title, "is-blurInLeftDown", "$"));
 </script>
 
@@ -29,16 +23,20 @@
 
 {#if page === 1}
   {#if topicEntry?.title}
-    <div class={cc.heading} use:useWaypoint data-waypoint use:useJumpingLetters>
+    <div class="heading span-content is-zoomInDown" use:useWaypoint data-waypoint use:useJumpingLetters>
       <!-- eslint-disable-next-line svelte/no-at-html-tags -- letter markup from splitTextIntoDivs -->
       {@html letters}
     </div>
   {/if}
   {#if topicEntry.description}
-    <RichText className={cc.text} html={topicEntry.description} data-waypoint-target />
+    <RichText
+      className="blog-tag-intro span-content is-zoomInDown"
+      html={topicEntry.description}
+      data-waypoint-target
+    />
   {/if}
 {:else}
-  <div class="span-content text-neon-pink flex font-decorative text-7xl font-extrabold" use:useWaypoint data-waypoint>
+  <div class="heading-paged span-content" use:useWaypoint data-waypoint>
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- letter markup from splitTextIntoDivs -->
     {@html splitTextIntoDivs(`Page ${page.toString()}`, "is-blurInLeftDown")}
   </div>
@@ -50,5 +48,50 @@
   totalItems={entryCount}
   {totalPages}
   {page}
-  className={cc.list}
+  className="blog-tag-stack-wrap span-popout cq-container"
 />
+
+<style>
+  @layer components {
+    .heading,
+    .heading-paged {
+      color: var(--color-neon-pink);
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+      display: flex;
+    }
+
+    .heading {
+      font-size: var(--text-6xl);
+      line-height: var(--text-6xl--line-height);
+      flex-wrap: wrap;
+    }
+
+    .heading-paged {
+      font-size: var(--text-7xl);
+      line-height: var(--text-7xl--line-height);
+    }
+  }
+
+  @layer utilities {
+    :global(.blog-tag-intro) {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+
+      @media (width >= 80rem) {
+        grid-column: col-3 / col-10;
+      }
+    }
+
+    :global(.blog-tag-intro strong) {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-thickness: 4px;
+      text-decoration-color: var(--color-accent-purple-400);
+    }
+
+    :global(.blog-tag-stack-wrap) {
+      z-index: 10;
+    }
+  }
+</style>

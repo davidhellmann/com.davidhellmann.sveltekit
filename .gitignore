@@ -25,5 +25,11 @@ vite.config.ts.timestamp-*
 .vsc
 .pi/attachments/
 
-# Local security audit output
+# Local audit & worktree output
 /.scratch/security-audit/
+/.scratch/perf-audit/
+/.delta/
+
+# Local Claude Code personal state
+.claude/settings.local.json
+.claude/.cc-writes/

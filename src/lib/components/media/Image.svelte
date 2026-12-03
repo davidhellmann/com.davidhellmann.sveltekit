@@ -5,23 +5,11 @@
 </script>
 
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
 
   type ObjectFit = "cover" | "contain" | "fill" | "none" | "scale-down";
   type FetchPriority = "auto" | "high" | "low";
-
-  const tvImage = tv({
-    base: "bg-primary-200 w-full",
-    variants: {
-      animate: {
-        unset: "",
-        fade: "[&[data-srcset]]:blur-xl [&[data-srcset]]:scale-110 transition-all ease-in duration-500"
-      }
-    },
-    defaultVariants: {
-      animate: "unset"
-    }
-  });
+  type ImageAnimate = "unset" | "fade";
 
   type ImageProps = {
     compName?: string;
@@ -31,6 +19,7 @@
     fetchPriority?: FetchPriority;
     preload?: boolean;
     objectFit?: ObjectFit;
+    animate?: ImageAnimate;
     focalPoint?: number[];
     alt?: string;
     srcset?: string;
@@ -41,7 +30,7 @@
     noscript?: boolean;
     decorative?: boolean;
     index?: number | undefined;
-  } & VariantProps<typeof tvImage>;
+  };
 
   let {
     compName = "Image",
@@ -51,7 +40,7 @@
     fetchPriority = "auto",
     preload = false,
     objectFit = "cover",
-    animate,
+    animate = "unset",
     alt = "",
     focalPoint,
     src,
@@ -59,49 +48,47 @@
     srcset,
     width,
     height,
-    noscript = true,
+    noscript = false,
     decorative = false,
     index = undefined
   }: ImageProps = $props();
 
-  // Set Focal Point
-  const focalPointCoordinates = {
+  const focalPointCoordinates = $derived({
     x: focalPoint?.[0] ?? image?.focalPoint?.[0] ?? 0.5,
     y: focalPoint?.[1] ?? image?.focalPoint?.[1] ?? 0.5
-  };
+  });
 
-  // Set Role presentation for decorative images
-  const role = decorative ? "presentation" : undefined;
+  const role = $derived(decorative ? "presentation" : undefined);
 
-  src = image?.url ?? src;
-  width = image?.width ?? width;
-  height = image?.height ?? height;
-  srcset = image?.srcset ?? srcset;
-  alt = !decorative ? (image?.alt ?? image?.title ?? alt) : "";
-  lazy = !src ? false : lazy;
+  const resolvedSrc = $derived(image?.url ?? src);
+  const resolvedWidth = $derived(image?.width ?? width);
+  const resolvedHeight = $derived(image?.height ?? height);
+  const resolvedSrcset = $derived(image?.srcset ?? srcset);
+  const resolvedAlt = $derived(!decorative ? (image?.alt ?? image?.title ?? alt) : "");
+  const resolvedLazy = $derived(!resolvedSrc ? false : lazy);
 
-  const attr = {
-    width,
-    height,
+  const attr = $derived({
+    width: resolvedWidth,
+    height: resolvedHeight,
     style: `object-fit: ${objectFit}; object-position: ${focalPointCoordinates.x * 100}% ${focalPointCoordinates.y * 100}%;`
+  });
+
+  const getSizes = (customSizes: string | undefined, currentSrcset: string | undefined, isLazy: boolean) => {
+    if (customSizes) return customSizes;
+    if (!currentSrcset) return undefined;
+    return isLazy ? "auto" : "100vw";
   };
 
-  const getSizes = (sizes: string | undefined, srcset: string | undefined, lazy: boolean) => {
-    if (sizes) return sizes;
-    if (!srcset) return undefined;
-    return lazy ? "auto" : "100vw";
-  };
-
-  const resolvedSizes = getSizes(sizes, srcset, lazy);
+  const resolvedSizes = $derived(getSizes(sizes, resolvedSrcset, resolvedLazy));
 </script>
 
 <svelte:head>
-  {#if preload && src}
+  {#if preload && resolvedSrc}
     <link
       rel="preload"
       as="image"
-      href={src}
-      imagesrcset={srcset}
+      href={resolvedSrc}
+      imagesrcset={resolvedSrcset}
       imagesizes={resolvedSizes}
       fetchpriority={fetchPriority}
     />
@@ -110,7 +97,7 @@
 
 {#snippet noScriptTag()}
   <noscript>
-    <img {src} {alt} />
+    <img src={resolvedSrc} alt={resolvedAlt} />
   </noscript>
 {/snippet}
 
@@ -118,12 +105,13 @@
   <img
     data-index={index}
     data-comp={compName}
-    class={tvImage({ animate, className })}
+    data-animate={animate}
+    class={cx("media-image", className)}
     {...attr}
-    {alt}
-    {src}
-    srcSet={srcset}
-    loading={lazy ? "lazy" : "eager"}
+    alt={resolvedAlt}
+    src={resolvedSrc}
+    srcset={resolvedSrcset}
+    loading={resolvedLazy ? "lazy" : "eager"}
     fetchpriority={fetchPriority}
     sizes={resolvedSizes}
     {role}
@@ -134,3 +122,15 @@
 {#if noscript}
   {@render noScriptTag()}
 {/if}
+
+<style>
+  @layer components {
+    .media-image {
+      inline-size: 100%;
+
+      &[data-animate="fade"] {
+        transition: all 500ms var(--ease-in);
+      }
+    }
+  }
+</style>

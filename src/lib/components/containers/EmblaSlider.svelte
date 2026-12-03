@@ -4,46 +4,26 @@
   import Autoscroll from "embla-carousel-auto-scroll";
   import { WheelGesturesPlugin, type WheelGesturesPluginOptions } from "embla-carousel-wheel-gestures";
   import type { AutoScrollOptionsType } from "embla-carousel-auto-scroll";
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import type { Snippet } from "svelte";
 
-  const tvEmblaSlider = tv({
-    slots: {
-      slotBase: "embla",
-      slotContainer: "embla__container flex"
-    },
-    variants: {
-      vAlign: {
-        center: {
-          slotContainer: "items-center"
-        },
-        start: {
-          slotContainer: "items-start"
-        },
-        end: {
-          slotContainer: "items-end"
-        }
-      }
-    },
-    defaultVariants: {
-      vAlign: "center"
-    }
-  });
+  type EmblaVAlign = "center" | "start" | "end";
 
   type EmblaSliderProps = {
     compName?: string;
     className?: string;
+    vAlign?: EmblaVAlign;
     children: Snippet;
     pluginAutoscroll?: boolean;
     pluginWheelGestures?: boolean;
     emblaOptions?: EmblaOptionsType;
     autoScrollOptions?: AutoScrollOptionsType;
     wheelGesturesOptions?: WheelGesturesPluginOptions;
-  } & VariantProps<typeof tvEmblaSlider>;
+  };
 
   let {
     compName = "EmblaSlider",
-    vAlign,
+    vAlign = "center",
     className,
     children,
     pluginAutoscroll = false,
@@ -75,14 +55,32 @@
       })
     );
   }
-
-  const { slotBase, slotContainer } = tvEmblaSlider({ vAlign, className });
 </script>
 
 {#if children}
-  <div class={slotBase({ className })} data-comp={compName} use:emblaCarouselSvelte={{ options, plugins }}>
-    <div class={slotContainer({ vAlign })}>
+  <div class={cx("embla", className)} data-comp={compName} use:emblaCarouselSvelte={{ options, plugins }}>
+    <div class="embla__container" data-v-align={vAlign}>
       {@render children()}
     </div>
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .embla__container {
+      display: flex;
+
+      &[data-v-align="center"] {
+        align-items: center;
+      }
+
+      &[data-v-align="start"] {
+        align-items: flex-start;
+      }
+
+      &[data-v-align="end"] {
+        align-items: flex-end;
+      }
+    }
+  }
+</style>

@@ -1,4 +1,0 @@
-fragment matrix_contentBuilderWork on contentBuilderWork_MatrixField {
-  ...block_image
-  ...block_images
-}

@@ -1,4 +1,5 @@
 import { sequence, type Handle } from "@sveltejs/kit/hooks";
+import { formatServerTimingHeader, runWithRequestTiming } from "#lib/graphql/timing.server.js";
 
 const criticalFontPaths = ["hinted-Geomanist-Ultra", "poppins-latin-700-normal", "bitter-latin-wght-normal"] as const;
 
@@ -8,6 +9,23 @@ export const shouldPreloadAsset = (type: string, path: string) => {
   }
 
   return type === "js" || type === "css";
+};
+
+export const serverTiming: Handle = async ({ event, resolve }) => {
+  const start = performance.now();
+  const { result: response, timing } = await runWithRequestTiming(() => resolve(event));
+  const totalMs = performance.now() - start;
+
+  const headers = new Headers(response.headers);
+  const existing = headers.get("Server-Timing");
+  const timingHeader = formatServerTimingHeader(timing, totalMs);
+  headers.set("Server-Timing", existing ? `${existing}, ${timingHeader}` : timingHeader);
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
 };
 
 const preloadFonts: Handle = async ({ event, resolve }) => {
@@ -29,4 +47,4 @@ const redirectSitemap: Handle = async ({ event, resolve }) => {
   return resolve(event);
 };
 
-export const handle = sequence(preloadFonts, redirectSitemap);
+export const handle = sequence(serverTiming, preloadFonts, redirectSitemap);

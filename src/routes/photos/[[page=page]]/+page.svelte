@@ -12,12 +12,6 @@
   let photosEntry = $derived(data.photosEntry);
   let entries = $derived(data.entries);
   let page = $derived(data.page);
-
-  const cc = {
-    heading: "span-content text-black text-7xl font-decorative font-extrabold",
-    text: "span-content xl:col-start-[col-3] xl:col-end-[col-10] text-2xl is-zoomInDown [&_strong]:decoration-wavy [&_strong]:underline [&_strong]:decoration-4 [&_strong]:decoration-accent-purple-400",
-    list: "span-content z-10 @container"
-  };
 </script>
 
 {#if photosEntry?.seomatic}
@@ -28,7 +22,7 @@
   {#key page}
     {#if page === 1}
       {#if photosEntry?.customTitle}
-        <h1 data-split-text hidden class={cc.heading} use:useSplitText={{ direction: "fromTop" }}>
+        <h1 data-split-text class="heading span-content" use:useSplitText={{ direction: "fromTop" }}>
           {#each photosEntry.customTitle.split("$") as line, index (`${line}-${index}`)}
             {#if index > 0}<br />{/if}
             {line}
@@ -36,18 +30,58 @@
         </h1>
       {/if}
       {#if photosEntry.description}
-        <RichText className={cc.text} html={photosEntry.description} data-waypoint-target />
+        <RichText
+          className="photos-intro-text span-content is-zoomInDown"
+          html={photosEntry.description}
+          data-waypoint-target
+        />
       {/if}
     {:else}
-      <h1
-        data-split-text
-        hidden
-        class="span-content text-black font-decorative text-7xl font-extrabold"
-        use:useSplitText={{ direction: "fromTop" }}
-      >
+      <h1 data-split-text class="heading span-content" use:useSplitText={{ direction: "fromTop" }}>
         Page {page.toString()}
       </h1>
     {/if}
   {/key}
-  <StackPhotos {entries} showPagination={true} totalItems={entryCount} {totalPages} {page} className={cc.list} />
+  <StackPhotos
+    {entries}
+    showPagination={true}
+    totalItems={entryCount}
+    {totalPages}
+    {page}
+    className="photos-stack-wrap span-content cq-container"
+  />
 {/if}
+
+<style>
+  @layer components {
+    .heading {
+      color: var(--color-black);
+      font-size: var(--text-7xl);
+      line-height: var(--text-7xl--line-height);
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+    }
+  }
+
+  @layer utilities {
+    :global(.photos-intro-text) {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+
+      @media (width >= 80rem) {
+        grid-column: col-3 / col-10;
+      }
+    }
+
+    :global(.photos-intro-text strong) {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-thickness: 4px;
+      text-decoration-color: var(--color-accent-purple-400);
+    }
+
+    :global(.photos-stack-wrap) {
+      z-index: 10;
+    }
+  }
+</style>

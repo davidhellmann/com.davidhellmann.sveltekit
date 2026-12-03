@@ -1,71 +1,34 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import { type Snippet } from "svelte";
 
-  const tvGrid = tv({
-    base: "grid",
-    variants: {
-      columns: {
-        1: "grid-cols-1",
-        2: "grid-cols-1 @3xl:grid-cols-2",
-        3: "grid-cols-1 @lg:grid-cols-2 @3xl:grid-cols-3",
-        4: "grid-cols-1 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4",
-        5: "grid-cols-2 @lg:grid-cols-3 @3xl:grid-cols-4 @5xl:grid-cols-5",
-        6: "grid-cols-2 @lg:grid-cols-4 @3xl:grid-cols-6",
-        "grid-cols-auto-min-120": "grid-cols-auto-min-120",
-        "grid-cols-auto-min-180": "grid-cols-auto-min-180",
-        "grid-cols-auto-min-260": "grid-cols-auto-min-260",
-        "grid-cols-auto-min-300": "grid-cols-auto-min-300",
-        "grid-cols-auto-min-360": "grid-cols-auto-min-360",
-        "grid-cols-auto-min-480": "grid-cols-auto-min-480",
-        "work-gallery": `
-          grid-cols-2 md:grid-cols-3 md:grid-rows-3
-          [&>*:nth-child(1)]:col-span-2 md:[&>*:nth-child(1)]:col-span-3 [&>*:nth-child(1)]:row-span-3
-          [&>*:nth-child(6n+3)]:col-span-1 md:[&>*:nth-child(6n+3)]:col-span-2 [&>*:nth-child(6n+3)]:row-span-2 md:[&>*:nth-child(6n+3)]:row-span-2
-        `,
-        "image-gallery": `
-          grid-cols-2 md:grid-cols-3 grid-rows-3 md:grid-rows-2
-          [&>img]:h-full
-          [&>img:nth-child(1)]:col-span-1 md:[&>img:nth-child(1)]:col-span-2 [&>img:nth-child(1)]:row-span-1 md:[&>img:nth-child(1)]:row-span-2
-          [&>img:nth-child(2)]:col-span-1 [&>img:nth-child(2)]:row-span-1
-          [&>img:nth-child(3)]:col-span-2 md:[&>img:nth-child(3)]:col-span-1 [&>img:nth-child(3)]:row-span-2 md:[&>img:nth-child(3)]:row-span-1
-        `
-      },
-      gap: {
-        unset: "",
-        0: "gap-0",
-        4: "gap-4",
-        8: "gap-8",
-        16: "gap-16",
-        32: "gap-32",
-        fluid: "gap-fluid"
-      },
-      gapX: {
-        unset: "",
-        0: "gap-x-0",
-        4: "gap-x-4",
-        8: "gap-x-8",
-        16: "gap-x-16",
-        32: "gap-x-32",
-        fluid: "gap-x-fluid"
-      },
-      gapY: {
-        unset: "",
-        0: "gap-y-0",
-        4: "gap-y-4",
-        8: "gap-y-8",
-        16: "gap-y-16",
-        32: "gap-y-32",
-        fluid: "gap-y-fluid"
-      }
-    }
-  });
+  type GridColumns =
+    | 1
+    | 2
+    | 3
+    | 4
+    | 5
+    | 6
+    | "grid-cols-auto-min-120"
+    | "grid-cols-auto-min-180"
+    | "grid-cols-auto-min-260"
+    | "grid-cols-auto-min-300"
+    | "grid-cols-auto-min-360"
+    | "grid-cols-auto-min-480"
+    | "work-gallery"
+    | "image-gallery";
+
+  type GridGap = "unset" | 0 | 4 | 8 | 16 | 32 | "fluid";
 
   type GridProps = {
     compName?: string;
     className?: string;
+    columns?: GridColumns;
+    gap?: GridGap;
+    gapX?: GridGap;
+    gapY?: GridGap;
     children: Snippet;
-  } & VariantProps<typeof tvGrid>;
+  };
 
   let {
     compName = "Grid",
@@ -77,13 +40,226 @@
     children
   }: GridProps = $props();
 
-  if (gapX !== "unset" || gapY !== "unset") {
-    gap = "unset";
-  }
+  const resolvedGap = $derived(gapX !== "unset" || gapY !== "unset" ? "unset" : gap);
 </script>
 
 {#if children}
-  <div data-comp={compName} class={tvGrid({ columns, gap, gapX, gapY, className })}>
+  <div
+    data-comp={compName}
+    data-columns={columns}
+    data-gap={resolvedGap}
+    data-gap-x={gapX}
+    data-gap-y={gapY}
+    class={cx("grid-container", className)}
+  >
     {@render children()}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .grid-container {
+      display: grid;
+
+      &[data-columns="1"] {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      &[data-columns="2"] {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        @container (width >= 48rem) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      &[data-columns="3"] {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        @container (width >= 32rem) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @container (width >= 48rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      &[data-columns="4"] {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        @container (width >= 32rem) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @container (width >= 48rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        @container (width >= 64rem) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      &[data-columns="5"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        @container (width >= 32rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        @container (width >= 48rem) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        @container (width >= 64rem) {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+
+      &[data-columns="6"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        @container (width >= 32rem) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        @container (width >= 48rem) {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+      }
+
+      &[data-columns="grid-cols-auto-min-120"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+      }
+      &[data-columns="grid-cols-auto-min-180"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      }
+      &[data-columns="grid-cols-auto-min-260"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      }
+      &[data-columns="grid-cols-auto-min-300"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      }
+      &[data-columns="grid-cols-auto-min-360"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      }
+      &[data-columns="grid-cols-auto-min-480"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+      }
+
+      &[data-columns="work-gallery"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        @media (width >= 48rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-rows: repeat(3, minmax(0, 1fr));
+        }
+
+        & > :global(*:nth-child(1)) {
+          grid-column: span 2 / span 2;
+          grid-row: span 3 / span 3;
+
+          @media (width >= 48rem) {
+            grid-column: span 3 / span 3;
+          }
+        }
+
+        & > :global(*:nth-child(6n + 3)) {
+          grid-column: span 1 / span 1;
+          grid-row: span 2 / span 2;
+
+          @media (width >= 48rem) {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+          }
+        }
+      }
+
+      &[data-columns="image-gallery"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+
+        @media (width >= 48rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-rows: repeat(2, minmax(0, 1fr));
+        }
+
+        & > :global(img) {
+          block-size: 100%;
+        }
+
+        & > :global(img:nth-child(1)) {
+          grid-column: span 1 / span 1;
+          grid-row: span 1 / span 1;
+
+          @media (width >= 48rem) {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+          }
+        }
+
+        & > :global(img:nth-child(2)) {
+          grid-column: span 1 / span 1;
+          grid-row: span 1 / span 1;
+        }
+
+        & > :global(img:nth-child(3)) {
+          grid-column: span 2 / span 2;
+          grid-row: span 2 / span 2;
+
+          @media (width >= 48rem) {
+            grid-column: span 1 / span 1;
+            grid-row: span 1 / span 1;
+          }
+        }
+      }
+
+      &[data-gap="0"] {
+        gap: 0;
+      }
+      &[data-gap="4"] {
+        gap: calc(var(--spacing) * 4);
+      }
+      &[data-gap="8"] {
+        gap: calc(var(--spacing) * 8);
+      }
+      &[data-gap="16"] {
+        gap: calc(var(--spacing) * 16);
+      }
+      &[data-gap="32"] {
+        gap: calc(var(--spacing) * 32);
+      }
+      &[data-gap="fluid"] {
+        gap: var(--spacing-fluid);
+      }
+
+      &[data-gap-x="0"] {
+        column-gap: 0;
+      }
+      &[data-gap-x="4"] {
+        column-gap: calc(var(--spacing) * 4);
+      }
+      &[data-gap-x="8"] {
+        column-gap: calc(var(--spacing) * 8);
+      }
+      &[data-gap-x="16"] {
+        column-gap: calc(var(--spacing) * 16);
+      }
+      &[data-gap-x="32"] {
+        column-gap: calc(var(--spacing) * 32);
+      }
+      &[data-gap-x="fluid"] {
+        column-gap: var(--spacing-fluid);
+      }
+
+      &[data-gap-y="0"] {
+        row-gap: 0;
+      }
+      &[data-gap-y="4"] {
+        row-gap: calc(var(--spacing) * 4);
+      }
+      &[data-gap-y="8"] {
+        row-gap: calc(var(--spacing) * 8);
+      }
+      &[data-gap-y="16"] {
+        row-gap: calc(var(--spacing) * 16);
+      }
+      &[data-gap-y="32"] {
+        row-gap: calc(var(--spacing) * 32);
+      }
+      &[data-gap-y="fluid"] {
+        row-gap: var(--spacing-fluid);
+      }
+    }
+  }
+</style>

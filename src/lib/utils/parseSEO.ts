@@ -1,6 +1,3 @@
-// @ts-expect-error // ¯\_(ツ)_/¯
-import { isEmpty, values, toPairs, reduce } from "lodash-es";
-
 export type IParseSEO = {
   metaTitleContainer?: string;
   metaTagContainer?: string;
@@ -8,17 +5,17 @@ export type IParseSEO = {
   metaJsonLdContainer?: string;
 };
 
-type Meta = object;
+type Meta = Record<string, unknown>;
 
 export type TSEO = {
-  metaTitleContainer: {
-    title: {
-      title: string;
+  metaTitleContainer?: {
+    title?: {
+      title?: string;
     };
   };
-  metaTagContainer: Meta;
-  metaLinkContainer: Meta;
-  metaJsonLdContainer: Meta;
+  metaTagContainer?: Record<string, unknown>;
+  metaLinkContainer?: Record<string, unknown>;
+  metaJsonLdContainer?: Record<string, unknown>;
 };
 
 export type ISEO = {
@@ -28,33 +25,39 @@ export type ISEO = {
   jsonLd: Meta[];
 };
 
-const filterEmptyValues = (item: object): boolean => !isEmpty(item);
+const isEmptyValue = (value: unknown): boolean => {
+  if (value == null) return true;
+  if (typeof value === "string") return value.length === 0;
+  if (Array.isArray(value)) return value.length === 0;
+  if (typeof value === "object") return Object.keys(value).length === 0;
+  return false;
+};
 
-const flattenValues = (obj: Meta) => values(obj).filter(filterEmptyValues).flat();
+const flattenValues = (obj: Record<string, unknown> | undefined): Meta[] => {
+  if (!obj) return [];
+  return Object.values(obj)
+    .filter((item) => !isEmptyValue(item))
+    .flat() as Meta[];
+};
 
 export const parseSEO = (seo: IParseSEO): ISEO => {
   if (!seo) {
     return {} as ISEO;
   }
-  const parsed = reduce(
-    toPairs(seo),
-    (acc: object, [key, value]: string[]) => ({
-      ...acc,
-      [key]: JSON.parse(value as string)
-    }),
-    {} as TSEO
-  );
+
+  const parsed: TSEO = {};
+  for (const [key, value] of Object.entries(seo)) {
+    if (typeof value === "string" && value.length > 0) {
+      parsed[key as keyof TSEO] = JSON.parse(value);
+    }
+  }
 
   const { metaTitleContainer, metaTagContainer, metaLinkContainer, metaJsonLdContainer } = parsed;
 
-  const meta = flattenValues(metaTagContainer);
-  const links = flattenValues(metaLinkContainer);
-  const jsonLd = flattenValues(metaJsonLdContainer);
-
   return {
-    seoTitle: metaTitleContainer.title.title,
-    meta,
-    links,
-    jsonLd
+    seoTitle: metaTitleContainer?.title?.title ?? "",
+    meta: flattenValues(metaTagContainer),
+    links: flattenValues(metaLinkContainer),
+    jsonLd: flattenValues(metaJsonLdContainer)
   };
 };

@@ -1,55 +1,12 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import IconSprite from "#lib/components/media/IconSprite.svelte";
   import type { HeroiconsIcons } from "#lib/types/heroicons-icons.js";
 
   type Icon = HeroiconsIcons | undefined;
-
-  const tvLink = tv({
-    base: "inline-flex text-sm items-center transition font-mono font-semibold [&_svg]:shrink-0 text-pretty transition-all",
-    variants: {
-      variant: {
-        primary: `
-          bg-gradient-to-b from-neutral-800 to-neutral-700 text-neutral-200
-          px-5 py-3 rounded-full border border-neutral-700 ring-2 ring-neutral-900 shadow-md shadow-neutral-900
-          transition-all
-          hover:border-neutral-600 hover:shadow-none
-          group-hover:border-neutral-600 group-hover:shadow-none
-        `,
-        secondary: `
-          bg-gradient-to-b from-neutral-200 to-neutral-50
-          px-5 py-3 rounded-full border border-neutral-50 ring-2 ring-neutral-300 shadow-md shadow-neutral-900/50
-          text-accent-purple-900/70
-          transition-all
-          hover:border-white hover:shadow-none
-          group-hover:border-white group-hover:shadow-none
-        `,
-        outline: `
-          px-5 py-3 rounded-full border-2 border-neutral-50 ring-2 ring-neutral-50
-          hover:border-neutral-50/80 hover:ring-neutral-50/80
-          group-hover:border-neutral-50/80 group-hover:ring-neutral-50/80
-        `,
-        inline: `
-          underline decoration-wavy underline-offset-4 text-accent-purple-700 decoration-neon-orange
-          hover:underline-offset-2 group-hover:underline-offset-2
-        `
-      },
-      iconPosition: {
-        left: "[&_svg]:-mr-2 flex-row",
-        right: "[&_svg]:-ml-2 flex-row-reverse",
-        only: "[&_svg]:-mx-2"
-      },
-      gapSize: {
-        2: "gap-2",
-        4: "gap-4",
-        8: "gap-8"
-      }
-    },
-    defaultVariants: {
-      variant: "primary",
-      gapSize: 4
-    }
-  });
+  type LinkVariant = "primary" | "secondary" | "outline" | "inline";
+  type LinkIconPosition = "left" | "right" | "only";
+  type LinkGapSize = 2 | 4 | 8;
 
   type LinkProps = {
     compName?: string;
@@ -58,7 +15,13 @@
     href: string;
     icon?: Icon;
     fakeLink?: boolean;
-  } & VariantProps<typeof tvLink>;
+    variant?: LinkVariant;
+    iconPosition?: LinkIconPosition;
+    gapSize?: LinkGapSize;
+    target?: string;
+    rel?: string;
+    download?: string | boolean;
+  };
 
   let {
     compName = "Link",
@@ -68,14 +31,12 @@
     fakeLink,
     icon,
     iconPosition,
-    gapSize,
-    variant,
+    gapSize = 4,
+    variant = "primary",
     ...rest
   }: LinkProps = $props();
 
-  if (!text && icon) {
-    iconPosition = "only";
-  }
+  const resolvedIconPosition = $derived(!text && icon ? "only" : iconPosition);
 </script>
 
 {#snippet iconSnippet()}
@@ -86,11 +47,128 @@
   <svelte:element
     this={fakeLink ? "div" : "a"}
     data-comp={compName}
+    data-variant={variant}
+    data-icon-position={resolvedIconPosition}
+    data-gap={gapSize}
     href={fakeLink ? undefined : href}
-    class={tvLink({ variant, iconPosition, gapSize, className })}
+    class={cx("link", className)}
     {...rest}
   >
     {#if icon}{@render iconSnippet()}{/if}
     {text}
   </svelte:element>
 {/if}
+
+<style>
+  @layer components {
+    .link {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm--line-height);
+      font-weight: var(--font-weight-semibold);
+      text-wrap: pretty;
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+      & :global(svg) {
+        flex-shrink: 0;
+      }
+
+      &[data-gap="2"] {
+        gap: calc(var(--spacing) * 2);
+      }
+
+      &[data-gap="4"] {
+        gap: calc(var(--spacing) * 4);
+      }
+
+      &[data-gap="8"] {
+        gap: calc(var(--spacing) * 8);
+      }
+
+      &[data-icon-position="left"] {
+        flex-direction: row;
+
+        & :global(svg) {
+          margin-inline-end: calc(var(--spacing) * -2);
+        }
+      }
+
+      &[data-icon-position="right"] {
+        flex-direction: row-reverse;
+
+        & :global(svg) {
+          margin-inline-start: calc(var(--spacing) * -2);
+        }
+      }
+
+      &[data-icon-position="only"] :global(svg) {
+        margin-inline: calc(var(--spacing) * -2);
+      }
+
+      &[data-variant="primary"] {
+        background-image: linear-gradient(to bottom, var(--color-neutral-800), var(--color-neutral-700));
+        color: var(--color-neutral-200);
+        padding-inline: calc(var(--spacing) * 5);
+        padding-block: calc(var(--spacing) * 3);
+        border-radius: var(--radius-full);
+        border: 1px solid var(--color-neutral-700);
+        box-shadow:
+          0 0 0 2px var(--color-neutral-900),
+          0 4px 6px -1px var(--color-neutral-900),
+          0 2px 4px -2px var(--color-neutral-900);
+
+        &:hover,
+        :global(.group:hover) & {
+          border-color: var(--color-neutral-600);
+          box-shadow: 0 0 0 2px var(--color-neutral-900);
+        }
+      }
+
+      &[data-variant="secondary"] {
+        background-image: linear-gradient(to bottom, var(--color-neutral-200), var(--color-neutral-50));
+        padding-inline: calc(var(--spacing) * 5);
+        padding-block: calc(var(--spacing) * 3);
+        border-radius: var(--radius-full);
+        border: 1px solid var(--color-neutral-50);
+        color: color-mix(in oklch, var(--color-accent-purple-900) 70%, transparent);
+        box-shadow:
+          0 0 0 2px var(--color-neutral-300),
+          0 4px 6px -1px color-mix(in oklch, var(--color-neutral-900) 50%, transparent),
+          0 2px 4px -2px color-mix(in oklch, var(--color-neutral-900) 50%, transparent);
+
+        &:hover,
+        :global(.group:hover) & {
+          border-color: var(--color-white);
+          box-shadow: 0 0 0 2px var(--color-neutral-300);
+        }
+      }
+
+      &[data-variant="outline"] {
+        padding-inline: calc(var(--spacing) * 5);
+        padding-block: calc(var(--spacing) * 3);
+        border-radius: var(--radius-full);
+        border: 2px solid var(--color-neutral-50);
+        box-shadow: 0 0 0 2px var(--color-neutral-50);
+
+        &:hover,
+        :global(.group:hover) & {
+          border-color: color-mix(in oklch, var(--color-neutral-50) 80%, transparent);
+          box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-neutral-50) 80%, transparent);
+        }
+      }
+
+      &[data-variant="inline"] {
+        text-decoration: underline wavy var(--color-neon-orange);
+        text-underline-offset: 4px;
+        color: var(--color-accent-purple-700);
+
+        &:hover,
+        :global(.group:hover) & {
+          text-underline-offset: 2px;
+        }
+      }
+    }
+  }
+</style>

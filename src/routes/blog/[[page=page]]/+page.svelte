@@ -11,12 +11,6 @@
   let blogEntry = $derived(data.blogEntry);
   let entries = $derived(data.entries);
   let page = $derived(data.page);
-
-  const cc = {
-    heading: "span-content text-neon-pink text-7xl font-decorative font-extrabold",
-    text: "span-content xl:col-start-[col-3] xl:col-end-[col-10] text-2xl is-zoomInDown [&_*_strong]:decoration-wavy [&_*_strong]:underline [&_*_strong]:decoration-4 [&_*_strong]:decoration-accent-purple-400",
-    list: "span-popout z-10 @container"
-  };
 </script>
 
 {#if blogEntry?.seomatic}
@@ -26,7 +20,7 @@
 {#key page}
   {#if page === 1}
     {#if blogEntry?.customTitle}
-      <h1 data-split-text hidden class={cc.heading} use:useSplitText={{ direction: "fromTop" }}>
+      <h1 data-split-text class="heading span-content" use:useSplitText={{ direction: "fromTop" }}>
         {#each blogEntry.customTitle.split("$") as line, index (`${line}-${index}`)}
           {#if index > 0}<br />{/if}
           {line}
@@ -34,17 +28,57 @@
       </h1>
     {/if}
     {#if blogEntry?.description}
-      <RichText className={cc.text} html={blogEntry.description} data-waypoint-target />
+      <RichText
+        className="blog-intro-text span-content is-zoomInDown"
+        html={blogEntry.description}
+        data-waypoint-target
+      />
     {/if}
   {:else}
-    <h1
-      data-split-text
-      hidden
-      class="span-content text-neon-pink font-decorative text-7xl font-extrabold"
-      use:useSplitText={{ direction: "fromTop" }}
-    >
+    <h1 data-split-text class="heading span-content" use:useSplitText={{ direction: "fromTop" }}>
       Page {page.toString()}
     </h1>
   {/if}
 {/key}
-<StackBlog {entries} showPagination={true} totalItems={entryCount} {totalPages} {page} className={cc.list} />
+<StackBlog
+  {entries}
+  showPagination={true}
+  totalItems={entryCount}
+  {totalPages}
+  {page}
+  className="blog-stack-wrap span-popout cq-container"
+/>
+
+<style>
+  @layer components {
+    .heading {
+      color: var(--color-neon-pink);
+      font-size: var(--text-7xl);
+      line-height: var(--text-7xl--line-height);
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+    }
+  }
+
+  @layer utilities {
+    :global(.blog-intro-text) {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+
+      @media (width >= 80rem) {
+        grid-column: col-3 / col-10;
+      }
+    }
+
+    :global(.blog-intro-text strong) {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-thickness: 4px;
+      text-decoration-color: var(--color-accent-purple-400);
+    }
+
+    :global(.blog-stack-wrap) {
+      z-index: 10;
+    }
+  }
+</style>

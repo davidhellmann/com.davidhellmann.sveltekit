@@ -1,3 +1,5 @@
+import { PUBLIC_FEED_CACHE_HEADERS } from "#lib/server/cache-headers.js";
+
 export const SITE_URL = "https://davidhellmann.com";
 const YAML_ESCAPED_QUOTE = String.fromCharCode(92, 34);
 
@@ -67,7 +69,10 @@ export const join = (parts: (string | null | undefined)[]): string =>
 
 export const mdResponse = (body: string) =>
   new Response(body.trim() + "\n", {
-    headers: { "Content-Type": "text/markdown; charset=utf-8" }
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      ...PUBLIC_FEED_CACHE_HEADERS
+    }
   });
 
 export const notFound = () => new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });

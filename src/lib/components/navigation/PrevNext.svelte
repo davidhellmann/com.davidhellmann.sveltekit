@@ -1,47 +1,17 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import IconSprite from "#lib/components/media/IconSprite.svelte";
   import type { ContentLink } from "#lib/types/content.js";
 
-  const tvPrevNext = tv({
-    slots: {
-      slotNav:
-        "flex flex-col md:flex-row justify-center items-center mt-16 mb-24 w-full max-w-2xl mx-auto divide-y md:divide-y-0 md:divide-x divide-neutral-300 border border-neutral-300 rounded-4xl md:rounded-full shadow-xs overflow-hidden",
-      slotLink: "group flex items-center gap-4 text-sm font-mono transition w-full md:w-1/2 p-4 h-full",
-      slotIcon: "shrink-0 rounded-full size-12 p-4",
-      slotText: "flex flex-col",
-      slotLabel: "text-2xs text-neutral-500 uppercase tracking-widest",
-      slotTitle: "font-semibold wrap-break-word"
-    },
-    variants: {
-      theme: {
-        default: {
-          slotNav: "bg-neutral-100 shadow-neutral-400",
-          slotLink: "hover:text-black hover:bg-neutral-50",
-          slotIcon: "text-white bg-black group-hover:bg-accent-purple-700 transition"
-        },
-        photos: {
-          slotLink: "hover:text-black hover:bg-neutral-50",
-          slotIcon: "text-white bg-black group-hover:bg-[red] transition"
-        },
-        work: {
-          slotNav: "bg-neutral-800 shadow-black border-neutral-700 divide-neutral-700",
-          slotLink: "hover:bg-neutral-700",
-          slotIcon: "text-white bg-black group-hover:bg-white group-hover:text-neutral-950 transition"
-        }
-      }
-    },
-    defaultVariants: {
-      theme: "default"
-    }
-  });
+  type PrevNextTheme = "default" | "photos" | "work";
 
   type PrevNextProps = {
     prev?: ContentLink;
     next?: ContentLink;
+    theme?: PrevNextTheme;
     compName?: string;
     className?: string;
-  } & VariantProps<typeof tvPrevNext>;
+  };
 
   let {
     prev = undefined,
@@ -51,31 +21,163 @@
     className = ""
   }: PrevNextProps = $props();
 
-  const { slotNav, slotLink, slotIcon, slotText, slotLabel, slotTitle } = tvPrevNext({ theme });
-
   const getShortTitle = (title?: string) => {
     return title?.split(" (")[0];
   };
 </script>
 
-<nav data-comp={compName} class="{slotNav()} {className}">
+<nav data-comp={compName} data-theme={theme} class={cx("prev-next", className)}>
   {#if prev}
-    <a href="/{prev.uri}" class={`${slotLink()} ${!next ? "w-full md:w-full" : ""}`}>
-      <IconSprite icon="arrow-left-outline" size={20} className={slotIcon()} />
-      <span class={slotText()}>
-        <span class={slotLabel()}>Previous</span>
-        <span class={slotTitle()}>{getShortTitle(prev.title)}</span>
+    <a href="/{prev.uri}" class="prev-next-link" data-single={!next ? "" : undefined}>
+      <IconSprite icon="arrow-left-outline" size={20} className="prev-next-icon" />
+      <span class="prev-next-text">
+        <span class="prev-next-label">Previous</span>
+        <span class="prev-next-title">{getShortTitle(prev.title)}</span>
       </span>
     </a>
   {/if}
 
   {#if next}
-    <a href="/{next.uri}" class={`${slotLink()} ${!prev ? "w-full md:w-full" : ""} flex-row-reverse`}>
-      <IconSprite icon="arrow-right-outline" size={20} className={slotIcon()} />
-      <span class={`${slotText()} text-end`}>
-        <span class={slotLabel()}>Next</span>
-        <span class={slotTitle()}>{getShortTitle(next.title)}</span>
+    <a href="/{next.uri}" class="prev-next-link is-next" data-single={!prev ? "" : undefined}>
+      <IconSprite icon="arrow-right-outline" size={20} className="prev-next-icon" />
+      <span class="prev-next-text is-end">
+        <span class="prev-next-label">Next</span>
+        <span class="prev-next-title">{getShortTitle(next.title)}</span>
       </span>
     </a>
   {/if}
 </nav>
+
+<style>
+  @layer components {
+    .prev-next {
+      --divider-color: var(--color-neutral-300);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-block: calc(var(--spacing) * 16) calc(var(--spacing) * 24);
+      inline-size: 100%;
+      max-inline-size: var(--container-2xl);
+      margin-inline: auto;
+      border: 1px solid var(--divider-color);
+      border-radius: var(--radius-4xl);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+
+      @media (width >= 48rem) {
+        flex-direction: row;
+        border-radius: var(--radius-full);
+      }
+
+      &[data-theme="default"] {
+        background-color: var(--color-neutral-100);
+        box-shadow: var(--shadow-xs);
+
+        .prev-next-link:hover {
+          color: var(--color-black);
+          background-color: var(--color-neutral-50);
+        }
+      }
+
+      &[data-theme="photos"] {
+        .prev-next-link:hover {
+          color: var(--color-black);
+          background-color: var(--color-neutral-50);
+        }
+      }
+
+      &[data-theme="work"] {
+        --divider-color: var(--color-neutral-700);
+        background-color: var(--color-neutral-800);
+        border-color: var(--color-neutral-700);
+
+        .prev-next-link:hover {
+          background-color: var(--color-neutral-700);
+        }
+      }
+    }
+
+    .prev-next-link {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 4);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm--line-height);
+      font-family: var(--font-mono);
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+      inline-size: 100%;
+      padding: calc(var(--spacing) * 4);
+      block-size: 100%;
+
+      @media (width >= 48rem) {
+        inline-size: 50%;
+      }
+
+      &[data-single] {
+        inline-size: 100%;
+      }
+
+      &.is-next {
+        flex-direction: row-reverse;
+      }
+
+      & + & {
+        border-block-start: 1px solid var(--divider-color);
+
+        @media (width >= 48rem) {
+          border-block-start: 0;
+          border-inline-start: 1px solid var(--divider-color);
+        }
+      }
+    }
+
+    .prev-next-text {
+      display: flex;
+      flex-direction: column;
+
+      &.is-end {
+        text-align: end;
+      }
+    }
+
+    .prev-next-label {
+      font-size: var(--text-2xs);
+      line-height: var(--text-2xs--line-height);
+      color: var(--color-neutral-500);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-widest);
+    }
+
+    .prev-next-title {
+      font-weight: var(--font-weight-semibold);
+      overflow-wrap: break-word;
+    }
+  }
+
+  @layer utilities {
+    .prev-next :global(.prev-next-icon) {
+      flex-shrink: 0;
+      border-radius: var(--radius-full);
+      inline-size: calc(var(--spacing) * 12);
+      block-size: calc(var(--spacing) * 12);
+      padding: calc(var(--spacing) * 4);
+      color: var(--color-white);
+      background-color: var(--color-black);
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .prev-next[data-theme="default"] .prev-next-link:hover :global(.prev-next-icon) {
+      background-color: var(--color-accent-purple-700);
+    }
+
+    .prev-next[data-theme="photos"] .prev-next-link:hover :global(.prev-next-icon) {
+      background-color: red;
+    }
+
+    .prev-next[data-theme="work"] .prev-next-link:hover :global(.prev-next-icon) {
+      background-color: var(--color-white);
+      color: var(--color-neutral-950);
+    }
+  }
+</style>

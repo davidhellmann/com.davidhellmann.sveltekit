@@ -31,9 +31,15 @@ const waitForViewTransition = (): Promise<void> => {
 };
 
 export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
   const settings: WaypointOptions = { ...defaultOptions, ...options };
   const pendingTimeouts: Set<ReturnType<typeof setTimeout>> = new Set();
   let isDestroyed = false;
+  let hasTriggered = false;
+  let rafId: number | null = null;
   let observer: IntersectionObserver | null = null;
 
   const getWaypointTargets = (holder: HTMLElement): Array<HTMLElement> => {
@@ -55,12 +61,17 @@ export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
   };
 
   const handleAnimateAttributes = (targets: HTMLElement[]) => {
-    targets.forEach((target, index) => {
-      const delay =
-        settings.staggeringDelay && settings.delay ? settings.delay + settings.staggeringDelay * index : settings.delay;
+    const baseDelay = settings.delay ?? 0;
+    const stepDelay = settings.staggeringDelay ?? 0;
 
-      if (!target.hasAttribute("data-waypoint-animated") && delay) {
-        animateElement(target, delay);
+    targets.forEach((target, index) => {
+      if (target.hasAttribute("data-waypoint-animated")) return;
+
+      const totalDelay = baseDelay + stepDelay * index;
+      if (totalDelay > 0) {
+        animateElement(target, totalDelay);
+      } else {
+        target.setAttribute("data-waypoint-animated", "true");
       }
     });
   };
@@ -74,7 +85,11 @@ export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
           const targets = getWaypointTargets(entry.target as HTMLElement);
 
           if (entry.isIntersecting) {
-            if (!settings.endless && observer) observer.unobserve(entry.target);
+            if (!settings.endless) {
+              hasTriggered = true;
+              observer?.unobserve(entry.target);
+              mutationObserver.disconnect();
+            }
             entry.target.setAttribute("data-waypoint-in-viewport", "true");
             if (targets) handleAnimateAttributes(targets);
           } else {
@@ -92,26 +107,18 @@ export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
     observer.observe(node);
   };
 
-  // Wait for view transition then start observer
-  // Use setTimeout to ensure DOM is settled after navigation
-  setTimeout(() => {
-    if (isDestroyed) return;
-    waitForViewTransition().then(() => {
-      if (isDestroyed) return;
-      initObserver();
-    });
-  }, 50);
-
-  // Optional: Setup mutation observer for dynamic content
   const mutationObserver = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
+    if (isDestroyed || (hasTriggered && !settings.endless)) return;
+
+    for (const mutation of mutations) {
       if (mutation.type === "childList") {
         const targets = getWaypointTargets(node);
         if (targets.length && observer) {
           observer.observe(node);
         }
+        break;
       }
-    });
+    }
   });
 
   mutationObserver.observe(node, {
@@ -120,7 +127,21 @@ export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
     subtree: true
   });
 
+  // Wait for view transition, then initialize on the next animation frame.
+  waitForViewTransition().then(() => {
+    if (isDestroyed) return;
+    if (typeof requestAnimationFrame === "function") {
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        initObserver();
+      });
+    } else {
+      initObserver();
+    }
+  });
+
   const resetWaypoints = () => {
+    hasTriggered = false;
     const targets = getWaypointTargets(node);
     targets.forEach((target) => {
       target.removeAttribute("data-waypoint-animated");
@@ -135,6 +156,10 @@ export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
     },
     destroy() {
       isDestroyed = true;
+      if (rafId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       pendingTimeouts.forEach((id) => clearTimeout(id));
       pendingTimeouts.clear();
       observer?.disconnect();

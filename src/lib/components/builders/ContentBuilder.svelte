@@ -8,7 +8,7 @@
   import { getContentBlockKey, isContentBlockType, type ContentBuilderBlock } from "./content-blocks";
   import type { ComponentProps } from "svelte";
   import type { ContentBlock } from "#lib/types/content.js";
-  import { cn } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
 
   type ContentBuilder = {
     compName?: string;
@@ -30,7 +30,7 @@
 
 {#if blockTypes}
   <div class="span-full">
-    <div class={cn("fluid-grid stack-12", className)} data-comp={compName}>
+    <div class={cx("fluid-grid stack-12", className)} data-comp={compName}>
       {#each blockTypes as blockType, index (getContentBlockKey(blockType, index))}
         {#if isContentBlockType(blockType, "block_text_Entry") && blockType?.richText}
           <RichText html={blockType.richText} />
@@ -40,6 +40,7 @@
             language={blockType.codeSnippet.language}
             name={blockType.codeSnippetName}
             html={blockType.codeSnippetDescription}
+            highlightedHtml={blockType.highlightedHtml}
           />
         {:else if isContentBlockType(blockType, "block_quote_Entry") && blockType?.quote}
           <Quote quote={blockType.quote} source={blockType.source} link={blockType.hyperLink[0]} />

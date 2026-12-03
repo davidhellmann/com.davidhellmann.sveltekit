@@ -5,6 +5,22 @@
   let { children }: LayoutProps = $props();
 </script>
 
-<main class="fluid-grid mx-auto relative z-10 stack-24 pt-40 lg:pt-80 bg-white" use:useWaypoint data-waypoint>
+<main class="photos-main fluid-grid stack-24" use:useWaypoint data-waypoint>
   {@render children?.()}
 </main>
+
+<style>
+  @layer components {
+    .photos-main {
+      margin-inline: auto;
+      position: relative;
+      z-index: 10;
+      padding-block-start: calc(var(--spacing) * 40);
+      background-color: var(--color-white);
+
+      @media (width >= 64rem) {
+        padding-block-start: calc(var(--spacing) * 80);
+      }
+    }
+  }
+</style>

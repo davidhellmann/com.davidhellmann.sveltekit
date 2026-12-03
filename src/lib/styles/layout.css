@@ -1,0 +1,290 @@
+@layer base {
+  :root {
+    /* Fluid scaling config — tune these four numbers.
+       Unitless values keep the slope math Firefox-safe. */
+    --fluid-pad-min: 8; /* px at vw-min */
+    --fluid-pad-max: 48; /* px at vw-max */
+    --fluid-vw-min: 320; /* px */
+    --fluid-vw-max: 1536; /* px — keep in sync with --content-max-width (96rem) */
+
+    /* Typed outputs used by the grid. */
+    --col-min-padding: calc(var(--fluid-pad-min) * 1px);
+    --col-max-padding: calc(var(--fluid-pad-max) * 1px);
+    --content-min-width: calc(var(--fluid-vw-min) * 1px);
+    --content-max-width: var(--breakpoint-2xl);
+
+    /* Linear form y = m·100vw + b — avoids length/length division. */
+    --fluid-slope: calc((var(--fluid-pad-max) - var(--fluid-pad-min)) / (var(--fluid-vw-max) - var(--fluid-vw-min)));
+    --fluid-intercept: calc((var(--fluid-pad-min) - var(--fluid-slope) * var(--fluid-vw-min)) * 1px);
+    --col-fluidscale: calc(var(--fluid-slope) * 100vw + var(--fluid-intercept));
+
+    --col-gap: clamp(var(--col-min-padding), var(--col-fluidscale), var(--col-max-padding));
+    --spacing-fluid: var(--col-gap);
+    --popout: 0;
+    --padding-left: clamp(
+      calc(env(safe-area-inset-left, 0rem) + var(--col-min-padding)),
+      var(--col-fluidscale),
+      calc(env(safe-area-inset-left, 0rem) + var(--col-max-padding))
+    );
+    --padding-right: clamp(
+      calc(env(safe-area-inset-right, 0rem) + var(--col-min-padding)),
+      var(--col-fluidscale),
+      calc(env(safe-area-inset-right, 0rem) + var(--col-max-padding))
+    );
+    --col-width: calc(
+      (
+          min(calc(100% - var(--padding-left) - var(--padding-right) - 2 * var(--col-gap)), var(--content-max-width)) -
+            11 * var(--col-gap)
+        ) /
+        12
+    );
+    --side-width: minmax(0, 1fr);
+  }
+}
+
+@layer layout {
+  .fluid-grid {
+    display: grid;
+    column-gap: var(--col-gap);
+    grid-template-columns:
+      [full-start] var(--side-width) [popout-start] var(--popout)
+      [content-start col-1] var(--col-width) [col-2] var(--col-width)
+      [col-3] var(--col-width) [col-4] var(--col-width) [col-5] var(--col-width)
+      [col-6] var(--col-width) [col-7] var(--col-width) [col-8] var(--col-width)
+      [col-9] var(--col-width) [col-10] var(--col-width) [col-11] var(--col-width)
+      [col-12] var(--col-width) [content-end col-12-end] var(--popout)
+      [popout-end] var(--side-width) [full-end];
+  }
+
+  .span-full {
+    grid-column: full;
+  }
+
+  .span-popout {
+    grid-column: content;
+
+    @media (width >= 40rem) {
+      grid-column: popout;
+    }
+  }
+
+  .span-content {
+    grid-column: content;
+  }
+
+  .span-popout-lg {
+    grid-column: content;
+
+    @media (width >= 64rem) {
+      grid-column: popout;
+    }
+  }
+
+  .span-md {
+    grid-column: content;
+
+    @media (width >= 48rem) {
+      grid-column: col-3 / span 8;
+    }
+
+    @media (width >= 64rem) {
+      grid-column: col-4 / span 6;
+    }
+  }
+
+  .span-lg {
+    grid-column: content;
+
+    @media (width >= 48rem) {
+      grid-column: col-2 / span 10;
+    }
+
+    @media (width >= 64rem) {
+      grid-column: col-3 / span 8;
+    }
+  }
+
+  .span-xl {
+    grid-column: content;
+
+    @media (width >= 48rem) {
+      grid-column: col-1 / span 12;
+    }
+
+    @media (width >= 64rem) {
+      grid-column: col-2 / span 10;
+    }
+  }
+
+  /* Stack spacing system */
+  :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+      .stack-space-4,
+      .stack-space-6,
+      .stack-space-8,
+      .stack-space-24,
+      .stack-space-auto,
+      .stack-space-inherit
+    )
+    > * {
+    --stack-item-space: initial;
+  }
+
+  :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24)
+    > *:not(.no-space-y, .no-space-b)
+    + *:not(.no-space-y, .no-space-t) {
+    margin-block-start: var(--stack-item-space, var(--stack-space, 4rem));
+  }
+
+  .stack-1 > * {
+    --stack-space: calc(var(--spacing) * 1);
+  }
+  .stack-2 > * {
+    --stack-space: calc(var(--spacing) * 2);
+  }
+  .stack-3 > * {
+    --stack-space: calc(var(--spacing) * 3);
+  }
+  .stack-4 > * {
+    --stack-space: calc(var(--spacing) * 4);
+  }
+  .stack-8 > * {
+    --stack-space: calc(var(--spacing) * 8);
+  }
+  .stack-10 > * {
+    --stack-space: calc(var(--spacing) * 10);
+  }
+  .stack-12 > * {
+    --stack-space: calc(var(--spacing) * 12);
+  }
+  .stack-24 > * {
+    --stack-space: calc(var(--spacing) * 24);
+  }
+
+  .stack-space-4,
+  .stack-space-4:is(
+    :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+        .stack-space-4,
+        .stack-space-6,
+        .stack-space-8,
+        .stack-space-24,
+        .stack-space-auto,
+        .stack-space-inherit
+      )
+      > *
+  ) {
+    --stack-item-space: calc(var(--spacing) * 4);
+  }
+
+  .stack-space-6,
+  .stack-space-6:is(
+    :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+        .stack-space-4,
+        .stack-space-6,
+        .stack-space-8,
+        .stack-space-24,
+        .stack-space-auto,
+        .stack-space-inherit
+      )
+      > *
+  ) {
+    --stack-item-space: calc(var(--spacing) * 6);
+  }
+
+  .stack-space-8,
+  .stack-space-8:is(
+    :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+        .stack-space-4,
+        .stack-space-6,
+        .stack-space-8,
+        .stack-space-24,
+        .stack-space-auto,
+        .stack-space-inherit
+      )
+      > *
+  ) {
+    --stack-item-space: calc(var(--spacing) * 8);
+  }
+
+  .stack-space-24,
+  .stack-space-24:is(
+    :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+        .stack-space-4,
+        .stack-space-6,
+        .stack-space-8,
+        .stack-space-24,
+        .stack-space-auto,
+        .stack-space-inherit
+      )
+      > *
+  ) {
+    --stack-item-space: calc(var(--spacing) * 24);
+  }
+
+  .stack-space-auto,
+  .stack-space-auto:is(
+    :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+        .stack-space-4,
+        .stack-space-6,
+        .stack-space-8,
+        .stack-space-24,
+        .stack-space-auto,
+        .stack-space-inherit
+      )
+      > *
+  ) {
+    --stack-item-space: auto;
+  }
+
+  .stack-space-inherit,
+  .stack-space-inherit:is(
+    :is(.stack-1, .stack-2, .stack-3, .stack-4, .stack-8, .stack-10, .stack-12, .stack-24):is(
+        .stack-space-4,
+        .stack-space-6,
+        .stack-space-8,
+        .stack-space-24,
+        .stack-space-auto,
+        .stack-space-inherit
+      )
+      > *
+  ) {
+    --stack-item-space: initial;
+  }
+
+  .stack-space-collapse + .stack-space-collapse {
+    --stack-item-space: 0;
+  }
+
+  /* CMS aspect ratios & helpers */
+  .aspect-auto {
+    aspect-ratio: auto;
+  }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+  .aspect-portrait {
+    aspect-ratio: var(--aspect-portrait);
+  }
+  .aspect-landscape {
+    aspect-ratio: var(--aspect-landscape);
+  }
+  .aspect-instagram {
+    aspect-ratio: var(--aspect-instagram);
+  }
+
+  .cq-container {
+    container-type: inline-size;
+  }
+
+  .split-line-break {
+    flex-basis: 100%;
+    inline-size: 100%;
+  }
+
+  .split-letter-inner {
+    display: block;
+    transform-origin: 50% 100%;
+  }
+}

@@ -2,18 +2,9 @@
   import Image from "#lib/components/media/Image.svelte";
   import Exif from "#lib/components/text/Exif.svelte";
   import type { ComponentProps } from "svelte";
-  import { cn, tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
   import "#lib/styles/lightbox.css";
-
-  const tvLightboxPhotos = tv({
-    slots: {
-      slotRoot: "columns-2 lg:columns-3 gap-4 lg:gap-8 space-y-4 md:space-y-8 pointer-events-none",
-      slotItem: "@container relative cursor-zoom-in flex-col flex flex-nowrap items-center group break-inside-avoid",
-      slotExif:
-        "absolute bottom-4 left-4 right-4 bg-white p-2 transition translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
-    }
-  });
 
   type LightboxPhotosProps = {
     compName?: string;
@@ -21,7 +12,7 @@
     images: ComponentProps<typeof Image>["image"][];
     ratio?: string;
     galleryId?: string;
-  } & VariantProps<typeof tvLightboxPhotos>;
+  };
 
   let { compName = "LightboxPhotos", className, images, ratio }: LightboxPhotosProps = $props();
 
@@ -32,24 +23,19 @@
       width: image?.width?.toString()
     }))
   );
-
-  const { slotRoot, slotItem, slotExif } = tvLightboxPhotos({ className });
 </script>
 
 {#if images}
   <ul
     data-comp={compName}
-    class={slotRoot({ className })}
+    class={cx("lightbox-photos", className)}
     use:useLightbox={{ items, showThumbs: false, className: "is-photos" }}
   >
     {#each images as image, i (image?.id)}
-      <li class={slotItem()}>
-        <div class="overflow-hidden w-full">
+      <li class="item cq-container">
+        <div class="media-frame">
           <Image
-            className={cn(
-              "w-full pointer-events-auto cursor-zoom-in group-hover:scale-105 transition-transform",
-              ratio
-            )}
+            className={cx("photo-image", ratio)}
             noscript={false}
             {image}
             index={i}
@@ -59,9 +45,78 @@
           />
         </div>
         {#if image?.__typename === "images_Asset" && image?.exif}
-          <Exif className={slotExif()} showCamera={false} spacing="compact" exif={image?.exif} />
+          <Exif className="photo-exif" showCamera={false} spacing="compact" exif={image?.exif} />
         {/if}
       </li>
     {/each}
   </ul>
 {/if}
+
+<style>
+  @layer components {
+    .lightbox-photos {
+      columns: 2;
+      gap: calc(var(--spacing) * 4);
+      pointer-events: none;
+
+      @media (width >= 64rem) {
+        columns: 3;
+        gap: calc(var(--spacing) * 8);
+      }
+
+      & > :global(:not(:last-child)) {
+        margin-block-end: calc(var(--spacing) * 4);
+
+        @media (width >= 48rem) {
+          margin-block-end: calc(var(--spacing) * 8);
+        }
+      }
+    }
+
+    .item {
+      position: relative;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: center;
+      break-inside: avoid;
+
+      &:hover {
+        & :global(.photo-image) {
+          scale: 1.05;
+        }
+
+        & :global(.photo-exif) {
+          translate: 0 0;
+          opacity: 1;
+        }
+      }
+    }
+
+    .media-frame {
+      overflow: hidden;
+      inline-size: 100%;
+    }
+
+    .item :global(.photo-image) {
+      inline-size: 100%;
+      pointer-events: auto;
+      cursor: zoom-in;
+      transition:
+        transform var(--default-transition-duration) var(--default-transition-timing-function),
+        scale var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .item :global(.photo-exif) {
+      position: absolute;
+      inset-block-end: calc(var(--spacing) * 4);
+      inset-inline: calc(var(--spacing) * 4);
+      background-color: var(--color-white);
+      padding: calc(var(--spacing) * 2);
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+      translate: 0 calc(var(--spacing) * 12);
+      opacity: 0;
+    }
+  }
+</style>

@@ -22,6 +22,11 @@ icon = "run"
 command = "pnpm build"
 
 [[actions]]
-name = "Codegen"
+name = "Verify"
 icon = "tool"
-command = "pnpm codegen"
+command = "pnpm verify"
+
+[[actions]]
+name = "GQL Turbo"
+icon = "tool"
+command = "pnpm gql:turbo"

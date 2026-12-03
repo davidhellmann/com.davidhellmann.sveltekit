@@ -2,7 +2,15 @@
   "extends": "$app/tsconfig",
   "compilerOptions": {
     "sourceMap": true,
-    "strict": true
+    "strict": true,
+    "plugins": [
+      {
+        "name": "gql.tada/ts-plugin",
+        "schema": "./src/lib/graphql/schema.graphql",
+        "tadaOutputLocation": "./src/lib/graphql/graphql-env.d.ts",
+        "tadaTurboLocation": "./src/lib/graphql/graphql-cache.d.ts"
+      }
+    ]
   },
   "include": ["src"]
 }

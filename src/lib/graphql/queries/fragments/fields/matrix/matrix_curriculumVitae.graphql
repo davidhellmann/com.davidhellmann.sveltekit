@@ -1,3 +1,0 @@
-fragment matrix_curriculumVitae on curriculumVitae_MatrixField {
-  ...block_curriculumVitae
-}

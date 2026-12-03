@@ -31,6 +31,15 @@ export default tseslint.config(
     }
   },
   {
-    ignores: ["build/", ".svelte-kit/", "dist/", "src/lib/graphql/", "src/lib/styles/tailwind/"]
+    ignores: [
+      "build/",
+      ".svelte-kit/",
+      "dist/",
+      "src/lib/graphql/schema.graphql",
+      "src/lib/graphql/graphql-env.d.ts",
+      "src/lib/graphql/graphql-cache.d.ts",
+      ".scratch/",
+      ".delta/"
+    ]
   }
 );

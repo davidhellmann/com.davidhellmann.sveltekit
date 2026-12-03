@@ -1,90 +1,168 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import { getRandomNumberFromRange } from "#lib/utils/getRandomNumberFromRange.js";
 
-  const tvTape = tv({
-    base: `
-    overflow-hidden
-      absolute
-      bg-gradient-to-br from-neutral-500/10 via-neutral-100/10 to-neutral-600/20
-      isolate
-      backdrop-blur-[2px]
-      ring-2
-      ring-inset
-      ring-white/10
-      [clip-path:_polygon(2%_2%,_100%_4%,_98%_100%,_2%_96%)]
-      after:flex
-      after:absolute
-      after:h-8
-      after:blur-xs
-      after:rotate-45
-      after:rounded-full
-      after:w-0.5
-      after:bg-gradient-to-b
-      after:from-white
-      after:to-transparent
-      after:right-2
-      after:-top-2
-      after:z-10
-      before:flex
-      before:absolute
-      before:h-8
-      before:blur-xs
-      before:rotate-45
-      before:rounded-full
-      before:w-4
-      before:bg-gradient-to-b
-      before:from-white/20
-      before:to-transparent
-      before:left-2
-      before:-bottom-2
-      before:z-10
-    `,
-    variants: {
-      size: {
-        1: "w-20 h-10",
-        2: "w-24 h-12",
-        3: "w-28 h-16",
-        4: "w-20 h-10",
-        5: "w-24 h-10",
-        6: "w-28 h-10",
-        7: "w-24 h-12",
-        8: "w-28 h-12",
-        9: "w-32 h-12",
-        10: "w-16 h-12",
-        11: "w-20 h-16"
-      },
-      rotate: {
-        1: "rotate-1",
-        2: "rotate-2",
-        3: "rotate-3",
-        4: "rotate-6",
-        5: "-rotate-1",
-        6: "-rotate-2",
-        7: "-rotate-3",
-        8: "-rotate-6"
-      },
-      translateY: {
-        1: "-translate-y-1/2",
-        2: "-translate-y-1/3",
-        3: "-translate-y-4",
-        4: "-translate-y-5",
-        5: "-translate-y-6"
-      }
-    },
-    defaultVariants: {
-      size: getRandomNumberFromRange(1, 11) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11,
-      rotate: getRandomNumberFromRange(1, 8) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8,
-      translateY: getRandomNumberFromRange(1, 5) as 1 | 2 | 3 | 4 | 5
-    }
-  });
+  type TapeSize = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
+  type TapeRotate = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  type TapeTranslateY = 1 | 2 | 3 | 4 | 5;
+
+  const defaultSize = getRandomNumberFromRange(1, 11) as TapeSize;
+  const defaultRotate = getRandomNumberFromRange(1, 8) as TapeRotate;
+  const defaultTranslateY = getRandomNumberFromRange(1, 5) as TapeTranslateY;
 
   type TapeProps = {
     compName?: string;
     className?: string;
-  } & VariantProps<typeof tvTape>;
+    size?: TapeSize;
+    rotate?: TapeRotate;
+    translateY?: TapeTranslateY;
+  };
 
-  const { compName = "Tape", className, size, rotate, translateY }: TapeProps = $props();
+  const {
+    compName = "Tape",
+    className,
+    size = defaultSize,
+    rotate = defaultRotate,
+    translateY = defaultTranslateY
+  }: TapeProps = $props();
 </script>
 
-<div data-comp={compName} class={tvTape({ size, rotate, translateY, className })} aria-hidden="true"></div>
+<div
+  data-comp={compName}
+  data-size={size}
+  data-rotate={rotate}
+  data-translate-y={translateY}
+  class={cx("tape", className)}
+  aria-hidden="true"
+></div>
+
+<style>
+  @layer components {
+    .tape {
+      overflow: hidden;
+      position: absolute;
+      background-image: linear-gradient(
+        to bottom right,
+        color-mix(in oklch, var(--color-neutral-500) 10%, transparent),
+        color-mix(in oklch, var(--color-neutral-100) 10%, transparent),
+        color-mix(in oklch, var(--color-neutral-600) 20%, transparent)
+      );
+      isolation: isolate;
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--color-white) 10%, transparent);
+      clip-path: polygon(2% 2%, 100% 4%, 98% 100%, 2% 96%);
+      translate: var(--tape-translate-x, 0) var(--tape-translate-y, 0);
+
+      &::after,
+      &::before {
+        content: "";
+        display: flex;
+        position: absolute;
+        block-size: calc(var(--spacing) * 8);
+        filter: blur(var(--blur-xs));
+        rotate: 45deg;
+        border-radius: var(--radius-full);
+        z-index: 10;
+      }
+
+      &::after {
+        inline-size: calc(var(--spacing) * 0.5);
+        background-image: linear-gradient(to bottom, var(--color-white), transparent);
+        inset-inline-end: calc(var(--spacing) * 2);
+        inset-block-start: calc(var(--spacing) * -2);
+      }
+
+      &::before {
+        inline-size: calc(var(--spacing) * 4);
+        background-image: linear-gradient(
+          to bottom,
+          color-mix(in oklch, var(--color-white) 20%, transparent),
+          transparent
+        );
+        inset-inline-start: calc(var(--spacing) * 2);
+        inset-block-end: calc(var(--spacing) * -2);
+      }
+
+      &[data-size="1"],
+      &[data-size="4"] {
+        inline-size: calc(var(--spacing) * 20);
+        block-size: calc(var(--spacing) * 10);
+      }
+      &[data-size="2"],
+      &[data-size="7"] {
+        inline-size: calc(var(--spacing) * 24);
+        block-size: calc(var(--spacing) * 12);
+      }
+      &[data-size="3"] {
+        inline-size: calc(var(--spacing) * 28);
+        block-size: calc(var(--spacing) * 16);
+      }
+      &[data-size="5"] {
+        inline-size: calc(var(--spacing) * 24);
+        block-size: calc(var(--spacing) * 10);
+      }
+      &[data-size="6"] {
+        inline-size: calc(var(--spacing) * 28);
+        block-size: calc(var(--spacing) * 10);
+      }
+      &[data-size="8"] {
+        inline-size: calc(var(--spacing) * 28);
+        block-size: calc(var(--spacing) * 12);
+      }
+      &[data-size="9"] {
+        inline-size: calc(var(--spacing) * 32);
+        block-size: calc(var(--spacing) * 12);
+      }
+      &[data-size="10"] {
+        inline-size: calc(var(--spacing) * 16);
+        block-size: calc(var(--spacing) * 12);
+      }
+      &[data-size="11"] {
+        inline-size: calc(var(--spacing) * 20);
+        block-size: calc(var(--spacing) * 16);
+      }
+
+      &[data-rotate="1"] {
+        rotate: 1deg;
+      }
+      &[data-rotate="2"] {
+        rotate: 2deg;
+      }
+      &[data-rotate="3"] {
+        rotate: 3deg;
+      }
+      &[data-rotate="4"] {
+        rotate: 6deg;
+      }
+      &[data-rotate="5"] {
+        rotate: -1deg;
+      }
+      &[data-rotate="6"] {
+        rotate: -2deg;
+      }
+      &[data-rotate="7"] {
+        rotate: -3deg;
+      }
+      &[data-rotate="8"] {
+        rotate: -6deg;
+      }
+
+      &[data-translate-y="1"] {
+        --tape-translate-y: -50%;
+      }
+      &[data-translate-y="2"] {
+        --tape-translate-y: -33.333%;
+      }
+      &[data-translate-y="3"] {
+        --tape-translate-y: calc(var(--spacing) * -4);
+      }
+      &[data-translate-y="4"] {
+        --tape-translate-y: calc(var(--spacing) * -5);
+      }
+      &[data-translate-y="5"] {
+        --tape-translate-y: calc(var(--spacing) * -6);
+      }
+    }
+  }
+</style>

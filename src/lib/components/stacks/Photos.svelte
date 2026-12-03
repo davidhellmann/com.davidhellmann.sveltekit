@@ -1,27 +1,12 @@
 <script lang="ts">
   import type { PhotosEntry } from "#lib/types/content.js";
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Pagination from "#lib/components/navigation/Pagination.svelte";
   import Image from "#lib/components/media/Image.svelte";
   import Headline from "#lib/components/text/Headline.svelte";
   import Time from "#lib/components/text/Time.svelte";
   import { getExifData } from "#lib/utils/getExifData.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
-
-  const tvStackPhotos = tv({
-    slots: {
-      slotRoot: "",
-      slotList: "grid grid-cols-1 divide-y-1 divide-neutral-200 divide-solid border-y-1 border-neutral-200",
-      slotListItem: "",
-      slotCount:
-        "transition-colors mb-2 font-mono text-xs font-bold text-white bg-black group-hover:bg-[red] leading-[1] size-10 rounded-full flex items-center justify-center ",
-      slotListItemLink:
-        "group flex flex-col h-full lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10 py-6 lg:px-6 transition-colors bg-white  hover:bg-neutral-50",
-      slotText: "w-full lg:w-1/2",
-      slotImages: "flex gap-2 w-full h-full lg:w-1/2 ",
-      slotGearList: "font-mono text-xs font-medium text-neutral-400"
-    }
-  });
 
   type StackPhotosProps = {
     compName?: string;
@@ -31,7 +16,7 @@
     totalItems?: number;
     totalPages?: number;
     page?: number;
-  } & VariantProps<typeof tvStackPhotos>;
+  };
 
   let {
     compName = "StackPhotos",
@@ -43,59 +28,40 @@
     page
   }: StackPhotosProps = $props();
 
-  const { slotRoot, slotList, slotListItem, slotCount, slotText, slotImages, slotListItemLink, slotGearList } =
-    tvStackPhotos({
-      className
-    });
-
   const transformTitle = (title?: string) => {
     return title?.split(" (")?.[0] ?? title;
   };
 </script>
 
 {#if entries}
-  <div class={slotRoot({ className })} data-comp={compName}>
-    <!-- {#if showPagination && totalItems && totalPages && page && page > 1}
-      <Pagination
-        {totalItems}
-        {totalPages}
-        currentPage={page}
-        yPosition="top"
-        simple={true}
-        uri="/photos"
-        className="-mt-32"
-        theme="photos"
-      />
-    {/if} -->
-
+  <div class={cx("stack-photos", className)} data-comp={compName}>
     {#key page}
-      <ul class={slotList()} use:useWaypoint data-waypoint>
+      <ul class="stack-list" use:useWaypoint data-waypoint>
         {#each entries as entry, i (entry.id)}
           {#if entry?.__typename === "page_photosSingle_Entry"}
             {@const archiveImages = entry?.archiveImages ?? []}
-            {@const previewImages = entry?.previewImages ?? []}
+            {@const previewImages = (entry?.previewImages ?? []).filter((img): img is NonNullable<typeof img> =>
+              Boolean(img)
+            )}
             {#if entry?.title && entry?.url}
               {@const exifDataParsed = getExifData(archiveImages)}
-              <li class={`is-zoomInUp ${slotListItem()}`} data-waypoint-target>
+              <li class="stack-item is-zoomInUp" data-waypoint-target>
                 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-                <a class={slotListItemLink()} href={entry?.url}>
-                  <div class={slotText()}>
-                    <div class="flex gap-4 items-center">
-                      <span class={slotCount()}>{archiveImages.length}</span>
+                <a class="stack-link" href={entry?.url}>
+                  <div class="stack-text">
+                    <div class="stack-meta-row">
+                      <span class="stack-count">{archiveImages.length}</span>
 
                       {#if entry?.postDate}
-                        <Time className="text-xs -mt-2" timestamp={entry?.postDate} />
+                        <Time className="stack-time" timestamp={entry?.postDate} />
                       {/if}
                     </div>
-                    <Headline
-                      className="font-mono text-base font-medium leading-tight"
-                      text={transformTitle(entry?.title)}
-                    />
+                    <Headline className="stack-headline" text={transformTitle(entry?.title)} />
 
                     {#if exifDataParsed.cameras || exifDataParsed.lenses || entry?.postDate}
-                      <div class="flex flex-col gap-2">
+                      <div class="gear-wrapper">
                         {#if exifDataParsed.cameras}
-                          <ul class={slotGearList()}>
+                          <ul class="gear-list">
                             {#each exifDataParsed.cameras as camera (camera)}
                               <li>{camera}</li>
                             {/each}
@@ -105,11 +71,11 @@
                     {/if}
                   </div>
 
-                  <div class={slotImages()}>
+                  <div class="stack-images">
                     {#each previewImages as image (image.id)}
-                      <div class="rounded-md min-w-0 flex-1 overflow-hidden flex h-full">
+                      <div class="preview-frame">
                         <Image
-                          className="hover:scale-105 transition-transform size-full aspect-instagram"
+                          className="preview-image aspect-instagram"
                           {image}
                           lazy={!(i === 0)}
                           fetchPriority={i === 0 ? "high" : "low"}
@@ -131,3 +97,138 @@
     {/if}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .stack-list {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      border-block: 1px solid var(--color-neutral-200);
+    }
+
+    ul > li:nth-child(n + 5) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 14rem;
+    }
+
+    .stack-item + .stack-item {
+      border-block-start: 1px solid var(--color-neutral-200);
+    }
+
+    .stack-link {
+      display: flex;
+      flex-direction: column;
+      block-size: 100%;
+      gap: calc(var(--spacing) * 6);
+      padding-block: calc(var(--spacing) * 6);
+      background-color: var(--color-white);
+      transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
+
+      &:hover {
+        background-color: var(--color-neutral-50);
+      }
+
+      @media (width >= 64rem) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--spacing) * 10);
+        padding-inline: calc(var(--spacing) * 6);
+      }
+    }
+
+    .stack-text {
+      inline-size: 100%;
+
+      @media (width >= 64rem) {
+        inline-size: 50%;
+      }
+    }
+
+    .stack-meta-row {
+      display: flex;
+      gap: calc(var(--spacing) * 4);
+      align-items: center;
+    }
+
+    .stack-count {
+      transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
+      margin-block-end: calc(var(--spacing) * 2);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-white);
+      background-color: var(--color-black);
+      line-height: 1;
+      inline-size: calc(var(--spacing) * 10);
+      block-size: calc(var(--spacing) * 10);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stack-link:hover .stack-count {
+      background-color: red;
+    }
+
+    .gear-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing) * 2);
+    }
+
+    .gear-list {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-neutral-400);
+    }
+
+    .stack-images {
+      display: flex;
+      gap: calc(var(--spacing) * 2);
+      inline-size: 100%;
+      block-size: 100%;
+
+      @media (width >= 64rem) {
+        inline-size: 50%;
+      }
+    }
+
+    .preview-frame {
+      border-radius: var(--radius-md);
+      min-inline-size: 0;
+      flex: 1 1 0%;
+      overflow: hidden;
+      display: flex;
+      block-size: 100%;
+    }
+  }
+
+  @layer utilities {
+    .stack-photos :global(.stack-time) {
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+      margin-block-start: calc(var(--spacing) * -2);
+    }
+
+    .stack-photos :global(.stack-headline) {
+      font-family: var(--font-mono);
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: var(--leading-tight);
+    }
+
+    .stack-photos :global(.preview-image) {
+      inline-size: 100%;
+      block-size: 100%;
+      transition: transform var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .stack-photos :global(.preview-image:hover) {
+      scale: 1.05;
+    }
+  }
+</style>

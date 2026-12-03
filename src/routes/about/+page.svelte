@@ -12,37 +12,28 @@
 
   let { data }: PageProps = $props();
   let entry = $derived(data.entry);
-
-  const cc = {
-    heroImage: "absolute inset-x-0 top-0 z-10",
-    heroHeadline:
-      "font-decorative text-7xl font-extrabold uppercase leading-[0.85]! `text-[min(12vw,13.5rem)] text-neon-yellow -translate-y-[1.75cap] -mb-[1.25cap]",
-    heroSubline: "is-fadeInUp span-content lg:col-start-2 lg:col-end-10 text-white text-3xl max-w-prose",
-    heroRichText:
-      "is-fadeInUp mt-12 span-content lg:col-start-2 md:columns-2 gap-fluid lg:col-end-10 text-white text max-w-prose",
-    glass: "span-popout px-fluid relative z-20  mt-[16vw] pb-32"
-  };
 </script>
 
 {#if entry?.seomatic}
   <Seo seo={entry.seomatic} />
 {/if}
 
-{#if entry?.heroImage}
-  <Image
-    className={cc.heroImage}
-    lazy={false}
-    fetchPriority="high"
-    preload={true}
-    noscript={false}
-    image={entry?.heroImage[0]}
-    sizes="(min-width: 2000px) 1800px, (min-width: 1024px) calc(100vw - 4vw), 100vw"
-  />
-{/if}
-<div class="fluid-grid">
-  <Glass preset="glass-home" className={cc.glass}>
+<div class="fluid-grid about-content">
+  {#if entry?.heroImage}
+    <Image
+      className="hero-image"
+      lazy={false}
+      fetchPriority="high"
+      preload={true}
+      noscript={false}
+      image={entry?.heroImage[0]}
+      sizes="(min-width: 2000px) 1800px, (min-width: 1024px) calc(100vw - 4vw), 100vw"
+    />
+  {/if}
+
+  <Glass preset="glass-home" className="about-glass span-popout">
     {#if entry?.customTitle}
-      <h1 data-split-text hidden class={cc.heroHeadline} use:useSplitText={{ direction: "fromTop" }}>
+      <h1 data-split-text class="hero-headline" use:useSplitText={{ direction: "fromTop" }}>
         {#each entry.customTitle.split("$") as line, index (`${line}-${index}`)}
           {#if index > 0}<br />{/if}
           {line}
@@ -51,16 +42,20 @@
     {/if}
 
     {#if entry?.description}
-      <div use:useWaypoint={{ delay: 600, staggeringDelay: 100 }} data-waypoint class="grid grid-cols-12">
-        <RichText data-waypoint-target className={cc.heroSubline} html={entry?.description} />
-        <RichText data-waypoint-target className={cc.heroRichText} html={entry?.aboutMeRichText} />
+      <div use:useWaypoint={{ delay: 600, staggeringDelay: 100 }} data-waypoint class="hero-copy-grid">
+        <RichText data-waypoint-target className="is-fadeInUp span-content hero-subline" html={entry?.description} />
+        <RichText
+          data-waypoint-target
+          className="is-fadeInUp span-content hero-richtext"
+          html={entry?.aboutMeRichText}
+        />
       </div>
     {/if}
   </Glass>
 
   {#if entry?.imageSliderI && entry?.sliderHeadingI}
     <AboutSlider
-      className="z-10"
+      className="slider-section"
       images={entry?.imageSliderI}
       headline={entry?.sliderHeadingI}
       html={entry?.sliderRichTextI}
@@ -81,7 +76,80 @@
   {/if}
 
   {#if entry?.curriculumVitae}
-    <Headline className="span-xl z-10 pb-12" text="Working experience" />
-    <CurriculumVitae items={entry.curriculumVitae} className="span-content z-10" />
+    <Headline className="cv-headline span-xl" text="Working experience" />
+    <CurriculumVitae items={entry.curriculumVitae} className="cv-list span-content" />
   {/if}
 </div>
+
+<style>
+  @layer components {
+    .hero-headline {
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+      text-transform: uppercase;
+      line-height: 0.85;
+      font-size: min(12vw, 13.5rem);
+      color: var(--color-neon-yellow);
+      translate: 0 -1.75cap;
+      margin-block-end: -1.25cap;
+    }
+
+    .hero-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  @layer utilities {
+    .about-content :global(.hero-image) {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+
+    .about-content :global(.about-glass) {
+      padding-inline: var(--spacing-fluid);
+      position: relative;
+      z-index: 20;
+      margin-block-start: 16vw;
+      padding-block-end: calc(var(--spacing) * 32);
+    }
+
+    .about-content :global(.hero-subline) {
+      color: var(--color-white);
+      font-size: var(--text-3xl);
+      line-height: var(--text-3xl--line-height);
+      max-inline-size: 65ch;
+
+      @media (width >= 64rem) {
+        grid-column: 2 / 10;
+      }
+    }
+
+    .about-content :global(.hero-richtext) {
+      margin-block-start: calc(var(--spacing) * 12);
+      gap: var(--spacing-fluid);
+      color: var(--color-white);
+      max-inline-size: 65ch;
+
+      @media (width >= 48rem) {
+        columns: 2;
+      }
+
+      @media (width >= 64rem) {
+        grid-column: 2 / 10;
+      }
+    }
+
+    .about-content :global(.slider-section),
+    .about-content :global(.cv-list) {
+      z-index: 10;
+    }
+
+    .about-content :global(.cv-headline) {
+      z-index: 10;
+      padding-block-end: calc(var(--spacing) * 12);
+    }
+  }
+</style>

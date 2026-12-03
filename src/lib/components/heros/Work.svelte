@@ -1,25 +1,9 @@
 <script lang="ts">
-  import { tv, type VariantProps } from "#lib/utils/classNames.js";
+  import { cx } from "#lib/utils/classNames.js";
   import Headline from "#lib/components/text/Headline.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
-  import Time from "svelte-time";
-  import { toDateTimeString } from "#lib/utils/date.js";
+  import { formatDate, toDateTimeString } from "#lib/utils/date.js";
   import { useSplitText } from "#lib/actions/action.splitText.js";
-
-  const tvHeroWork = tv({
-    slots: {
-      slotWrapper: "stack-12 span-content",
-      slotHeadline: "text-center text-6xl",
-      slotDescription: "md:columns-2 gap-fluid xl:w-5/6 xl:mx-auto",
-      slotMeta:
-        "gap-x-6 gap-y-2 border-dashed border-neutral-700 flex items-center justify-center flex-wrap font-mono text-xs",
-      slotCategory: "text-neutral-400",
-      slotCategoryText: "font-medium uppercase tracking-wider text-neutral-600",
-      slotColors:
-        "flex items-center justify-center gap-4 font-mono text-center text-neutral-600 text-sm uppercase stack-space-6 mb-16",
-      slotColorField: "aspect-square w-8 rounded-full outline outline-neutral-800 outline-offset-2"
-    }
-  });
 
   type HeroWorkProps = {
     compName?: string;
@@ -30,8 +14,8 @@
     workType?: string;
     client?: string;
     agency?: string;
-    colors?: { color?: string }[];
-  } & VariantProps<typeof tvHeroWork>;
+    colors?: ({ color?: string } | undefined)[];
+  };
 
   const {
     compName = "HeroWork",
@@ -45,51 +29,40 @@
     colors
   }: HeroWorkProps = $props();
 
-  const {
-    slotWrapper,
-    slotMeta,
-    slotDescription,
-    slotHeadline,
-    slotCategory,
-    slotCategoryText,
-    slotColors,
-    slotColorField
-  } = tvHeroWork();
-
   const formattedPostDate = $derived(toDateTimeString(postDate));
 </script>
 
-<header data-comp={compName} class={slotWrapper({ className })}>
-  <div class={slotMeta()}>
+<header data-comp={compName} class={cx("hero-work stack-12 span-content", className)}>
+  <div class="meta">
     {#if workType}
       <div>
-        <span class={slotCategory()}>T.</span>
-        <span class={slotCategoryText()}>{workType}</span>
+        <span class="category-prefix">T.</span>
+        <span class="category-text">{workType}</span>
       </div>
     {/if}
     {#if formattedPostDate}
       <div>
-        <span class={slotCategory()}>Y.</span>
-        <Time format="YYYY" class={slotCategoryText()} timestamp={formattedPostDate} />
+        <span class="category-prefix">Y.</span>
+        <time datetime={formattedPostDate} class="category-text">{formatDate(formattedPostDate, "YYYY")}</time>
       </div>
     {/if}
     {#if client}
       <div>
-        <span class={slotCategory()}>C.</span>
-        <span class={slotCategoryText()}>{client}</span>
+        <span class="category-prefix">C.</span>
+        <span class="category-text">{client}</span>
       </div>
     {/if}
     {#if agency}
       <div>
-        <span class={slotCategory()}>A.</span>
-        <span class={slotCategoryText()}>{agency}</span>
+        <span class="category-prefix">A.</span>
+        <span class="category-text">{agency}</span>
       </div>
     {/if}
   </div>
   {#if colors && colors?.length > 0}
-    <div class={slotColors()}>
+    <div class="colors stack-space-6">
       {#each colors as color (color)}
-        <div class={slotColorField()} style={`background-color: ${color?.color};`}></div>
+        <div class="color-field" style={`background-color: ${color?.color};`}></div>
       {/each}
     </div>
   {/if}
@@ -97,12 +70,84 @@
     <Headline
       text={headline}
       tag="h1"
-      className={slotHeadline()}
+      className="hero-headline"
       splitTextAction={useSplitText}
       splitText={{ direction: "fromBottom", jumpingLetters: false }}
     />
   {/if}
   {#if description}
-    <RichText className={slotDescription()} html={description} />
+    <RichText className="hero-description" html={description} />
   {/if}
 </header>
+
+<style>
+  @layer components {
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      column-gap: calc(var(--spacing) * 6);
+      row-gap: calc(var(--spacing) * 2);
+      border-style: dashed;
+      border-color: var(--color-neutral-700);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+    }
+
+    .category-prefix {
+      color: var(--color-neutral-400);
+    }
+
+    .category-text {
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wider);
+      color: var(--color-neutral-600);
+    }
+
+    .colors {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--spacing) * 4);
+      font-family: var(--font-mono);
+      text-align: center;
+      color: var(--color-neutral-600);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm--line-height);
+      text-transform: uppercase;
+      margin-block-end: calc(var(--spacing) * 16);
+    }
+
+    .color-field {
+      aspect-ratio: 1 / 1;
+      inline-size: calc(var(--spacing) * 8);
+      border-radius: var(--radius-full);
+      outline: 1px solid var(--color-neutral-800);
+      outline-offset: 2px;
+    }
+  }
+
+  @layer utilities {
+    .hero-work :global(.hero-headline) {
+      text-align: center;
+      font-size: var(--text-6xl);
+      line-height: var(--text-6xl--line-height);
+    }
+
+    .hero-work :global(.hero-description) {
+      gap: var(--spacing-fluid);
+
+      @media (width >= 48rem) {
+        columns: 2;
+      }
+
+      @media (width >= 80rem) {
+        inline-size: calc(5 / 6 * 100%);
+        margin-inline: auto;
+      }
+    }
+  }
+</style>

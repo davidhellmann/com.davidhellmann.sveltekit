@@ -1,6 +1,7 @@
 import type { RequestHandler } from "./$types";
 import { SITE_URL } from "#lib/ai/helpers.js";
-import { getBlogPosts, getWorkProjects } from "#lib/graphql/cms-content.js";
+import { getLlmsIndex } from "#lib/graphql/cms-content.js";
+import { PUBLIC_FEED_CACHE_HEADERS } from "#lib/server/cache-headers.js";
 
 type Entry = {
   slug?: string | null;
@@ -17,12 +18,9 @@ const line = (e: Entry, section: "blog" | "work") => {
 };
 
 export const GET: RequestHandler = async () => {
-  const [blogData, workData] = await Promise.all([
-    getBlogPosts({ limit: 1000, fullContent: false }),
-    getWorkProjects({ limit: 1000, fullContent: false })
-  ]);
-  const blog = blogData.entries as Entry[];
-  const work = workData.entries as Entry[];
+  const { blog, work } = await getLlmsIndex({ blogLimit: 1000, workLimit: 1000 });
+  const blogEntries = blog as Entry[];
+  const workEntries = work as Entry[];
 
   const body = [
     "# David Hellmann Full LLM Index",
@@ -35,15 +33,18 @@ export const GET: RequestHandler = async () => {
     "",
     "## Blog",
     "",
-    ...blog.map((e) => line(e, "blog")),
+    ...blogEntries.map((e) => line(e, "blog")),
     "",
     "## Work",
     "",
-    ...work.map((e) => line(e, "work")),
+    ...workEntries.map((e) => line(e, "work")),
     ""
   ].join("\n");
 
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" }
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      ...PUBLIC_FEED_CACHE_HEADERS
+    }
   });
 };

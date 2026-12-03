@@ -7,12 +7,6 @@
   let { data }: PageProps = $props();
   let workEntry = $derived(data.workEntry);
   let workEntries = $derived(data.workEntries);
-
-  const cc = {
-    heading: "span-content text-neon-pink text-7xl font-decorative font-extrabold",
-    text: "span-content xl:col-start-[col-3] xl:col-end-[col-10] text-2xl is-zoomInDown [&_*_strong]:decoration-wavy [&_*_strong]:underline [&_*_strong]:decoration-4 [&_*_strong]:decoration-accent-purple-400",
-    list: "span-popout z-10 @container"
-  };
 </script>
 
 {#if workEntry?.seomatic}
@@ -20,7 +14,7 @@
 {/if}
 
 {#if workEntry?.customTitle}
-  <h1 data-split-text hidden class={cc.heading} use:useSplitText={{ direction: "fromTop" }}>
+  <h1 data-split-text class="heading span-content" use:useSplitText={{ direction: "fromTop" }}>
     {#each workEntry.customTitle.split("$") as line, index (`${line}-${index}`)}
       {#if index > 0}<br />{/if}
       {line}
@@ -29,5 +23,24 @@
 {/if}
 
 {#if workEntries}
-  <GridBentoWork theme="dark" className="span-content -mt-6 mb-24 z-10" entries={workEntries} />
+  <GridBentoWork theme="dark" className="work-bento-list span-content" entries={workEntries} />
 {/if}
+
+<style>
+  @layer components {
+    .heading {
+      color: var(--color-neon-pink);
+      font-size: var(--text-7xl);
+      line-height: var(--text-7xl--line-height);
+      font-family: var(--font-decorative);
+      font-weight: var(--font-weight-extrabold);
+    }
+  }
+
+  @layer utilities {
+    :global(.work-bento-list) {
+      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      z-index: 10;
+    }
+  }
+</style>

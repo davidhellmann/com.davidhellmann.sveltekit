@@ -6,33 +6,29 @@
   import "#lib/styles/app.css";
   import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
-  import { dayjs } from "svelte-time";
-  import "dayjs/locale/de";
   import Header from "#lib/components/sections/Header.svelte";
   import Footer from "#lib/components/sections/Footer.svelte";
   import type { LayoutProps } from "./$types";
 
-  dayjs.locale("de");
-
   let { children }: LayoutProps = $props();
-  let scrollY = $state(0);
+  let isScrolled = $state(false);
 
   let isPhotos = $derived(page.url.pathname.startsWith("/photos"));
   let isHome = $derived(page.url.pathname === "/");
 
-  // Manage body classes reactively
   $effect(() => {
-    if (isHome) {
-      document.body.classList.add("is-home");
-    } else {
-      document.body.classList.remove("is-home");
-    }
+    const updateScrollState = () => {
+      const next = window.scrollY > 100;
+      if (next !== isScrolled) {
+        isScrolled = next;
+      }
+    };
 
-    if (isPhotos) {
-      document.body.classList.add("is-photos");
-    } else {
-      document.body.classList.remove("is-photos");
-    }
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+    };
   });
 
   onNavigate((navigation) => {
@@ -54,15 +50,12 @@
   });
 </script>
 
-<svelte:window bind:scrollY />
 <svelte:body class:is-home={isHome} class:is-photos={isPhotos}></svelte:body>
-<Header {scrollY} {isPhotos} />
+<Header {isScrolled} {isPhotos} />
 {@render children?.()}
 <Footer {isPhotos} />
 
 <style>
-  @reference "../lib/styles/app.css";
-
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -85,7 +78,7 @@
 
   /* Body background styles - dynamically applied based on route */
   :global(body.is-home) {
-    background-color: theme("colors.neutral.300");
+    background-color: var(--color-neutral-300);
     background-image: url("../lib/images/bg-triangle-gray.avif");
     background-attachment: fixed;
   }

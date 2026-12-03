@@ -1,42 +1,35 @@
 export const useJumpingLetters = (node: HTMLElement) => {
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (!canHover) {
+  if (!canHover || prefersReducedMotion) {
     return;
   }
 
-  const setupListeners = () => {
-    const letterDivs = node.querySelectorAll("[data-letter-index]");
-    letterDivs.forEach((div) => {
-      div.addEventListener("mouseover", (event: Event) => {
-        const span = (event.currentTarget as HTMLElement).querySelector("span");
-        if (span) span.classList.add("animate-letter");
-      });
-
-      div.addEventListener("animationend", (event: Event) => {
-        const span = (event.currentTarget as HTMLElement).querySelector("span");
-        if (span) span.classList.remove("animate-letter");
-      });
-    });
+  const handleMouseOver = (event: MouseEvent) => {
+    const letter = (event.target as HTMLElement | null)?.closest("[data-letter-index]");
+    const span = letter?.querySelector("span");
+    if (span && !span.classList.contains("animate-letter")) {
+      span.classList.add("animate-letter");
+    }
   };
 
-  setupListeners();
-
-  const cleanup = () => {
-    const letterDivs = node.querySelectorAll("[data-letter-index]");
-    letterDivs.forEach((div) => {
-      // Entferne alle Event-Listener
-      div.replaceWith(div.cloneNode(true));
-    });
+  const handleAnimationEnd = (event: AnimationEvent) => {
+    const letter = (event.target as HTMLElement | null)?.closest("[data-letter-index]");
+    const span = letter?.querySelector("span");
+    if (span) {
+      span.classList.remove("animate-letter");
+    }
   };
+
+  node.addEventListener("mouseover", handleMouseOver);
+  node.addEventListener("animationend", handleAnimationEnd);
 
   return {
-    update() {
-      cleanup();
-      setupListeners();
-    },
+    update() {},
     destroy() {
-      cleanup();
+      node.removeEventListener("mouseover", handleMouseOver);
+      node.removeEventListener("animationend", handleAnimationEnd);
     }
   };
 };

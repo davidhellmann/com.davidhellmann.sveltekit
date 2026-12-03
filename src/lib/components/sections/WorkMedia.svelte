@@ -17,8 +17,11 @@
 </script>
 
 {#if mediaGroups.length > 0}
-  <div data-comp={compName} class="span-content lg:span-popout stack-12">
-    {#each mediaGroups as group (group.images.map((image) => image.id).join("-"))}
+  <div data-comp={compName} class="span-popout-lg stack-12">
+    {#each mediaGroups as group (group.images
+      .map((image) => image?.id)
+      .filter(Boolean)
+      .join("-"))}
       <LightboxWork images={getImages(group)} ratio={group.ratio} />
     {/each}
   </div>
