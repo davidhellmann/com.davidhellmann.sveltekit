@@ -26,7 +26,7 @@
   };
 </script>
 
-<nav data-comp={compName} data-theme={theme} class={cx("prev-next", className)}>
+<nav aria-label="Entry navigation" data-comp={compName} data-theme={theme} class={cx("prev-next", className)}>
   {#if prev}
     <a href="/{prev.uri}" class="prev-next-link" data-single={!next ? "" : undefined}>
       <IconSprite icon="arrow-left-outline" size={20} className="prev-next-icon" />

@@ -12,6 +12,7 @@
     min-height: 0vw;
     scrollbar-gutter: stable;
     hyphens: auto;
+    font-size-adjust: from-font;
   }
 
   html.no-scroll {

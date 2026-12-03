@@ -23,7 +23,7 @@
 {/if}
 
 {#if workEntries}
-  <GridBentoWork theme="dark" className="work-bento-list span-content" entries={workEntries} />
+  <GridBentoWork theme="dark" className="work-bento-list span-content" entries={workEntries} prioritizeFirst={true} />
 {/if}
 
 <style>

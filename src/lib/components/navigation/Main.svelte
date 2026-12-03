@@ -39,7 +39,7 @@
   };
 </script>
 
-<nav class={cx("nav-main", className)} data-comp={compName} data-theme={theme}>
+<nav aria-label="Primary" class={cx("nav-main", className)} data-comp={compName} data-theme={theme}>
   <ul class="nav-list">
     {#each navigationItems as item (item.href)}
       <li data-waypoint-target class="is-zoomInDown">
@@ -58,8 +58,8 @@
       block-size: 100%;
 
       &[data-theme="default"] .nav-list {
-        color: var(--color-accent-purple-100);
-        background-color: color-mix(in oklch, var(--color-accent-purple-500) 50%, transparent);
+        color: var(--color-white);
+        background-color: color-mix(in oklch, var(--color-accent-purple-600) 75%, transparent);
         box-shadow:
           inset 0 0 0 1px color-mix(in oklch, var(--color-white) 50%, transparent),
           0 20px 80px color-mix(in oklch, var(--color-neutral-900) 30%, transparent);

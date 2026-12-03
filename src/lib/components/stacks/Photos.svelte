@@ -45,7 +45,7 @@
             )}
             {#if entry?.title && entry?.url}
               {@const exifDataParsed = getExifData(archiveImages)}
-              <li class="stack-item is-zoomInUp" data-waypoint-target>
+              <li class={cx("stack-item", i > 0 && "is-zoomInUp")} data-waypoint-target={i > 0 ? "" : undefined}>
                 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
                 <a class="stack-link" href={entry?.url}>
                   <div class="stack-text">
@@ -73,12 +73,14 @@
 
                   <div class="stack-images">
                     {#each previewImages as image (image.id)}
+                      {@const isFirstPreview = i === 0 && image.id === previewImages[0]?.id}
                       <div class="preview-frame">
                         <Image
                           className="preview-image aspect-instagram"
                           {image}
-                          lazy={!(i === 0)}
-                          fetchPriority={i === 0 ? "high" : "low"}
+                          lazy={i > 0}
+                          preload={isFirstPreview}
+                          fetchPriority={i === 0 ? "high" : "auto"}
                           sizes="(min-width: 1280px) 150px, (min-width: 1024px) 120px, 25vw"
                         />
                       </div>

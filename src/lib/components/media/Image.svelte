@@ -87,10 +87,10 @@
     <link
       rel="preload"
       as="image"
-      href={resolvedSrc}
+      href={resolvedSrcset ? undefined : resolvedSrc}
       imagesrcset={resolvedSrcset}
       imagesizes={resolvedSizes}
-      fetchpriority={fetchPriority}
+      fetchpriority={fetchPriority === "auto" ? undefined : fetchPriority}
     />
   {/if}
 </svelte:head>
@@ -112,7 +112,7 @@
     src={resolvedSrc}
     srcset={resolvedSrcset}
     loading={resolvedLazy ? "lazy" : "eager"}
-    fetchpriority={fetchPriority}
+    fetchpriority={fetchPriority === "auto" ? undefined : fetchPriority}
     sizes={resolvedSizes}
     {role}
   />

@@ -14,7 +14,7 @@ describe("Image loading controls", () => {
     expect(source).toContain('fetchPriority = "auto"');
     expect(source).toContain("preload = false");
     expect(source).toContain('loading={resolvedLazy ? "lazy" : "eager"}');
-    expect(source).toContain("fetchpriority={fetchPriority}");
+    expect(source).toContain('fetchpriority={fetchPriority === "auto" ? undefined : fetchPriority}');
   });
 
   it("shares responsive sizing between the optional preload and image", () => {

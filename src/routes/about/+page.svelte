@@ -27,7 +27,7 @@
       preload={true}
       noscript={false}
       image={entry?.heroImage[0]}
-      sizes="(min-width: 2000px) 1800px, (min-width: 1024px) calc(100vw - 4vw), 100vw"
+      sizes="(min-width: 1600px) 1800px, (min-width: 1024px) 1200px, 100vw"
     />
   {/if}
 
@@ -145,6 +145,11 @@
     .about-content :global(.slider-section),
     .about-content :global(.cv-list) {
       z-index: 10;
+    }
+
+    .about-content :global(.cv-list) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 48rem;
     }
 
     .about-content :global(.cv-headline) {

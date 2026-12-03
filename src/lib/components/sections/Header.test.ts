@@ -20,7 +20,7 @@ describe("Header image stability", () => {
     const logoImage = headerSource().match(/<img\b[^>]*src=\{meHi\}[^>]*>/s)?.[0];
 
     expect(logoImage).toBeDefined();
-    expect(logoImage).toContain('width="240"');
-    expect(logoImage).toContain('height="240"');
+    expect(logoImage).toContain('width="64"');
+    expect(logoImage).toContain('height="64"');
   });
 });

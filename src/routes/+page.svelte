@@ -33,7 +33,7 @@
       preload={true}
       noscript={false}
       image={entry?.heroImage[0]}
-      sizes="(min-width: 2000px) 1800px, (min-width: 1024px) calc(100vw - 4vw), 100vw"
+      sizes="(min-width: 1600px) 1800px, (min-width: 1024px) 1200px, 100vw"
     />
   {/if}
 
@@ -58,7 +58,7 @@
 
   {#if blogEntries}
     <div class="fluid-grid">
-      <div class="big-text-wrapper span-full">
+      <div class="big-text-wrapper span-full" aria-hidden="true">
         <div class="big-text" use:useFullWidthText><span>writing</span></div>
       </div>
       <Headline className="big-text-overlay span-lg" text="blog." />
@@ -84,30 +84,24 @@
 
   {#if workEntries}
     <div class="fluid-grid">
-      <div class="big-text-wrapper span-full">
+      <div class="big-text-wrapper span-full" aria-hidden="true">
         <div class="big-text" use:useFullWidthText><span>working</span></div>
       </div>
       <Headline className="big-text-overlay span-lg" text="work." />
-      <GridBentoWork className="work-bento-grid span-content" entries={workEntries} imageFetchPriority="low" />
+      <GridBentoWork className="work-bento-grid span-content" entries={workEntries} />
     </div>
   {/if}
 
   {#if photoEntries}
     <div class="fluid-grid">
-      <div class="big-text-wrapper span-full">
+      <div class="big-text-wrapper span-full" aria-hidden="true">
         <div class="big-text" use:useFullWidthText><span>shooting</span></div>
       </div>
       <Headline className="big-text-overlay span-lg" text="photos." />
       <div class="photos-cards span-content" use:useWaypoint data-waypoint>
         {#each photoEntries as entry (entry.id)}
           {#if entry?.title && entry?.url && entry?.image}
-            <CardPhotos
-              className="is-zoomInUp"
-              headline={entry.title}
-              url={entry?.url}
-              image={entry?.image[0]}
-              fetchPriority="low"
-            />
+            <CardPhotos className="is-zoomInUp" headline={entry.title} url={entry?.url} image={entry?.image[0]} />
           {/if}
         {/each}
       </div>
@@ -196,17 +190,23 @@
       display: grid;
       grid-template-columns: repeat(1, minmax(0, 1fr));
       gap: var(--spacing-fluid);
-      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      padding-block-end: calc(var(--spacing) * 8);
+      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 16);
       z-index: 10;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 60rem;
     }
 
     .photos-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: calc(var(--spacing) * 8);
-      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      padding: calc(var(--spacing) * 6);
+      margin-block: calc(var(--spacing) * -12) calc(var(--spacing) * 18);
       z-index: 10;
       align-items: center;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 32rem;
 
       @media (width >= 64rem) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -261,8 +261,11 @@
     }
 
     .home-main :global(.work-bento-grid) {
-      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 24);
+      padding-block-end: calc(var(--spacing) * 8);
+      margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 16);
       z-index: 10;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 80rem;
     }
   }
 </style>

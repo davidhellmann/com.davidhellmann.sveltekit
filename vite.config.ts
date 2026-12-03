@@ -17,7 +17,7 @@ export default defineConfig({
         warningFilter: (warning) => !warning.code.startsWith("state_referenced_locally")
       },
       adapter: adapter({ out: "build", precompress: true }),
-      inlineStyleThreshold: 4096
+      inlineStyleThreshold: 32768
     }),
 
     ...iconSprites.map((icon) => {

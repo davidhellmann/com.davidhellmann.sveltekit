@@ -1,14 +1,14 @@
 import { sequence, type Handle } from "@sveltejs/kit/hooks";
 import { formatServerTimingHeader, runWithRequestTiming } from "#lib/graphql/timing.server.js";
 
-const criticalFontPaths = ["hinted-Geomanist-Ultra", "poppins-latin-700-normal", "bitter-latin-wght-normal"] as const;
+const criticalFontPaths = ["hinted-Geomanist-Ultra", "bitter-latin-wght-normal"] as const;
 
 export const shouldPreloadAsset = (type: string, path: string) => {
   if (type === "font") {
     return path.endsWith(".woff2") && criticalFontPaths.some((fontPath) => path.includes(fontPath));
   }
 
-  return type === "js" || type === "css";
+  return type === "css";
 };
 
 export const serverTiming: Handle = async ({ event, resolve }) => {

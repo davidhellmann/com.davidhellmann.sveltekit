@@ -38,8 +38,9 @@
             noscript={false}
             {image}
             index={i}
-            lazy={i > 0}
-            fetchPriority={i === 0 ? "high" : "auto"}
+            lazy={i > 1}
+            preload={i === 0}
+            fetchPriority={i <= 1 ? "high" : "auto"}
             sizes="(min-width: 1024px) 33vw, 50vw"
           />
         </div>

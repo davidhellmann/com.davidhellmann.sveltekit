@@ -67,6 +67,8 @@
     .about-slider {
       display: grid;
       grid-template-columns: subgrid;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 34rem;
     }
   }
 

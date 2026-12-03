@@ -17,11 +17,11 @@
 
 <header class={cx("header fluid-grid", className)} data-comp={compName} data-scrolled={isScrolled ? "" : undefined}>
   <div class="wrapper span-content" use:useWaypoint data-waypoint>
-    <h1 class="logo">
+    <div class="logo">
       <a data-waypoint-target class="logo-link is-zoomInDown" href={resolve("/")} aria-label="Home">
-        <img src={meHi} alt="" width="240" height="240" />
+        <img src={meHi} alt="" width="64" height="64" decoding="async" />
       </a>
-    </h1>
+    </div>
     <NavigationMain theme={isPhotos ? "photos" : "default"} className="header-nav" />
   </div>
 </header>
@@ -40,7 +40,6 @@
       z-index: 50;
       margin-inline: auto;
       inset-block-end: calc(var(--spacing) * 8);
-      font-family: var(--font-decorative);
       block-size: calc(var(--spacing) * 12);
 
       @media (width >= 30rem) {

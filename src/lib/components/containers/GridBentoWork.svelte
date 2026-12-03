@@ -20,6 +20,7 @@
     random?: boolean;
     imageFetchPriority?: ComponentProps<typeof Image>["fetchPriority"];
     theme?: "light" | "dark";
+    prioritizeFirst?: boolean;
   };
 
   let {
@@ -29,14 +30,15 @@
     limit,
     random = false,
     imageFetchPriority = "auto",
-    theme = "light"
+    theme = "light",
+    prioritizeFirst = false
   }: GridBentoWorkProps = $props();
 
   const imageSizes = [
-    "(min-width: 1024px) 23vw, (min-width: 640px) 35vw, 80vw",
-    "(min-width: 1024px) 50vw, (min-width: 640px) 35vw, 80vw",
-    "(min-width: 1024px) 50vw, (min-width: 640px) 35vw, 80vw",
-    "(min-width: 1024px) 23vw, (min-width: 640px) 35vw, 80vw"
+    "(min-width: 1024px) 23vw, (min-width: 640px) 35vw, calc(100vw - 5rem)",
+    "(min-width: 1024px) 50vw, (min-width: 640px) 35vw, calc(100vw - 5rem)",
+    "(min-width: 1024px) 50vw, (min-width: 640px) 35vw, calc(100vw - 5rem)",
+    "(min-width: 1024px) 23vw, (min-width: 640px) 35vw, calc(100vw - 5rem)"
   ];
 
   const finalEntries = $derived(random && limit ? getRandomItemsFromArray(entries, limit) : entries);
@@ -49,10 +51,16 @@
       {@const client = entry?.client?.[0]}
       {@const agency = entry?.agency?.[0]}
       {@const postDate = toDateTimeString(entry?.postDate)}
+      {@const isLcpCard = prioritizeFirst && i === 0}
 
       {#if entry?.title && entry?.url}
         <!-- eslint-disable svelte/no-navigation-without-resolve -->
-        <a href={entry.url} class="bento-card stack-10 is-zoomInUp" data-slot={i % 4} data-waypoint-target>
+        <a
+          href={entry.url}
+          class={cx("bento-card stack-10", !isLcpCard && "is-zoomInUp")}
+          data-slot={i % 4}
+          data-waypoint-target={isLcpCard ? undefined : ""}
+        >
           <div class="card-content stack-3">
             {#if workType && "title" in workType && workType.title}
               <Category className="bento-category" variant="work" title={workType.title} />
@@ -89,7 +97,9 @@
                 className="bento-image"
                 image={entry?.image[0]}
                 focalPoint={[0, 0]}
-                fetchPriority={imageFetchPriority}
+                lazy={!isLcpCard}
+                preload={isLcpCard}
+                fetchPriority={isLcpCard ? "high" : imageFetchPriority}
                 sizes={imageSizes[layoutIndex]}
               />
             </div>

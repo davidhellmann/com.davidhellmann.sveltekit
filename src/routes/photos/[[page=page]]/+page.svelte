@@ -30,11 +30,7 @@
         </h1>
       {/if}
       {#if photosEntry.description}
-        <RichText
-          className="photos-intro-text span-content is-zoomInDown"
-          html={photosEntry.description}
-          data-waypoint-target
-        />
+        <RichText className="photos-intro-text span-content" html={photosEntry.description} />
       {/if}
     {:else}
       <h1 data-split-text class="heading span-content" use:useSplitText={{ direction: "fromTop" }}>

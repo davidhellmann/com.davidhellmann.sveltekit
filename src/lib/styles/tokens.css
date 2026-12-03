@@ -33,15 +33,15 @@
     /* Accent Purple */
     --color-accent-purple-50: oklch(0.977 0.014 308.299);
     --color-accent-purple-100: oklch(0.946 0.033 307.174);
-    --color-accent-purple-200: oklch(0.902 0.063 306.703);
-    --color-accent-purple-300: oklch(0.827 0.119 306.383);
-    --color-accent-purple-400: oklch(0.714 0.203 305.504);
-    --color-accent-purple-500: oklch(0.627 0.265 303.9);
-    --color-accent-purple-600: oklch(0.558 0.288 302.321);
-    --color-accent-purple-700: oklch(0.496 0.265 301.924);
-    --color-accent-purple-800: oklch(0.438 0.218 303.724);
-    --color-accent-purple-900: oklch(0.381 0.176 304.987);
-    --color-accent-purple-950: oklch(0.291 0.149 302.717);
+    --color-accent-purple-200: oklch(0.852 0.063 306.703);
+    --color-accent-purple-300: oklch(0.777 0.119 306.383);
+    --color-accent-purple-400: oklch(0.664 0.203 305.504);
+    --color-accent-purple-500: oklch(0.577 0.265 303.9);
+    --color-accent-purple-600: oklch(0.508 0.288 302.321);
+    --color-accent-purple-700: oklch(0.446 0.265 301.924);
+    --color-accent-purple-800: oklch(0.388 0.218 303.724);
+    --color-accent-purple-900: oklch(0.331 0.176 304.987);
+    --color-accent-purple-950: oklch(0.241 0.149 302.717);
     --color-primary-500: var(--color-accent-purple-500);
 
     /* Typography */

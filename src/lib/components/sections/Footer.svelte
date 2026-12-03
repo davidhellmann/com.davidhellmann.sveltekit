@@ -94,11 +94,11 @@
     </nav>
   </div>
 
-  <div class="inner span-full is-zoomInUp">
+  <div class="inner span-full is-zoomInUp" aria-hidden="true">
     <div class="big-text" use:useFullWidthText>
       <span class="big-text-base">
         LÄUFT
-        <div class="big-text-overlay">
+        <span class="big-text-overlay">
           <span data-waypoint-target class="big-text-letter is-blurInLeftDown">L</span><span
             data-waypoint-target
             class="big-text-letter is-blurInLeftDown"
@@ -110,7 +110,7 @@
           >
             F
           </span><span data-waypoint-target class="big-text-letter is-blurInLeftDown">T</span>
-        </div>
+        </span>
       </span>
     </div>
   </div>
@@ -126,6 +126,8 @@
       margin-block-start: calc(var(--spacing) * 40);
       z-index: 20;
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 32rem;
       background-color: rgba(255, 255, 255, 0.025);
       border-block-start: 1px solid color-mix(in oklch, var(--color-neutral-500) 20%, transparent);
 

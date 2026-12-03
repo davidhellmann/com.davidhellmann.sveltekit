@@ -46,6 +46,7 @@
 </script>
 
 <nav
+  aria-label="Pagination"
   class={cx("pagination", className)}
   data-comp={compName}
   data-theme={theme}
@@ -55,7 +56,7 @@
   <ul class="pagination-list">
     {#if currentPage > 1}
       <li class="pagination-item">
-        <a class="pagination-link" href={pageHref(currentPage - 1)}>
+        <a class="pagination-link" aria-label="Previous page" href={pageHref(currentPage - 1)}>
           <IconSprite icon={iconPrev} />
         </a>
       </li>
@@ -63,13 +64,13 @@
 
     {#if simple}
       <li class="pagination-item">
-        <span class="pagination-current" data-simple="">{currentPage} / {totalPages}</span>
+        <span class="pagination-current" aria-current="page" data-simple="">{currentPage} / {totalPages}</span>
       </li>
     {:else if totalPages <= 6}
       {#each allPages as pageNumber (pageNumber)}
         <li class="pagination-item">
           {#if pageNumber === currentPage}
-            <span class="pagination-current">{pageNumber}</span>
+            <span class="pagination-current" aria-current="page">{pageNumber}</span>
           {:else}
             <a class="pagination-link" href={pageHref(pageNumber)}>{pageNumber}</a>
           {/if}
@@ -90,7 +91,7 @@
       {#each visiblePages as pageNumber (pageNumber)}
         <li class="pagination-item desktop-only">
           {#if pageNumber === currentPage}
-            <span class="pagination-current">{pageNumber}</span>
+            <span class="pagination-current" aria-current="page">{pageNumber}</span>
           {:else}
             <a class="pagination-link" href={pageHref(pageNumber)}>{pageNumber}</a>
           {/if}
@@ -98,7 +99,7 @@
       {/each}
 
       <li class="pagination-item mobile-only">
-        <span class="pagination-current" data-mobile="">{currentPage} / {totalPages}</span>
+        <span class="pagination-current" aria-current="page" data-mobile="">{currentPage} / {totalPages}</span>
       </li>
 
       {#if visiblePages[visiblePages.length - 1] < totalPages - 2}
@@ -113,7 +114,7 @@
 
     {#if currentPage < totalPages}
       <li class="pagination-item">
-        <a class="pagination-link" href={pageHref(currentPage + 1)}>
+        <a class="pagination-link" aria-label="Next page" href={pageHref(currentPage + 1)}>
           <IconSprite icon={iconNext} />
         </a>
       </li>

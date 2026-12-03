@@ -16,6 +16,7 @@
       z-index: 10;
       padding-block-start: calc(var(--spacing) * 40);
       overflow: auto;
+      background-color: var(--color-neutral-900);
 
       @media (width >= 64rem) {
         max-inline-size: min(calc(100% - 4vw), 2000px);
