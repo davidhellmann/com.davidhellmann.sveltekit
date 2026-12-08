@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
   import HeroPhotos from "#lib/components/heros/Photos.svelte";
@@ -22,16 +23,18 @@
   <Seo seo={entry.seomatic} />
 {/if}
 
-<RunningHead className="span-content" section={`Photos · ${splitPhotoTitle(headline).title}`} jp={jp.photoSet} />
+<PageBand>
+  <RunningHead className="span-content" section={`Photos · ${splitPhotoTitle(headline).title}`} jp={jp.photoSet} />
 
-<HeroPhotos
-  className="span-content"
-  {headline}
-  imageCount={images.length}
-  exif={exifDataParsed}
-  date={entry?.postDate}
-  description={entry?.description}
-/>
+  <HeroPhotos
+    className="span-content"
+    {headline}
+    imageCount={images.length}
+    exif={exifDataParsed}
+    date={entry?.postDate}
+    description={entry?.description}
+  />
+</PageBand>
 
 {#if images.length > 0}
   <LightboxPhotos {images} className="span-content" galleryId={entry.id || entry.slug} />

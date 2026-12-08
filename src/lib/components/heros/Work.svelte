@@ -4,7 +4,7 @@
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import {
     getLinkHost,
@@ -56,103 +56,106 @@
   data-comp={compName}
   aria-labelledby="project-title"
 >
-  <RunningHead className="project-running-head span-content" section="Work" jp={jp.titleShort} />
+  <PageBand className="project-band">
+    <RunningHead className="project-running-head span-content" section="Work" jp={jp.titleShort} />
 
-  {#if meta.length > 0}
-    <dl class="project-meta span-content">
-      {#each meta as item (item.label)}
-        <div class="meta-item">
-          <dt>{item.label}</dt>
-          <dd>
-            {#if item.datetime}<time datetime={item.datetime}>{item.value}</time>{:else}{item.value}{/if}
-          </dd>
-        </div>
-      {/each}
-    </dl>
-  {/if}
-
-  <div class="project-spread span-content">
-    <figure class="project-plate">
-      <div class="plate-frame">
-        {#if heroImage}
-          <Image
-            className="plate-image"
-            image={heroImage}
-            focalPoint={[0.5, 0]}
-            lazy={false}
-            preload={true}
-            fetchPriority="high"
-            sizes="(min-width: 64rem) 40vw, 100vw"
-          />
-        {:else}
-          <div class="plate-empty"><WorkSketchbook className="ink-art" /></div>
-        {/if}
-      </div>
-    </figure>
-
-    <div class="project-body">
-      <h1 class="project-title" id="project-title">
-        {#each titleLines as line, index (`${line}-${index}`)}
-          {#if index > 0}<br />{/if}{line}
+    {#if meta.length > 0}
+      <dl class="project-meta span-content">
+        {#each meta as item (item.label)}
+          <div class="meta-item">
+            <dt>{item.label}</dt>
+            <dd>
+              {#if item.datetime}<time datetime={item.datetime}>{item.value}</time>{:else}{item.value}{/if}
+            </dd>
+          </div>
         {/each}
-      </h1>
-      <InkRule weight="thick" className="project-rule" />
-      {#if lede}
-        <p class="project-lede">{lede}</p>
-      {/if}
+      </dl>
+    {/if}
 
-      <div class="project-columns" data-has-details={hasDetails ? "" : undefined}>
-        {#if hasDetails}
-          <section class="details" aria-labelledby="details-title">
-            <h2 class="column-title" id="details-title">
-              <span>Role</span>
-              <span class="column-jp" lang="ja" aria-hidden="true">{jp.role}</span>
-            </h2>
+    <div class="project-spread span-content">
+      <figure class="project-plate">
+        <div class="plate-frame">
+          {#if heroImage}
+            <Image
+              className="plate-image"
+              image={heroImage}
+              focalPoint={[0.5, 0]}
+              lazy={false}
+              preload={true}
+              fetchPriority="high"
+              sizes="(min-width: 64rem) 40vw, 100vw"
+            />
+          {:else}
+            <div class="plate-empty"><WorkSketchbook className="ink-art" /></div>
+          {/if}
+        </div>
+      </figure>
 
-            {#if areas.length > 0}
-              <ul class="area-list">
-                {#each areas as area (area)}
-                  <li>{area}</li>
-                {/each}
-              </ul>
-            {/if}
-
-            {#if palette.length > 0}
-              <h3 class="detail-subtitle">Palette</h3>
-              <ul class="palette">
-                {#each palette as colour (colour)}
-                  <li>
-                    <span class="swatch" style:background-color={colour} aria-hidden="true"></span>
-                    <span class="hex">{colour}</span>
-                  </li>
-                {/each}
-              </ul>
-            {/if}
-
-            {#if link?.url}
-              <p class="live-link">
-                <span class="live-label">Live at</span>
-                <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  {link.linkText || link.text || linkHost}<span class="sr-only"> (opens in a new tab)</span>
-                </a>
-              </p>
-            {/if}
-          </section>
-        {/if}
-
-        {#if process}
-          <section class="process" aria-labelledby="process-title">
-            <h2 class="column-title" id="process-title">
-              <span>Process</span>
-              <span class="column-jp" lang="ja" aria-hidden="true">{jp.process}</span>
-            </h2>
-            <RichText className="process-text" html={process} />
-          </section>
+      <div class="project-head">
+        <h1 class="project-title" id="project-title">
+          {#each titleLines as line, index (`${line}-${index}`)}
+            {#if index > 0}<br />{/if}{line}
+          {/each}
+        </h1>
+        {#if lede}
+          <p class="project-lede">{lede}</p>
         {/if}
       </div>
     </div>
-  </div>
+  </PageBand>
+
+  {#if hasDetails || process}
+    <div class="project-columns span-content" data-has-details={hasDetails ? "" : undefined}>
+      {#if hasDetails}
+        <section class="details" aria-labelledby="details-title">
+          <h2 class="column-title" id="details-title">
+            <span>Role</span>
+            <span class="column-jp" lang="ja" aria-hidden="true">{jp.role}</span>
+          </h2>
+
+          {#if areas.length > 0}
+            <ul class="area-list">
+              {#each areas as area (area)}
+                <li>{area}</li>
+              {/each}
+            </ul>
+          {/if}
+
+          {#if palette.length > 0}
+            <h3 class="detail-subtitle">Palette</h3>
+            <ul class="palette">
+              {#each palette as colour (colour)}
+                <li>
+                  <span class="swatch" style:background-color={colour} aria-hidden="true"></span>
+                  <span class="hex">{colour}</span>
+                </li>
+              {/each}
+            </ul>
+          {/if}
+
+          {#if link?.url}
+            <p class="live-link">
+              <span class="live-label">Live at</span>
+              <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.linkText || link.text || linkHost}<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          {/if}
+        </section>
+      {/if}
+
+      {#if process}
+        <section class="process" aria-labelledby="process-title">
+          <h2 class="column-title" id="process-title">
+            <span>Process</span>
+            <span class="column-jp" lang="ja" aria-hidden="true">{jp.process}</span>
+          </h2>
+          <RichText className="process-text" html={process} />
+        </section>
+      {/if}
+    </div>
+  {/if}
 
   {#if clientWords}
     <figure class="project-quote">
@@ -167,8 +170,8 @@
 <style>
   @layer components {
     .project {
-      row-gap: clamp(1.75rem, 3.5vw, 3rem);
-      padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3.5rem, 7vw, 6.5rem);
+      row-gap: clamp(2.5rem, 5vw, 4.5rem);
+      padding-block: 0 clamp(3.5rem, 7vw, 6.5rem);
       color: var(--color-ink);
     }
 
@@ -221,8 +224,6 @@
 
       @media (width >= 64rem) {
         grid-column: 1 / span 5;
-        position: sticky;
-        inset-block-start: 6.5rem;
       }
     }
 
@@ -249,10 +250,11 @@
       padding: 14%;
     }
 
-    .project-body {
+    .project-head {
       display: grid;
       gap: clamp(1.25rem, 2.5vw, 2rem);
-      align-content: start;
+      align-content: end;
+      align-self: stretch;
       min-inline-size: 0;
 
       @media (width >= 64rem) {
@@ -283,18 +285,24 @@
     .project-columns {
       display: grid;
       gap: clamp(2rem, 4vw, 3rem);
-      padding-block-start: 0.5rem;
 
-      /* Role beside process when the body column is wide enough. */
+      /* Role beside process once there is room; process alone takes the wide column. */
       @media (width >= 40rem) and (width < 64rem) {
         &[data-has-details] {
           grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr);
         }
       }
 
-      @media (width >= 90rem) {
-        &[data-has-details] {
-          grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.8fr);
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--col-gap);
+
+        & > .details {
+          grid-column: 1 / span 4;
+        }
+
+        & > .process {
+          grid-column: 6 / span 7;
         }
       }
     }
@@ -434,10 +442,6 @@
   }
 
   @layer utilities {
-    .project :global(.project-rule) {
-      max-inline-size: 10rem;
-    }
-
     .project :global(.process-text) {
       max-inline-size: var(--measure);
     }

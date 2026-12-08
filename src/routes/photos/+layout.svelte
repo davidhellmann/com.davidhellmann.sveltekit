@@ -15,7 +15,8 @@
       position: relative;
       align-content: start;
       row-gap: clamp(2.5rem, 6vw, 6rem);
-      padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 10vw, 9rem);
+      /* The black PageBand opener sits flush under the header. */
+      padding-block: 0 clamp(4rem, 10vw, 9rem);
       color: var(--color-ink);
     }
   }

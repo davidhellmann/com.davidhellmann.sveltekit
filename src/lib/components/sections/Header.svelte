@@ -5,16 +5,16 @@
   import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
   import { jp } from "#lib/data/japanese.js";
 
+  /** Black masthead; it scrolls away with the page (the dock takes over on desktop). */
   type HeaderProps = {
     compName?: string;
     className?: string;
-    isScrolled?: boolean;
   };
 
-  let { compName = "Header", className, isScrolled = false }: HeaderProps = $props();
+  let { compName = "Header", className }: HeaderProps = $props();
 </script>
 
-<header class={cx("header fluid-grid", className)} data-comp={compName} data-scrolled={isScrolled ? "" : undefined}>
+<header class={cx("header ink-band fluid-grid", className)} data-comp={compName}>
   <div class="inner span-content">
     <a class="brand" href={resolve("/")} aria-label="David Hellmann, home">
       <KanjiTag text={jp.monogram} size="xs" className="brand-tag" />
@@ -32,25 +32,10 @@
     .header {
       position: relative;
       z-index: 50;
-      padding-block: clamp(1rem, 2vw, 1.75rem);
-      color: var(--color-ink);
+      padding-block: clamp(1.25rem, 3vw, 2.25rem);
 
       @media (width >= 48rem) {
-        position: sticky;
-        inset-block-start: 0;
-        padding-block: 1.25rem;
-        transition:
-          background-color 200ms var(--ease-out),
-          box-shadow 200ms var(--ease-out),
-          padding 200ms var(--ease-out);
-      }
-    }
-
-    @media (width >= 48rem) {
-      .header[data-scrolled] {
-        padding-block: 0.65rem;
-        background-color: var(--color-paper);
-        box-shadow: 0 1px 0 var(--color-ink);
+        padding-block: clamp(1.75rem, 3vw, 2.5rem);
       }
     }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
   import AboutCover from "#lib/components/about/AboutCover.svelte";
@@ -39,12 +40,15 @@
   <Seo seo={entry.seomatic} />
 {/if}
 
-<AboutCover
-  title={entry.customTitle || entry.title || "About"}
-  lead={(entry.description as string | null) ?? undefined}
-  image={portrait}
-  note={portraitNote}
-/>
+<PageBand>
+  <AboutCover
+    className="span-full"
+    title={entry.customTitle || entry.title || "About"}
+    lead={(entry.description as string | null) ?? undefined}
+    image={portrait}
+    note={portraitNote}
+  />
+</PageBand>
 
 {#if entry.aboutMeRichText}
   <AboutIntroduction html={entry.aboutMeRichText as string} />

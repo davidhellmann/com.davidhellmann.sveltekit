@@ -135,6 +135,19 @@
       color: var(--color-neutral-300);
       content-visibility: auto;
       contain-intrinsic-block-size: auto 40rem;
+
+      /* Brushed top edge: paper painted into the black, inside the box
+         (content-visibility clips anything outside it). */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: -1px;
+        block-size: var(--ink-edge-size);
+        background-color: var(--color-paper);
+        mask: var(--ink-edge) repeat-x right top / var(--ink-edge-width) 100%;
+        pointer-events: none;
+      }
     }
 
     .opener {

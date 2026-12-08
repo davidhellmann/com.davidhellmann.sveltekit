@@ -4,25 +4,10 @@
   import { onNavigate } from "$app/navigation";
   import Header from "#lib/components/sections/Header.svelte";
   import Footer from "#lib/components/sections/Footer.svelte";
+  import NavigationDock from "#lib/components/navigation/Dock.svelte";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
-  let isScrolled = $state(false);
-
-  $effect(() => {
-    const updateScrollState = () => {
-      const next = window.scrollY > 100;
-      if (next !== isScrolled) {
-        isScrolled = next;
-      }
-    };
-
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateScrollState);
-    };
-  });
 
   onNavigate((navigation) => {
     if (navigation.shallow) return;
@@ -44,9 +29,10 @@
 </script>
 
 <a class="skip-link" href="#content">Skip to content</a>
-<Header {isScrolled} />
+<Header />
 {@render children?.()}
 <Footer />
+<NavigationDock />
 
 <style>
   @keyframes fade-in {

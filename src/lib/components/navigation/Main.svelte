@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import { page } from "$app/state";
-  import { jp } from "#lib/data/japanese.js";
+  import { currentFor, navigationItems } from "#lib/components/navigation/nav-items.js";
 
   /**
    * One nav landmark, two presentations (CSS only):
@@ -16,19 +16,7 @@
 
   const { compName = "NavigationMain", className }: NavigationMainProps = $props();
 
-  const navigationItems = [
-    { href: "/", label: "Index", jp: jp.contents, mobileOnly: true },
-    { href: "/work", label: "Work", jp: jp.work, mobileOnly: false },
-    { href: "/blog", label: "Blog", jp: jp.blog, mobileOnly: false },
-    { href: "/photos", label: "Photos", jp: jp.photos, mobileOnly: false },
-    { href: "/about", label: "About", jp: jp.about, mobileOnly: false }
-  ] as const;
-
-  const isCurrentPage = (href: string) => {
-    const pathname = page.url.pathname;
-    const matches = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-    return matches ? "page" : undefined;
-  };
+  const isCurrentPage = (href: string) => currentFor(page.url.pathname, href);
 </script>
 
 <nav aria-label="Primary" class={cx("nav-main", className)} data-comp={compName}>
@@ -77,18 +65,19 @@
     }
 
     /* ── Mobile: obi ─────────────────────────────────────────── */
+    /* Inside the ink-band header the tokens are swapped: paper is black here. */
     @media (width < 48rem) {
       .nav-main {
         position: fixed;
         inset-inline: 0;
         inset-block-end: 0;
         z-index: 60;
-        background-color: var(--color-ink);
-        color: var(--color-paper);
-        --focus-outline-color: var(--color-paper);
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        --focus-outline-color: var(--color-ink);
         --focus-outline-offset: -4px;
         padding-block-end: env(safe-area-inset-bottom, 0);
-        box-shadow: 0 -1px 0 color-mix(in oklch, var(--color-paper) 12%, transparent);
+        box-shadow: 0 -1px 0 color-mix(in oklch, var(--color-ink) 12%, transparent);
       }
 
       .nav-list {
@@ -104,7 +93,7 @@
       .nav-link {
         flex: 1;
         justify-content: center;
-        color: color-mix(in oklch, var(--color-paper) 62%, transparent);
+        color: color-mix(in oklch, var(--color-ink) 62%, transparent);
       }
 
       .nav-label {
@@ -118,7 +107,7 @@
       }
 
       .nav-link[aria-current="page"] {
-        color: var(--color-paper);
+        color: var(--color-ink);
 
         &::before {
           content: "";
@@ -126,7 +115,7 @@
           inset-block-start: 0;
           inset-inline: 28%;
           block-size: 3px;
-          background-color: var(--color-paper);
+          background-color: var(--color-ink);
         }
       }
     }
@@ -134,7 +123,7 @@
     /* ── Desktop: header links ───────────────────────────────── */
     @media (width >= 48rem) {
       .nav-list {
-        gap: clamp(1.25rem, 2.5vw, 2.75rem);
+        gap: clamp(1.5rem, 3vw, 3.25rem);
       }
 
       .nav-item[data-mobile-only] {
@@ -143,7 +132,7 @@
 
       .nav-link {
         align-items: flex-start;
-        padding-block: 0.25rem 0.55rem;
+        padding-block: 0.5rem 0.75rem;
       }
 
       /* Marker: covers the label, so the layout never moves. */
@@ -159,7 +148,7 @@
         padding-inline: 0.4em;
         translate: -50% 0;
         rotate: -1.5deg;
-        font-size: var(--text-sm);
+        font-size: var(--text-base);
         letter-spacing: 0.08em;
         white-space: nowrap;
         background-color: var(--color-ink);
@@ -173,7 +162,8 @@
       }
 
       .nav-label {
-        font-size: var(--text-sm);
+        font-size: var(--text-lg);
+        letter-spacing: -0.01em;
       }
 
       .nav-link::after {

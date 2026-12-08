@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import { page } from "$app/state";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
@@ -22,41 +23,46 @@
 </svelte:head>
 
 <main id="content" class="error fluid-grid">
-  <RunningHead className="error-head span-content" section={isNotFound ? "Missing page" : "Error"} jp={jp.titleShort} />
-
-  <div class="body span-content">
-    <SectionTitle
-      tag="h1"
-      jp={jp.missing}
-      size="xl"
-      title={isNotFound ? "Missing page" : "Error"}
-      kicker={isNotFound ? "404 · Not found" : `Error ${page.status}`}
+  <PageBand className="error-band">
+    <RunningHead
+      className="error-head span-content"
+      section={isNotFound ? "Missing page" : "Error"}
+      jp={jp.titleShort}
     />
 
-    <div class="copy">
-      <p class="lead">
-        {#if isNotFound}
-          This page isn't in the notebook. Maybe it was torn out, maybe it never existed. Try one of these instead.
-        {:else}
-          Something went wrong on the way to this page.
-          {#if page.error?.message}<span class="message">{page.error.message}</span>{/if}
-        {/if}
-      </p>
-      <HandNote arrow="down">start here</HandNote>
-      <ol class="ways">
-        {#each ways as way (way.href)}
-          <TocEntry headingTag="h2" href={way.href} title={way.title} description={way.description} />
-        {/each}
-      </ol>
+    <div class="body span-content">
+      <SectionTitle
+        tag="h1"
+        jp={jp.missing}
+        size="xl"
+        title={isNotFound ? "Missing page" : "Error"}
+        kicker={isNotFound ? "404 · Not found" : `Error ${page.status}`}
+      />
+
+      <div class="copy">
+        <p class="lead">
+          {#if isNotFound}
+            This page isn't in the notebook. Maybe it was torn out, maybe it never existed. Try one of these instead.
+          {:else}
+            Something went wrong on the way to this page.
+            {#if page.error?.message}<span class="message">{page.error.message}</span>{/if}
+          {/if}
+        </p>
+        <HandNote arrow="down">start here</HandNote>
+        <ol class="ways">
+          {#each ways as way (way.href)}
+            <TocEntry headingTag="h2" href={way.href} title={way.title} description={way.description} />
+          {/each}
+        </ol>
+      </div>
     </div>
-  </div>
+  </PageBand>
 </main>
 
 <style>
   @layer components {
     .error {
-      padding-block: clamp(2rem, 6vw, 6rem);
-      row-gap: clamp(2.5rem, 6vw, 5rem);
+      padding-block: 0 clamp(2rem, 6vw, 6rem);
     }
 
     .body {

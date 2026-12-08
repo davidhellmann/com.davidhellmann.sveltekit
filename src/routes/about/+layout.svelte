@@ -14,7 +14,8 @@
       flex-direction: column;
       gap: clamp(4.5rem, 11vw, 10rem);
       inline-size: 100%;
-      padding-block: clamp(2.5rem, 7vw, 6rem) clamp(4.5rem, 11vw, 10rem);
+      /* The black PageBand cover sits flush under the header. */
+      padding-block: 0 clamp(4.5rem, 11vw, 10rem);
       overflow-x: clip;
     }
   }

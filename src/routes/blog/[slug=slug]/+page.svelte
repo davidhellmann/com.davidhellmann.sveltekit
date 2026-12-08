@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
   import HeroBlog from "#lib/components/heros/Blog.svelte";
@@ -20,17 +21,19 @@
 {/if}
 
 <article class="blog-article">
-  <HeroBlog
-    headline={entry?.customTitle ?? entry?.title}
-    backButton={{ title: "All entries", url: "/blog" }}
-    category={entry?.category}
-    topics={entry?.topics}
-    postDate={entry?.postDate}
-    updatedDate={entry?.postUpdateDate}
-    lede={entry?.description}
-    {author}
-    {readingMinutes}
-  />
+  <PageBand>
+    <HeroBlog
+      headline={entry?.customTitle ?? entry?.title}
+      backButton={{ title: "All entries", url: "/blog" }}
+      category={entry?.category}
+      topics={entry?.topics}
+      postDate={entry?.postDate}
+      updatedDate={entry?.postUpdateDate}
+      lede={entry?.description}
+      {author}
+      {readingMinutes}
+    />
+  </PageBand>
 
   <ContentBuilder blockTypes={entry?.contentBuilder} />
 

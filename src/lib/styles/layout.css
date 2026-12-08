@@ -320,6 +320,69 @@
     color: var(--color-paper);
   }
 
+  /* Ink band: the black top block (header + page opener), the counterpart to
+     the black footer. It swaps the ink and paper tokens, so everything inside
+     that is drawn with tokens inverts on its own. Its lower edge is a brushed,
+     slightly wavy line instead of a ruler-straight cut. */
+  .ink-band {
+    --color-ink: oklch(0.985 0 0);
+    --color-ink-soft: oklch(0.83 0 0);
+    --color-graphite: oklch(0.68 0 0);
+    --color-pencil: oklch(0.4 0 0);
+    --color-paper: oklch(0.2 0 0);
+    --color-paper-warm: var(--color-paper);
+    /* Light tints would glare on black: inside a band they turn lacquer red. */
+    --color-sand: var(--color-lacquer);
+    --color-butter: var(--color-lacquer);
+    --color-cream: var(--color-lacquer);
+
+    position: relative;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    color-scheme: dark;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: calc(100% - 1px);
+      z-index: 1;
+      block-size: var(--ink-edge-size);
+      background-color: var(--color-paper);
+      mask: var(--ink-edge) repeat-x left top / var(--ink-edge-width) 100%;
+      pointer-events: none;
+    }
+
+    & ::selection {
+      background-color: var(--color-ink);
+      color: var(--color-paper);
+    }
+
+    /* Raster drawings are black on white and need inverting; SVG drawings
+       are drawn with the (already swapped) tokens and must not flip back. */
+    & img.ink-art {
+      mix-blend-mode: screen;
+      filter: invert(1);
+    }
+
+    & svg.ink-art {
+      mix-blend-mode: normal;
+    }
+
+    /* Multiply would swallow the vermilion seal on black. */
+    & [data-comp="Hanko"] {
+      mix-blend-mode: normal;
+    }
+  }
+
+  /* Page opener inside an ink band: full width, its own grid and spacing. */
+  .page-band {
+    grid-column: full;
+    align-content: start;
+    row-gap: clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(3rem, 7vw, 6rem);
+  }
+
   /* Brush display caps, for one-off titles that do not use SectionTitle. */
   .display-caps {
     font-family: var(--font-display);

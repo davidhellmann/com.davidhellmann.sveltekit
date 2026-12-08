@@ -4,7 +4,7 @@
   import RichText from "#lib/components/text/RichText.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import WorkIndex from "#lib/components/work/WorkIndex.svelte";
@@ -30,33 +30,34 @@
   <Seo seo={workEntry.seomatic} />
 {/if}
 
-<RunningHead className="work-running-head span-content" section="Work" jp={jp.titleShort} />
+<PageBand>
+  <RunningHead className="work-running-head span-content" section="Work" jp={jp.titleShort} />
 
-<section class="opener span-content" aria-labelledby="work-title">
-  <div class="opener-text">
-    <SectionTitle
-      tag="h1"
-      id="work-title"
-      title="Work"
-      jp={jp.work}
-      kicker="Chapter one · Selected projects"
-      size="xl"
-    />
-    <InkRule weight="thick" className="opener-rule" />
-    {#if lede}
-      <p class="opener-lede">{lede}</p>
-    {/if}
-    {#if workEntry?.description}
-      <RichText className="opener-description" html={workEntry.description} />
-    {/if}
+  <section class="opener span-content" aria-labelledby="work-title">
+    <div class="opener-text">
+      <SectionTitle
+        tag="h1"
+        id="work-title"
+        title="Work"
+        jp={jp.work}
+        kicker="Chapter one · Selected projects"
+        size="xl"
+      />
+      {#if lede}
+        <p class="opener-lede">{lede}</p>
+      {/if}
+      {#if workEntry?.description}
+        <RichText className="opener-description" html={workEntry.description} />
+      {/if}
+    </div>
     <div class="opener-art">
       <WorkSketchbook className="ink-art" />
       <HandNote size="md" arrow="left" className="opener-note">sketches first, pixels later</HandNote>
     </div>
-  </div>
+  </section>
+</PageBand>
 
-  <WorkIndex className="opener-index" entries={workEntries} />
-</section>
+<WorkIndex className="work-index span-content" entries={workEntries} />
 
 {#if platesCount > 0}
   <section class="plates span-content" aria-labelledby="work-plates-title">
@@ -87,9 +88,7 @@
       align-content: start;
 
       @media (width >= 64rem) {
-        grid-column: 1 / span 6;
-        position: sticky;
-        inset-block-start: 6.5rem;
+        grid-column: 1 / span 7;
       }
     }
 
@@ -108,6 +107,11 @@
       gap: 1rem;
       max-inline-size: 34rem;
       margin-block-start: 0.5rem;
+
+      @media (width >= 64rem) {
+        grid-column: 8 / span 5;
+        align-self: end;
+      }
     }
 
     .plates {
@@ -142,13 +146,8 @@
 
   @layer utilities {
     :global(.work-running-head) {
-      margin-block-start: clamp(1.5rem, 3vw, 3rem);
       padding-block-end: 0.75rem;
       border-block-end: var(--rule-hair) solid var(--color-ink);
-    }
-
-    .opener :global(.opener-rule) {
-      max-inline-size: 14rem;
     }
 
     .opener :global(.opener-description) {
@@ -165,9 +164,9 @@
       flex: 0 1 10rem;
     }
 
-    .opener :global(.opener-index) {
+    :global(.work-index) {
       @media (width >= 64rem) {
-        grid-column: 8 / span 5;
+        grid-column: col-6 / span 7;
       }
     }
   }

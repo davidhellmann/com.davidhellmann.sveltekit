@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
   import StackPhotos from "#lib/components/stacks/Photos.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
@@ -6,7 +7,6 @@
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
   import PhotosCamera from "#lib/components/illustrations/PhotosCamera.svelte";
   import { toFolio } from "#lib/components/photos/plates.js";
   import { jp } from "#lib/data/japanese.js";
@@ -36,31 +36,31 @@
   <Seo seo={photosEntry.seomatic} />
 {/if}
 
-<RunningHead className="span-content" section="Photos" jp={jp.photos} />
+<PageBand>
+  <RunningHead className="span-content" section="Photos" jp={jp.photos} />
 
-<header class="photos-opener span-content">
-  <div class="opener-grid">
-    <SectionTitle tag="h1" jp={jp.photos} title="Photos" {kicker} size="xl" className="opener-title" />
+  <header class="photos-opener span-content">
+    <div class="opener-grid">
+      <SectionTitle tag="h1" jp={jp.photos} title="Photos" {kicker} size="xl" className="opener-title" />
 
-    <div class="opener-aside">
-      {#if page === 1 && photosEntry?.description}
-        <RichText className="photos-intro" html={photosEntry.description} />
-      {/if}
-      <div class="opener-sketch">
-        <PhotosCamera className="opener-camera" />
-        {#if page === 1 && noteLines.length > 0}
-          <HandNote size="lg" arrow="left" className="opener-note">
-            {#each noteLines as line, index (`${line}-${index}`)}
-              {#if index > 0}<br />{/if}{line}
-            {/each}
-          </HandNote>
+      <div class="opener-aside">
+        {#if page === 1 && photosEntry?.description}
+          <RichText className="photos-intro" html={photosEntry.description} />
         {/if}
+        <div class="opener-sketch">
+          <PhotosCamera className="opener-camera" />
+          {#if page === 1 && noteLines.length > 0}
+            <HandNote size="lg" arrow="left" className="opener-note">
+              {#each noteLines as line, index (`${line}-${index}`)}
+                {#if index > 0}<br />{/if}{line}
+              {/each}
+            </HandNote>
+          {/if}
+        </div>
       </div>
     </div>
-  </div>
-
-  <InkRule weight="thick" />
-</header>
+  </header>
+</PageBand>
 
 <StackPhotos {entries} showPagination={true} totalItems={entryCount} {totalPages} {page} className="span-full" />
 

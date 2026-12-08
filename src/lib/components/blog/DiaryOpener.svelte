@@ -3,13 +3,12 @@
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
 
   /**
    * Chapter opener for the diary index, category and tag pages:
    * running head, kanji banner + brush title (h1) on the left, lede and a
-   * handwritten aside on the right, closed by a thick brushed rule.
+   * handwritten aside on the right. Sits inside a black PageBand.
    */
   type DiaryOpenerProps = {
     compName?: string;
@@ -72,8 +71,6 @@
       {/if}
     </div>
   </div>
-
-  <InkRule weight="thick" />
 </header>
 
 <style>

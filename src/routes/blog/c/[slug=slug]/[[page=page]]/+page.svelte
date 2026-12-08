@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
   import StackBlog from "#lib/components/stacks/Blog.svelte";
   import DiaryOpener from "#lib/components/blog/DiaryOpener.svelte";
@@ -20,19 +21,21 @@
   <Seo seo={categoryEntry.seomatic} />
 {/if}
 
-<DiaryOpener
-  className="span-content"
-  {title}
-  jp={jp.category}
-  kicker="Category · from the diary"
-  runningSection={`Blog · ${title}`}
-  runningJp={jp.blog}
-  html={categoryEntry?.description}
-  totalItems={entryCount}
-  {page}
-  {totalPages}
-  backLink={{ href: "/blog", text: "All entries" }}
-/>
+<PageBand>
+  <DiaryOpener
+    className="span-content"
+    {title}
+    jp={jp.category}
+    kicker="Category · from the diary"
+    runningSection={`Blog · ${title}`}
+    runningJp={jp.blog}
+    html={categoryEntry?.description}
+    totalItems={entryCount}
+    {page}
+    {totalPages}
+    backLink={{ href: "/blog", text: "All entries" }}
+  />
+</PageBand>
 
 <StackBlog
   {entries}

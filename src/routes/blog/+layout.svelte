@@ -13,7 +13,8 @@
     .blog-main {
       position: relative;
       row-gap: clamp(3rem, 7vw, 6.5rem);
-      padding-block: clamp(1.5rem, 3vw, 3rem) clamp(4rem, 8vw, 8rem);
+      /* The black PageBand opener sits flush under the header. */
+      padding-block: 0 clamp(4rem, 8vw, 8rem);
       background-color: var(--color-paper);
       color: var(--color-ink);
       overflow-x: clip;

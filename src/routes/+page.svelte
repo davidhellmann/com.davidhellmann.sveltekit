@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
   import HomeCover from "#lib/components/home/HomeCover.svelte";
@@ -20,7 +21,7 @@
 {/if}
 
 <main id="content" class="home-main">
-  <div class="fluid-grid">
+  <PageBand>
     <HomeCover
       className="span-content"
       customTitle={entry?.customTitle}
@@ -28,7 +29,7 @@
       {blurb}
       nextId="contents"
     />
-  </div>
+  </PageBand>
 
   <HomeContents id="contents" {chapters} />
 
