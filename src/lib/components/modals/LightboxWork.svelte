@@ -15,6 +15,7 @@
     compName?: string;
     className?: string;
     images: LightboxImage[];
+    /** CMS crop ratio; ignored, images keep their own proportions. */
     ratio?: string;
     /** Plate number of the first image; numbering continues across groups. */
     firstPlate?: number;
@@ -25,7 +26,6 @@
     compName = "LightboxWork",
     className,
     images,
-    ratio,
     firstPlate = 1,
     showCaption = true
   }: LightboxWorkProps = $props();
@@ -73,7 +73,7 @@
           onclick={forwardToImage}
         >
           <Image
-            className={cx("plate-image", isPortrait(image) ? undefined : ratio)}
+            className="plate-image"
             index={i}
             {image}
             focalPoint={[0.5, 0]}
@@ -183,12 +183,6 @@
       .plate-trigger:hover :global(.plate-image) {
         scale: none;
       }
-    }
-  }
-
-  @layer utilities {
-    .plate[data-portrait] :global(.plate-image) {
-      aspect-ratio: var(--aspect-portrait);
     }
   }
 </style>
