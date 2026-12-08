@@ -121,7 +121,7 @@
             <a class="row-link" href={entry.url} onpointerenter={(event) => show(index, event)}>
               {#if entry.image?.[0]}
                 <span class="row-thumb ink-sheet" style:--sheet-tilt={tiltFor(index)} aria-hidden="true">
-                  <Image image={entry.image[0]} decorative className="thumb-image" sizes="6rem" />
+                  <Image image={entry.image[0]} decorative className="thumb-image" focalPoint={[0.5, 0]} sizes="6rem" />
                 </span>
               {/if}
               <span class="row-title"><span class="marker" data-solid>{entry.title}</span></span>
@@ -144,7 +144,8 @@
                   image={entry.image[0]}
                   decorative
                   className="preview-image"
-                  sizes="(min-width: 80rem) 30rem, 36vw"
+                  focalPoint={[0.5, 0]}
+                  sizes="(min-width: 80rem) 22rem, 26vw"
                 />
               </div>
             {/if}
@@ -285,7 +286,7 @@
       inset-inline-start: 0;
       z-index: -1;
       display: grid;
-      inline-size: clamp(16rem, 30vw, 30rem);
+      inline-size: clamp(13rem, 22vw, 22rem);
       pointer-events: none;
     }
 
@@ -304,10 +305,13 @@
       }
     }
 
+    /* Most project images are full-page screenshots: show a fixed 4:3 window
+       onto the top of the page, never the whole tower. */
     .preview :global(.preview-image) {
       display: block;
       inline-size: 100%;
       block-size: auto;
+      aspect-ratio: 4 / 3;
       filter: grayscale(1) contrast(1.05);
     }
 
