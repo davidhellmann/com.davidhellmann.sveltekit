@@ -6,9 +6,10 @@
   import { jp } from "#lib/data/japanese.js";
 
   /**
-   * Desktop-only floating menu. Once the masthead has scrolled away, a small
-   * black 目次 (contents) button rises at the bottom centre; clicking it slides
-   * the chapter links out beside it. Mobile keeps the fixed obi instead.
+   * Desktop-only floating menu: a white pill with a black rim. Once the masthead
+   * has scrolled away, it rises at the bottom centre with a black 目次 (contents)
+   * button; clicking it slides the chapter links out beside it. Mobile keeps the
+   * fixed obi instead.
    */
   type NavigationDockProps = {
     compName?: string;
@@ -100,18 +101,18 @@
         position: fixed;
         inset-block-end: 1.5rem;
         inset-inline-start: 50%;
-        z-index: 70;
+        /* Above everything but the skip link. */
+        z-index: 90;
         display: flex;
         align-items: center;
         padding: 0.375rem;
+        border: 2px solid var(--color-ink);
         border-radius: 999px;
-        /* Drawn white and blended by difference: black over paper, white over
-           ink (footer, black bands, dark photos). Colours below are therefore
-           the inverse of what is seen on a white page. */
-        background-color: #fff;
-        color: #000;
-        mix-blend-mode: difference;
-        --focus-outline-color: #000;
+        /* Solid white with a black rim: nothing underneath shows through,
+           and it reads the same over paper, black bands and photos. */
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        --focus-outline-color: var(--color-ink);
         translate: -50% calc(100% + 2rem);
         opacity: 0;
 
@@ -130,8 +131,8 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background-color: transparent;
-        color: inherit;
+        background-color: var(--color-ink);
+        color: var(--color-paper);
         font-family: var(--font-jp);
         font-size: var(--text-sm);
         letter-spacing: 0.05em;
@@ -140,8 +141,7 @@
 
       .toggle:hover,
       .dock[data-open] .toggle {
-        background-color: #000;
-        color: #fff;
+        rotate: -6deg;
       }
 
       /* Slide-out: the panel grows from 0fr to its content width. */
@@ -181,8 +181,8 @@
 
       .link:hover,
       .link:focus-visible {
-        background-color: #000;
-        color: #fff;
+        background-color: var(--color-ink);
+        color: var(--color-paper);
       }
 
       .link[aria-current="page"] {
@@ -202,7 +202,10 @@
         transition: grid-template-columns 320ms var(--ease-out);
       }
 
-      .toggle,
+      .toggle {
+        transition: rotate 200ms var(--ease-out);
+      }
+
       .link {
         transition:
           background-color 150ms var(--ease-out),
