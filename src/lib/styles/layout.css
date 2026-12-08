@@ -375,6 +375,25 @@
     }
   }
 
+  /* Ink sheet: a tilted black sheet behind an image, its edges slightly uneven
+     like the nav marker. Tune per item with --sheet-x/--sheet-y/--sheet-tilt. */
+  .ink-sheet {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      translate: var(--sheet-x, 0.85rem) var(--sheet-y, 0.85rem);
+      rotate: var(--sheet-tilt, -1.6deg);
+      background-color: var(--color-ink);
+      clip-path: polygon(0 1.5%, 38% 0, 100% 1%, 99.2% 52%, 100% 98.5%, 61% 100%, 0.6% 99%, 0 47%);
+      pointer-events: none;
+    }
+  }
+
   /* Page opener inside an ink band: full width, its own grid and spacing. */
   .page-band {
     grid-column: full;

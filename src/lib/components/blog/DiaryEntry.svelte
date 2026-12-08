@@ -79,6 +79,7 @@
     }
 
     .line {
+      position: relative;
       display: flex;
       align-items: baseline;
       align-items: last baseline;
@@ -142,16 +143,28 @@
       overflow: hidden;
     }
 
-    .row:hover .title,
-    .row:focus-visible .title {
-      text-decoration: underline var(--rule-thin);
-      text-underline-offset: 0.18em;
+    /* Hover: a marker stroke is drawn across the whole line, left to right,
+       like the nav. White + difference inverts exactly what it covers (paper
+       turns black, ink turns white), so text never disappears mid-swipe. */
+    .line::after {
+      content: "";
+      position: absolute;
+      inset: -0.2em -0.45em;
+      background-color: #fff;
+      mix-blend-mode: difference;
+      rotate: -0.5deg;
+      clip-path: polygon(0 8%, 0 8%, 0.5% 94%, 0.5% 94%);
+      pointer-events: none;
     }
 
-    .row:hover .leader,
-    .row:focus-visible .leader {
-      background-image: linear-gradient(currentColor 0 0);
-      background-size: 100% 3px;
+    .row:is(:hover, :focus-visible) .line::after {
+      clip-path: polygon(0 8%, 100% 0, 99.6% 100%, 0.5% 94%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .line::after {
+        transition: clip-path 280ms var(--ease-out);
+      }
     }
 
     :global(:where([data-theme="dark"])) .diary-entry {

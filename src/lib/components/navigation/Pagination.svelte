@@ -1,15 +1,14 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import type { HeroiconsIcons } from "#lib/types/heroicons-icons.js";
-  import { jp } from "#lib/data/japanese.js";
 
   type PaginationTheme = "default" | "photos";
   type PaginationYPosition = "top" | "bottom" | "sticky";
   type PaginationXPosition = "center" | "start" | "end";
 
   /**
-   * Book-style pagination: "← 前 Previous · 01 02 03 · Next 次 →".
-   * Page numbers are set as zero-padded folios.
+   * Pagination: "← Previous · 1 2 3 · Next →". Page numbers are set in the
+   * brush display face; the current page is a black marker, hover draws one.
    */
   type PaginationProps = {
     compName?: string;
@@ -75,7 +74,6 @@
   {#if currentPage > 1}
     <a class="step" data-dir="prev" rel="prev" href={pageHref(currentPage - 1)}>
       <span class="arrow" aria-hidden="true">←</span>
-      <span class="jp" lang="ja" aria-hidden="true">{jp.prev}</span>
       <span>Previous<span class="sr-only">&nbsp;page</span></span>
     </a>
   {:else}
@@ -127,7 +125,6 @@
   {#if currentPage < totalPages}
     <a class="step" data-dir="next" rel="next" href={pageHref(currentPage + 1)}>
       <span>Next<span class="sr-only">&nbsp;page</span></span>
-      <span class="jp" lang="ja" aria-hidden="true">{jp.next}</span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   {:else}
@@ -142,8 +139,7 @@
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
       gap: 1rem;
-      padding-block: 1rem;
-      border-block: var(--rule-hair) solid currentColor;
+      padding-block: 0.75rem;
       font-family: var(--font-body);
       font-size: var(--text-sm);
       line-height: 1;
@@ -186,10 +182,9 @@
       }
     }
 
-    a.step:hover,
-    a.step:focus-visible {
-      text-decoration: underline var(--rule-thin);
-      text-underline-offset: 0.35em;
+    .step {
+      font-size: var(--text-sm);
+      font-weight: 800;
     }
 
     .arrow {
@@ -203,13 +198,6 @@
 
     a.step[data-dir="next"]:hover .arrow {
       translate: 0.2em 0;
-    }
-
-    .jp {
-      font-family: var(--font-jp);
-      font-size: 1.1em;
-      letter-spacing: 0;
-      text-transform: none;
     }
 
     .folios {
@@ -233,30 +221,52 @@
     }
 
     .folio {
+      position: relative;
       display: inline-flex;
       align-items: baseline;
       justify-content: center;
-      min-inline-size: 2.4em;
-      padding: 0.45em 0.35em 0.4em;
-      font-weight: 600;
+      min-inline-size: 1.5em;
+      padding: 0.12em 0.3em 0.08em;
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 900;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
       color: inherit;
       text-decoration: none;
-      border-block-end: 3px solid transparent;
     }
 
-    a.folio:hover,
-    a.folio:focus-visible {
-      border-block-end-color: currentColor;
+    /* Marker: white + difference inverts what it covers (see DiaryEntry). */
+    .folio::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #fff;
+      mix-blend-mode: difference;
+      rotate: -2deg;
+      clip-path: polygon(0 8%, 0 8%, 2% 94%, 2% 94%);
+      pointer-events: none;
     }
 
-    .folio[aria-current="page"] {
-      font-weight: 900;
-      border-block-end-color: currentColor;
+    a.folio:is(:hover, :focus-visible)::after,
+    .folio[aria-current="page"]::after {
+      clip-path: polygon(0 8%, 100% 0, 98% 100%, 2% 94%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .folio::after {
+        transition: clip-path 240ms var(--ease-out);
+      }
+    }
+
+    .folio[data-simple]::after {
+      content: none;
     }
 
     .of {
-      font-weight: 500;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
       white-space: nowrap;
 
       &[data-mobile-only] {
@@ -280,7 +290,7 @@
     }
 
     @media (width < 30rem) {
-      .step > span:not(.arrow, .jp) {
+      .step > span:not(.arrow) {
         position: absolute;
         inline-size: 1px;
         block-size: 1px;

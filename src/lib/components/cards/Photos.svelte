@@ -75,7 +75,7 @@
     data-waypoint-target={waypoint ? "" : undefined}
   >
     {#if image}
-      <div class="frame">
+      <div class="frame ink-sheet">
         <Image {image} {fetchPriority} {lazy} {preload} {sizes} decorative className="plate-image" />
       </div>
     {/if}
@@ -108,23 +108,16 @@
 <style>
   @layer components {
     .card-photos {
-      --plate-keyline: var(--rule-hair);
-      --plate-keyline-offset: clamp(0.3rem, 0.6vw, 0.5rem);
-
       display: flex;
       flex-direction: column;
-      gap: calc(var(--plate-keyline-offset) + clamp(0.75rem, 1.4vw, 1.1rem));
+      gap: clamp(1.25rem, 2vw, 1.75rem);
       color: var(--color-ink);
       text-decoration: none;
     }
 
-    .frame {
-      /* Passe-partout keyline, like a mounted print on the page. */
-      outline: var(--plate-keyline) solid var(--color-ink);
-      outline-offset: var(--plate-keyline-offset);
-      transition:
-        outline-width var(--default-transition-duration) var(--default-transition-timing-function),
-        outline-offset var(--default-transition-duration) var(--default-transition-timing-function);
+    /* The photo lies on a tilted black sheet (.ink-sheet); hover tilts it a bit more. */
+    .frame::before {
+      transition: rotate 300ms var(--ease-out);
     }
 
     .card-photos :global(.plate-image) {
@@ -235,8 +228,9 @@
 
     .card-photos:hover,
     .card-photos:focus-visible {
-      --plate-keyline: var(--rule-thin);
-      --plate-keyline-offset: clamp(0.15rem, 0.3vw, 0.25rem);
+      .frame::before {
+        rotate: calc(var(--sheet-tilt, -1.6deg) * 1.8);
+      }
 
       .leader {
         background-image: linear-gradient(currentColor 0 0);
@@ -245,7 +239,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .frame {
+      .frame::before {
         transition: none;
       }
     }

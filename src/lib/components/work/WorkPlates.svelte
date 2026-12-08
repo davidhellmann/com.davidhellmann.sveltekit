@@ -55,21 +55,23 @@
         data-slot={i % SLOT_COUNT}
         data-waypoint-target={isLcp ? undefined : ""}
       >
-        <div class="plate-media">
-          {#if image}
-            <Image
-              className="plate-image"
-              {image}
-              decorative={true}
-              focalPoint={[0.5, 0]}
-              lazy={!isLcp}
-              preload={isLcp}
-              fetchPriority={isLcp ? "high" : "auto"}
-              sizes={slotSizes[i % SLOT_COUNT]}
-            />
-          {:else}
-            <div class="plate-empty"><WorkSketchbook className="ink-art" /></div>
-          {/if}
+        <div class="ink-sheet">
+          <div class="plate-media">
+            {#if image}
+              <Image
+                className="plate-image"
+                {image}
+                decorative={true}
+                focalPoint={[0.5, 0]}
+                lazy={!isLcp}
+                preload={isLcp}
+                fetchPriority={isLcp ? "high" : "auto"}
+                sizes={slotSizes[i % SLOT_COUNT]}
+              />
+            {:else}
+              <div class="plate-empty"><WorkSketchbook className="ink-art" /></div>
+            {/if}
+          </div>
         </div>
 
         <div class="plate-caption">
@@ -184,6 +186,18 @@
           --plate-offset: 0;
         }
       }
+    }
+
+    /* Every project image lies on a tilted black sheet, angles alternating. */
+    .plate:nth-child(3n + 2) {
+      --sheet-x: -0.85rem;
+      --sheet-tilt: 1.3deg;
+    }
+
+    .plate:nth-child(3n) {
+      --sheet-x: 0.7rem;
+      --sheet-y: 0.7rem;
+      --sheet-tilt: -0.9deg;
     }
 
     .plate-media {

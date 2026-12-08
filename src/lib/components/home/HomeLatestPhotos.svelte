@@ -64,8 +64,7 @@
         <li class="plate is-fadeInUp" data-waypoint-target data-plate={i + 1}>
           <a class="plate-link" href={plate.entry.url}>
             <figure class="plate-figure">
-              <div class="plate-media">
-                <span class="plate-ink" aria-hidden="true"></span>
+              <div class="plate-media ink-sheet">
                 <Image className="plate-image" image={plate.image} sizes={plateSizes[i]} />
               </div>
               <figcaption class="plate-caption">
@@ -142,32 +141,16 @@
       margin: 0;
     }
 
-    /* A tilted black sheet behind each photo, its edges slightly uneven like
-       the nav marker; each plate sits on it at a different angle. */
-    .plate-media {
-      position: relative;
-      isolation: isolate;
+    /* Each photo sits on its tilted black sheet (.ink-sheet) at a different angle. */
+    .plate[data-plate="2"] {
+      --sheet-x: -0.85rem;
+      --sheet-tilt: 1.3deg;
     }
 
-    .plate-ink {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      translate: 0.85rem 0.85rem;
-      rotate: -1.6deg;
-      background-color: var(--color-ink);
-      clip-path: polygon(0 1.5%, 38% 0, 100% 1%, 99.2% 52%, 100% 98.5%, 61% 100%, 0.6% 99%, 0 47%);
-      pointer-events: none;
-    }
-
-    .plate[data-plate="2"] .plate-ink {
-      translate: -0.85rem 0.85rem;
-      rotate: 1.3deg;
-    }
-
-    .plate[data-plate="3"] .plate-ink {
-      translate: 0.7rem 0.7rem;
-      rotate: -0.9deg;
+    .plate[data-plate="3"] {
+      --sheet-x: 0.7rem;
+      --sheet-y: 0.7rem;
+      --sheet-tilt: -0.9deg;
     }
 
     .plate-caption {

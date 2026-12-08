@@ -100,12 +100,25 @@
       grid-column: content;
       min-inline-size: 0;
 
+      /* Alternate the angle of the black sheet behind each photo. */
+      &:nth-child(3n + 2) {
+        --sheet-x: -0.85rem;
+        --sheet-tilt: 1.3deg;
+      }
+
+      &:nth-child(3n) {
+        --sheet-x: 0.7rem;
+        --sheet-y: 0.7rem;
+        --sheet-tilt: -0.9deg;
+      }
+
       &:nth-child(n + 5) {
         content-visibility: auto;
         contain-intrinsic-block-size: auto 36rem;
-        /* content-visibility clips paint at the box: leave room for the plate's
-           keyline, which sits outside the image (outline-offset). */
-        padding: 0.75rem;
+        /* content-visibility clips paint at the box: leave room for the black
+           sheet, which sits offset and tilted behind the image. */
+        padding: 1.5rem;
+        margin: -1.5rem;
       }
     }
 
