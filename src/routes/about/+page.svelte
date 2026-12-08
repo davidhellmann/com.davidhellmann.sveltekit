@@ -7,7 +7,6 @@
   import AboutTools from "#lib/components/about/AboutTools.svelte";
   import AboutChapter from "#lib/components/about/AboutChapter.svelte";
   import AboutCareer from "#lib/components/about/AboutCareer.svelte";
-  import AboutAwards from "#lib/components/about/AboutAwards.svelte";
 
   let { data }: PageProps = $props();
   let entry = $derived(data.entry);
@@ -61,5 +60,3 @@
 {/each}
 
 <AboutCareer items={entry.curriculumVitae} />
-
-<AboutAwards html={(entry.awardsRichText as string | null) ?? undefined} awards={entry.awards} />
