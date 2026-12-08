@@ -43,7 +43,14 @@
     data-waypoint
   >
     <div class="heading">
-      <SectionTitle id="home-latest-work-title" title="Latest project" jp={jp.work} kicker="Work" size="lg" />
+      <SectionTitle
+        watermark="section"
+        id="home-latest-work-title"
+        title="Latest project"
+        jp={jp.work}
+        kicker="Work"
+        size="lg"
+      />
       <a class="chapter-link" href="/work">
         All {pluralize(total, "project")} <span aria-hidden="true">→</span>
       </a>
@@ -94,6 +101,8 @@
 <style>
   @layer components {
     .home-latest-work {
+      position: relative;
+      isolation: isolate;
       row-gap: clamp(2rem, 4.5vw, 4rem);
       padding-block: clamp(3.5rem, 8vw, 8rem);
       color: var(--color-ink);

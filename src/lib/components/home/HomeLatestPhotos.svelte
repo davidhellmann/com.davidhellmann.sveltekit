@@ -47,6 +47,7 @@
   >
     <div class="heading">
       <SectionTitle
+        watermark="section"
         id="home-latest-photos-title"
         title="Latest photos"
         jp={jp.photoSet}
@@ -88,6 +89,8 @@
 <style>
   @layer components {
     .home-latest-photos {
+      position: relative;
+      isolation: isolate;
       row-gap: clamp(2rem, 4vw, 3.5rem);
       padding-block: clamp(3rem, 7vw, 7rem) clamp(4rem, 9vw, 9rem);
       color: var(--color-ink);

@@ -72,6 +72,8 @@
       line-height: 1.15;
       letter-spacing: -0.01em;
       margin: 0;
+      min-inline-size: 0;
+      overflow-wrap: break-word;
     }
 
     .leader {

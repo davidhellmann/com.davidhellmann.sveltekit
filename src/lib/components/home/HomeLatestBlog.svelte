@@ -32,7 +32,14 @@
     aria-labelledby="home-latest-blog-title"
   >
     <div class="intro">
-      <SectionTitle id="home-latest-blog-title" title="From the diary" jp={jp.blog} kicker="Latest entries" size="lg" />
+      <SectionTitle
+        watermark="section"
+        id="home-latest-blog-title"
+        title="From the diary"
+        jp={jp.blog}
+        kicker="Latest entries"
+        size="lg"
+      />
       <a class="chapter-link" href="/blog">
         All {pluralize(total, "diary entry", "diary entries")} <span aria-hidden="true">→</span>
       </a>
@@ -57,6 +64,8 @@
 <style>
   @layer components {
     .home-latest-blog {
+      position: relative;
+      isolation: isolate;
       row-gap: clamp(2rem, 4vw, 3.5rem);
       padding-block: clamp(3rem, 7vw, 7rem);
       color: var(--color-ink);
@@ -76,6 +85,7 @@
 
     .entries {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: clamp(1.75rem, 3vw, 2.5rem);
       margin: 0;
       padding: 0;

@@ -15,6 +15,13 @@
     jp?: string;
     kicker?: string;
     size?: "md" | "lg" | "xl";
+    /**
+     * `title`: the watermark sits behind the title. `section`: it is centred on
+     * the nearest positioned ancestor (the section must be `position: relative`
+     * and `isolation: isolate`), reaches up into the previous section and may
+     * run past the viewport edges.
+     */
+    watermark?: "title" | "section";
     id?: string;
     children?: Snippet;
   };
@@ -27,6 +34,7 @@
     jp,
     kicker,
     size = "lg",
+    watermark = "title",
     id,
     children
   }: SectionTitleProps = $props();
@@ -36,7 +44,7 @@
   const glyphs = $derived(jp ? [...jp].length : 1);
 </script>
 
-<div class={cx("section-title", className)} data-comp={compName} data-size={size}>
+<div class={cx("section-title", className)} data-comp={compName} data-size={size} data-watermark={watermark}>
   {#if jp}
     <span class="watermark" lang="ja" aria-hidden="true" style:--wm-tilt={tilt} style:--wm-glyphs={glyphs}>{jp}</span>
   {/if}
@@ -71,6 +79,22 @@
       clip-path: inset(28% -5% 0 -5%);
       pointer-events: none;
       user-select: none;
+    }
+
+    /* Section scope: centred on the section, larger, reaching into the one before. */
+    [data-watermark="section"] {
+      position: static;
+      isolation: auto;
+    }
+
+    [data-watermark="section"] .watermark {
+      inset-inline: 0;
+      inset-block-start: 0;
+      translate: 0 -38%;
+      transform-origin: center;
+      font-size: clamp(9rem, calc(112vw / var(--wm-glyphs, 2)), 42rem);
+      text-align: center;
+      clip-path: none;
     }
 
     .kicker {
