@@ -26,7 +26,7 @@
     className="span-content"
     {title}
     jp={jp.tag}
-    kicker="Topic · from the diary"
+    kicker="Topic · from the blog"
     html={topicEntry?.description}
     totalItems={entryCount}
     {page}

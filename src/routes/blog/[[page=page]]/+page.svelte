@@ -26,7 +26,7 @@
     className="span-content"
     title="Blog"
     jp={jp.blog}
-    kicker="The diary · notes on design & code"
+    kicker="Blog · notes on design & code"
     html={blogEntry?.description}
     {note}
     totalItems={entryCount}

@@ -1,6 +1,5 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import JumpLink from "#lib/components/diary/JumpLink.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -11,15 +10,13 @@
    * the chapter list on the right on wide screens; stacked on mobile.
    */
   type HomeContentsProps = {
-    /** Section the handwritten jump link at the end leads to. */
-    nextId?: string;
     compName?: string;
     className?: string;
     id: string;
     chapters: HomeChapter[];
   };
 
-  const { compName = "HomeContents", className, nextId, id, chapters }: HomeContentsProps = $props();
+  const { compName = "HomeContents", className, id, chapters }: HomeContentsProps = $props();
 </script>
 
 <section
@@ -47,7 +44,6 @@
       </TocEntry>
     {/each}
   </ol>
-  {#if nextId}<JumpLink to={nextId} label="Next: latest project" className="span-content" />{/if}
 </section>
 
 <style>

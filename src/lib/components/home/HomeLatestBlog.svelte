@@ -1,7 +1,6 @@
 <script lang="ts">
   import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
-  import JumpLink from "#lib/components/diary/JumpLink.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -12,15 +11,13 @@
   type HomeLatestBlogProps = {
     /** Section id, the target of the previous section's jump link. */
     id?: string;
-    /** Section the handwritten jump link at the end leads to. */
-    nextId?: string;
     compName?: string;
     className?: string;
     entries: BlogCardEntry[];
     total: number;
   };
 
-  const { compName = "HomeLatestBlog", className, id, nextId, entries, total }: HomeLatestBlogProps = $props();
+  const { compName = "HomeLatestBlog", className, id, entries, total }: HomeLatestBlogProps = $props();
 
   const excerpt = (text?: string, max = 150) => {
     const clean = text?.replace(/\s+/g, " ").trim();
@@ -41,14 +38,14 @@
       <SectionTitle
         watermark="section"
         id="home-latest-blog-title"
-        title="From the diary"
+        title="From the blog"
         jp={jp.blog}
         kicker="Latest entries"
         size="lg"
       />
       <a class="chapter-link" href="/blog">
         <span class="marker">
-          All {pluralize(total, "diary entry", "diary entries")} <span aria-hidden="true">→</span>
+          All {pluralize(total, "blog post")} <span aria-hidden="true">→</span>
         </span>
       </a>
     </div>
@@ -66,7 +63,6 @@
         </TocEntry>
       {/each}
     </ol>
-    {#if nextId}<JumpLink to={nextId} label="Next: photographs" className="span-content" />{/if}
   </section>
 {/if}
 

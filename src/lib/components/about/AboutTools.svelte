@@ -79,9 +79,7 @@
         jp={jp.tools}
         size="lg"
       />
-      <p class="tools-intro">
-        What is on the desk every day, drawn opposite, and where each one shows up in this diary.
-      </p>
+      <p class="tools-intro">What is on the desk every day, drawn opposite, and where each one shows up on the blog.</p>
 
       <ol class="tool-list">
         {#each tools as tool, index (tool.id)}

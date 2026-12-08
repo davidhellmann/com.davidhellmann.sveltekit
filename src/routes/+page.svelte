@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
+  import BrushDivider from "#lib/components/diary/BrushDivider.svelte";
   import HomeCover from "#lib/components/home/HomeCover.svelte";
   import HomeContents from "#lib/components/home/HomeContents.svelte";
   import HomeLatestWork from "#lib/components/home/HomeLatestWork.svelte";
@@ -19,12 +20,14 @@
 {/if}
 
 <main id="content" class="home-main">
-  <HomeCover customTitle={entry?.customTitle} description={entry?.description} nextId="contents" />
+  <HomeCover customTitle={entry?.customTitle} description={entry?.description} />
 
-  <HomeContents id="contents" {chapters} nextId="latest-work" />
+  <HomeContents id="contents" {chapters} />
 
-  <HomeLatestWork id="latest-work" entries={data.workEntries} total={counts.work} nextId="latest-blog" />
-  <HomeLatestBlog id="latest-blog" entries={data.blogEntries} total={counts.blog} nextId="latest-photos" />
+  <HomeLatestWork id="latest-work" entries={data.workEntries} total={counts.work} />
+  <BrushDivider tilt={-1.5} />
+  <HomeLatestBlog id="latest-blog" entries={data.blogEntries} total={counts.blog} />
+  <BrushDivider flip tilt={1} />
   <HomeLatestPhotos id="latest-photos" entries={data.photoEntries} total={counts.photos} />
 </main>
 

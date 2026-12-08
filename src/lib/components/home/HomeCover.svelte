@@ -4,7 +4,6 @@
   import RichText from "#lib/components/text/RichText.svelte";
   import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
   import PageBand from "#lib/components/diary/PageBand.svelte";
-  import JumpLink from "#lib/components/diary/JumpLink.svelte";
   import { jp } from "#lib/data/japanese.js";
   import { parseCoverTitle } from "#lib/components/home/home-content.js";
 
@@ -18,10 +17,9 @@
     className?: string;
     customTitle?: string;
     description?: string;
-    nextId: string;
   };
 
-  const { compName = "HomeCover", className, customTitle, description, nextId }: HomeCoverProps = $props();
+  const { compName = "HomeCover", className, customTitle, description }: HomeCoverProps = $props();
 
   let title = $derived(parseCoverTitle(customTitle));
 </script>
@@ -72,8 +70,6 @@
       />
     </figure>
   </div>
-
-  <JumpLink to={nextId} label="Next: contents" className="span-content" />
 </section>
 
 <style>

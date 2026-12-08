@@ -26,7 +26,7 @@
     className="span-content"
     {title}
     jp={jp.category}
-    kicker="Category · from the diary"
+    kicker="Category · from the blog"
     html={categoryEntry?.description}
     totalItems={entryCount}
     {page}
