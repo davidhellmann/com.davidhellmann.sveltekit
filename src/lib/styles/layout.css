@@ -254,10 +254,10 @@
     --stack-item-space: 0;
   }
 
-  /* CMS aspect ratios & helpers */
-  .aspect-auto {
-    aspect-ratio: auto;
-  }
+  /* CMS aspect ratios & helpers.
+     No rule for the CMS value `aspect-auto`: images keep the ratio the browser
+     derives from their width/height attributes. `aspect-ratio: auto` would drop it,
+     and lazy images with `sizes="auto"` would collapse to 150px. */
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
