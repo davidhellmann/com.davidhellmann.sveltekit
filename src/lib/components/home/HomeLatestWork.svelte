@@ -1,6 +1,7 @@
 <script lang="ts">
   import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
+  import JumpLink from "#lib/components/diary/JumpLink.svelte";
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
@@ -10,13 +11,17 @@
 
   /** Latest project as a feature (image + text), the next three in a quiet row below. */
   type HomeLatestWorkProps = {
+    /** Section id, the target of the previous section's jump link. */
+    id?: string;
+    /** Section the handwritten jump link at the end leads to. */
+    nextId?: string;
     compName?: string;
     className?: string;
     entries: WorkCardEntry[];
     total: number;
   };
 
-  const { compName = "HomeLatestWork", className, entries, total }: HomeLatestWorkProps = $props();
+  const { compName = "HomeLatestWork", className, id, nextId, entries, total }: HomeLatestWorkProps = $props();
 
   let featured = $derived(entries[0]);
   let more = $derived(entries.slice(1, 4));
@@ -38,6 +43,7 @@
   <section
     class={cx("home-latest-work fluid-grid", className)}
     data-comp={compName}
+    {id}
     aria-labelledby="home-latest-work-title"
     use:useWaypoint
     data-waypoint
@@ -95,6 +101,7 @@
         </ul>
       </div>
     {/if}
+    {#if nextId}<JumpLink to={nextId} label="Next: the diary" className="span-content" />{/if}
   </section>
 {/if}
 

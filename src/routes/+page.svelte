@@ -6,13 +6,12 @@
   import HomeLatestWork from "#lib/components/home/HomeLatestWork.svelte";
   import HomeLatestBlog from "#lib/components/home/HomeLatestBlog.svelte";
   import HomeLatestPhotos from "#lib/components/home/HomeLatestPhotos.svelte";
-  import { buildChapters, buildCoverBlurb } from "#lib/components/home/home-content.js";
+  import { buildChapters } from "#lib/components/home/home-content.js";
 
   let { data }: PageProps = $props();
   let entry = $derived(data.entry);
   let counts = $derived(data.counts);
   let chapters = $derived(buildChapters(counts));
-  let blurb = $derived(buildCoverBlurb(counts));
 </script>
 
 {#if entry?.seomatic}
@@ -20,13 +19,13 @@
 {/if}
 
 <main id="content" class="home-main">
-  <HomeCover customTitle={entry?.customTitle} description={entry?.description} {blurb} nextId="contents" />
+  <HomeCover customTitle={entry?.customTitle} description={entry?.description} nextId="contents" />
 
-  <HomeContents id="contents" {chapters} />
+  <HomeContents id="contents" {chapters} nextId="latest-work" />
 
-  <HomeLatestWork entries={data.workEntries} total={counts.work} />
-  <HomeLatestBlog entries={data.blogEntries} total={counts.blog} />
-  <HomeLatestPhotos entries={data.photoEntries} total={counts.photos} />
+  <HomeLatestWork id="latest-work" entries={data.workEntries} total={counts.work} nextId="latest-blog" />
+  <HomeLatestBlog id="latest-blog" entries={data.blogEntries} total={counts.blog} nextId="latest-photos" />
+  <HomeLatestPhotos id="latest-photos" entries={data.photoEntries} total={counts.photos} />
 </main>
 
 <style>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
+  import JumpLink from "#lib/components/diary/JumpLink.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -9,13 +10,17 @@
 
   /** Latest diary entries as a table of contents: title ——— date. */
   type HomeLatestBlogProps = {
+    /** Section id, the target of the previous section's jump link. */
+    id?: string;
+    /** Section the handwritten jump link at the end leads to. */
+    nextId?: string;
     compName?: string;
     className?: string;
     entries: BlogCardEntry[];
     total: number;
   };
 
-  const { compName = "HomeLatestBlog", className, entries, total }: HomeLatestBlogProps = $props();
+  const { compName = "HomeLatestBlog", className, id, nextId, entries, total }: HomeLatestBlogProps = $props();
 
   const excerpt = (text?: string, max = 150) => {
     const clean = text?.replace(/\s+/g, " ").trim();
@@ -29,6 +34,7 @@
   <section
     class={cx("home-latest-blog fluid-grid", className)}
     data-comp={compName}
+    {id}
     aria-labelledby="home-latest-blog-title"
   >
     <div class="intro">
@@ -60,6 +66,7 @@
         </TocEntry>
       {/each}
     </ol>
+    {#if nextId}<JumpLink to={nextId} label="Next: photographs" className="span-content" />{/if}
   </section>
 {/if}
 

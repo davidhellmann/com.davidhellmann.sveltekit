@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildChapters, buildCoverBlurb, parseCoverTitle } from "./home-content";
+import { buildChapters, parseCoverTitle } from "./home-content";
 import { jp } from "#lib/data/japanese.js";
 
 describe("parseCoverTitle", () => {
@@ -34,13 +34,5 @@ describe("chapters", () => {
     for (const chapter of buildChapters({ work: 1, blog: 1, photos: 1 })) {
       expect(allowed.has(chapter.jp)).toBe(true);
     }
-  });
-});
-
-describe("buildCoverBlurb", () => {
-  it("reads like a book cover blurb and skips empty chapters", () => {
-    expect(buildCoverBlurb({ work: 24, blog: 80, photos: 31 })).toBe("With 24 projects, 80 articles & 31 photo sets");
-    expect(buildCoverBlurb({ work: 1, blog: 0, photos: 2 })).toBe("With 1 project & 2 photo sets");
-    expect(buildCoverBlurb({ work: 0, blog: 0, photos: 0 })).toBeUndefined();
   });
 });

@@ -75,16 +75,3 @@ export const buildChapters = (counts: HomeCounts): HomeChapter[] => [
     description: "Who I am, the tools on my desk, and where I have worked so far."
   }
 ];
-
-/** "With 24 projects, 80 diary entries & 31 photo sets" — only the non-zero parts. */
-export const buildCoverBlurb = (counts: HomeCounts) => {
-  const parts = [
-    counts.work > 0 ? pluralize(counts.work, "project") : undefined,
-    counts.blog > 0 ? pluralize(counts.blog, "article") : undefined,
-    counts.photos > 0 ? pluralize(counts.photos, "photo set") : undefined
-  ].filter((part): part is string => Boolean(part));
-
-  if (parts.length === 0) return undefined;
-  if (parts.length === 1) return `With ${parts[0]}`;
-  return `With ${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
-};

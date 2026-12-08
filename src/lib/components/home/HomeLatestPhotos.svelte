@@ -11,13 +11,15 @@
 
   /** Latest photo sets as book plates on white with handwritten captions (colour kept: it is photography). */
   type HomeLatestPhotosProps = {
+    /** Section id, the target of the previous section's jump link. */
+    id?: string;
     compName?: string;
     className?: string;
     entries: PhotoCardEntry[];
     total: number;
   };
 
-  const { compName = "HomeLatestPhotos", className, entries, total }: HomeLatestPhotosProps = $props();
+  const { compName = "HomeLatestPhotos", className, id, entries, total }: HomeLatestPhotosProps = $props();
 
   let plates = $derived(
     entries
@@ -41,6 +43,7 @@
   <section
     class={cx("home-latest-photos fluid-grid", className)}
     data-comp={compName}
+    {id}
     aria-labelledby="home-latest-photos-title"
     use:useWaypoint={{ staggeringDelay: 120 }}
     data-waypoint

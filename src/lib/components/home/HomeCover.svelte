@@ -4,8 +4,7 @@
   import RichText from "#lib/components/text/RichText.svelte";
   import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
   import PageBand from "#lib/components/diary/PageBand.svelte";
-  import HandNote from "#lib/components/diary/HandNote.svelte";
-  import Hanko from "#lib/components/diary/Hanko.svelte";
+  import JumpLink from "#lib/components/diary/JumpLink.svelte";
   import { jp } from "#lib/data/japanese.js";
   import { parseCoverTitle } from "#lib/components/home/home-content.js";
 
@@ -19,22 +18,12 @@
     className?: string;
     customTitle?: string;
     description?: string;
-    blurb?: string;
     nextId: string;
   };
 
-  const { compName = "HomeCover", className, customTitle, description, blurb, nextId }: HomeCoverProps = $props();
+  const { compName = "HomeCover", className, customTitle, description, nextId }: HomeCoverProps = $props();
 
   let title = $derived(parseCoverTitle(customTitle));
-
-  /** Glide to the next spread instead of jumping; respects reduced motion. */
-  const turnPage = (event: MouseEvent) => {
-    const target = document.getElementById(nextId);
-    if (!target) return;
-    event.preventDefault();
-    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-  };
 </script>
 
 <section
@@ -82,15 +71,9 @@
         sizes="(min-width: 64rem) 46vw, 92vw"
       />
     </figure>
-
-    <div class="cover-imprint">
-      <Hanko text={jp.monogram} size="sm" className="cover-hanko" />
-      {#if blurb}<p class="cover-blurb">{blurb}</p>{/if}
-      <a class="cover-next" href={`#${nextId}`} onclick={turnPage}>
-        <HandNote tag="span" size="lg" arrow="down">Turn the page</HandNote>
-      </a>
-    </div>
   </div>
+
+  <JumpLink to={nextId} label="Next: contents" className="span-content" />
 </section>
 
 <style>
@@ -238,38 +221,6 @@
       );
     }
 
-    /* ── Imprint ──────────────────────────────────────────────────────── */
-    .cover-imprint {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1rem;
-      margin-block-start: clamp(2rem, 5vw, 4rem);
-      padding-block-start: 1rem;
-      border-block-start: var(--rule-hair) solid var(--color-ink);
-    }
-
-    .cover-blurb {
-      flex: 1 1 14rem;
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: var(--tracking-wider);
-      text-transform: uppercase;
-    }
-
-    .cover-next {
-      margin-inline-start: auto;
-      color: inherit;
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
-    }
-
     /* ── Wide: an asymmetric 12-column cover ──────────────────────────── */
     @media (width >= 64rem) {
       .cover-top,
@@ -298,10 +249,6 @@
         grid-column: 6 / 13;
         grid-row: 1;
         margin-block: clamp(1.75rem, 2.5vw, 2.5rem) 0;
-      }
-
-      .cover-imprint {
-        grid-row: 2;
       }
     }
 
