@@ -10,7 +10,7 @@
   /**
    * Selected work as a typographic index: one large title per project.
    * With a mouse, hovering a title shows the project image on an ink sheet
-   * behind the list, trailing the pointer; the other titles step back.
+   * over the list, trailing the pointer; the other titles step back.
    * Touch devices get a small thumbnail in every row instead.
    */
   type HomeLatestWorkProps = {
@@ -279,12 +279,12 @@
       }
     }
 
-    /* ── Mouse: the trailing preview behind the titles ────────────────── */
+    /* ── Mouse: the trailing preview over the titles ──────────────────── */
     .preview {
       position: absolute;
       inset-block-start: 0;
       inset-inline-start: 0;
-      z-index: -1;
+      z-index: 2;
       display: grid;
       inline-size: clamp(13rem, 22vw, 22rem);
       pointer-events: none;
@@ -292,7 +292,8 @@
 
     .preview-sheet {
       grid-area: 1 / 1;
-      translate: -50% -50%;
+      /* Up and to the right of the pointer, so it never sits on the cursor. */
+      translate: 1.75rem -60%;
       scale: 0.94;
       opacity: 0;
       transition:
