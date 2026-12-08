@@ -3,7 +3,6 @@
   import type { IllustrationName } from "#lib/illustrations/manifest.js";
   import { cx } from "#lib/utils/classNames.js";
   import { jp } from "#lib/data/japanese.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
@@ -49,7 +48,7 @@
     {
       id: "camera",
       name: "Camera",
-      before: "Behind the plates in the ",
+      before: "Behind the photos in the ",
       link: { href: "/photos", text: "Photos" },
       after: " chapter.",
       drawing: "tool-camera"
@@ -72,7 +71,6 @@
 <section class={cx("about-tools page-butter", className)} data-comp={compName} aria-labelledby="about-tools-title">
   <div class="spread fluid-grid">
     <div class="page page-verso">
-      <RunningHead className="tools-head" section="About" jp={jp.titleShort} />
       <SectionTitle
         className="tools-title"
         id="about-tools-title"
@@ -101,7 +99,6 @@
     </div>
 
     <div class="page page-recto">
-      <RunningHead className="tools-head" section="Basic tools" jp={jp.tools} />
       <div
         class="drawings"
         role="img"
@@ -251,11 +248,6 @@
   }
 
   @layer utilities {
-    .about-tools :global(.tools-head) {
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid color-mix(in oklab, currentColor 30%, transparent);
-    }
-
     .about-tools :global(.tools-scale) {
       align-self: flex-end;
       rotate: -2deg;

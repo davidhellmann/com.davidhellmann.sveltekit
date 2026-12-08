@@ -4,11 +4,9 @@
   import StackPhotos from "#lib/components/stacks/Photos.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import Seo from "#lib/components/seo/Seo.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import PhotosCamera from "#lib/components/illustrations/PhotosCamera.svelte";
-  import { toFolio } from "#lib/components/photos/plates.js";
   import { jp } from "#lib/data/japanese.js";
 
   let { data }: PageProps = $props();
@@ -27,9 +25,7 @@
       .filter(Boolean) ?? []
   );
   const collections = $derived(`${entryCount} ${entryCount === 1 ? "collection" : "collections"}`);
-  const kicker = $derived(
-    totalPages > 1 ? `${collections} · Page ${toFolio(page)} of ${toFolio(totalPages)}` : collections
-  );
+  const kicker = $derived(totalPages > 1 ? `${collections} · Page ${page} of ${totalPages}` : collections);
 </script>
 
 {#if photosEntry?.seomatic}
@@ -37,8 +33,6 @@
 {/if}
 
 <PageBand>
-  <RunningHead className="span-content" section="Photos" jp={jp.photos} />
-
   <header class="photos-opener span-content">
     <div class="opener-grid">
       <SectionTitle tag="h1" jp={jp.photos} title="Photos" {kicker} size="xl" className="opener-title" />

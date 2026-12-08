@@ -127,7 +127,7 @@
       line-height: 0.86;
       letter-spacing: 0.005em;
       font-size: clamp(2.75rem, 15cqi, 10rem);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
       text-wrap: balance;
     }

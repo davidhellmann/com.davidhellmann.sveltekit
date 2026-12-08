@@ -1,6 +1,5 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
   import InkRule from "#lib/components/diary/InkRule.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
@@ -56,7 +55,6 @@
   const categories = $derived((category ?? []).filter((item) => item?.title));
   const topicList = $derived((topics ?? []).filter((item) => item?.title));
   const primaryCategory = $derived(categories[0]?.title);
-  const runningSection = $derived(primaryCategory ? `Blog · ${primaryCategory}` : "Blog");
 </script>
 
 {#snippet linkList(items: LinkItem[], prefix: string)}
@@ -71,8 +69,6 @@
 
 {#if title}
   <header data-comp={compName} class={cx("hero-blog", className)}>
-    <RunningHead section={runningSection} jp={jp.titleShort} className="hero-running-head" />
-
     <div class="spread">
       <div class="title-col">
         {#if primaryCategory}
@@ -209,7 +205,7 @@
 
     .title {
       max-inline-size: 22ch;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
       text-wrap: balance;
 

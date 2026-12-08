@@ -62,7 +62,7 @@
             </button>
             <figcaption class="caption">
               <span class="plate-no" aria-hidden="true">{plateNumber}</span>
-              <span class="sr-only">Plate {index + 1}{caption ? ":" : ""}</span>
+              <span class="sr-only">Photo {index + 1}{caption ? ":" : ""}</span>
               {#if caption}<span class="caption-text">{caption}</span>{/if}
             </figcaption>
           </figure>

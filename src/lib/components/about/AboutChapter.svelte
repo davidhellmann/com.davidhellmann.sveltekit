@@ -1,9 +1,7 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import { jp } from "#lib/data/japanese.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import type { ImageAsset } from "#lib/types/content.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
 
@@ -44,8 +42,6 @@
 </script>
 
 <section class={cx("about-chapter fluid-grid", className)} data-comp={compName} aria-labelledby={headingId}>
-  <RunningHead className="chapter-head" section={`Chapter ${roman}`} jp={jp.titleShort} />
-
   <div class="chapter-title-wrap">
     <p class="chapter-kicker">Chapter {roman}</p>
     <h2 class="chapter-title" id={headingId}>{heading}</h2>
@@ -108,7 +104,7 @@
       line-height: 0.86;
       letter-spacing: 0.005em;
       font-size: var(--text-4xl);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
     }
 
@@ -142,12 +138,6 @@
   }
 
   @layer utilities {
-    .about-chapter :global(.chapter-head) {
-      grid-column: content;
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
-    }
-
     .about-chapter :global(.chapter-text) {
       grid-column: content;
       max-inline-size: var(--measure);

@@ -6,10 +6,7 @@
   import LightboxPhotos from "#lib/components/modals/LightboxPhotos.svelte";
   import PhotosExif from "#lib/components/photos/PhotosExif.svelte";
   import PrevNext from "#lib/components/navigation/PrevNext.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
   import { getExifData } from "#lib/utils/getExifData.js";
-  import { jp } from "#lib/data/japanese.js";
 
   let { data }: PageProps = $props();
 
@@ -24,8 +21,6 @@
 {/if}
 
 <PageBand>
-  <RunningHead className="span-content" section={`Photos · ${splitPhotoTitle(headline).title}`} jp={jp.photoSet} />
-
   <HeroPhotos
     className="span-content"
     {headline}

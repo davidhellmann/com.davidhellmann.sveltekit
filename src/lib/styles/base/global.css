@@ -9,7 +9,8 @@
     /* Safari resize fix. */
     min-height: 0vw;
     scrollbar-gutter: stable;
-    hyphens: auto;
+    /* No automatic hyphenation: words are never split; long URLs etc. opt in locally. */
+    hyphens: manual;
     font-size-adjust: from-font;
     /* Anchors and focused elements must clear the fixed mobile obi / desktop dock. */
     scroll-padding-block: 1rem var(--obi-offset, 0px);
@@ -27,6 +28,8 @@
   }
 
   body {
+    /* Watermark kanji and bleeding art may overhang the viewport; clip, never scroll. */
+    overflow-x: clip;
     font-size: var(--text-base);
     background-color: var(--color-paper);
   }

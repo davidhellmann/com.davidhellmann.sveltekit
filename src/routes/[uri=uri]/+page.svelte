@@ -1,9 +1,7 @@
 <script lang="ts">
   import PageBand from "#lib/components/diary/PageBand.svelte";
   import type { PageProps } from "./$types";
-  import { jp } from "#lib/data/japanese.js";
   import Seo from "#lib/components/seo/Seo.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
 
   let { data }: PageProps = $props();
@@ -25,8 +23,6 @@
   <article class="book-article">
     <PageBand>
       <div class="book-intro">
-        <RunningHead className="book-head" section={entry.title ?? ""} jp={jp.titleShort} />
-
         <header class="book-header">
           <h1 class="book-title">
             {#each lines as line, index (`${line}-${index}`)}
@@ -82,7 +78,7 @@
       line-height: 0.86;
       letter-spacing: 0.005em;
       font-size: clamp(2.75rem, 12cqi, 9rem);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
       text-wrap: balance;
     }
@@ -93,11 +89,6 @@
   }
 
   @layer utilities {
-    .book-page :global(.book-head) {
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
-    }
-
     .book-page :global(.book-body) {
       max-inline-size: var(--measure);
 

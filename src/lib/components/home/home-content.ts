@@ -64,7 +64,7 @@ export const buildChapters = (counts: HomeCounts): HomeChapter[] => [
     title: "Photos",
     href: "/photos",
     jp: jp.photos,
-    description: "Photographs, printed as plates on white paper.",
+    description: "Photographs, mostly in black and white.",
     count: pluralize(counts.photos, "photo set")
   },
   {

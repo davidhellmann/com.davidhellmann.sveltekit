@@ -1,7 +1,6 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import { jp } from "#lib/data/japanese.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
 
@@ -17,7 +16,6 @@
 </script>
 
 <section class={cx("about-intro fluid-grid", className)} data-comp={compName} aria-labelledby="about-intro-title">
-  <RunningHead className="intro-head" section="About" jp={jp.titleShort} />
   <SectionTitle className="intro-title" id="about-intro-title" {title} jp={jp.hello} size="lg" />
   <RichText className="intro-columns" {html} />
 </section>
@@ -30,12 +28,6 @@
   }
 
   @layer utilities {
-    .about-intro :global(.intro-head) {
-      grid-column: content;
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
-    }
-
     .about-intro :global(.intro-title) {
       grid-column: content;
 

@@ -27,8 +27,6 @@
     title="Blog"
     jp={jp.blog}
     kicker="The diary · notes on design & code"
-    runningSection="Blog · The diary"
-    runningJp={jp.titleShort}
     html={blogEntry?.description}
     {note}
     totalItems={entryCount}

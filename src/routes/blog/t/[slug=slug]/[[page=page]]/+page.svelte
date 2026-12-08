@@ -27,8 +27,6 @@
     {title}
     jp={jp.tag}
     kicker="Topic · from the diary"
-    runningSection={`Blog · ${title}`}
-    runningJp={jp.blog}
     html={topicEntry?.description}
     totalItems={entryCount}
     {page}

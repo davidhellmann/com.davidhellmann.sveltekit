@@ -228,7 +228,7 @@
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.02em;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .plate-link {

@@ -2,9 +2,7 @@
   import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
-  import HandNote from "#lib/components/diary/HandNote.svelte";
   import { jp } from "#lib/data/japanese.js";
   import { pluralize } from "#lib/components/home/home-content.js";
   import type { BlogCardEntry } from "#lib/types/content.js";
@@ -25,11 +23,6 @@
     if (clean.length <= max) return clean;
     return `${clean.slice(0, clean.lastIndexOf(" ", max)).replace(/[,;:.]$/, "")}…`;
   };
-
-  const shortDate = (value: unknown) => {
-    const date = toFolioDate(value);
-    return date ? `${date.day} ${date.monthName} ${date.year}` : undefined;
-  };
 </script>
 
 {#if entries.length}
@@ -38,11 +31,8 @@
     data-comp={compName}
     aria-labelledby="home-latest-blog-title"
   >
-    <RunningHead section="Blog" jp={jp.blog} className="spread-head span-content" />
-
     <div class="intro">
       <SectionTitle id="home-latest-blog-title" title="From the diary" jp={jp.blog} kicker="Latest entries" size="lg" />
-      <HandNote className="blog-note" size="lg" arrow="right">freshly inked</HandNote>
       <a class="chapter-link" href="/blog">
         All {pluralize(total, "diary entry", "diary entries")} <span aria-hidden="true">→</span>
       </a>
@@ -54,13 +44,10 @@
           className="blog-entry"
           href={entry.url}
           title={entry.title ?? ""}
-          folio={shortDate(entry.postDate)}
-          folioLabel={toFolioDate(entry.postDate) ? `Published ${toFolioDate(entry.postDate)?.long}` : undefined}
           description={excerpt(entry.descriptionPlain)}
         >
-          {#if entry.category?.[0]?.title}
-            <p class="entry-category">Filed under {entry.category[0].title}</p>
-          {/if}
+          {@const meta = [entry.category?.[0]?.title, toFolioDate(entry.postDate)?.long].filter(Boolean).join(" · ")}
+          {#if meta}<p class="entry-meta">{meta}</p>{/if}
         </TocEntry>
       {/each}
     </ol>
@@ -94,12 +81,11 @@
       padding: 0;
     }
 
-    .entry-category {
-      margin-block-start: 0.5rem;
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
+    .entry-meta {
+      margin-block-start: 0.4rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-ink-soft);
     }
 
     .chapter-link {
@@ -124,8 +110,6 @@
     @media (width >= 64rem) {
       .intro {
         grid-column: col-1 / span 4;
-        position: sticky;
-        inset-block-start: 6rem;
         align-self: start;
       }
 
@@ -136,30 +120,10 @@
   }
 
   @layer utilities {
-    .home-latest-blog :global(.spread-head) {
-      padding-block-end: 0.85rem;
-      border-block-end: var(--rule-hair) solid currentColor;
-    }
-
     .home-latest-blog :global(.blog-entry .title) {
-      font-size: var(--text-lg);
+      font-size: var(--text-2xl);
+      font-weight: 800;
       text-wrap: balance;
-    }
-
-    .home-latest-blog :global(.blog-entry .folio) {
-      flex: none;
-      font-size: var(--text-xs);
-      font-weight: 600;
-      letter-spacing: var(--tracking-wider);
-    }
-
-    .home-latest-blog :global(.blog-note) {
-      display: none;
-
-      @media (width >= 64rem) {
-        display: inline-flex;
-        justify-self: end;
-      }
     }
   }
 </style>

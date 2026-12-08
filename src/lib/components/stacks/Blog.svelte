@@ -133,7 +133,7 @@
       letter-spacing: -0.01em;
       text-transform: uppercase;
       font-variant-numeric: lining-nums;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .year-meta {

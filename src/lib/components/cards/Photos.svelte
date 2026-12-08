@@ -171,7 +171,7 @@
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.01em;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .leader {

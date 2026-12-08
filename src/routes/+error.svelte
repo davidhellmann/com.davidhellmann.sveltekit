@@ -2,7 +2,6 @@
   import PageBand from "#lib/components/diary/PageBand.svelte";
   import { page } from "$app/state";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -24,12 +23,6 @@
 
 <main id="content" class="error fluid-grid">
   <PageBand className="error-band">
-    <RunningHead
-      className="error-head span-content"
-      section={isNotFound ? "Missing page" : "Error"}
-      jp={jp.titleShort}
-    />
-
     <div class="body span-content">
       <SectionTitle
         tag="h1"

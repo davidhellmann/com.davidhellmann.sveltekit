@@ -3,7 +3,7 @@
   import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
+  import PageBand from "#lib/components/diary/PageBand.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import Hanko from "#lib/components/diary/Hanko.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -38,68 +38,82 @@
 </script>
 
 <section
-  class={cx("home-cover", className)}
+  class={cx("home-cover fluid-grid", className)}
   data-comp={compName}
   data-has-plate=""
   aria-labelledby="home-cover-title"
   style:--cover-fit={title.fit}
 >
-  <p class="cover-kicker">
-    <span>Portfolio · four chapters</span>
-    <span>Design · Code · Photography</span>
-  </p>
+  <PageBand className="cover-band">
+    <div class="cover-top span-content">
+      <p class="cover-kicker">
+        <span>Portfolio · four chapters</span>
+        <span>Design · Code · Photography</span>
+      </p>
 
-  <div class="cover-title-box">
-    <h1 class="cover-title" id="home-cover-title">
-      {#each title.lines as line, i (i)}{i > 0 ? " " : ""}<span class="cover-line">{line}</span>{/each}
-    </h1>
-  </div>
+      <div class="cover-title-box">
+        <h1 class="cover-title" id="home-cover-title">
+          {#each title.lines as line, i (i)}{i > 0 ? " " : ""}<span class="cover-line">{line}</span>{/each}
+        </h1>
+      </div>
 
-  <div class="cover-tag-slot">
-    <KanjiTag text={jp.title} label="Seisaku nōto: notes on making" size="xl" className="cover-tag" />
-  </div>
+      <div class="cover-tag-slot">
+        <KanjiTag text={jp.title} label="Seisaku nōto: notes on making" size="xl" className="cover-tag" />
+      </div>
+    </div>
+  </PageBand>
 
-  <InkRule weight="thick" className="cover-rule" />
+  <div class="cover-body span-content">
+    <div class="cover-text">
+      <p class="cover-subtitle">A Design &amp; Code Notebook</p>
+      <p class="cover-author">Words, pixels &amp; photographs by David Hellmann</p>
+      {#if description}
+        <RichText className="cover-intro" html={description} />
+      {/if}
+    </div>
 
-  <div class="cover-text">
-    <p class="cover-subtitle">A Design &amp; Code Notebook</p>
-    <p class="cover-author">Words, pixels &amp; photographs by David Hellmann</p>
-    {#if description}
-      <RichText className="cover-intro" html={description} />
-    {/if}
-  </div>
+    <figure class="cover-plate">
+      <span class="plate-paper" aria-hidden="true"></span>
+      <InkIllustration
+        className="plate-image"
+        name="cover-desk"
+        alt="Ink drawing of a desk: an open laptop with code, a mechanical keyboard, a camera, a sketchbook with wireframes, a coffee, a plant and a desk lamp."
+        priority
+        sizes="(min-width: 64rem) 46vw, 92vw"
+      />
+    </figure>
 
-  <figure class="cover-plate">
-    <span class="plate-paper" aria-hidden="true"></span>
-    <InkIllustration
-      className="plate-image"
-      name="cover-desk"
-      alt="Ink drawing of a desk: an open laptop with code, a mechanical keyboard, a camera, a sketchbook with wireframes, a coffee, a plant and a desk lamp."
-      priority
-      sizes="(min-width: 64rem) 46vw, 92vw"
-    />
-  </figure>
-
-  <div class="cover-imprint">
-    <Hanko text={jp.monogram} size="sm" className="cover-hanko" />
-    {#if blurb}<p class="cover-blurb">{blurb}</p>{/if}
-    <a class="cover-next" href={`#${nextId}`} onclick={turnPage}>
-      <HandNote tag="span" size="lg" arrow="down">Turn the page</HandNote>
-    </a>
+    <div class="cover-imprint">
+      <Hanko text={jp.monogram} size="sm" className="cover-hanko" />
+      {#if blurb}<p class="cover-blurb">{blurb}</p>{/if}
+      <a class="cover-next" href={`#${nextId}`} onclick={turnPage}>
+        <HandNote tag="span" size="lg" arrow="down">Turn the page</HandNote>
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
   @layer components {
+    /* Two parts: the black band (kicker, title, banner) and the white body
+       (notebook text, desk drawing, imprint), each on the same column grid. */
     .home-cover {
       --cover-max: 15.5rem;
 
+      padding-block-end: clamp(2rem, 5vw, 4.5rem);
+      color: var(--color-ink);
+    }
+
+    .cover-top,
+    .cover-body {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       column-gap: clamp(0.75rem, 2.5vw, 2rem);
       align-items: start;
-      padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 5vw, 4.5rem);
-      color: var(--color-ink);
+    }
+
+    .cover-body {
+      padding-block-start: clamp(1.5rem, 4vw, 3.5rem);
     }
 
     /* ── Top line ─────────────────────────────────────────────────────── */
@@ -143,7 +157,7 @@
       font-size: min(var(--cover-max), calc(100cqi / (var(--cover-fit) * 0.6)));
       line-height: 0.84;
       letter-spacing: 0.005em;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
       text-wrap: balance;
       margin-block-end: -0.04em;
@@ -153,26 +167,17 @@
       display: block;
     }
 
-    /* ── Vertical banner: zero-height slot so it never stretches the rows ── */
+    /* ── Vertical banner beside the title ── */
     .cover-tag-slot {
       grid-column: 2;
       grid-row: 2;
-      block-size: 0;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* ── Brushed rule ─────────────────────────────────────────────────── */
-    .cover-title-box,
-    .cover-text {
-      position: relative;
-      z-index: 1;
+      align-self: end;
     }
 
     /* ── Subtitle, byline and intro: one block, centred against the plate on wide ── */
     .cover-text {
       grid-column: 1 / -1;
-      grid-row: 4;
+      grid-row: 1;
       display: grid;
       align-content: center;
       padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(1.75rem, 3.5vw, 2.75rem);
@@ -200,7 +205,7 @@
       --plate-offset: clamp(0.875rem, 3.5vw, 3rem);
 
       grid-column: 1 / -1;
-      grid-row: 5;
+      grid-row: 2;
       position: relative;
       display: grid;
       margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
@@ -236,7 +241,7 @@
     /* ── Imprint ──────────────────────────────────────────────────────── */
     .cover-imprint {
       grid-column: 1 / -1;
-      grid-row: 7;
+      grid-row: 3;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -267,7 +272,8 @@
 
     /* ── Wide: an asymmetric 12-column cover ──────────────────────────── */
     @media (width >= 64rem) {
-      .home-cover {
+      .cover-top,
+      .cover-body {
         grid-template-columns: repeat(12, minmax(0, 1fr));
         column-gap: var(--col-gap);
       }
@@ -290,12 +296,12 @@
 
       .cover-plate {
         grid-column: 6 / 13;
-        grid-row: 4;
+        grid-row: 1;
         margin-block: clamp(1.75rem, 2.5vw, 2.5rem) 0;
       }
 
       .cover-imprint {
-        grid-row: 7;
+        grid-row: 2;
       }
     }
 
@@ -307,14 +313,6 @@
   }
 
   @layer utilities {
-    .home-cover :global(.cover-rule) {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      position: relative;
-      z-index: 0;
-      margin-block-start: clamp(0.5rem, 1.25vw, 1rem);
-    }
-
     .home-cover :global(.plate-image) {
       grid-area: 1 / 1;
       position: relative;

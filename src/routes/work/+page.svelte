@@ -2,7 +2,6 @@
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import PageBand from "#lib/components/diary/PageBand.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
@@ -31,8 +30,6 @@
 {/if}
 
 <PageBand>
-  <RunningHead className="work-running-head span-content" section="Work" jp={jp.titleShort} />
-
   <section class="opener span-content" aria-labelledby="work-title">
     <div class="opener-text">
       <SectionTitle
@@ -145,11 +142,6 @@
   }
 
   @layer utilities {
-    :global(.work-running-head) {
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid var(--color-ink);
-    }
-
     .opener :global(.opener-description) {
       max-inline-size: var(--measure);
       color: var(--color-ink-soft);

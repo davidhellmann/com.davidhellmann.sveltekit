@@ -52,7 +52,7 @@
       {#each rows as row (row.n)}
         <li class="key-item" value={row.n}>
           <span class="key-no" aria-hidden="true">{toFolio(row.n)}</span>
-          <span class="sr-only">Plate {row.n}:</span>
+          <span class="sr-only">Photo {row.n}:</span>
           <Exif exif={row.exif} showCamera={mixedCameras} showLens={mixedLenses} spacing="compact" />
         </li>
       {/each}

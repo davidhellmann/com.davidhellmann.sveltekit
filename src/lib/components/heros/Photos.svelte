@@ -63,7 +63,7 @@
           {/if}
           {#if imageCount}
             <div class="meta-item">
-              <dt>Plates</dt>
+              <dt>Photos</dt>
               <dd class="tabular">{imageCount}</dd>
             </div>
           {/if}
@@ -143,7 +143,7 @@
       font-size: var(--text-sm);
       font-weight: 800;
       line-height: var(--leading-snug);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .tabular {

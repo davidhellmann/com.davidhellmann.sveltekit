@@ -91,7 +91,7 @@
     .index-list > :global(.index-entry .title) {
       font-size: var(--text-base);
       line-height: 1.25;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .index-list > :global(.index-entry .folio) {

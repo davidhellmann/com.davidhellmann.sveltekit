@@ -28,7 +28,7 @@
     }))
   );
 
-  const plateLabel = $derived(`${images.length} ${images.length === 1 ? "plate" : "plates"}`);
+  const plateLabel = $derived(`${images.length} ${images.length === 1 ? "photo" : "photos"}`);
 </script>
 
 {#if images}

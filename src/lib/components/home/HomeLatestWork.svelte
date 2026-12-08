@@ -3,15 +3,12 @@
   import { cx } from "#lib/utils/classNames.js";
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import TocEntry from "#lib/components/diary/TocEntry.svelte";
-  import HandNote from "#lib/components/diary/HandNote.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { jp } from "#lib/data/japanese.js";
   import { pluralize } from "#lib/components/home/home-content.js";
   import type { WorkCardEntry } from "#lib/types/content.js";
 
-  /** Latest project as a feature, the next few as a short list. */
+  /** Latest project as a feature (image + text), the next three in a quiet row below. */
   type HomeLatestWorkProps = {
     compName?: string;
     className?: string;
@@ -27,15 +24,13 @@
   const firstTitle = (items?: ({ title?: string } | undefined)[]) =>
     items?.map((item) => item?.title).find((title): title is string => Boolean(title));
 
+  /** One quiet line instead of a meta grid: client · type · year. */
   let meta = $derived(
     featured
-      ? [
-          { label: "Client", value: firstTitle(featured.client) },
-          { label: "Type", value: firstTitle(featured.workType) },
-          { label: "Agency", value: firstTitle(featured.agency) },
-          { label: "Year", value: toFolioDate(featured.postDate)?.year }
-        ].filter((row): row is { label: string; value: string } => Boolean(row.value))
-      : []
+      ? [firstTitle(featured.client), firstTitle(featured.workType), toFolioDate(featured.postDate)?.year]
+          .filter(Boolean)
+          .join(" · ")
+      : ""
   );
 </script>
 
@@ -47,7 +42,12 @@
     use:useWaypoint
     data-waypoint
   >
-    <RunningHead section="Work" jp={jp.work} className="spread-head span-content" />
+    <div class="heading">
+      <SectionTitle id="home-latest-work-title" title="Latest project" jp={jp.work} kicker="Work" size="lg" />
+      <a class="chapter-link" href="/work">
+        All {pluralize(total, "project")} <span aria-hidden="true">→</span>
+      </a>
+    </div>
 
     <div class="plate is-fadeInUp" data-waypoint-target>
       {#if featured.image?.[0]}
@@ -58,73 +58,48 @@
     </div>
 
     <div class="feature">
-      <SectionTitle
-        id="home-latest-work-title"
-        title="Latest project"
-        jp={jp.latest}
-        kicker="Fresh from the workshop"
-        size="md"
-      />
-
       <h3 class="feature-title">
         <a class="feature-title-link" href={featured.url}>{featured.title}</a>
       </h3>
-
-      {#if meta.length}
-        <dl class="feature-meta">
-          {#each meta as row (row.label)}
-            <div class="meta-row">
-              <dt>{row.label}</dt>
-              <dd>{row.value}</dd>
-            </div>
-          {/each}
-        </dl>
-      {/if}
-
+      {#if meta}<p class="feature-meta">{meta}</p>{/if}
       {#if featured.descriptionPlain}
         <p class="feature-description">{featured.descriptionPlain}</p>
       {/if}
-
       <a class="feature-cta" href={featured.url}>
         View the project<span class="sr-only">: {featured.title}</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
 
-    <div class="more">
-      {#if more.length}
+    {#if more.length}
+      <div class="more">
         <h3 class="more-title">More projects</h3>
         <ul class="more-list">
           {#each more as entry (entry.id)}
-            <TocEntry
-              className="more-entry"
-              href={entry.url}
-              title={entry.title ?? ""}
-              folio={toFolioDate(entry.postDate)?.year}
-              description={firstTitle(entry.client) ?? firstTitle(entry.workType)}
-              headingTag="span"
-            />
+            <li class="more-item">
+              <a class="more-link" href={entry.url}>{entry.title}</a>
+              <p class="more-meta">
+                {[firstTitle(entry.client) ?? firstTitle(entry.workType), toFolioDate(entry.postDate)?.year]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </li>
           {/each}
         </ul>
-      {/if}
-      <p class="more-more">
-        <a class="chapter-link" href="/work">
-          All {pluralize(total, "project")} <span aria-hidden="true">→</span>
-        </a>
-        <HandNote tag="span" size="sm">the whole archive</HandNote>
-      </p>
-    </div>
+      </div>
+    {/if}
   </section>
 {/if}
 
 <style>
   @layer components {
     .home-latest-work {
-      row-gap: clamp(1.75rem, 4vw, 3.5rem);
-      padding-block: clamp(3rem, 7vw, 7rem);
+      row-gap: clamp(2rem, 4.5vw, 4rem);
+      padding-block: clamp(3.5rem, 8vw, 8rem);
       color: var(--color-ink);
     }
 
+    .heading,
     .plate,
     .feature,
     .more {
@@ -132,10 +107,12 @@
       min-inline-size: 0;
     }
 
-    .plate {
-      display: grid;
-      gap: 0.6rem;
-      align-content: start;
+    .heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem 2rem;
     }
 
     .plate-link {
@@ -145,57 +122,37 @@
 
     .feature {
       display: grid;
-      gap: clamp(1.25rem, 2vw, 1.75rem);
-      align-content: start;
+      gap: clamp(1rem, 2vw, 1.5rem);
+      align-content: center;
+      justify-items: start;
     }
 
     .feature-title {
       font-family: var(--font-body);
-      font-size: var(--text-2xl);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.015em;
+      font-size: var(--text-3xl);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
       text-wrap: balance;
     }
 
-    .feature-title-link {
+    .feature-title-link,
+    .more-link {
       color: inherit;
       text-decoration: none;
+      background: linear-gradient(currentColor 0 0) 0 100% / 0 3px no-repeat;
+      transition: background-size 300ms var(--ease-out);
 
-      &:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 0.12em;
+      &:is(:hover, :focus-visible) {
+        background-size: 100% 3px;
       }
     }
 
-    .feature-meta {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
-      gap: 1rem clamp(1rem, 2vw, 1.75rem);
-      margin: 0;
-      padding-block-start: 1rem;
-      border-block-start: var(--rule-hair) solid currentColor;
-    }
-
-    .meta-row {
-      display: grid;
-      gap: 0.3rem;
-      align-content: start;
-    }
-
-    dt {
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
-    }
-
-    dd {
-      margin: 0;
+    .feature-meta,
+    .more-meta {
       font-size: var(--text-sm);
       font-weight: 600;
-      line-height: var(--leading-snug);
+      color: var(--color-ink-soft);
     }
 
     .feature-description {
@@ -204,14 +161,13 @@
       line-height: var(--leading-relaxed);
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 6;
-      line-clamp: 6;
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
       overflow: hidden;
     }
 
     .feature-cta,
     .chapter-link {
-      justify-self: start;
       display: inline-flex;
       gap: 0.5em;
       font-size: var(--text-sm);
@@ -232,8 +188,7 @@
     .more {
       display: grid;
       gap: 1.25rem;
-      align-content: start;
-      padding-block-start: clamp(0.5rem, 2vw, 1.5rem);
+      padding-block-start: clamp(1rem, 3vw, 2.5rem);
     }
 
     .more-title {
@@ -245,44 +200,43 @@
 
     .more-list {
       display: grid;
-      gap: 1.1rem;
+      gap: 1.5rem var(--col-gap);
       margin: 0;
       padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
-    .more-more {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.5rem 1.25rem;
+    .more-item {
+      display: grid;
+      gap: 0.35rem;
+      align-content: start;
+    }
+
+    .more-link {
+      justify-self: start;
+      font-size: var(--text-xl);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
     }
 
     @media (width >= 64rem) {
       .plate {
         grid-column: col-1 / span 7;
-        grid-row: 2 / span 2;
       }
 
       .feature {
-        grid-column: col-8 / span 5;
-        grid-row: 2;
-        padding-inline-start: clamp(0rem, 1.5vw, 1.5rem);
-      }
-
-      .more {
-        grid-column: col-8 / span 5;
-        grid-row: 3;
-        padding-inline-start: clamp(0rem, 1.5vw, 1.5rem);
+        grid-column: col-9 / span 4;
       }
     }
   }
 
   @layer utilities {
-    .home-latest-work :global(.spread-head) {
-      padding-block-end: 0.85rem;
-      border-block-end: var(--rule-hair) solid currentColor;
-    }
-
     .home-latest-work :global(.plate-image) {
       display: block;
       aspect-ratio: 4 / 3;
@@ -294,14 +248,6 @@
     .home-latest-work:has(:is(.plate-link, .feature-title-link, .feature-cta):is(:hover, :focus-visible))
       :global(.plate-image) {
       filter: none;
-    }
-
-    .home-latest-work :global(.more-entry .title) {
-      font-size: var(--text-base);
-    }
-
-    .home-latest-work :global(.more-entry .description) {
-      margin-block-start: 0.25em;
     }
 
     @media (prefers-reduced-motion: reduce) {

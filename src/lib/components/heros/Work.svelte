@@ -3,7 +3,6 @@
   import type { WorkEntry } from "#lib/types/content.js";
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import PageBand from "#lib/components/diary/PageBand.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import {
@@ -57,8 +56,6 @@
   aria-labelledby="project-title"
 >
   <PageBand className="project-band">
-    <RunningHead className="project-running-head span-content" section="Work" jp={jp.titleShort} />
-
     {#if meta.length > 0}
       <dl class="project-meta span-content">
         {#each meta as item (item.label)}
@@ -255,6 +252,7 @@
       gap: clamp(1.25rem, 2.5vw, 2rem);
       align-content: end;
       align-self: stretch;
+      container-type: inline-size;
       min-inline-size: 0;
 
       @media (width >= 64rem) {
@@ -265,12 +263,12 @@
     .project-title {
       margin: 0;
       font-family: var(--font-body);
-      font-size: var(--text-6xl);
+      font-size: min(var(--text-6xl), 14cqi);
       font-weight: 900;
       line-height: 0.92;
       letter-spacing: -0.045em;
       text-transform: lowercase;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
       text-wrap: balance;
     }

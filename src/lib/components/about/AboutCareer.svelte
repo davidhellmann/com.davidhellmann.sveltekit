@@ -2,7 +2,6 @@
   import { cx } from "#lib/utils/classNames.js";
   import { jp } from "#lib/data/japanese.js";
   import type { CurriculumVitaeEntry } from "#lib/types/content.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
@@ -39,8 +38,6 @@
 
 {#if stops.length}
   <section class={cx("about-career fluid-grid", className)} data-comp={compName} aria-labelledby="about-career-title">
-    <RunningHead className="career-head" section="Career" jp={jp.career} />
-
     <SectionTitle
       className="career-title"
       id="about-career-title"
@@ -128,12 +125,6 @@
   }
 
   @layer utilities {
-    .about-career :global(.career-head) {
-      grid-column: content;
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
-    }
-
     .about-career :global(.career-title) {
       grid-column: content;
 

@@ -3,7 +3,6 @@
   import { cx } from "#lib/utils/classNames.js";
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { getExifData } from "#lib/utils/getExifData.js";
   import { jp } from "#lib/data/japanese.js";
@@ -46,14 +45,12 @@
     use:useWaypoint={{ staggeringDelay: 120 }}
     data-waypoint
   >
-    <RunningHead section="Photos" jp={jp.photos} className="spread-head span-content" />
-
     <div class="heading">
       <SectionTitle
         id="home-latest-photos-title"
-        title="Latest plates"
+        title="Latest photos"
         jp={jp.photoSet}
-        kicker="From the photo chapter"
+        kicker="Photography"
         size="lg"
       />
       <a class="chapter-link" href="/photos">
@@ -66,7 +63,10 @@
         <li class="plate is-fadeInUp" data-waypoint-target data-plate={i + 1}>
           <a class="plate-link" href={plate.entry.url}>
             <figure class="plate-figure">
-              <Image className="plate-image" image={plate.image} sizes={plateSizes[i]} />
+              <div class="plate-media">
+                <span class="plate-ink" aria-hidden="true"></span>
+                <Image className="plate-image" image={plate.image} sizes={plateSizes[i]} />
+              </div>
               <figcaption class="plate-caption">
                 <span class="caption-text">
                   <span class="caption-title">{plate.entry.title}</span>
@@ -139,9 +139,38 @@
       margin: 0;
     }
 
+    /* A tilted black sheet behind each photo, its edges slightly uneven like
+       the nav marker; each plate sits on it at a different angle. */
+    .plate-media {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .plate-ink {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      translate: 0.85rem 0.85rem;
+      rotate: -1.6deg;
+      background-color: var(--color-ink);
+      clip-path: polygon(0 1.5%, 38% 0, 100% 1%, 99.2% 52%, 100% 98.5%, 61% 100%, 0.6% 99%, 0 47%);
+      pointer-events: none;
+    }
+
+    .plate[data-plate="2"] .plate-ink {
+      translate: -0.85rem 0.85rem;
+      rotate: 1.3deg;
+    }
+
+    .plate[data-plate="3"] .plate-ink {
+      translate: 0.7rem 0.7rem;
+      rotate: -0.9deg;
+    }
+
     .plate-caption {
       display: flex;
-      font-size: var(--text-sm);
+      margin-block-start: 0.75rem;
+      font-size: var(--text-base);
       line-height: var(--leading-snug);
     }
 
@@ -153,12 +182,13 @@
 
     .caption-title {
       font-weight: 700;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .caption-meta {
-      font-family: var(--font-hand);
       font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-ink-soft);
     }
 
     .chapter-link {
@@ -204,11 +234,6 @@
   }
 
   @layer utilities {
-    .home-latest-photos :global(.spread-head) {
-      padding-block-end: 0.85rem;
-      border-block-end: var(--rule-hair) solid currentColor;
-    }
-
     .home-latest-photos :global(.plate-image) {
       display: block;
       block-size: auto;

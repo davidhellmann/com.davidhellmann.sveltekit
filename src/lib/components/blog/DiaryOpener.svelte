@@ -1,6 +1,5 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
@@ -16,8 +15,6 @@
     title: string;
     kicker?: string;
     jp?: string;
-    runningSection: string;
-    runningJp?: string;
     /** Rich-text lede from the CMS. */
     html?: string;
     /** Handwritten aside (Kalam). */
@@ -34,8 +31,6 @@
     title,
     kicker,
     jp,
-    runningSection,
-    runningJp,
     html,
     note,
     totalItems,
@@ -48,8 +43,6 @@
 </script>
 
 <header class={cx("diary-opener", className)} data-comp={compName}>
-  <RunningHead section={runningSection} jp={runningJp} className="opener-running-head" />
-
   <div class="spread">
     <SectionTitle tag="h1" {title} {jp} {kicker} size="xl" className="opener-title" />
 

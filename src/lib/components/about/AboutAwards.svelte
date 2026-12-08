@@ -1,7 +1,6 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import type { AboutEntry } from "#lib/types/content.js";
-  import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import { toYear } from "./about-dates.js";
@@ -36,8 +35,6 @@
 
 {#if entries.length || html}
   <section class={cx("about-awards fluid-grid", className)} data-comp={compName} aria-labelledby="about-awards-title">
-    <RunningHead className="awards-head" section="Awards" />
-
     <div class="awards-intro">
       <h2 class="awards-title" id="about-awards-title">Awards</h2>
       {#if html}
@@ -83,7 +80,7 @@
       text-transform: uppercase;
       line-height: 0.86;
       font-size: var(--text-4xl);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       hyphens: manual;
     }
 
@@ -101,12 +98,6 @@
   }
 
   @layer utilities {
-    .about-awards :global(.awards-head) {
-      grid-column: content;
-      padding-block-end: 0.75rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
-    }
-
     .about-awards :global(.awards-text) {
       margin-block-start: 1.25rem;
       max-inline-size: 38ch;

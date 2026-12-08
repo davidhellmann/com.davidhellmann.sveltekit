@@ -26,7 +26,7 @@
   aria-labelledby={`${id}-title`}
 >
   <div class="contents-title">
-    <SectionTitle id={`${id}-title`} title="Contents" jp={jp.contents} kicker="Four chapters" size="lg" />
+    <SectionTitle id={`${id}-title`} title="Contents" jp={jp.contents} kicker="Four chapters" size="md" />
   </div>
 
   <ol class="toc" aria-label="Chapters">
@@ -49,8 +49,24 @@
   @layer components {
     .home-contents {
       row-gap: clamp(2rem, 5vw, 3.5rem);
-      padding-block: clamp(3.5rem, 8vw, 8rem);
+      --tilt: clamp(1.25rem, 3.5vw, 3.5rem);
+
+      padding-block: calc(clamp(3.5rem, 8vw, 8rem) + var(--tilt));
       color: var(--color-ink);
+      /* Hand-cut sheet: the top edge rises to the right, the bottom falls to
+         the right, both slightly uneven instead of ruler-straight. */
+      clip-path: polygon(
+        0 var(--tilt),
+        23% calc(var(--tilt) * 0.72),
+        51% calc(var(--tilt) * 0.5),
+        78% calc(var(--tilt) * 0.18),
+        100% 0,
+        100% 100%,
+        74% calc(100% - var(--tilt) * 0.3),
+        47% calc(100% - var(--tilt) * 0.55),
+        22% calc(100% - var(--tilt) * 0.8),
+        0 calc(100% - var(--tilt))
+      );
     }
 
     .contents-title,
@@ -66,16 +82,37 @@
       padding: 0;
     }
 
+    /* Vertical kanji in front of the title, hidden until the row is hovered,
+       then drawn top to bottom. Physical top/left on purpose: logical insets
+       would follow the vertical writing mode of the label itself. */
     .entry-jp {
-      position: absolute;
-      inset-block-start: 0.35em;
-      inset-inline-start: 0;
-      font-family: var(--font-jp);
-      font-size: var(--text-sm);
-      line-height: 1;
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      letter-spacing: 0.15em;
+      display: none;
+    }
+
+    @media (width >= 48rem) and (hover: hover) {
+      .entry-jp {
+        position: absolute;
+        top: 0.3rem;
+        left: 0;
+        display: block;
+        font-family: var(--font-jp);
+        font-size: var(--text-2xl);
+        line-height: 1;
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        letter-spacing: 0.08em;
+        clip-path: inset(0 0 100% 0);
+      }
+
+      :global(.contents-entry):is(:hover, :focus-within) .entry-jp {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    @media (width >= 48rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .entry-jp {
+        transition: clip-path 380ms var(--ease-out);
+      }
     }
 
     @media (width >= 64rem) {
@@ -93,7 +130,10 @@
   @layer utilities {
     .home-contents :global(.contents-entry) {
       position: relative;
-      padding-inline-start: 2.25rem;
+
+      @media (width >= 48rem) and (hover: hover) {
+        padding-inline-start: 3.5rem;
+      }
     }
 
     .home-contents :global(.contents-entry .title) {
