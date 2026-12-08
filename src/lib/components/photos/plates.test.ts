@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getArchivePlate, getGallerySizes, isUpright, layoutGallery, toFolio } from "./plates.js";
+import { getArchivePlate, isUpright, toFolio } from "./plates.js";
 import { splitPhotoTitle } from "./photoTitle.js";
 import { getCameraLabel, getExifSettings, parseExif } from "./exif.js";
 
@@ -22,41 +22,13 @@ describe("archive plate rhythm", () => {
   });
 });
 
-describe("gallery spreads", () => {
+describe("gallery shapes", () => {
   it("treats portraits and squares as upright and unknown sizes as landscape", () => {
     expect(isUpright(portrait)).toBe(true);
     expect(isUpright(square)).toBe(true);
     expect(isUpright(landscape)).toBe(false);
     expect(isUpright({ width: null, height: 1000 })).toBe(false);
     expect(isUpright(undefined)).toBe(false);
-  });
-
-  it("pairs consecutive uprights and keeps every image exactly once, in order", () => {
-    const images = [landscape, portrait, portrait, portrait, landscape, landscape, square, square];
-    const spreads = layoutGallery(images);
-
-    expect(spreads.map((spread) => spread.kind)).toEqual(["wide", "pair", "single", "wide", "wide", "pair"]);
-    expect(spreads.flatMap((spread) => spread.items)).toEqual(images.map((_, index) => index));
-  });
-
-  it("alternates alignment so neighbouring plates never mirror each other", () => {
-    const spreads = layoutGallery([landscape, landscape, landscape, landscape, portrait, landscape, portrait]);
-
-    expect(spreads.filter((s) => s.kind === "wide").map((s) => s.align)).toEqual([
-      "full",
-      "end",
-      "start",
-      "full",
-      "end"
-    ]);
-    expect(spreads.filter((s) => s.kind === "single").map((s) => s.align)).toEqual(["start", "end"]);
-  });
-
-  it("returns larger sizes for the leading plate of a pair", () => {
-    const [pair] = layoutGallery([portrait, portrait]);
-
-    expect(getGallerySizes(pair, 0)).toContain("768px");
-    expect(getGallerySizes(pair, 1)).toContain("640px");
   });
 
   it("pads folios to two digits", () => {

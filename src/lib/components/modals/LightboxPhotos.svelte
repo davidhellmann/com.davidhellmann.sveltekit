@@ -3,12 +3,13 @@
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
-  import { getGallerySizes, layoutGallery, toFolio } from "#lib/components/photos/plates.js";
+  import { isUpright, toFolio } from "#lib/components/photos/plates.js";
 
   /**
-   * A photo series laid out as book plates; captions carry a quiet plate number.
-   * Images keep their proportions; each plate is a button that opens the
-   * lazily loaded lightbox at that image.
+   * A photo series as a dense, slightly unruly grid: two or three photos per
+   * row, uprights narrower than landscapes, rows offset and every photo on a
+   * tilted black sheet. Each photo is a button that opens the lightbox, where
+   * the full-size viewing happens.
    */
   type LightboxPhotosProps = {
     compName?: string;
@@ -27,7 +28,10 @@
     }))
   );
 
-  const spreads = $derived(layoutGallery(images));
+  const SIZES = {
+    upright: "(min-width: 1700px) 480px, (min-width: 48rem) 30vw, 46vw",
+    wide: "(min-width: 1700px) 720px, (min-width: 48rem) 46vw, 94vw"
+  } as const;
 
   const getCaption = (image: LightboxPhotosProps["images"][number]) => {
     if (image?.__typename !== "images_Asset") return undefined;
@@ -41,33 +45,28 @@
     class={cx("lightbox-photos", className)}
     use:useLightbox={{ items, showThumbs: false, className: "is-photos" }}
   >
-    {#each spreads as spread (spread.items.join("-"))}
-      <div class="spread" data-kind={spread.kind} data-align={spread.align}>
-        {#each spread.items as index, position (index)}
-          {@const image = images[index]}
-          {@const caption = getCaption(image)}
-          {@const plateNumber = toFolio(index + 1)}
-          <figure class="plate" data-position={position}>
-            <button type="button" class="plate-open" data-index={index}>
-              <Image
-                className="plate-image"
-                {image}
-                {index}
-                lazy={index > 0}
-                preload={index === 0}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                sizes={getGallerySizes(spread, position)}
-              />
-              <span class="sr-only">Enlarge plate {index + 1}</span>
-            </button>
-            <figcaption class="caption">
-              <span class="plate-no" aria-hidden="true">{plateNumber}</span>
-              <span class="sr-only">Photo {index + 1}{caption ? ":" : ""}</span>
-              {#if caption}<span class="caption-text">{caption}</span>{/if}
-            </figcaption>
-          </figure>
-        {/each}
-      </div>
+    {#each images as image, index (index)}
+      {@const shape = isUpright(image) ? "upright" : "wide"}
+      {@const caption = getCaption(image)}
+      <figure class="plate" data-shape={shape}>
+        <button type="button" class="plate-open ink-sheet" data-index={index}>
+          <Image
+            className="plate-image"
+            {image}
+            {index}
+            lazy={index > 2}
+            preload={index === 0}
+            fetchPriority={index === 0 ? "high" : "auto"}
+            sizes={SIZES[shape]}
+          />
+          <span class="sr-only">Enlarge photo {index + 1}</span>
+        </button>
+        <figcaption class="caption">
+          <span class="plate-no" aria-hidden="true">{toFolio(index + 1)}</span>
+          <span class="sr-only">Photo {index + 1}{caption ? ":" : ""}</span>
+          {#if caption}<span class="caption-text">{caption}</span>{/if}
+        </figcaption>
+      </figure>
     {/each}
   </div>
 {/if}
@@ -76,76 +75,60 @@
   @layer components {
     .lightbox-photos {
       display: grid;
-      row-gap: clamp(3.5rem, 9vw, 8rem);
-      /* Only the plates open the lightbox; clicks on captions and gaps fall through. */
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: row dense;
+      gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.75rem);
+      align-items: start;
+      /* Only the photos open the lightbox; clicks on captions and gaps fall through. */
       pointer-events: none;
     }
 
-    .spread {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--col-gap);
-      row-gap: clamp(2.5rem, 7vw, 4rem);
-      align-items: start;
-    }
-
     .plate {
-      margin: 0;
-      grid-column: 1 / -1;
+      grid-column: span 6;
       display: grid;
       gap: 0.75rem;
+      margin: 0;
       min-inline-size: 0;
-    }
 
-    /* Mobile: one plate per row, uprights indented left/right. */
-    [data-kind="single"][data-align="start"] .plate,
-    [data-kind="pair"] .plate[data-position="0"] {
-      grid-column: 1 / span 10;
-    }
-
-    [data-kind="single"][data-align="end"] .plate,
-    [data-kind="pair"] .plate[data-position="1"] {
-      grid-column: 3 / span 10;
-    }
-
-    @media (width >= 48rem) {
-      [data-kind="wide"][data-align="start"] .plate {
-        grid-column: 1 / span 9;
+      &[data-shape="wide"] {
+        grid-column: span 12;
       }
 
-      [data-kind="wide"][data-align="end"] .plate {
-        grid-column: 4 / span 9;
-      }
+      @media (width >= 48rem) {
+        grid-column: span 4;
 
-      [data-kind="single"][data-align="start"] .plate {
-        grid-column: 2 / span 5;
-      }
-
-      [data-kind="single"][data-align="end"] .plate {
-        grid-column: 7 / span 5;
-      }
-
-      /* Pair: one larger plate, one smaller and set lower — an asymmetric facing spread. */
-      [data-kind="pair"][data-align="start"] {
-        .plate[data-position="0"] {
-          grid-column: 1 / span 6;
-        }
-
-        .plate[data-position="1"] {
-          grid-column: 8 / span 5;
-          margin-block-start: clamp(3rem, 10vw, 10rem);
+        &[data-shape="wide"] {
+          grid-column: span 6;
         }
       }
 
-      [data-kind="pair"][data-align="end"] {
-        .plate[data-position="0"] {
-          grid-column: 1 / span 5;
-          margin-block-start: clamp(3rem, 10vw, 10rem);
-        }
+      /* Unruly rhythm: offsets and sheet angles cycle through five variants. */
+      &:nth-child(5n + 2) {
+        --sheet-x: -0.75rem;
+        --sheet-tilt: 1.4deg;
 
-        .plate[data-position="1"] {
-          grid-column: 7 / span 6;
-        }
+        margin-block-start: clamp(1.5rem, 4vw, 3.5rem);
+      }
+
+      &:nth-child(5n + 3) {
+        --sheet-tilt: -0.8deg;
+
+        margin-block-start: clamp(0.5rem, 1.5vw, 1.25rem);
+        padding-inline: clamp(0rem, 1.5vw, 1.5rem);
+      }
+
+      &:nth-child(5n + 4) {
+        --sheet-x: -0.6rem;
+        --sheet-y: 0.9rem;
+        --sheet-tilt: 2deg;
+
+        margin-block-start: clamp(2rem, 6vw, 5rem);
+      }
+
+      &:nth-child(5n) {
+        --sheet-tilt: -2.2deg;
+
+        padding-inline-start: clamp(0rem, 2vw, 2rem);
       }
     }
 
@@ -160,6 +143,14 @@
       outline-offset: 0.375rem;
     }
 
+    .plate-open::before {
+      transition: rotate 300ms var(--ease-out);
+    }
+
+    .plate-open:is(:hover, :focus-visible)::before {
+      rotate: calc(var(--sheet-tilt, -1.6deg) * 1.8);
+    }
+
     .plate-open :global(.plate-image) {
       display: block;
       inline-size: 100%;
@@ -170,6 +161,7 @@
       display: flex;
       align-items: baseline;
       gap: 0.55em;
+      margin-block-start: 0.6rem;
       font-size: var(--text-sm);
       line-height: var(--leading-snug);
     }
@@ -186,9 +178,10 @@
       max-inline-size: var(--measure-narrow);
     }
 
-    /* Hover: a hairline keyline appears like a print being lifted from the page. */
-    .plate-open:hover {
-      outline: var(--rule-hair) solid var(--color-ink);
+    @media (prefers-reduced-motion: reduce) {
+      .plate-open::before {
+        transition: none;
+      }
     }
   }
 </style>

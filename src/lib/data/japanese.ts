@@ -74,7 +74,9 @@ export const jp = {
   /** hon — book; also used as a generic "reading" mark */
   reading: "読",
   /** omake — bonus / extra */
-  extra: "おまけ"
+  extra: "おまけ",
+  /** sūji — numerals for photo counts (see `toKanjiNumber`) */
+  numerals: "〇一二三四五六七八九十百千"
 } as const;
 
 export type JapaneseKey = keyof typeof jp;

@@ -2,6 +2,7 @@
   import { cx } from "#lib/utils/classNames.js";
   import type { ComponentProps } from "svelte";
   import Image from "#lib/components/media/Image.svelte";
+  import { toKanjiNumber } from "#lib/utils/kanjiNumber.js";
   import Time from "#lib/components/text/Time.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
@@ -77,16 +78,20 @@
     {#if image}
       <div class="frame ink-sheet">
         <Image {image} {fetchPriority} {lazy} {preload} {sizes} decorative className="plate-image" />
+        {#if count}
+          <!-- Photo count on the print: Latin digits, the Japanese numeral on hover. -->
+          <span class="count" aria-hidden="true">
+            <span class="count-latin">{count}</span>
+            <span class="count-jp" lang="ja">{toKanjiNumber(count)}</span>
+          </span>
+        {/if}
       </div>
     {/if}
 
     <div class="caption">
       <div class="title-row">
         <svelte:element this={headingTag} class="title">{parts.title}</svelte:element>
-        {#if count}
-          <span class="leader" aria-hidden="true"></span>
-          <span class="count">{count} <span class="sr-only">photos</span></span>
-        {/if}
+        {#if count}<span class="sr-only">, {count} photos</span>{/if}
       </div>
 
       {#if date || gear}
@@ -167,19 +172,45 @@
       overflow-wrap: break-word;
     }
 
-    .leader {
-      flex: 1 1 1.5rem;
-      min-inline-size: 1.5rem;
-      block-size: 3px;
-      background: linear-gradient(var(--color-graphite) 0 0) 0 100% / 100% 1px no-repeat;
-      translate: 0 calc(-0.3em + 1px);
-      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
+    /* Count label printed on the photo: black on a white, slightly torn tag.
+       Latin and Japanese share one grid cell, so swapping never shifts anything. */
+    .count {
+      position: absolute;
+      inset-block-end: clamp(0.6rem, 1.5vw, 1rem);
+      inset-inline-start: clamp(0.6rem, 1.5vw, 1rem);
+      display: grid;
+      padding: 0.12em 0.32em 0.06em;
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      rotate: -2deg;
+      clip-path: polygon(0 6%, 100% 0, 98% 100%, 2% 95%);
     }
 
-    .count {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
+    .count-latin,
+    .count-jp {
+      grid-area: 1 / 1;
+      justify-self: center;
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    .count-jp {
+      font-family: var(--font-jp);
+      font-size: 0.72em;
+      align-self: center;
+      opacity: 0;
+    }
+
+    .card-photos:is(:hover, :focus-visible) .count-latin {
+      opacity: 0;
+    }
+
+    .card-photos:is(:hover, :focus-visible) .count-jp {
+      opacity: 1;
     }
 
     .meta {
@@ -230,11 +261,6 @@
     .card-photos:focus-visible {
       .frame::before {
         rotate: calc(var(--sheet-tilt, -1.6deg) * 1.8);
-      }
-
-      .leader {
-        background-image: linear-gradient(currentColor 0 0);
-        background-size: 100% 3px;
       }
     }
 
