@@ -6,7 +6,7 @@
   import type { IllustrationName } from "#lib/illustrations/manifest.js";
 
   /**
-   * Opener for the blog index, category and tag pages inside a black PageBand:
+   * Opener for the blog and photos indexes, categories and tags, inside a black PageBand:
    * eyebrow, large title, lede and the entry count stacked on the left; an
    * optional ink drawing on the right (first page only).
    */
@@ -19,6 +19,8 @@
     /** Rich-text lede from the CMS. */
     html?: string;
     totalItems?: number;
+    /** What `totalItems` counts, singular and plural. */
+    itemLabel?: [string, string];
     page?: number;
     totalPages?: number;
     backLink?: { href: string; text: string };
@@ -34,6 +36,7 @@
     jp,
     html,
     totalItems,
+    itemLabel = ["entry", "entries"],
     page = 1,
     totalPages = 1,
     backLink,
@@ -53,7 +56,7 @@
       {#if totalItems !== undefined || pageLabel || backLink}
         <p class="meta">
           {#if totalItems !== undefined}
-            <span>{totalItems} {totalItems === 1 ? "entry" : "entries"}</span>
+            <span>{totalItems} {totalItems === 1 ? itemLabel[0] : itemLabel[1]}</span>
           {/if}
           {#if pageLabel}<span>{pageLabel}</span>{/if}
           {#if backLink}<a class="back marker" href={backLink.href}>← {backLink.text}</a>{/if}
