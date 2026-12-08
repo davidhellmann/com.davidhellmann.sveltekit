@@ -52,7 +52,7 @@
         size="lg"
       />
       <a class="chapter-link" href="/work">
-        All {pluralize(total, "project")} <span aria-hidden="true">→</span>
+        <span class="marker">All {pluralize(total, "project")} <span aria-hidden="true">→</span></span>
       </a>
     </div>
 
@@ -66,15 +66,15 @@
 
     <div class="feature">
       <h3 class="feature-title">
-        <a class="feature-title-link" href={featured.url}>{featured.title}</a>
+        <a class="feature-title-link" href={featured.url}><span class="marker">{featured.title}</span></a>
       </h3>
       {#if meta}<p class="feature-meta">{meta}</p>{/if}
       {#if featured.descriptionPlain}
         <p class="feature-description">{featured.descriptionPlain}</p>
       {/if}
       <a class="feature-cta" href={featured.url}>
-        View the project<span class="sr-only">: {featured.title}</span>
-        <span aria-hidden="true">→</span>
+        <span class="marker">View the project <span aria-hidden="true">→</span></span>
+        <span class="sr-only">: {featured.title}</span>
       </a>
     </div>
 
@@ -84,7 +84,7 @@
         <ul class="more-list">
           {#each more as entry (entry.id)}
             <li class="more-item">
-              <a class="more-link" href={entry.url}>{entry.title}</a>
+              <a class="more-link" href={entry.url}><span class="marker">{entry.title}</span></a>
               <p class="more-meta">
                 {[firstTitle(entry.client) ?? firstTitle(entry.workType), toFolioDate(entry.postDate)?.year]
                   .filter(Boolean)
@@ -149,12 +149,6 @@
     .more-link {
       color: inherit;
       text-decoration: none;
-      background: linear-gradient(currentColor 0 0) 0 100% / 0 3px no-repeat;
-      transition: background-size 300ms var(--ease-out);
-
-      &:is(:hover, :focus-visible) {
-        background-size: 100% 3px;
-      }
     }
 
     .feature-meta,
@@ -185,13 +179,6 @@
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding-block-end: calc(0.2em + 3px);
-      background: linear-gradient(currentColor 0 0) 0 100% / 100% var(--rule-thin) no-repeat;
-      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
-
-      &:is(:hover, :focus-visible) {
-        background-size: 100% 3px;
-      }
     }
 
     .more {

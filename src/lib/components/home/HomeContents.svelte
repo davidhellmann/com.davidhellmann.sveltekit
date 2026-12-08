@@ -35,6 +35,7 @@
         className="contents-entry"
         href={chapter.href}
         headingTag="h3"
+        solidMarker
         title={chapter.title}
         folio={chapter.count}
         description={chapter.description}

@@ -55,7 +55,7 @@
         size="lg"
       />
       <a class="chapter-link" href="/photos">
-        All {pluralize(total, "photo set")} <span aria-hidden="true">→</span>
+        <span class="marker">All {pluralize(total, "photo set")} <span aria-hidden="true">→</span></span>
       </a>
     </div>
 
@@ -69,7 +69,7 @@
               </div>
               <figcaption class="plate-caption">
                 <span class="caption-text">
-                  <span class="caption-title">{plate.entry.title}</span>
+                  <span class="caption-title marker">{plate.entry.title}</span>
                   {#if toFolioDate(plate.entry.postDate) || plate.camera}
                     <span class="caption-meta">
                       {[toFolioDate(plate.entry.postDate)?.long, plate.camera].filter(Boolean).join(" · ")}
@@ -127,12 +127,6 @@
       display: block;
       color: inherit;
       text-decoration: none;
-
-      &:hover .caption-title {
-        text-decoration: underline;
-        text-decoration-thickness: 1.5px;
-        text-underline-offset: 0.18em;
-      }
     }
 
     .plate-figure {
@@ -186,13 +180,6 @@
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding-block-end: calc(0.2em + 3px);
-      background: linear-gradient(currentColor 0 0) 0 100% / 100% var(--rule-thin) no-repeat;
-      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
-
-      &:is(:hover, :focus-visible) {
-        background-size: 100% 3px;
-      }
     }
 
     /* Wide: three plates of different sizes, hung at different heights. */

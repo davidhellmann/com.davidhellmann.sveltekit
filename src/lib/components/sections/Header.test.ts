@@ -12,6 +12,6 @@ describe("Header accessibility", () => {
 
     expect(homeLink).toBeDefined();
     expect(homeLink).toContain('aria-label="David Hellmann, home"');
-    expect(headerSource()).toContain('<span class="wordmark">David Hellmann</span>');
+    expect(headerSource()).toMatch(/<span class="wordmark[^"]*">David Hellmann<\/span>/);
   });
 });

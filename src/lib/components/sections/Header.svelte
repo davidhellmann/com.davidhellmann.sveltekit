@@ -19,7 +19,7 @@
     <a class="brand" href={resolve("/")} aria-label="David Hellmann, home">
       <KanjiTag text={jp.monogram} size="xs" className="brand-tag" />
       <span class="brand-text">
-        <span class="wordmark">David Hellmann</span>
+        <span class="wordmark marker">David Hellmann</span>
         <span class="tagline">Design, Code &amp; Photography</span>
       </span>
     </a>
@@ -73,12 +73,6 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--color-ink-soft);
-    }
-
-    .brand:hover .wordmark {
-      text-decoration: underline;
-      text-decoration-thickness: 3px;
-      text-underline-offset: 0.12em;
     }
   }
 </style>

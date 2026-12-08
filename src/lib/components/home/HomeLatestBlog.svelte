@@ -41,7 +41,9 @@
         size="lg"
       />
       <a class="chapter-link" href="/blog">
-        All {pluralize(total, "diary entry", "diary entries")} <span aria-hidden="true">→</span>
+        <span class="marker">
+          All {pluralize(total, "diary entry", "diary entries")} <span aria-hidden="true">→</span>
+        </span>
       </a>
     </div>
 
@@ -108,13 +110,6 @@
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding-block-end: calc(0.2em + 3px);
-      background: linear-gradient(currentColor 0 0) 0 100% / 100% var(--rule-thin) no-repeat;
-      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
-
-      &:is(:hover, :focus-visible) {
-        background-size: 100% 3px;
-      }
     }
 
     @media (width >= 64rem) {

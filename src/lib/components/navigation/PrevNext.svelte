@@ -40,7 +40,7 @@
           <span class="jp" lang="ja" aria-hidden="true">{jp.prev}</span>
           Previous
         </span>
-        <span class="title">{getShortTitle(prev.title)}</span>
+        <span class="title marker">{getShortTitle(prev.title)}</span>
       </a>
     {:else}
       <span class="link" data-dir="prev" data-empty="" aria-hidden="true"></span>
@@ -53,7 +53,7 @@
           <span class="jp" lang="ja" aria-hidden="true">{jp.next}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </span>
-        <span class="title">{getShortTitle(next.title)}</span>
+        <span class="title marker">{getShortTitle(next.title)}</span>
       </a>
     {:else}
       <span class="link" data-dir="next" data-empty="" aria-hidden="true"></span>
@@ -140,12 +140,6 @@
       letter-spacing: -0.015em;
       text-wrap: balance;
       overflow-wrap: break-word;
-    }
-
-    a.link:hover .title,
-    a.link:focus-visible .title {
-      text-decoration: underline var(--rule-thin);
-      text-underline-offset: 0.18em;
     }
 
     a.link[data-dir="prev"]:hover .arrow {

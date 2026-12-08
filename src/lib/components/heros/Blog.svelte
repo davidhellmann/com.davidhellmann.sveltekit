@@ -61,7 +61,7 @@
   <ul class="inline-list" role="list">
     {#each items as item, i (item?.url ?? i)}
       <li>
-        {#if item?.url}<a href={item.url}>{prefix}{item.title}</a>{:else}{prefix}{item?.title}{/if}
+        {#if item?.url}<a class="marker" href={item.url}>{prefix}{item.title}</a>{:else}{prefix}{item?.title}{/if}
       </li>
     {/each}
   </ul>
@@ -73,7 +73,9 @@
       <div class="title-col">
         {#if primaryCategory}
           <p class="kicker">
-            {#if categories[0]?.url}<a href={categories[0].url}>{primaryCategory}</a>{:else}{primaryCategory}{/if}
+            {#if categories[0]?.url}<a class="marker" href={categories[0].url}>
+                {primaryCategory}
+              </a>{:else}{primaryCategory}{/if}
           </p>
         {/if}
         <h1 class="title" data-style={isShort ? "brush" : "heavy"}>{title}</h1>
@@ -124,7 +126,7 @@
           {/if}
         </dl>
         {#if backButton?.url && backButton?.title}
-          <a class="back" href={backButton.url}><span aria-hidden="true">←</span> {backButton.title}</a>
+          <a class="back marker" href={backButton.url}><span aria-hidden="true">←</span> {backButton.title}</a>
         {/if}
       </div>
     </div>
@@ -193,13 +195,6 @@
 
       & a {
         color: inherit;
-        text-decoration: none;
-
-        &:hover,
-        &:focus-visible {
-          text-decoration: underline var(--rule-thin);
-          text-underline-offset: 0.3em;
-        }
       }
     }
 
@@ -267,13 +262,6 @@
 
       & a {
         color: inherit;
-        text-decoration: underline var(--rule-hair);
-        text-underline-offset: 0.2em;
-
-        &:hover,
-        &:focus-visible {
-          text-decoration-thickness: 2px;
-        }
       }
     }
 
@@ -284,13 +272,7 @@
       letter-spacing: var(--tracking-widest);
       text-transform: uppercase;
       color: inherit;
-      text-decoration: none;
-
-      &:hover,
-      &:focus-visible {
-        text-decoration: underline var(--rule-thin);
-        text-underline-offset: 0.35em;
-      }
+      justify-self: start;
     }
 
     :global(:where([data-theme="dark"])) dt {

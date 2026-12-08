@@ -134,7 +134,7 @@
             <p class="live-link">
               <span class="live-label">Live at</span>
               <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
+              <a class="marker" href={link.url} target="_blank" rel="noopener noreferrer">
                 {link.linkText || link.text || linkHost}<span class="sr-only"> (opens in a new tab)</span>
               </a>
             </p>
@@ -388,16 +388,10 @@
       font-size: var(--text-sm);
 
       & a {
+        justify-self: start;
         font-weight: 800;
         color: inherit;
-        text-decoration: underline;
-        text-decoration-thickness: 1.5px;
-        text-underline-offset: 0.18em;
         overflow-wrap: anywhere;
-      }
-
-      & a:hover {
-        text-decoration-thickness: 3px;
       }
     }
 

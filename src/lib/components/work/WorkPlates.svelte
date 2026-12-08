@@ -50,7 +50,7 @@
       {@const category = entry.workType?.[0]?.title}
       {@const isLcp = prioritizeFirst && i === 0}
       <li
-        class={cx("plate", !isLcp && "is-fadeInUp")}
+        class={cx("plate marker-host", !isLcp && "is-fadeInUp")}
         id={`plate-${formatPlateNumber(number)}`}
         data-slot={i % SLOT_COUNT}
         data-waypoint-target={isLcp ? undefined : ""}
@@ -78,7 +78,7 @@
           <svelte:element this={headingTag} class="plate-title">
             <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
             <a class="plate-link" href={entry.url}>
-              {entry.title}
+              <span class="marker">{entry.title}</span>
             </a>
           </svelte:element>
           {#if year || client || category}
@@ -256,13 +256,6 @@
         inset: 0;
         z-index: 1;
       }
-    }
-
-    .plate:hover .plate-link,
-    .plate-link:focus-visible {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.14em;
     }
 
     .plate-meta {

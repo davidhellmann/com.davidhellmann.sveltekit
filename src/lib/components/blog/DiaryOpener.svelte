@@ -59,7 +59,7 @@
             <span>{totalItems} {totalItems === 1 ? "entry" : "entries"}</span>
           {/if}
           {#if pageLabel}<span>{pageLabel}</span>{/if}
-          {#if backLink}<a class="back" href={backLink.href}>← {backLink.text}</a>{/if}
+          {#if backLink}<a class="back marker" href={backLink.href}>← {backLink.text}</a>{/if}
         </p>
       {/if}
     </div>
@@ -103,13 +103,6 @@
 
     .back {
       color: inherit;
-      text-decoration: underline var(--rule-hair);
-      text-underline-offset: 0.3em;
-
-      &:hover,
-      &:focus-visible {
-        text-decoration-thickness: 2px;
-      }
     }
   }
 

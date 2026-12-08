@@ -85,7 +85,7 @@
         {#each indexLinks as item (item.href)}
           <li>
             <a class="index-link" href={item.href}>
-              <span>{item.label}</span>
+              <span class="marker">{item.label}</span>
               <span class="index-leader" aria-hidden="true"></span>
               <span class="index-jp" lang="ja" aria-hidden="true">{item.jp}</span>
             </a>
@@ -101,7 +101,7 @@
           <li>
             <a class="service-link" href={item.href} target="_blank" rel="noreferrer">
               {@render serviceIcon(item.icon)}
-              <span>{item.label}</span>
+              <span class="marker">{item.label}</span>
             </a>
           </li>
         {/each}
@@ -239,11 +239,6 @@
       color: var(--color-paper);
       font-weight: 600;
       text-decoration: none;
-
-      &:hover span {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
     }
 
     .service-icon {

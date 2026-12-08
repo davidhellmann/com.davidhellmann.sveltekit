@@ -18,6 +18,8 @@
     description?: string;
     children?: Snippet;
     headingTag?: "h2" | "h3" | "h4" | "span";
+    /** Black marker behind the title instead of the difference blend (for tinted paper like butter). */
+    solidMarker?: boolean;
   };
 
   const {
@@ -29,13 +31,16 @@
     folioLabel,
     description,
     children,
-    headingTag = "h3"
+    headingTag = "h3",
+    solidMarker = false
   }: TocEntryProps = $props();
 </script>
 
 <li class={cx("toc-entry", className)} data-comp={compName}>
   <svelte:element this={href ? "a" : "div"} class="row" {href}>
-    <svelte:element this={headingTag} class="title">{title}</svelte:element>
+    <svelte:element this={headingTag} class="title">
+      <span class="marker" data-solid={solidMarker ? "" : undefined}>{title}</span>
+    </svelte:element>
     {#if folio !== undefined}
       <span class="leader" aria-hidden="true"></span>
       {#if folioLabel}
@@ -97,12 +102,6 @@
       line-height: var(--leading-relaxed);
       max-inline-size: var(--measure);
       color: var(--color-ink-soft);
-    }
-
-    a.row:hover .leader,
-    a.row:focus-visible .leader {
-      background-image: linear-gradient(currentColor 0 0);
-      background-size: 100% 3px;
     }
   }
 </style>

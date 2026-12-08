@@ -375,6 +375,56 @@
     }
   }
 
+  /* Marker hover, the site's one hover language (as in the nav): a slightly
+     tilted stroke is drawn left to right behind the text, which turns white.
+     White + difference inverts exactly what is covered, so no text vanishes
+     mid-swipe, on paper and inside black bands alike. Triggers: hovering the
+     marker itself, its link, or any `.marker-host` ancestor. On tinted paper
+     use `data-solid` (a black stroke behind, text switches to paper). */
+  .marker {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.06em -0.22em;
+      background-color: #fff;
+      mix-blend-mode: difference;
+      rotate: -0.6deg;
+      clip-path: polygon(0 8%, 0 8%, 0.5% 94%, 0.5% 94%);
+      pointer-events: none;
+    }
+
+    &[data-solid] {
+      isolation: isolate;
+      transition: color 0s linear 90ms;
+
+      &::after {
+        z-index: -1;
+        background-color: var(--color-ink);
+        mix-blend-mode: normal;
+      }
+    }
+  }
+
+  :is(.marker, a, .marker-host):is(:hover, :focus-visible, :focus-within) .marker::after,
+  .marker:is(:hover, :focus-visible)::after {
+    clip-path: polygon(0 8%, 100% 0, 99.5% 100%, 0.5% 94%);
+  }
+
+  :is(a, .marker-host):is(:hover, :focus-visible, :focus-within) .marker[data-solid],
+  .marker[data-solid]:is(:hover, :focus-visible) {
+    color: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marker::after {
+      transition: clip-path 260ms var(--ease-out);
+    }
+  }
+
   /* Ink sheet: a tilted black sheet behind an image, its edges slightly uneven
      like the nav marker. Tune per item with --sheet-x/--sheet-y/--sheet-tilt. */
   .ink-sheet {
