@@ -1,14 +1,9 @@
 <script lang="ts">
-  import type { Action } from "svelte/action";
   import { cx } from "#lib/utils/classNames.js";
-  import type { SplitTextOptions } from "#lib/actions/action.splitText.js";
 
   type HeadlineTags = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   type HeadlinePreset = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-  type HeadlineFamily = "decorative" | "sans" | "serif" | "mono";
-  type SplitTextAction = Action<HTMLElement, SplitTextOptions | undefined>;
-
-  const noAction: SplitTextAction = () => {};
+  type HeadlineFamily = "display" | "body" | "hand" | "decorative" | "sans" | "serif" | "mono";
 
   type HeadlineProps = {
     compName?: string;
@@ -17,8 +12,6 @@
     preset?: HeadlinePreset;
     family?: HeadlineFamily;
     className?: string;
-    splitTextAction?: SplitTextAction;
-    splitText?: SplitTextOptions;
   };
 
   const {
@@ -26,32 +19,23 @@
     tag = "h2",
     text,
     preset = "h2",
-    family = "serif",
+    family = "body",
     className,
-    splitTextAction = noAction,
-    splitText,
     ...rest
   }: HeadlineProps = $props();
-
-  let hasSplitText = $derived(splitTextAction !== noAction);
 </script>
 
 {#if text}
-  <!-- SplitText replaces the text node Svelte would update, so remount on text change. -->
-  {#key text}
-    <svelte:element
-      this={tag}
-      data-comp={compName}
-      data-preset={preset}
-      data-family={family}
-      data-split-text={hasSplitText ? "" : undefined}
-      class={cx("headline", className)}
-      use:splitTextAction={splitText}
-      {...rest}
-    >
-      {text}
-    </svelte:element>
-  {/key}
+  <svelte:element
+    this={tag}
+    data-comp={compName}
+    data-preset={preset}
+    data-family={family}
+    class={cx("headline", className)}
+    {...rest}
+  >
+    {text}
+  </svelte:element>
 {/if}
 
 <style>
@@ -90,8 +74,24 @@
         line-height: var(--text-base--line-height);
       }
 
-      &[data-family="decorative"] {
-        font-family: var(--font-decorative);
+      /* Brush caps: cover + section titles. */
+      &:is([data-family="display"], [data-family="decorative"]) {
+        font-family: var(--font-display);
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 0.88;
+        letter-spacing: 0.005em;
+        hyphens: manual;
+      }
+
+      &[data-family="body"] {
+        font-family: var(--font-body);
+        letter-spacing: -0.015em;
+      }
+
+      &[data-family="hand"] {
+        font-family: var(--font-hand);
+        font-weight: 700;
       }
 
       &[data-family="sans"] {

@@ -26,7 +26,12 @@ export const getHomePage = async (tokens?: PreviewTokens) => {
     entry: getEntryOfType(data.homeEntries, "page_home_Entry"),
     blogEntries: getEntriesOfType(data.blogEntries, "page_blogSingle_Entry"),
     workEntries: getEntriesOfType(data.workEntries, "page_workSingle_Entry"),
-    photoEntries: getEntriesOfType(data.photoEntries, "page_photosSingle_Entry")
+    photoEntries: getEntriesOfType(data.photoEntries, "page_photosSingle_Entry"),
+    counts: {
+      work: data.workCount ?? 0,
+      blog: data.blogCount ?? 0,
+      photos: data.photoCount ?? 0
+    }
   };
 };
 

@@ -1,15 +1,12 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import { useWaypoint } from "#lib/actions/action.waypoint.js";
-  import { useFullWidthText } from "#lib/actions/action.fullWidthText.js";
+  import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
+  import HandNote from "#lib/components/diary/HandNote.svelte";
+  import Hanko from "#lib/components/diary/Hanko.svelte";
+  import { jp } from "#lib/data/japanese.js";
 
   type FooterServiceIcon = "github" | "instagram" | "twitter" | "linkedin" | "rss";
-  type FooterServiceLink = {
-    label: string;
-    href?: string;
-    icon: FooterServiceIcon;
-    planned?: boolean;
-  };
+  type FooterServiceLink = { label: string; href: string; icon: FooterServiceIcon };
 
   const serviceLinks: FooterServiceLink[] = [
     { label: "GitHub", href: "https://github.com/davidhellmann/", icon: "github" },
@@ -19,13 +16,22 @@
     { label: "RSS", href: "/rss.xml", icon: "rss" }
   ];
 
+  const indexLinks = [
+    { href: "/", label: "Index", jp: jp.contents },
+    { href: "/work", label: "Work", jp: jp.work },
+    { href: "/blog", label: "Blog", jp: jp.blog },
+    { href: "/photos", label: "Photos", jp: jp.photos },
+    { href: "/about", label: "About", jp: jp.about }
+  ];
+
   type FooterProps = {
     compName?: string;
     className?: string;
-    isPhotos?: boolean;
   };
 
-  let { compName = "Footer", className, isPhotos = false }: FooterProps = $props();
+  let { compName = "Footer", className }: FooterProps = $props();
+
+  const year = new Date().getFullYear();
 </script>
 
 {#snippet serviceIcon(icon: FooterServiceIcon)}
@@ -62,193 +68,216 @@
   </svg>
 {/snippet}
 
-<footer
-  class={cx("footer fluid-grid", className)}
-  data-comp={compName}
-  data-photos={isPhotos ? "" : undefined}
-  use:useWaypoint
-  data-waypoint
->
-  <div class="content span-content">
-    <nav aria-label="Footer service links">
-      <ul class="links">
-        {#each serviceLinks as item (item.label)}
+<footer class={cx("footer fluid-grid", className)} data-comp={compName} data-theme="dark">
+  <div class="opener span-content">
+    <KanjiTag text={jp.end} label="The end" size="xl" tone="paper" className="footer-end-tag" />
+    <div class="opener-text">
+      <p class="display-caps closing">Thanks for<br />reading along.</p>
+      <HandNote size="lg" arrow="down" className="footer-note">Say hello — any of these will reach me</HandNote>
+    </div>
+    <Hanko text={jp.monogram} size="lg" className="footer-hanko" />
+  </div>
+
+  <div class="columns span-content">
+    <nav class="column" aria-label="Footer">
+      <h2 class="column-title">Index</h2>
+      <ul class="index-list">
+        {#each indexLinks as item (item.href)}
           <li>
-            <svelte:element
-              this={item.href ? "a" : "span"}
-              href={item.href}
-              target={item.href ? "_blank" : undefined}
-              rel={item.href ? "noreferrer" : undefined}
-              aria-disabled={item.planned ? "true" : undefined}
-              title={item.planned ? "RSS feed planned" : undefined}
-              data-waypoint-target
-              data-planned={item.planned ? "" : undefined}
-              class="service-link"
-            >
-              {@render serviceIcon(item.icon)}
+            <a class="index-link" href={item.href}>
               <span>{item.label}</span>
-            </svelte:element>
+              <span class="index-leader" aria-hidden="true"></span>
+              <span class="index-jp" lang="ja" aria-hidden="true">{item.jp}</span>
+            </a>
           </li>
         {/each}
       </ul>
     </nav>
+
+    <nav class="column" aria-label="Elsewhere">
+      <h2 class="column-title">Elsewhere</h2>
+      <ul class="service-list">
+        {#each serviceLinks as item (item.label)}
+          <li>
+            <a class="service-link" href={item.href} target="_blank" rel="noreferrer">
+              {@render serviceIcon(item.icon)}
+              <span>{item.label}</span>
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </nav>
+
+    <div class="column colophon">
+      <h2 class="column-title">Colophon</h2>
+      <p>
+        Set in Londrina Solid, Figtree and Kalam, with Japanese in Dela Gothic One. Built with SvelteKit and Craft CMS,
+        drawn in black ink on white paper.
+      </p>
+    </div>
   </div>
 
-  <div class="inner span-full is-zoomInUp" aria-hidden="true">
-    <div class="big-text" use:useFullWidthText>
-      <span class="big-text-base">
-        LÄUFT
-        <span class="big-text-overlay">
-          <span data-waypoint-target class="big-text-letter is-blurInLeftDown">L</span><span
-            data-waypoint-target
-            class="big-text-letter is-blurInLeftDown"
-          >
-            Ä
-          </span><span data-waypoint-target class="big-text-letter is-blurInLeftDown">U</span><span
-            data-waypoint-target
-            class="big-text-letter is-blurInLeftDown"
-          >
-            F
-          </span><span data-waypoint-target class="big-text-letter is-blurInLeftDown">T</span>
-        </span>
-      </span>
-    </div>
+  <div class="imprint span-content">
+    <span>© {year} David Hellmann</span>
+    <span class="imprint-jp" lang="ja" aria-hidden="true">{jp.titleShort}</span>
+    <span>Fin.</span>
   </div>
 </footer>
 
 <style>
   @layer components {
     .footer {
-      inline-size: 100%;
       position: relative;
-      inset-inline-start: 50%;
-      translate: -50% 0;
-      margin-block-start: calc(var(--spacing) * 40);
-      z-index: 20;
-      overflow: hidden;
+      margin-block-start: clamp(5rem, 10vw, 10rem);
+      padding-block: clamp(3.5rem, 7vw, 7rem) calc(2rem + var(--obi-offset, 0px));
+      row-gap: clamp(3rem, 6vw, 5.5rem);
+      background-color: var(--color-ink);
+      color: var(--color-neutral-300);
       content-visibility: auto;
-      contain-intrinsic-block-size: auto 32rem;
-      background-color: rgba(255, 255, 255, 0.025);
-      border-block-start: 1px solid color-mix(in oklch, var(--color-neutral-500) 20%, transparent);
+      contain-intrinsic-block-size: auto 40rem;
+    }
+
+    .opener {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: clamp(1.25rem, 3vw, 3rem);
+      position: relative;
+    }
+
+    .opener-text {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .closing {
+      color: var(--color-paper);
+      font-size: var(--text-6xl);
+      line-height: 0.84;
+    }
+
+    .opener :global(.footer-note) {
+      color: var(--color-butter);
+    }
+
+    .opener :global(.footer-hanko) {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-start: 0;
+      rotate: 8deg;
+
+      @media (width < 40rem) {
+        display: none;
+      }
+    }
+
+    .columns {
+      display: grid;
+      gap: 2.5rem 3rem;
+      border-block-start: 1.5px solid var(--color-neutral-700);
+      padding-block-start: 2rem;
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
 
       @media (width >= 64rem) {
-        max-inline-size: min(calc(100% - 4vw), 2000px);
-      }
-
-      &[data-photos] {
-        border-block-start-width: 0;
+        grid-template-columns: 1.2fr 1fr 1.4fr;
       }
     }
 
-    .content {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      min-block-size: calc(var(--spacing) * 52);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: calc(var(--spacing) * 6);
-      padding-block: calc(var(--spacing) * 20);
-
-      @media (width >= 48rem) {
-        min-block-size: calc(var(--spacing) * 64);
-        padding-block: calc(var(--spacing) * 24);
-      }
+    .column-title {
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-neutral-400);
+      margin-block-end: 1.25rem;
     }
 
-    .links {
+    .index-list,
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .index-link {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: calc(var(--spacing) * 3);
+      align-items: baseline;
+      gap: 0.6rem;
+      color: var(--color-paper);
+      text-decoration: none;
+      font-size: var(--text-lg);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .index-leader {
+      flex: 1;
+      border-block-end: 1px solid var(--color-neutral-600);
+      translate: 0 -0.3em;
+    }
+
+    .index-jp {
+      font-family: var(--font-jp);
+      font-weight: 400;
+      font-size: var(--text-xs);
+      color: var(--color-neutral-400);
+      letter-spacing: 0.15em;
+    }
+
+    .index-link:hover .index-leader {
+      border-color: var(--color-paper);
     }
 
     .service-link {
       display: inline-flex;
       align-items: center;
-      gap: calc(var(--spacing) * 2);
-      border-radius: var(--radius-full);
-      border: 1px solid color-mix(in oklch, var(--color-neutral-500) 20%, transparent);
-      background-color: color-mix(in oklch, var(--color-neutral-950) 10%, transparent);
-      padding-inline: calc(var(--spacing) * 4);
-      padding-block: calc(var(--spacing) * 2);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      line-height: var(--text-xs--line-height);
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-neutral-700);
-      backdrop-filter: blur(var(--blur-sm));
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+      gap: 0.75rem;
+      color: var(--color-paper);
+      font-weight: 600;
+      text-decoration: none;
 
-      &:hover {
-        translate: 0 calc(var(--spacing) * -0.5);
-        border-color: color-mix(in oklch, var(--color-neutral-500) 40%, transparent);
-        background-color: color-mix(in oklch, var(--color-white) 20%, transparent);
-        color: var(--color-neutral-950);
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--color-accent-purple-700);
-        outline-offset: 4px;
-      }
-
-      :global(:where([data-theme="dark"], [data-theme="dark"] *)) & {
-        color: var(--color-neutral-300);
-
-        &:hover {
-          color: var(--color-white);
-        }
-      }
-
-      &[data-planned] {
-        pointer-events: none;
-        border-style: dashed;
-        opacity: 0.45;
-        filter: grayscale(100%);
+      &:hover span {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
     }
 
     .service-icon {
-      inline-size: calc(var(--spacing) * 4);
-      block-size: calc(var(--spacing) * 4);
-      flex-shrink: 0;
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      flex: none;
     }
 
-    .inner {
-      pointer-events: none;
-      inset-inline: 0;
-      inset-block-end: 0;
-      z-index: 0;
-      overflow: clip;
+    .colophon p {
+      font-size: var(--text-sm);
+      line-height: var(--leading-relaxed);
+      max-inline-size: 42ch;
     }
 
-    .big-text {
-      translate: 0 25%;
-      scale: 1.05;
-      text-transform: uppercase;
-      font-family: var(--font-decorative);
-      font-weight: var(--font-weight-extrabold);
-      color: transparent;
-      text-align: center;
+    .imprint {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-neutral-400);
+
+      & > :last-child {
+        justify-self: end;
+        font-style: italic;
+      }
     }
 
-    .big-text-base {
-      line-height: 1;
-    }
-
-    .big-text-overlay {
-      position: absolute;
-      inset-inline-start: 50%;
-      translate: -50% 0;
-      inset-block-end: 0;
-      color: color-mix(in oklch, var(--color-neutral-500) 5%, transparent);
-      display: inline;
-    }
-
-    .big-text-letter {
-      translate: 0 -1.75cap;
+    .imprint-jp {
+      font-family: var(--font-jp);
+      font-weight: 400;
+      letter-spacing: 0.3em;
     }
   }
 </style>

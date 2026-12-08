@@ -1,19 +1,13 @@
 <script lang="ts">
-  import "@fontsource/poppins/latin-500.css";
-  import "@fontsource/poppins/latin-700.css";
   import "#lib/styles/webfonts.css";
   import "#lib/styles/app.css";
   import { onNavigate } from "$app/navigation";
-  import { page } from "$app/state";
   import Header from "#lib/components/sections/Header.svelte";
   import Footer from "#lib/components/sections/Footer.svelte";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
   let isScrolled = $state(false);
-
-  let isPhotos = $derived(page.url.pathname.startsWith("/photos"));
-  let isHome = $derived(page.url.pathname === "/");
 
   $effect(() => {
     const updateScrollState = () => {
@@ -49,10 +43,10 @@
   });
 </script>
 
-<svelte:body class:is-home={isHome} class:is-photos={isPhotos}></svelte:body>
-<Header {isScrolled} {isPhotos} />
+<a class="skip-link" href="#content">Skip to content</a>
+<Header {isScrolled} />
 {@render children?.()}
-<Footer {isPhotos} />
+<Footer />
 
 <style>
   @keyframes fade-in {
@@ -75,15 +69,31 @@
     animation: 300ms cubic-bezier(0, 0, 0.2, 1) 90ms both fade-in;
   }
 
-  /* Body background styles - dynamically applied based on route */
-  :global(body.is-home) {
-    background-color: var(--color-neutral-300);
-    background-image: url("../lib/images/bg-triangle-gray.avif");
-    background-attachment: fixed;
+  /* Mobile obi (fixed bottom nav) must never cover content. */
+  :global(:root) {
+    --obi-height: 3.75rem;
+    --obi-offset: 0px;
   }
 
-  :global(body.is-photos) {
-    background-color: var(--color-white);
-    background-image: none;
+  @media (width < 48rem) {
+    :global(:root) {
+      --obi-offset: calc(var(--obi-height) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 700;
+    translate: 0 -200%;
+
+    &:focus-visible {
+      translate: 0 0;
+    }
   }
 </style>

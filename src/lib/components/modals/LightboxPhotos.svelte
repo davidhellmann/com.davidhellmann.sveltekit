@@ -1,19 +1,24 @@
 <script lang="ts">
   import Image from "#lib/components/media/Image.svelte";
-  import Exif from "#lib/components/text/Exif.svelte";
+  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
+  import { getGallerySizes, layoutGallery, toFolio } from "#lib/components/photos/plates.js";
 
+  /**
+   * A photo series laid out as book plates with numbered captions (❶ ❷ …).
+   * Images keep their proportions; each plate is a button that opens the
+   * lazily loaded lightbox at that image.
+   */
   type LightboxPhotosProps = {
     compName?: string;
     className?: string;
     images: ComponentProps<typeof Image>["image"][];
-    ratio?: string;
     galleryId?: string;
   };
 
-  let { compName = "LightboxPhotos", className, images, ratio }: LightboxPhotosProps = $props();
+  let { compName = "LightboxPhotos", className, images }: LightboxPhotosProps = $props();
 
   const items = $derived(
     images.map((image) => ({
@@ -22,101 +27,166 @@
       width: image?.width?.toString()
     }))
   );
+
+  const spreads = $derived(layoutGallery(images));
+
+  const getCaption = (image: LightboxPhotosProps["images"][number]) => {
+    if (image?.__typename !== "images_Asset") return undefined;
+    return image.customTitle?.trim() || image.caption?.trim() || undefined;
+  };
 </script>
 
-{#if images}
-  <ul
+{#if images.length > 0}
+  <div
     data-comp={compName}
     class={cx("lightbox-photos", className)}
     use:useLightbox={{ items, showThumbs: false, className: "is-photos" }}
   >
-    {#each images as image, i (image?.id)}
-      <li class="item cq-container">
-        <div class="media-frame">
-          <Image
-            className={cx("photo-image", ratio)}
-            noscript={false}
-            {image}
-            index={i}
-            lazy={i > 1}
-            preload={i === 0}
-            fetchPriority={i <= 1 ? "high" : "auto"}
-            sizes="(min-width: 1024px) 33vw, 50vw"
-          />
-        </div>
-        {#if image?.__typename === "images_Asset" && image?.exif}
-          <Exif className="photo-exif" showCamera={false} spacing="compact" exif={image?.exif} />
-        {/if}
-      </li>
+    {#each spreads as spread (spread.items.join("-"))}
+      <div class="spread" data-kind={spread.kind} data-align={spread.align}>
+        {#each spread.items as index, position (index)}
+          {@const image = images[index]}
+          {@const caption = getCaption(image)}
+          {@const plateNumber = toFolio(index + 1)}
+          <figure class="plate" data-position={position}>
+            <button type="button" class="plate-open" data-index={index}>
+              <Image
+                className="plate-image"
+                {image}
+                {index}
+                lazy={index > 0}
+                preload={index === 0}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                sizes={getGallerySizes(spread, position)}
+              />
+              <span class="sr-only">Enlarge plate {index + 1}</span>
+            </button>
+            <figcaption class="caption">
+              <NumberDot n={plateNumber} decorative size="sm" />
+              <span class="sr-only">Plate {index + 1}{caption ? ":" : ""}</span>
+              {#if caption}<span class="caption-text">{caption}</span>{/if}
+            </figcaption>
+          </figure>
+        {/each}
+      </div>
     {/each}
-  </ul>
+  </div>
 {/if}
 
 <style>
   @layer components {
     .lightbox-photos {
-      columns: 2;
-      gap: calc(var(--spacing) * 4);
+      display: grid;
+      row-gap: clamp(3.5rem, 9vw, 8rem);
+      /* Only the plates open the lightbox; clicks on captions and gaps fall through. */
       pointer-events: none;
+    }
 
-      @media (width >= 64rem) {
-        columns: 3;
-        gap: calc(var(--spacing) * 8);
+    .spread {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      row-gap: clamp(2.5rem, 7vw, 4rem);
+      align-items: start;
+    }
+
+    .plate {
+      margin: 0;
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 0.75rem;
+      min-inline-size: 0;
+    }
+
+    /* Mobile: one plate per row, uprights indented left/right. */
+    [data-kind="single"][data-align="start"] .plate,
+    [data-kind="pair"] .plate[data-position="0"] {
+      grid-column: 1 / span 10;
+    }
+
+    [data-kind="single"][data-align="end"] .plate,
+    [data-kind="pair"] .plate[data-position="1"] {
+      grid-column: 3 / span 10;
+    }
+
+    @media (width >= 48rem) {
+      [data-kind="wide"][data-align="start"] .plate {
+        grid-column: 1 / span 9;
       }
 
-      & > :global(:not(:last-child)) {
-        margin-block-end: calc(var(--spacing) * 4);
+      [data-kind="wide"][data-align="end"] .plate {
+        grid-column: 4 / span 9;
+      }
 
-        @media (width >= 48rem) {
-          margin-block-end: calc(var(--spacing) * 8);
+      [data-kind="single"][data-align="start"] .plate {
+        grid-column: 2 / span 5;
+      }
+
+      [data-kind="single"][data-align="end"] .plate {
+        grid-column: 7 / span 5;
+      }
+
+      /* Pair: one larger plate, one smaller and set lower — an asymmetric facing spread. */
+      [data-kind="pair"][data-align="start"] {
+        .plate[data-position="0"] {
+          grid-column: 1 / span 6;
+        }
+
+        .plate[data-position="1"] {
+          grid-column: 8 / span 5;
+          margin-block-start: clamp(3rem, 10vw, 10rem);
+        }
+      }
+
+      [data-kind="pair"][data-align="end"] {
+        .plate[data-position="0"] {
+          grid-column: 1 / span 5;
+          margin-block-start: clamp(3rem, 10vw, 10rem);
+        }
+
+        .plate[data-position="1"] {
+          grid-column: 7 / span 6;
         }
       }
     }
 
-    .item {
-      position: relative;
+    .plate-open {
+      display: block;
+      inline-size: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
       cursor: zoom-in;
-      display: flex;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      align-items: center;
-      break-inside: avoid;
-
-      &:hover {
-        & :global(.photo-image) {
-          scale: 1.05;
-        }
-
-        & :global(.photo-exif) {
-          translate: 0 0;
-          opacity: 1;
-        }
-      }
-    }
-
-    .media-frame {
-      overflow: hidden;
-      inline-size: 100%;
-    }
-
-    .item :global(.photo-image) {
-      inline-size: 100%;
       pointer-events: auto;
-      cursor: zoom-in;
-      transition:
-        transform var(--default-transition-duration) var(--default-transition-timing-function),
-        scale var(--default-transition-duration) var(--default-transition-timing-function);
+      outline-offset: 0.375rem;
     }
 
-    .item :global(.photo-exif) {
-      position: absolute;
-      inset-block-end: calc(var(--spacing) * 4);
-      inset-inline: calc(var(--spacing) * 4);
-      background-color: var(--color-white);
-      padding: calc(var(--spacing) * 2);
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
-      translate: 0 calc(var(--spacing) * 12);
-      opacity: 0;
+    .plate-open :global(.plate-image) {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    .caption {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55em;
+      font-size: var(--text-sm);
+      line-height: var(--leading-snug);
+    }
+
+    .caption :global([data-comp="NumberDot"]) {
+      align-self: center;
+    }
+
+    .caption-text {
+      font-weight: 600;
+      max-inline-size: var(--measure-narrow);
+    }
+
+    /* Hover: a hairline keyline appears like a print being lifted from the page. */
+    .plate-open:hover {
+      outline: var(--rule-hair) solid var(--color-ink);
     }
   }
 </style>

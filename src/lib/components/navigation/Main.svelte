@@ -1,50 +1,41 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import IconSprite from "#lib/components/media/IconSprite.svelte";
   import { page } from "$app/state";
+  import { jp } from "#lib/data/japanese.js";
 
-  type NavigationMainTheme = "default" | "photos";
-
+  /**
+   * One nav landmark, two presentations (CSS only):
+   * - ≥ 48rem: inline links in the header, Japanese label set small above.
+   * - < 48rem: fixed black "obi" (book belly band) along the bottom edge.
+   */
   type NavigationMainProps = {
     compName?: string;
     className?: string;
-    theme?: NavigationMainTheme;
   };
 
-  const { compName = "NavigationMain", className, theme = "default" }: NavigationMainProps = $props();
+  const { compName = "NavigationMain", className }: NavigationMainProps = $props();
 
   const navigationItems = [
-    { href: "/", label: "home.", icon: "home-modern-outline" },
-    { href: "/work", label: "work.", icon: "rectangle-group-outline" },
-    { href: "/blog", label: "blog.", icon: "document-text-outline" },
-    { href: "/photos", label: "photos.", icon: "photo-outline" },
-    { href: "/about", label: "about.", icon: "identification-outline" }
+    { href: "/", label: "Index", jp: jp.contents, mobileOnly: true },
+    { href: "/work", label: "Work", jp: jp.work, mobileOnly: false },
+    { href: "/blog", label: "Blog", jp: jp.blog, mobileOnly: false },
+    { href: "/photos", label: "Photos", jp: jp.photos, mobileOnly: false },
+    { href: "/about", label: "About", jp: jp.about, mobileOnly: false }
   ] as const;
 
-  const matchesPath = (pathname: string, matcher: string) => {
-    if (matcher === "/") {
-      return pathname === matcher;
-    }
-
-    return pathname.startsWith(matcher);
-  };
-
-  const isCurrentPage = (matcher: string | string[]) => {
+  const isCurrentPage = (href: string) => {
     const pathname = page.url.pathname;
-    const matches = Array.isArray(matcher)
-      ? matcher.some((prefix) => prefix.length > 1 && pathname.startsWith(prefix))
-      : matchesPath(pathname, matcher);
-
+    const matches = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
     return matches ? "page" : undefined;
   };
 </script>
 
-<nav aria-label="Primary" class={cx("nav-main", className)} data-comp={compName} data-theme={theme}>
+<nav aria-label="Primary" class={cx("nav-main", className)} data-comp={compName}>
   <ul class="nav-list">
     {#each navigationItems as item (item.href)}
-      <li data-waypoint-target class="is-zoomInDown">
+      <li class="nav-item" data-mobile-only={item.mobileOnly ? "" : undefined}>
         <a class="nav-link" aria-current={isCurrentPage(item.href)} href={item.href}>
-          <IconSprite className="nav-icon" size={20} icon={item.icon} />
+          <span class="nav-jp" lang="ja" aria-hidden="true">{item.jp}</span>
           <span class="nav-label">{item.label}</span>
         </a>
       </li>
@@ -54,111 +45,133 @@
 
 <style>
   @layer components {
-    .nav-main {
-      block-size: 100%;
-
-      &[data-theme="default"] .nav-list {
-        color: var(--color-white);
-        background-color: color-mix(in oklch, var(--color-accent-purple-600) 75%, transparent);
-        box-shadow:
-          inset 0 0 0 1px color-mix(in oklch, var(--color-white) 50%, transparent),
-          0 20px 80px color-mix(in oklch, var(--color-neutral-900) 30%, transparent);
-      }
-
-      &[data-theme="photos"] .nav-list {
-        background-color: color-mix(in oklch, var(--color-white) 50%, transparent);
-        color: var(--color-black);
-        box-shadow:
-          inset 0 0 0 1px color-mix(in oklch, var(--color-black) 5%, transparent),
-          var(--shadow-md);
-      }
-    }
-
     .nav-list {
       display: flex;
-      border-radius: var(--radius-full);
-      padding-inline: calc(var(--spacing) * 2);
-      backdrop-filter: blur(var(--blur-sm));
-      block-size: 100%;
-
-      @media (width >= 40rem) {
-        gap: calc(var(--spacing) * 2);
-        padding-inline: calc(var(--spacing) * 4);
-      }
-
-      @media (width >= 80rem) {
-        gap: calc(var(--spacing) * 4);
-        padding-inline: calc(var(--spacing) * 8);
-      }
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .nav-link {
+      position: relative;
       display: inline-flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding-inline: calc(var(--spacing) * 2.5);
+      gap: 0.3rem;
+      color: inherit;
+      text-decoration: none;
       line-height: 1;
-      font-size: var(--text-2xs);
-      column-gap: calc(var(--spacing) * 2.5);
-      row-gap: calc(var(--spacing) * 1);
-      font-weight: var(--font-weight-bold);
-      font-family: var(--font-sans);
-      block-size: 100%;
-      position: relative;
-      transition: none;
+    }
 
-      @media (width >= 30rem) {
-        font-size: var(--text-xs);
-      }
-
-      @media (width >= 40rem) {
-        padding-block-start: calc(var(--spacing) * 1);
-        font-size: var(--text-sm);
-      }
-
-      @media (width >= 48rem) {
-        font-weight: var(--font-weight-normal);
-        font-family: var(--font-decorative);
-      }
-
-      @media (width >= 80rem) {
-        flex-direction: row;
-        font-size: var(--text-base);
-      }
+    .nav-jp {
+      font-family: var(--font-jp);
+      font-size: 0.625rem;
+      letter-spacing: 0.15em;
+      margin-inline-end: -0.15em;
     }
 
     .nav-label {
-      display: inline-block;
-      white-space: pre;
+      font-family: var(--font-body);
+      font-weight: 700;
     }
 
-    a[aria-current="page"]::before {
-      content: "";
-      position: absolute;
-      width: calc(100% - 20px);
-      height: 3px;
-      border-radius: 8px;
-      background-color: currentColor;
-      bottom: 0;
-      left: 50%;
-      translate: -50% 2px;
-      view-transition-name: active-page;
-    }
-  }
-
-  @layer utilities {
-    .nav-main :global(.nav-icon) {
-      inline-size: calc(var(--spacing) * 6);
-      block-size: calc(var(--spacing) * 6);
-
-      @media (width >= 30rem) {
-        inline-size: calc(var(--spacing) * 5);
-        block-size: calc(var(--spacing) * 5);
+    /* ── Mobile: obi ─────────────────────────────────────────── */
+    @media (width < 48rem) {
+      .nav-main {
+        position: fixed;
+        inset-inline: 0;
+        inset-block-end: 0;
+        z-index: 60;
+        background-color: var(--color-ink);
+        color: var(--color-paper);
+        padding-block-end: env(safe-area-inset-bottom, 0);
+        box-shadow: 0 -1px 0 color-mix(in oklch, var(--color-paper) 12%, transparent);
       }
 
-      @media (width >= 80rem) {
-        translate: 0 calc(var(--spacing) * -0.5);
+      .nav-list {
+        justify-content: space-around;
+        block-size: var(--obi-height, 3.75rem);
+      }
+
+      .nav-item {
+        display: flex;
+        flex: 1;
+      }
+
+      .nav-link {
+        flex: 1;
+        justify-content: center;
+        color: color-mix(in oklch, var(--color-paper) 62%, transparent);
+      }
+
+      .nav-label {
+        font-size: 0.6875rem;
+        letter-spacing: var(--tracking-wider);
+        text-transform: uppercase;
+      }
+
+      .nav-jp {
+        font-size: 0.8125rem;
+      }
+
+      .nav-link[aria-current="page"] {
+        color: var(--color-paper);
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset-block-start: 0;
+          inset-inline: 28%;
+          block-size: 3px;
+          background-color: var(--color-butter);
+        }
+      }
+    }
+
+    /* ── Desktop: header links ───────────────────────────────── */
+    @media (width >= 48rem) {
+      .nav-list {
+        gap: clamp(1.25rem, 2.5vw, 2.75rem);
+      }
+
+      .nav-item[data-mobile-only] {
+        display: none;
+      }
+
+      .nav-link {
+        align-items: flex-start;
+        padding-block: 0.25rem 0.55rem;
+      }
+
+      .nav-jp {
+        color: var(--color-graphite);
+      }
+
+      .nav-label {
+        font-size: var(--text-sm);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        block-size: 4px;
+        background-color: currentColor;
+        clip-path: polygon(0 30%, 4% 0, 97% 15%, 100% 70%, 95% 100%, 2% 85%);
+        scale: 0 1;
+        transform-origin: left;
+      }
+
+      .nav-link:hover::after,
+      .nav-link[aria-current="page"]::after {
+        scale: 1 1;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .nav-link::after {
+          transition: scale 260ms var(--ease-out);
+        }
       }
     }
   }

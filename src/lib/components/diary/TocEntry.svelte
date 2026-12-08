@@ -1,0 +1,103 @@
+<script lang="ts">
+  import type { Snippet } from "svelte";
+  import { cx } from "#lib/utils/classNames.js";
+
+  /**
+   * Table-of-contents row: Title ———————— folio, with an optional description.
+   * Use inside a list (`<ol>`/`<ul>`); the component renders the `<li>`.
+   */
+  type TocEntryProps = {
+    compName?: string;
+    className?: string;
+    href?: string;
+    title: string;
+    folio?: string | number;
+    /** Accessible description of the folio, e.g. "12 projects". */
+    folioLabel?: string;
+    description?: string;
+    children?: Snippet;
+    headingTag?: "h2" | "h3" | "h4" | "span";
+  };
+
+  const {
+    compName = "TocEntry",
+    className,
+    href,
+    title,
+    folio,
+    folioLabel,
+    description,
+    children,
+    headingTag = "h3"
+  }: TocEntryProps = $props();
+</script>
+
+<li class={cx("toc-entry", className)} data-comp={compName}>
+  <svelte:element this={href ? "a" : "div"} class="row" {href}>
+    <svelte:element this={headingTag} class="title">{title}</svelte:element>
+    <span class="leader" aria-hidden="true"></span>
+    {#if folio !== undefined}
+      {#if folioLabel}
+        <span class="folio" aria-hidden="true">{folio}</span><span class="sr-only">{folioLabel}</span>
+      {:else}
+        <span class="folio">{folio}</span>
+      {/if}
+    {/if}
+  </svelte:element>
+  {#if description}
+    <p class="description">{description}</p>
+  {/if}
+  {@render children?.()}
+</li>
+
+<style>
+  @layer components {
+    .toc-entry {
+      list-style: none;
+    }
+
+    .row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6em;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .title {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .leader {
+      flex: 1 1 2rem;
+      min-inline-size: 2rem;
+      border-block-end: var(--leader);
+      translate: 0 -0.3em;
+      transition: border-color var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .folio {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .description {
+      margin-block-start: 0.6em;
+      font-size: var(--text-sm);
+      line-height: var(--leading-relaxed);
+      max-inline-size: var(--measure);
+      color: var(--color-ink-soft);
+    }
+
+    a.row:hover .leader,
+    a.row:focus-visible .leader {
+      border-block-end: 3px solid currentColor;
+    }
+  }
+</style>

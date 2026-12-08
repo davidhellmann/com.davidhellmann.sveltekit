@@ -1,96 +1,166 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import Headline from "#lib/components/text/Headline.svelte";
-  import { useSplitText } from "#lib/actions/action.splitText.js";
+  import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
+  import HandNote from "#lib/components/diary/HandNote.svelte";
+  import InkRule from "#lib/components/diary/InkRule.svelte";
+  import Time from "#lib/components/text/Time.svelte";
+  import RichText from "#lib/components/text/RichText.svelte";
+  import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
+  import { jp } from "#lib/data/japanese.js";
 
+  /**
+   * Opener spread of a photo series: brush caps title with the 写真集 banner,
+   * a recipe-style meta row (date · plates · camera · lens) and the intro text.
+   */
   type HeroPhotosProps = {
     compName?: string;
     className?: string;
     headline?: string;
     exif?: { cameras?: string[]; lenses?: string[] };
     imageCount?: number;
+    date?: unknown;
+    description?: string | null;
   };
 
-  const { compName = "HeroPhotos", className, headline, exif, imageCount }: HeroPhotosProps = $props();
+  const {
+    compName = "HeroPhotos",
+    className,
+    headline,
+    exif,
+    imageCount,
+    date,
+    description
+  }: HeroPhotosProps = $props();
 
-  const _headline = $derived(headline?.split(" (")?.[0] ?? headline);
+  const parts = $derived(splitPhotoTitle(headline));
+  const cameras = $derived(exif?.cameras?.filter(Boolean) ?? []);
+  const lenses = $derived(exif?.lenses?.filter(Boolean) ?? []);
 </script>
 
-{#if _headline}
-  <header data-comp={compName} class={cx("hero-photos span-xl", className)}>
-    <div>
-      {#if imageCount}
-        <span class="count-badge">
-          {imageCount}
-        </span>
-      {/if}
-      <Headline
-        text={_headline}
+{#if parts.title}
+  <header data-comp={compName} class={cx("hero-photos", className)}>
+    <div class="opener">
+      <SectionTitle
         tag="h1"
-        className="hero-headline"
-        splitTextAction={useSplitText}
-        splitText={{ direction: "fromBottom", jumpingLetters: false }}
-      />
-      <div class="gear">
-        {#if exif?.cameras}
-          <span class="gear-list">{exif?.cameras.join(", ")}</span>
+        jp={jp.photoSet}
+        title={parts.title}
+        kicker="Photo series"
+        size="xl"
+        className="hero-title"
+      >
+        {#if parts.note}
+          <HandNote size="lg" className="hero-note">{parts.note}</HandNote>
         {/if}
-        {#if exif?.lenses}
-          <span class="gear-list">{exif?.lenses.join(", ")}</span>
+      </SectionTitle>
+
+      <div class="aside">
+        <dl class="meta">
+          {#if date}
+            <div class="meta-item">
+              <dt>Date</dt>
+              <dd><Time timestamp={date} icon={false} /></dd>
+            </div>
+          {/if}
+          {#if imageCount}
+            <div class="meta-item">
+              <dt>Plates</dt>
+              <dd class="tabular">{imageCount}</dd>
+            </div>
+          {/if}
+          {#if cameras.length > 0}
+            <div class="meta-item">
+              <dt>{cameras.length > 1 ? "Cameras" : "Camera"}</dt>
+              <dd>{cameras.join(", ")}</dd>
+            </div>
+          {/if}
+          {#if lenses.length > 0}
+            <div class="meta-item">
+              <dt>{lenses.length > 1 ? "Lenses" : "Lens"}</dt>
+              <dd>{lenses.join(", ")}</dd>
+            </div>
+          {/if}
+        </dl>
+
+        {#if description}
+          <RichText html={description} className="hero-description" />
         {/if}
       </div>
     </div>
+
+    <InkRule weight="thick" />
   </header>
 {/if}
 
 <style>
   @layer components {
     .hero-photos {
-      color: var(--color-black);
-      display: flex;
-      align-items: flex-start;
-      gap: calc(var(--spacing) * 8);
+      display: grid;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      color: var(--color-ink);
     }
 
-    .count-badge {
-      font-family: var(--font-mono);
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-bold);
-      margin-block-end: calc(var(--spacing) * 2);
-      background-color: red;
-      align-self: flex-start;
-      line-height: 1cap;
-      inline-size: calc(var(--spacing) * 14);
-      block-size: calc(var(--spacing) * 14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-full);
-      color: var(--color-white);
+    .opener {
+      display: grid;
+      gap: clamp(2rem, 4vw, 3rem);
+
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: var(--col-gap);
+        align-items: end;
+      }
     }
 
-    .gear {
-      display: flex;
-      gap: calc(var(--spacing) * 8);
-      margin-block-start: calc(var(--spacing) * 2);
+    .aside {
+      display: grid;
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+      min-inline-size: 0;
     }
 
-    .gear-list {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      line-height: var(--text-xs--line-height);
-      font-weight: var(--font-weight-medium);
-      color: var(--color-neutral-400);
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      margin: 0;
+      border-block-start: var(--rule-thin) solid currentColor;
+    }
+
+    .meta-item {
+      display: grid;
+      gap: 0.3rem;
+      align-content: start;
+      padding-block: 0.75rem;
+      padding-inline-end: 1rem;
+      border-block-end: var(--rule-hair) solid var(--color-pencil);
+    }
+
+    dt {
+      font-size: var(--text-2xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      line-height: var(--leading-snug);
+      overflow-wrap: anywhere;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
   }
 
   @layer utilities {
-    .hero-photos :global(.hero-headline) {
-      max-inline-size: 20ch;
-      font-size: var(--text-3xl);
-      line-height: var(--text-3xl--line-height);
-      font-family: var(--font-sans);
-      font-weight: var(--font-weight-extrabold);
+    .hero-photos :global(.hero-note) {
+      margin-block-start: 0.75rem;
+    }
+
+    .hero-photos :global(.hero-description) {
+      max-inline-size: var(--measure);
+      font-size: var(--text-base);
+      line-height: var(--leading-relaxed);
     }
   }
 </style>

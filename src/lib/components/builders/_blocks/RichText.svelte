@@ -10,7 +10,7 @@
 </script>
 
 {#if html}
-  <div class="block-richtext span-xl" data-comp={compName}>
+  <div class="block-richtext" data-comp={compName} data-width="text">
     <RichText {html} className="block-richtext-prose" />
   </div>
 {/if}
@@ -18,7 +18,7 @@
 <style>
   @layer components {
     .block-richtext :global(.block-richtext-prose) {
-      max-inline-size: 65ch;
+      max-inline-size: var(--measure);
     }
   }
 </style>

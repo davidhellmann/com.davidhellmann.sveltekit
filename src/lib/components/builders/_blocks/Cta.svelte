@@ -4,65 +4,74 @@
   import Headline from "#lib/components/text/Headline.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import Link from "#lib/components/text/Link.svelte";
-  import IconSprite from "#lib/components/media/IconSprite.svelte";
-  import type { HeroiconsIcons } from "#lib/types/heroicons-icons.js";
+  import InkRule from "#lib/components/diary/InkRule.svelte";
   import type { ComponentProps } from "svelte";
 
   type BlockCta = {
     compName?: string;
     headline?: string;
     description?: string;
-    icon?: HeroiconsIcons;
     links: (Hyperlink | null | undefined)[];
   };
 
-  const { compName = "BlockCta", headline, description, icon = "face-smile-outline", links }: BlockCta = $props();
+  const { compName = "BlockCta", headline, description, links }: BlockCta = $props();
+
+  type LinkVariant = ComponentProps<typeof Link>["variant"];
+  const variants = new Set<LinkVariant>(["primary", "secondary", "outline", "inline"]);
 
   // Hyper 3 returns unavailable element links as null list items.
   const renderableLinks = $derived(
     links.filter((link): link is Hyperlink => Boolean(link?.url && "linkStyle" in link))
   );
+
+  const toVariant = (style: unknown, index: number): LinkVariant =>
+    variants.has(style as LinkVariant) ? (style as LinkVariant) : index === 0 ? "primary" : "secondary";
 </script>
 
-{#if links}
-  <CtaWrapper className="cta-block span-popout stack-space-24" {compName}>
-    {#if headline}
-      <Headline text={headline} />
-    {/if}
-    {#if description}
-      <RichText html={description} />
-    {/if}
-    {#if links}
-      <div class="cta-links stack-space-8 cq-container">
-        {#each renderableLinks as link, index (index)}
-          {#if "linkStyle" in link && link.url}
-            <Link text={link.text} variant={link.linkStyle as ComponentProps<typeof Link>["variant"]} href={link.url} />
-          {/if}
-        {/each}
-      </div>
-    {/if}
-    <IconSprite size={96} className="cta-icon no-space-y" {icon} />
-  </CtaWrapper>
+{#if renderableLinks.length > 0 || headline}
+  <div data-comp={compName} data-width="full">
+    <CtaWrapper className="cta-block">
+      <InkRule weight="thick" className="cta-rule" />
+      {#if headline}
+        <Headline text={headline} family="display" preset="h2" className="cta-headline" />
+      {/if}
+      {#if description}
+        <RichText html={description} className="cta-text" />
+      {/if}
+      {#if renderableLinks.length > 0}
+        <div class="cta-links">
+          {#each renderableLinks as link, index (index)}
+            {#if "linkStyle" in link && link.url}
+              <Link text={link.text} variant={toVariant(link.linkStyle, index)} href={link.url} />
+            {/if}
+          {/each}
+        </div>
+      {/if}
+    </CtaWrapper>
+  </div>
 {/if}
 
 <style>
   @layer components {
     .cta-links {
       display: flex;
-      flex-direction: column;
       flex-wrap: wrap;
-      gap: calc(var(--spacing) * 4);
+      gap: 0.75rem;
+    }
+  }
 
-      @media (width >= 30rem) {
-        flex-direction: row;
-      }
+  @layer utilities {
+    :global(.cta-block .cta-rule) {
+      inline-size: min(9rem, 40%);
     }
 
-    :global(.cta-block .cta-icon) {
-      position: absolute;
-      inset-inline-end: calc(var(--spacing) * 10);
-      inset-block-start: calc(var(--spacing) * 10);
-      opacity: 0.4;
+    :global(.cta-block .cta-headline) {
+      overflow-wrap: anywhere;
+    }
+
+    :global(.cta-block .cta-text) {
+      font-size: var(--text-lg);
+      line-height: var(--leading-snug);
     }
   }
 </style>

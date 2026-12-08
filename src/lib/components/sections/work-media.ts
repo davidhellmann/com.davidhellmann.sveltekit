@@ -7,6 +7,13 @@ type WorkImages = NonNullable<NonNullable<WorkEntryMedia>["images"]>;
 export type WorkMediaGroup = {
   images: WorkImages;
   ratio?: string;
+  /** Builder blocks can switch captions off; fallback images always allow them. */
+  showCaption?: boolean;
+};
+
+export type NumberedWorkMediaGroup = WorkMediaGroup & {
+  /** Plate number of the group's first image; numbering runs on across groups. */
+  firstPlate: number;
 };
 
 const isWorkImageBlock = (
@@ -27,7 +34,8 @@ export const resolveWorkMediaGroups = (entry: WorkEntryMedia): WorkMediaGroup[] 
       return [
         {
           images: [block.image[0]],
-          ratio: block.imageRatio
+          ratio: block.imageRatio,
+          showCaption: block.showCaption
         }
       ];
     }
@@ -36,7 +44,8 @@ export const resolveWorkMediaGroups = (entry: WorkEntryMedia): WorkMediaGroup[] 
       return [
         {
           images: block.images,
-          ratio: block.imageRatio
+          ratio: block.imageRatio,
+          showCaption: block.showCaption
         }
       ];
     }
@@ -57,4 +66,14 @@ export const resolveWorkMediaGroups = (entry: WorkEntryMedia): WorkMediaGroup[] 
   }
 
   return [];
+};
+
+/** Give every group the plate number of its first image (1-based, continuous). */
+export const numberWorkMediaGroups = (groups: WorkMediaGroup[]): NumberedWorkMediaGroup[] => {
+  let next = 1;
+  return groups.map((group) => {
+    const firstPlate = next;
+    next += group.images.length;
+    return { ...group, firstPlate };
+  });
 };

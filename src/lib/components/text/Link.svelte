@@ -61,15 +61,22 @@
 
 <style>
   @layer components {
+    /* Book-style links: square ink buttons and printed underlines. No gradients, no shadows. */
     .link {
       display: inline-flex;
       align-items: center;
-      font-family: var(--font-mono);
+      font-family: var(--font-body);
       font-size: var(--text-sm);
-      line-height: var(--text-sm--line-height);
-      font-weight: var(--font-weight-semibold);
+      line-height: 1.2;
+      font-weight: 700;
       text-wrap: pretty;
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+      color: inherit;
+      text-decoration: none;
+      transition:
+        color var(--default-transition-duration) var(--default-transition-timing-function),
+        background-color var(--default-transition-duration) var(--default-transition-timing-function),
+        border-color var(--default-transition-duration) var(--default-transition-timing-function),
+        text-decoration-thickness var(--default-transition-duration) var(--default-transition-timing-function);
 
       & :global(svg) {
         flex-shrink: 0;
@@ -80,94 +87,99 @@
       }
 
       &[data-gap="4"] {
-        gap: calc(var(--spacing) * 4);
+        gap: calc(var(--spacing) * 3);
       }
 
       &[data-gap="8"] {
-        gap: calc(var(--spacing) * 8);
+        gap: calc(var(--spacing) * 6);
       }
 
       &[data-icon-position="left"] {
         flex-direction: row;
-
-        & :global(svg) {
-          margin-inline-end: calc(var(--spacing) * -2);
-        }
       }
 
       &[data-icon-position="right"] {
         flex-direction: row-reverse;
-
-        & :global(svg) {
-          margin-inline-start: calc(var(--spacing) * -2);
-        }
       }
 
-      &[data-icon-position="only"] :global(svg) {
-        margin-inline: calc(var(--spacing) * -2);
+      &:is([data-variant="primary"], [data-variant="secondary"], [data-variant="outline"]) {
+        padding: 0.85em 1.35em 0.8em;
+        border: var(--rule-thin) solid currentColor;
+        letter-spacing: var(--tracking-wider);
+        text-transform: uppercase;
+        font-size: var(--text-xs);
       }
 
+      /* Filled ink plate */
       &[data-variant="primary"] {
-        background-image: linear-gradient(to bottom, var(--color-neutral-800), var(--color-neutral-700));
-        color: var(--color-neutral-200);
-        padding-inline: calc(var(--spacing) * 5);
-        padding-block: calc(var(--spacing) * 3);
-        border-radius: var(--radius-full);
-        border: 1px solid var(--color-neutral-700);
-        box-shadow:
-          0 0 0 2px var(--color-neutral-900),
-          0 4px 6px -1px var(--color-neutral-900),
-          0 2px 4px -2px var(--color-neutral-900);
+        background-color: var(--color-ink);
+        border-color: var(--color-ink);
+        color: var(--color-paper);
 
         &:hover,
+        &:focus-visible,
         :global(.group:hover) & {
-          border-color: var(--color-neutral-600);
-          box-shadow: 0 0 0 2px var(--color-neutral-900);
+          background-color: var(--color-paper);
+          color: var(--color-ink);
         }
       }
 
+      /* Paper plate with ink frame */
       &[data-variant="secondary"] {
-        background-image: linear-gradient(to bottom, var(--color-neutral-200), var(--color-neutral-50));
-        padding-inline: calc(var(--spacing) * 5);
-        padding-block: calc(var(--spacing) * 3);
-        border-radius: var(--radius-full);
-        border: 1px solid var(--color-neutral-50);
-        color: color-mix(in oklch, var(--color-accent-purple-900) 70%, transparent);
-        box-shadow:
-          0 0 0 2px var(--color-neutral-300),
-          0 4px 6px -1px color-mix(in oklch, var(--color-neutral-900) 50%, transparent),
-          0 2px 4px -2px color-mix(in oklch, var(--color-neutral-900) 50%, transparent);
+        background-color: var(--color-paper);
+        border-color: var(--color-ink);
+        color: var(--color-ink);
 
         &:hover,
+        &:focus-visible,
         :global(.group:hover) & {
-          border-color: var(--color-white);
-          box-shadow: 0 0 0 2px var(--color-neutral-300);
+          background-color: var(--color-ink);
+          color: var(--color-paper);
         }
       }
 
+      /* Transparent frame in the surrounding ink (works on ink pages too) */
       &[data-variant="outline"] {
-        padding-inline: calc(var(--spacing) * 5);
-        padding-block: calc(var(--spacing) * 3);
-        border-radius: var(--radius-full);
-        border: 2px solid var(--color-neutral-50);
-        box-shadow: 0 0 0 2px var(--color-neutral-50);
+        background-color: transparent;
 
         &:hover,
+        &:focus-visible,
         :global(.group:hover) & {
-          border-color: color-mix(in oklch, var(--color-neutral-50) 80%, transparent);
-          box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-neutral-50) 80%, transparent);
+          text-decoration: underline var(--rule-thin);
+          text-underline-offset: 0.3em;
         }
       }
 
       &[data-variant="inline"] {
-        text-decoration: underline wavy var(--color-neon-orange);
-        text-underline-offset: 4px;
-        color: var(--color-accent-purple-700);
+        display: inline;
+        font-weight: 600;
+        text-decoration-line: underline;
+        text-decoration-thickness: var(--rule-hair);
+        text-underline-offset: 0.22em;
 
         &:hover,
+        &:focus-visible,
         :global(.group:hover) & {
-          text-underline-offset: 2px;
+          text-decoration-thickness: 2px;
         }
+      }
+    }
+
+    :global(:where([data-theme="dark"])) .link[data-variant="primary"] {
+      background-color: var(--color-paper);
+      border-color: var(--color-paper);
+      color: var(--color-ink);
+
+      &:hover,
+      &:focus-visible {
+        background-color: transparent;
+        color: var(--color-paper);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link {
+        transition: none;
       }
     }
   }

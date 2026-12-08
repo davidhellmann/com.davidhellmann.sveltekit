@@ -288,3 +288,54 @@
     transform-origin: 50% 100%;
   }
 }
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Ink pages (inverse spreads) and tinted paper spreads. */
+  .page-butter {
+    background-color: var(--color-butter);
+  }
+
+  .page-cream {
+    background-color: var(--color-cream);
+  }
+
+  .page-warm {
+    background-color: var(--color-paper-warm);
+  }
+
+  .page-ink {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Brush display caps, for one-off titles that do not use SectionTitle. */
+  .display-caps {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.86;
+    hyphens: manual;
+  }
+
+  /* Ink illustration helper: line art on any paper tint. */
+  .ink-art {
+    mix-blend-mode: multiply;
+  }
+
+  :where([data-theme="dark"]) .ink-art {
+    mix-blend-mode: screen;
+    filter: invert(1);
+  }
+}

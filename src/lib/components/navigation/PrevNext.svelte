@@ -1,13 +1,20 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import IconSprite from "#lib/components/media/IconSprite.svelte";
   import type { ContentLink } from "#lib/types/content.js";
+  import { jp } from "#lib/data/japanese.js";
 
   type PrevNextTheme = "default" | "photos" | "work";
 
+  /**
+   * Book-style entry navigation, like the last line of a spread:
+   *   ← 前 PREVIOUS                         NEXT 次 →
+   *   Title of the previous entry     Title of the next entry
+   * Ink on whatever paper it sits on (uses currentColor), so it also works on ink pages.
+   */
   type PrevNextProps = {
     prev?: ContentLink;
     next?: ContentLink;
+    /** Kept for backwards compatibility; all variants share the book style. */
     theme?: PrevNextTheme;
     compName?: string;
     className?: string;
@@ -21,163 +28,138 @@
     className = ""
   }: PrevNextProps = $props();
 
-  const getShortTitle = (title?: string) => {
-    return title?.split(" (")[0];
-  };
+  const getShortTitle = (title?: string) => title?.split(" (")[0]?.replaceAll("$", " ");
 </script>
 
-<nav aria-label="Entry navigation" data-comp={compName} data-theme={theme} class={cx("prev-next", className)}>
-  {#if prev}
-    <a href="/{prev.uri}" class="prev-next-link" data-single={!next ? "" : undefined}>
-      <IconSprite icon="arrow-left-outline" size={20} className="prev-next-icon" />
-      <span class="prev-next-text">
-        <span class="prev-next-label">Previous</span>
-        <span class="prev-next-title">{getShortTitle(prev.title)}</span>
-      </span>
-    </a>
-  {/if}
+{#if prev || next}
+  <nav aria-label="Entry navigation" data-comp={compName} data-variant={theme} class={cx("prev-next", className)}>
+    {#if prev}
+      <a href="/{prev.uri}" class="link" data-dir="prev">
+        <span class="label">
+          <span class="arrow" aria-hidden="true">←</span>
+          <span class="jp" lang="ja" aria-hidden="true">{jp.prev}</span>
+          Previous
+        </span>
+        <span class="title">{getShortTitle(prev.title)}</span>
+      </a>
+    {:else}
+      <span class="link" data-dir="prev" data-empty="" aria-hidden="true"></span>
+    {/if}
 
-  {#if next}
-    <a href="/{next.uri}" class="prev-next-link is-next" data-single={!prev ? "" : undefined}>
-      <IconSprite icon="arrow-right-outline" size={20} className="prev-next-icon" />
-      <span class="prev-next-text is-end">
-        <span class="prev-next-label">Next</span>
-        <span class="prev-next-title">{getShortTitle(next.title)}</span>
-      </span>
-    </a>
-  {/if}
-</nav>
+    {#if next}
+      <a href="/{next.uri}" class="link" data-dir="next">
+        <span class="label">
+          Next
+          <span class="jp" lang="ja" aria-hidden="true">{jp.next}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="title">{getShortTitle(next.title)}</span>
+      </a>
+    {:else}
+      <span class="link" data-dir="next" data-empty="" aria-hidden="true"></span>
+    {/if}
+  </nav>
+{/if}
 
 <style>
   @layer components {
     .prev-next {
-      --divider-color: var(--color-neutral-300);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin-block: calc(var(--spacing) * 16) calc(var(--spacing) * 24);
-      inline-size: 100%;
-      max-inline-size: var(--container-2xl);
-      margin-inline: auto;
-      border: 1px solid var(--divider-color);
-      border-radius: var(--radius-4xl);
-      box-shadow: var(--shadow-xs);
-      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border-block-start: var(--rule-thick) solid currentColor;
+      border-block-end: var(--rule-hair) solid currentColor;
+      color: inherit;
 
       @media (width >= 48rem) {
-        flex-direction: row;
-        border-radius: var(--radius-full);
-      }
-
-      &[data-theme="default"] {
-        background-color: var(--color-neutral-100);
-        box-shadow: var(--shadow-xs);
-
-        .prev-next-link:hover {
-          color: var(--color-black);
-          background-color: var(--color-neutral-50);
-        }
-      }
-
-      &[data-theme="photos"] {
-        .prev-next-link:hover {
-          color: var(--color-black);
-          background-color: var(--color-neutral-50);
-        }
-      }
-
-      &[data-theme="work"] {
-        --divider-color: var(--color-neutral-700);
-        background-color: var(--color-neutral-800);
-        border-color: var(--color-neutral-700);
-
-        .prev-next-link:hover {
-          background-color: var(--color-neutral-700);
-        }
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .prev-next-link {
-      display: flex;
-      align-items: center;
-      gap: calc(var(--spacing) * 4);
-      font-size: var(--text-sm);
-      line-height: var(--text-sm--line-height);
-      font-family: var(--font-mono);
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
-      inline-size: 100%;
-      padding: calc(var(--spacing) * 4);
-      block-size: 100%;
+    .link {
+      display: grid;
+      align-content: start;
+      gap: 0.6rem;
+      padding-block: clamp(1.25rem, 3vw, 2rem);
+      color: inherit;
+      text-decoration: none;
 
-      @media (width >= 48rem) {
-        inline-size: 50%;
-      }
-
-      &[data-single] {
-        inline-size: 100%;
-      }
-
-      &.is-next {
-        flex-direction: row-reverse;
-      }
-
-      & + & {
-        border-block-start: 1px solid var(--divider-color);
+      &[data-dir="next"] {
+        justify-items: end;
+        text-align: end;
+        border-block-start: var(--rule-hair) solid currentColor;
 
         @media (width >= 48rem) {
           border-block-start: 0;
-          border-inline-start: 1px solid var(--divider-color);
+          border-inline-start: var(--rule-hair) solid currentColor;
+          padding-inline-start: var(--col-gap);
+        }
+      }
+
+      &[data-dir="prev"] {
+        @media (width >= 48rem) {
+          padding-inline-end: var(--col-gap);
+        }
+      }
+
+      &[data-empty] {
+        display: none;
+
+        @media (width >= 48rem) {
+          display: block;
         }
       }
     }
 
-    .prev-next-text {
-      display: flex;
-      flex-direction: column;
-
-      &.is-end {
-        text-align: end;
-      }
-    }
-
-    .prev-next-label {
-      font-size: var(--text-2xs);
-      line-height: var(--text-2xs--line-height);
-      color: var(--color-neutral-500);
-      text-transform: uppercase;
+    .label {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5em;
+      font-size: var(--text-xs);
+      font-weight: 700;
       letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
     }
 
-    .prev-next-title {
-      font-weight: var(--font-weight-semibold);
+    .arrow {
+      font-size: 1.3em;
+      letter-spacing: 0;
+      transition: translate var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .jp {
+      font-family: var(--font-jp);
+      font-size: 1.15em;
+      letter-spacing: 0;
+    }
+
+    .title {
+      max-inline-size: 28ch;
+      font-size: var(--text-lg);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
       overflow-wrap: break-word;
     }
-  }
 
-  @layer utilities {
-    .prev-next :global(.prev-next-icon) {
-      flex-shrink: 0;
-      border-radius: var(--radius-full);
-      inline-size: calc(var(--spacing) * 12);
-      block-size: calc(var(--spacing) * 12);
-      padding: calc(var(--spacing) * 4);
-      color: var(--color-white);
-      background-color: var(--color-black);
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+    a.link:hover .title,
+    a.link:focus-visible .title {
+      text-decoration: underline var(--rule-thin);
+      text-underline-offset: 0.18em;
     }
 
-    .prev-next[data-theme="default"] .prev-next-link:hover :global(.prev-next-icon) {
-      background-color: var(--color-accent-purple-700);
+    a.link[data-dir="prev"]:hover .arrow {
+      translate: -0.25em 0;
     }
 
-    .prev-next[data-theme="photos"] .prev-next-link:hover :global(.prev-next-icon) {
-      background-color: red;
+    a.link[data-dir="next"]:hover .arrow {
+      translate: 0.25em 0;
     }
 
-    .prev-next[data-theme="work"] .prev-next-link:hover :global(.prev-next-icon) {
-      background-color: var(--color-white);
-      color: var(--color-neutral-950);
+    @media (prefers-reduced-motion: reduce) {
+      .arrow {
+        transition: none;
+      }
     }
   }
 </style>

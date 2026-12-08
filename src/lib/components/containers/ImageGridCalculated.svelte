@@ -3,22 +3,24 @@
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
 
+  /**
+   * A row of plates whose widths follow each image's aspect ratio, so mixed
+   * portrait/landscape images share one baseline like a printed photo spread.
+   */
   type ImageGridCalculatedProps = {
     compName?: string;
     className?: string;
     images: ComponentProps<typeof Image>["image"][];
   };
 
-  let { compName = "Lightbox", className, images }: ImageGridCalculatedProps = $props();
+  let { compName = "ImageGridCalculated", className, images }: ImageGridCalculatedProps = $props();
 </script>
 
 {#if images}
   <div data-comp={compName} class={cx("calculated-grid", className)}>
-    {#each images.slice(0, images.length) as image (image?.id)}
+    {#each images as image, index (image?.id ?? index)}
       {#if image && image?.width && image?.height}
-        <div
-          style={`--ratio: ${image?.width} / ${image?.height}; flex-basis: 0; aspect-ratio: var(--ratio); flex-grow: calc(var(--ratio) * 2);`}
-        >
+        <div class="cell" style={`--ratio: ${image.width} / ${image.height};`}>
           <Image {image} className="calc-image" noscript={false} />
         </div>
       {/if}
@@ -35,7 +37,7 @@
       gap: calc(var(--spacing) * 4);
 
       @media (width >= 48rem) {
-        gap: calc(var(--spacing) * 8);
+        gap: calc(var(--spacing) * 6);
       }
 
       @media (width >= 64rem) {
@@ -43,9 +45,29 @@
       }
     }
 
+    .cell {
+      flex-basis: 0;
+      flex-grow: calc(var(--ratio) * 2);
+      aspect-ratio: var(--ratio);
+      overflow: hidden;
+    }
+
     .calculated-grid :global(.calc-image) {
+      display: block;
       inline-size: 100%;
       block-size: 100%;
+      filter: grayscale(1) contrast(1.05);
+      transition: filter 450ms var(--ease-out);
+    }
+
+    .cell:hover :global(.calc-image) {
+      filter: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .calculated-grid :global(.calc-image) {
+        transition: none;
+      }
     }
   }
 </style>

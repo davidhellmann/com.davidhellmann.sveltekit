@@ -4,7 +4,12 @@
   import { cx } from "#lib/utils/classNames.js";
   import Grid from "#lib/components/containers/Grid.svelte";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
+  import { jp } from "#lib/data/japanese.js";
 
+  /**
+   * Gallery teaser: the first three plates (grayscale until hovered) and an ink
+   * label that opens the full set. LightGallery itself is loaded lazily by the action.
+   */
   type LightboxProps = {
     compName?: string;
     className?: string;
@@ -22,16 +27,22 @@
       srcset: image?.srcset
     }))
   );
+
+  const plateLabel = $derived(`${images.length} ${images.length === 1 ? "plate" : "plates"}`);
 </script>
 
 {#if images}
   <div data-comp={compName} class={cx("lightbox", className)} use:useLightbox={{ items }}>
-    <Grid columns="image-gallery" gap={0}>
-      {#each images.slice(0, 3) as image, i (image?.id)}
+    <Grid columns="image-gallery" gap={4}>
+      {#each images.slice(0, 3) as image, i (image?.id ?? i)}
         <Image index={i} {image} className={ratio} noscript={false} />
       {/each}
-      <span class="gallery-button">Open Gallery ({images.length})</span>
     </Grid>
+    <button type="button" class="open" data-index="0">
+      <span class="jp" lang="ja" aria-hidden="true">{jp.photoSet}</span>
+      <span>Open gallery</span>
+      <span class="count">{plateLabel}</span>
+    </button>
   </div>
 {/if}
 
@@ -39,31 +50,62 @@
   @layer components {
     .lightbox {
       position: relative;
-      cursor: pointer;
+      cursor: zoom-in;
     }
 
-    .gallery-button {
-      font-family: var(--font-mono);
-      position: absolute;
-      background-color: var(--color-neon-pink);
-      color: var(--color-white);
-      padding-inline: calc(var(--spacing) * 4);
-      padding-block: calc(var(--spacing) * 2);
-      font-size: var(--text-xs);
-      line-height: var(--text-xs--line-height);
-      inset-block-end: calc(var(--spacing) * 6);
-      inset-inline-start: 50%;
-      translate: -50% 0;
-      border-radius: var(--radius-lg);
+    .lightbox :global(img) {
+      filter: grayscale(1) contrast(1.05);
+      transition: filter 450ms var(--ease-out);
+    }
 
-      @media (width >= 48rem) {
-        translate: 0 0;
-        inset-inline-start: calc(var(--spacing) * 6);
+    .lightbox:is(:hover, :focus-within) :global(img) {
+      filter: none;
+    }
+
+    .open {
+      position: absolute;
+      inset-block-end: clamp(0.75rem, 2.5vw, 2rem);
+      inset-inline-start: clamp(0.75rem, 2.5vw, 2rem);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.75em;
+      padding: 0.8em 1.1em 0.75em;
+      border: 0;
+      background-color: var(--color-ink);
+      color: var(--color-paper);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline var(--rule-thin);
+        text-underline-offset: 0.35em;
       }
 
-      @media (width >= 64rem) {
-        inset-block-end: calc(var(--spacing) * 12);
-        inset-inline-start: calc(var(--spacing) * 12);
+      &:focus-visible {
+        outline-color: var(--color-paper);
+        outline-offset: -5px;
+      }
+    }
+
+    .jp {
+      font-family: var(--font-jp);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+    }
+
+    .count {
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lightbox :global(img) {
+        transition: none;
       }
     }
   }

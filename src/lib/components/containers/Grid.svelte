@@ -15,7 +15,6 @@
     | "grid-cols-auto-min-300"
     | "grid-cols-auto-min-360"
     | "grid-cols-auto-min-480"
-    | "work-gallery"
     | "image-gallery";
 
   type GridGap = "unset" | 0 | 4 | 8 | 16 | 32 | "fluid";
@@ -135,34 +134,6 @@
       }
       &[data-columns="grid-cols-auto-min-480"] {
         grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
-      }
-
-      &[data-columns="work-gallery"] {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        @media (width >= 48rem) {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          grid-template-rows: repeat(3, minmax(0, 1fr));
-        }
-
-        & > :global(*:nth-child(1)) {
-          grid-column: span 2 / span 2;
-          grid-row: span 3 / span 3;
-
-          @media (width >= 48rem) {
-            grid-column: span 3 / span 3;
-          }
-        }
-
-        & > :global(*:nth-child(6n + 3)) {
-          grid-column: span 1 / span 1;
-          grid-row: span 2 / span 2;
-
-          @media (width >= 48rem) {
-            grid-column: span 2 / span 2;
-            grid-row: span 2 / span 2;
-          }
-        }
       }
 
       &[data-columns="image-gallery"] {

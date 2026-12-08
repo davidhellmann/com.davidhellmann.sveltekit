@@ -2,6 +2,10 @@
   import { cx } from "#lib/utils/classNames.js";
   import type { Snippet } from "svelte";
 
+  /**
+   * A tinted "spread" for calls to action: a full-bleed butter page with the
+   * content set in the reading column and a brushed rule on top.
+   */
   type CtaWrapperProps = {
     compName?: string;
     className?: string | undefined;
@@ -12,8 +16,8 @@
 </script>
 
 {#if children}
-  <div data-comp={compName} class={cx("cta-wrapper", className)}>
-    <div class="inner stack-2">
+  <div data-comp={compName} class={cx("cta-wrapper page-butter fluid-grid", className)}>
+    <div class="inner">
       {@render children()}
     </div>
   </div>
@@ -22,37 +26,24 @@
 <style>
   @layer components {
     .cta-wrapper {
-      isolation: isolate;
       position: relative;
-      z-index: 10;
-      background-image: linear-gradient(
-        to bottom,
-        color-mix(in oklch, var(--color-neutral-50) 20%, transparent),
-        color-mix(in oklch, var(--color-white) 50%, transparent)
-      );
-      -webkit-backdrop-filter: blur(var(--blur-sm));
-      backdrop-filter: blur(var(--blur-sm));
-      box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-white) 50%, transparent);
-      border-radius: var(--radius-3xl);
-      padding: calc(var(--spacing) * 4);
+      padding-block: clamp(3rem, 8vw, 6.5rem);
+      color: var(--color-ink);
     }
 
     .inner {
-      background-image: linear-gradient(to bottom, var(--color-accent-purple-400), var(--color-accent-purple-500));
-      box-shadow: 0 0 0 8px color-mix(in oklch, var(--color-accent-purple-400) 90%, transparent);
-      border-radius: var(--radius-xl);
-      padding-inline: calc(var(--spacing) * 6);
-      padding-block: calc(var(--spacing) * 6);
-      color: var(--color-white);
+      grid-column: content;
+      display: grid;
+      justify-items: start;
+      gap: 1.5rem;
+      max-inline-size: calc(var(--measure) + 10ch);
 
       @media (width >= 48rem) {
-        padding-inline: calc(var(--spacing) * 16);
-        padding-block: calc(var(--spacing) * 12);
+        grid-column: col-2 / content-end;
       }
 
       @media (width >= 64rem) {
-        padding-inline: calc(var(--spacing) * 24);
-        padding-block: calc(var(--spacing) * 14);
+        grid-column: col-4 / content-end;
       }
     }
   }

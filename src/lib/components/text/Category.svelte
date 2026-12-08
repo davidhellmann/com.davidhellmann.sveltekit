@@ -10,45 +10,43 @@
     className?: string;
     title?: string;
     variant?: CategoryVariant;
-    icon?: HeroiconsIcons;
+    /** Optional leading icon; the book style is text-only by default. */
+    icon?: HeroiconsIcons | false;
   };
 
-  let { compName = "Category", className, title, variant = "blog", icon = "tag-outline" }: CategoryProps = $props();
+  let { compName = "Category", className, title, variant = "blog", icon = false }: CategoryProps = $props();
 </script>
 
 {#if title}
   <div data-comp={compName} data-variant={variant} class={cx("category", className)}>
-    <IconSprite {icon} size="relative" />
+    {#if icon}<IconSprite {icon} size="relative" />{/if}
     {title}
   </div>
 {/if}
 
 <style>
   @layer components {
+    /* Small-caps kicker, like the chapter label above a recipe title. */
     .category {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: calc(var(--spacing) * 2);
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      line-height: var(--text-sm--line-height);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
 
       & :global([data-comp="IconSprite"]) {
         translate: 0 -1px;
       }
 
+      /* Framed label (square corners, hairline) for project types. */
       &[data-variant="work"] {
-        background-color: color-mix(in oklch, var(--color-neutral-200) 50%, transparent);
-        color: color-mix(in oklch, currentColor 60%, transparent);
-        padding-inline: calc(var(--spacing) * 2.5);
-        padding-block: calc(var(--spacing) * 1.5) calc(var(--spacing) * 1);
-        border-radius: var(--radius-lg);
         align-self: flex-start;
-
-        :global(:where([data-theme="dark"], [data-theme="dark"] *)) & {
-          background-color: color-mix(in oklch, var(--color-neutral-950) 50%, transparent);
-          color: color-mix(in oklch, currentColor 30%, transparent);
-        }
+        padding: 0.4em 0.65em 0.35em;
+        border: var(--rule-hair) solid currentColor;
       }
     }
   }

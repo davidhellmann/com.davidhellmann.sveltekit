@@ -1,7 +1,11 @@
 import { sequence, type Handle } from "@sveltejs/kit/hooks";
 import { formatServerTimingHeader, runWithRequestTiming } from "#lib/graphql/timing.server.js";
 
-const criticalFontPaths = ["hinted-Geomanist-Ultra", "bitter-latin-wght-normal"] as const;
+const criticalFontPaths = [
+  "londrina-solid-latin-900-normal",
+  "figtree-latin-wght-normal",
+  "dela-gothic-one-jp-subset"
+] as const;
 
 export const shouldPreloadAsset = (type: string, path: string) => {
   if (type === "font") {

@@ -34,6 +34,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
     entries,
     entryCount,
     totalPages,
-    page
+    page,
+    limit
   };
 };

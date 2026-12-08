@@ -13,15 +13,7 @@
   <Seo seo={entry.seomatic} />
 {/if}
 
-<HeroWork
-  headline={entry?.customTitle ?? entry?.title}
-  description={entry?.projectDescription}
-  postDate={entry?.postDate}
-  workType={entry?.workType?.[0]?.title}
-  client={entry?.client?.[0]?.title}
-  agency={entry?.agency?.[0]?.title}
-  colors={entry?.colors}
-/>
+<HeroWork {entry} plate={data.plate} />
 
 <WorkMedia {entry} />
 

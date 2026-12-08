@@ -1,5 +1,6 @@
 <script lang="ts">
   import Image from "#lib/components/media/Image.svelte";
+  import Caption from "#lib/components/text/Caption.svelte";
   import type { ComponentProps } from "svelte";
 
   type BlockImage = {
@@ -12,16 +13,36 @@
 
   const { compName = "BlockImage", image, width, className, showCaption }: BlockImage = $props();
 
-  const containerWidht = {
-    full: "span-full",
-    wide: "span-content",
-    content: "span-xl"
-  }[width ?? "full"];
+  /** CMS width → ContentBuilder measure. */
+  const widthMap: Record<string, "full" | "wide" | "content"> = {
+    full: "full",
+    wide: "wide",
+    content: "content"
+  };
+
+  const dataWidth = $derived(widthMap[width ?? "full"] ?? "full");
+  const captionText = $derived(image?.caption || image?.customTitle || undefined);
 </script>
 
 {#if image}
-  <div class={containerWidht} data-comp={compName}>
+  <figure class="block-image" data-comp={compName} data-width={dataWidth}>
     <Image {image} {className} />
-    {#if showCaption}{/if}
-  </div>
+    {#if showCaption && captionText}
+      <Caption text={captionText} source={image.source} className="plate-caption block-image-caption" />
+    {/if}
+  </figure>
 {/if}
+
+<style>
+  @layer components {
+    .block-image {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+
+      &[data-width="full"] :global(.block-image-caption) {
+        padding-inline: var(--padding-left) var(--padding-right);
+      }
+    }
+  }
+</style>

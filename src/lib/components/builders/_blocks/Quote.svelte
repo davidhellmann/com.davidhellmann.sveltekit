@@ -13,7 +13,7 @@
 </script>
 
 {#if quote}
-  <div class="span-content" data-comp={compName}>
+  <div data-comp={compName} data-width="pull">
     <Quote {quote} {source} {link} />
   </div>
 {/if}

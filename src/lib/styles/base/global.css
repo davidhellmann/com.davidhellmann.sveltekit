@@ -1,11 +1,9 @@
 @layer base {
   html {
-    color: var(--color-neutral-600);
-    background-color: var(--color-white);
-    /* Set sans, serif or mono stack with optional custom font as default. */
-    font-family: var(--font-serif);
-    /* font-family: var(--font-serif); */
-    /* font-family: var(--font-mono); */
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    font-family: var(--font-body);
+    font-weight: 400;
     line-height: var(--leading-relaxed, 1.6);
     font-size: 100%;
     /* Safari resize fix. */
@@ -13,6 +11,9 @@
     scrollbar-gutter: stable;
     hyphens: auto;
     font-size-adjust: from-font;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   html.no-scroll {
@@ -21,13 +22,37 @@
 
   body {
     font-size: var(--text-base);
+    background-color: var(--color-paper);
   }
 
+  ::selection {
+    background-color: var(--color-butter);
+    color: var(--color-ink);
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  :lang(ja) {
+    font-family: var(--font-jp);
+    hyphens: manual;
+    line-break: strict;
+  }
+
+  /* Ink pages: inverse sections (black paper, white ink). */
   :where([data-theme="dark"]) {
-    color: var(--color-neutral-300);
+    color: var(--color-neutral-200);
+    background-color: var(--color-ink);
 
     :is(h1, h2, h3, h4, h5, h6) {
-      color: var(--color-neutral-50);
+      color: var(--color-paper);
+    }
+
+    ::selection {
+      background-color: var(--color-paper);
+      color: var(--color-ink);
     }
   }
 
@@ -37,7 +62,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     a {
-      transition-property: color, background-color;
+      transition-property: color, background-color, text-decoration-color;
       transition-duration: var(--default-transition-duration);
       transition-timing-function: var(--default-transition-timing-function);
     }

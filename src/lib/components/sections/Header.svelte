@@ -2,127 +2,99 @@
   import { resolve } from "$app/paths";
   import { cx } from "#lib/utils/classNames.js";
   import NavigationMain from "#lib/components/navigation/Main.svelte";
-  import { useWaypoint } from "#lib/actions/action.waypoint.js";
-  import meHi from "#lib/images/me-hi.avif";
+  import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
+  import { jp } from "#lib/data/japanese.js";
 
   type HeaderProps = {
     compName?: string;
     className?: string;
     isScrolled?: boolean;
-    isPhotos?: boolean;
   };
 
-  let { compName = "Header", className, isScrolled = false, isPhotos = false }: HeaderProps = $props();
+  let { compName = "Header", className, isScrolled = false }: HeaderProps = $props();
 </script>
 
 <header class={cx("header fluid-grid", className)} data-comp={compName} data-scrolled={isScrolled ? "" : undefined}>
-  <div class="wrapper span-content" use:useWaypoint data-waypoint>
-    <div class="logo">
-      <a data-waypoint-target class="logo-link is-zoomInDown" href={resolve("/")} aria-label="Home">
-        <img src={meHi} alt="" width="64" height="64" decoding="async" />
-      </a>
-    </div>
-    <NavigationMain theme={isPhotos ? "photos" : "default"} className="header-nav" />
+  <div class="inner span-content">
+    <a class="brand" href={resolve("/")} aria-label="David Hellmann, home">
+      <KanjiTag text={jp.monogram} size="xs" className="brand-tag" />
+      <span class="brand-text">
+        <span class="wordmark">David Hellmann</span>
+        <span class="tagline">Design &amp; Code — a travel diary</span>
+      </span>
+    </a>
+    <NavigationMain className="header-nav" />
   </div>
 </header>
-
-<!-- <style>
-  [data-comp="Header"] {
-    view-transition-name: header;
-  }
-</style> -->
 
 <style>
   @layer components {
     .header {
-      position: fixed;
-      inset-inline: 0;
-      z-index: 50;
-      margin-inline: auto;
-      inset-block-end: calc(var(--spacing) * 8);
-      block-size: calc(var(--spacing) * 12);
-
-      @media (width >= 30rem) {
-        block-size: calc(var(--spacing) * 16);
-      }
-
-      @media (width >= 48rem) {
-        inset-block-end: auto;
-        inset-block-start: calc(var(--spacing) * 12);
-      }
-
-      @media (width >= 64rem) {
-        max-inline-size: min(calc(100% - 4vw), 2000px);
-        inset-block-start: calc(var(--spacing) * 16);
-      }
-    }
-
-    .wrapper {
       position: relative;
+      z-index: 50;
+      padding-block: clamp(1rem, 2vw, 1.75rem);
+      color: var(--color-ink);
+
+      @media (width >= 48rem) {
+        position: sticky;
+        inset-block-start: 0;
+        padding-block: 1.25rem;
+        transition:
+          background-color 200ms var(--ease-out),
+          box-shadow 200ms var(--ease-out),
+          padding 200ms var(--ease-out);
+      }
+    }
+
+    @media (width >= 48rem) {
+      .header[data-scrolled] {
+        padding-block: 0.65rem;
+        background-color: color-mix(in oklch, var(--color-paper) 94%, transparent);
+        backdrop-filter: blur(var(--blur-sm));
+        box-shadow: 0 1px 0 var(--color-ink);
+      }
+    }
+
+    .inner {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
 
-    .logo {
-      transition: all 200ms var(--default-transition-timing-function);
-      display: block;
-      position: fixed;
-      inset-inline-start: var(--spacing-fluid);
-      inset-block-start: var(--spacing-fluid);
-      border-radius: var(--radius-full);
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(var(--blur-sm));
-      background-color: color-mix(in oklch, var(--color-white) 10%, transparent);
-      inline-size: calc(var(--spacing) * 16);
-      block-size: calc(var(--spacing) * 16);
-
-      @media (width >= 48rem) {
-        position: absolute;
-        inset-inline-start: 0;
-        inset-block: 0;
-      }
-
-      &:hover {
-        scale: 1.25;
-        rotate: 3deg;
-      }
-    }
-
-    .header[data-scrolled] .logo {
-      pointer-events: none;
-      translate: 0 calc(var(--spacing) * -4);
-      scale: 0.9;
-      opacity: 0;
-
-      @media (width >= 48rem) {
-        pointer-events: auto;
-        translate: 0 calc(var(--spacing) * -10);
-        opacity: 1;
-      }
-    }
-
-    .logo-link {
-      display: flex;
-      justify-content: center;
+    .brand {
+      display: inline-flex;
       align-items: center;
-      inline-size: calc(var(--spacing) * 16);
-      block-size: calc(var(--spacing) * 16);
-    }
-  }
-
-  @layer utilities {
-    .header :global(.header-nav) {
-      transition: all 200ms var(--default-transition-timing-function);
+      gap: 0.75rem;
+      color: inherit;
+      text-decoration: none;
     }
 
-    .header[data-scrolled] :global(.header-nav) {
-      translate: 0 calc(var(--spacing) * 2);
-      scale: 0.9;
+    .brand-text {
+      display: grid;
+      gap: 0.25rem;
+    }
 
-      @media (width >= 48rem) {
-        translate: 0 calc(var(--spacing) * -10);
-      }
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(1.35rem, 1.2vw + 1rem, 1.85rem);
+      line-height: 0.85;
+      letter-spacing: 0.01em;
+    }
+
+    .tagline {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-ink-soft);
+    }
+
+    .brand:hover .wordmark {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.12em;
     }
   }
 </style>

@@ -32,12 +32,14 @@
 {#if text}
   <svelte:element this={tag} data-comp={compName} data-size={size} class={cx("caption", className)}>
     {#if headline}
-      <Headline text={headline} tag="h3" className="caption-headline" />
+      <Headline text={headline} tag="h3" preset="h6" className="caption-headline" />
     {/if}
 
     <PlainText className="caption-text" {text} />
 
-    {#if source && !sourceUrl}
+    {#if source && sourceUrl}
+      <p class="caption-source"><a href={sourceUrl} rel="noopener">{source}</a></p>
+    {:else if source}
       <PlainText className="caption-source" text={source} />
     {/if}
   </svelte:element>
@@ -45,24 +47,43 @@
 
 <style>
   @layer components {
+    /* Handwritten caption under a plate or figure. */
     .caption {
       display: flex;
       flex-direction: column;
-      gap: var(--spacing);
+      gap: 0.2em;
+      max-inline-size: var(--measure);
+      font-family: var(--font-hand);
+      font-size: var(--text-sm);
+      line-height: 1.4;
 
       &[data-size="sm"] {
         font-size: var(--text-xs);
-        line-height: var(--text-xs--line-height);
       }
 
       &[data-size="base"] {
         font-size: var(--text-base);
-        line-height: var(--text-base--line-height);
       }
     }
 
+    .caption :global(.caption-headline) {
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+    }
+
     .caption :global(.caption-source) {
-      font-weight: var(--font-weight-semibold);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .caption-source a {
+      color: inherit;
+      text-decoration: underline var(--rule-hair);
+      text-underline-offset: 0.2em;
     }
   }
 </style>

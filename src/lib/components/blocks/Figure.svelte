@@ -6,6 +6,10 @@
 
   type FigureVariant = "default" | "boxed";
 
+  /**
+   * A figure with a handwritten caption underneath.
+   * `boxed` frames the content in a hairline plate (square corners, no tint).
+   */
   type FigureProps = {
     compName?: string;
     className?: string;
@@ -36,7 +40,9 @@
   {#if text}
     <Caption {text} {headline} {source} {sourceUrl} className="figure-caption" />
   {:else if html}
-    <RichText {html} className="figure-richtext" />
+    <figcaption class="figure-html">
+      <RichText {html} className="figure-richtext" />
+    </figcaption>
   {/if}
 </figure>
 
@@ -45,32 +51,23 @@
     .figure {
       display: flex;
       flex-direction: column;
-      gap: calc(var(--spacing) * 8);
-
-      @media (width >= 48rem) {
-        gap: var(--spacing-fluid);
-      }
+      gap: 0.75rem;
+      margin: 0;
 
       &[data-variant="boxed"] {
-        background-color: color-mix(in oklch, var(--color-neutral-300) 60%, transparent);
-        border-radius: var(--radius-3xl);
-
-        & :global(.figure-caption),
-        & :global(.figure-richtext) {
-          padding-block-end: calc(var(--spacing) * 8);
-          padding-inline: calc(var(--spacing) * 8);
-
-          @media (width >= 48rem) {
-            padding-block-end: var(--spacing-fluid);
-            padding-inline: var(--spacing-fluid);
-          }
-        }
+        padding: clamp(0.75rem, 2vw, 1.25rem);
+        border: var(--rule-hair) solid currentColor;
       }
     }
 
+    .figure-html {
+      max-inline-size: var(--measure);
+    }
+
     .figure :global(.figure-richtext) {
+      font-family: var(--font-hand);
       font-size: var(--text-sm);
-      line-height: var(--text-sm--line-height);
+      line-height: 1.4;
     }
   }
 </style>

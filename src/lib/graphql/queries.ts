@@ -26,7 +26,7 @@ export const GetHomePageQuery = graphql(
         __typename
         ...page_home
       }
-      blogEntries: entries(site: $site, section: ["blog"], limit: 3, orderBy: "postDate DESC") {
+      blogEntries: entries(site: $site, section: ["blog"], limit: 5, orderBy: "postDate DESC") {
         __typename
         ...blog_card
       }
@@ -38,6 +38,9 @@ export const GetHomePageQuery = graphql(
         __typename
         ...photo_card
       }
+      workCount: entryCount(site: $site, section: ["work"])
+      blogCount: entryCount(site: $site, section: ["blog"])
+      photoCount: entryCount(site: $site, section: ["photos"])
     }
   `,
   [HomeEntryFragment, BlogCardFragment, WorkCardFragment, PhotoCardFragment]

@@ -11,8 +11,7 @@
 {#if text}
   <p data-comp={compName} class={className}>
     {#each text.split("\n") as line, i (i)}
-      {line}
-      <br />
+      {#if i > 0}<br />{/if}{line}
     {/each}
   </p>
 {/if}

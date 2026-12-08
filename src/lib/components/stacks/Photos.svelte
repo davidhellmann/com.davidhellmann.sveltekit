@@ -2,12 +2,16 @@
   import type { PhotosEntry } from "#lib/types/content.js";
   import { cx } from "#lib/utils/classNames.js";
   import Pagination from "#lib/components/navigation/Pagination.svelte";
-  import Image from "#lib/components/media/Image.svelte";
-  import Headline from "#lib/components/text/Headline.svelte";
-  import Time from "#lib/components/text/Time.svelte";
+  import CardPhotos from "#lib/components/cards/Photos.svelte";
   import { getExifData } from "#lib/utils/getExifData.js";
+  import { getArchivePlate, toFolio } from "#lib/components/photos/plates.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
 
+  /**
+   * Photo collections as photo-book plates. The list spans the full grid so a
+   * plate can bleed edge to edge; the others sit on the 12 content columns in
+   * an asymmetric rhythm (see `getArchivePlate`).
+   */
   type StackPhotosProps = {
     compName?: string;
     className?: string;
@@ -16,6 +20,9 @@
     totalItems?: number;
     totalPages?: number;
     page?: number;
+    /** Plate number of the first entry minus one (offset of the current archive page). */
+    startIndex?: number;
+    headingTag?: "h2" | "h3";
   };
 
   let {
@@ -25,212 +32,135 @@
     showPagination = true,
     totalItems,
     totalPages,
-    page
+    page,
+    startIndex = 0,
+    headingTag = "h2"
   }: StackPhotosProps = $props();
 
-  const transformTitle = (title?: string) => {
-    return title?.split(" (")?.[0] ?? title;
-  };
+  const plates = $derived(
+    entries.filter(
+      (entry): entry is PhotosEntry & { title: string; url: string } =>
+        entry?.__typename === "page_photosSingle_Entry" && Boolean(entry.title && entry.url)
+    )
+  );
 </script>
 
-{#if entries}
-  <div class={cx("stack-photos", className)} data-comp={compName}>
+{#if plates.length > 0}
+  <div class={cx("stack-photos fluid-grid", className)} data-comp={compName}>
     {#key page}
-      <ul class="stack-list" use:useWaypoint data-waypoint>
-        {#each entries as entry, i (entry.id)}
-          {#if entry?.__typename === "page_photosSingle_Entry"}
-            {@const archiveImages = entry?.archiveImages ?? []}
-            {@const previewImages = (entry?.previewImages ?? []).filter((img): img is NonNullable<typeof img> =>
-              Boolean(img)
-            )}
-            {#if entry?.title && entry?.url}
-              {@const exifDataParsed = getExifData(archiveImages)}
-              <li class={cx("stack-item", i > 0 && "is-zoomInUp")} data-waypoint-target={i > 0 ? "" : undefined}>
-                <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-                <a class="stack-link" href={entry?.url}>
-                  <div class="stack-text">
-                    <div class="stack-meta-row">
-                      <span class="stack-count">{archiveImages.length}</span>
-
-                      {#if entry?.postDate}
-                        <Time className="stack-time" timestamp={entry?.postDate} />
-                      {/if}
-                    </div>
-                    <Headline className="stack-headline" text={transformTitle(entry?.title)} />
-
-                    {#if exifDataParsed.cameras || exifDataParsed.lenses || entry?.postDate}
-                      <div class="gear-wrapper">
-                        {#if exifDataParsed.cameras}
-                          <ul class="gear-list">
-                            {#each exifDataParsed.cameras as camera (camera)}
-                              <li>{camera}</li>
-                            {/each}
-                          </ul>
-                        {/if}
-                      </div>
-                    {/if}
-                  </div>
-
-                  <div class="stack-images">
-                    {#each previewImages as image (image.id)}
-                      {@const isFirstPreview = i === 0 && image.id === previewImages[0]?.id}
-                      <div class="preview-frame">
-                        <Image
-                          className="preview-image aspect-instagram"
-                          {image}
-                          lazy={i > 0}
-                          preload={isFirstPreview}
-                          fetchPriority={i === 0 ? "high" : "auto"}
-                          sizes="(min-width: 1280px) 150px, (min-width: 1024px) 120px, 25vw"
-                        />
-                      </div>
-                    {/each}
-                  </div>
-                </a>
-              </li>
-            {/if}
-          {/if}
+      <ul class="plates fluid-grid" use:useWaypoint data-waypoint>
+        {#each plates as entry, i (entry.id)}
+          {@const archiveImages = entry?.archiveImages ?? []}
+          {@const previewImages = (entry?.previewImages ?? []).filter((img): img is NonNullable<typeof img> =>
+            Boolean(img)
+          )}
+          {@const exifDataParsed = getExifData(archiveImages)}
+          {@const plate = getArchivePlate(i)}
+          {@const isFirst = i === 0}
+          <li class="plate" data-role={plate.role}>
+            <CardPhotos
+              headline={entry.title}
+              url={entry.url}
+              image={previewImages[0]}
+              n={toFolio(startIndex + i + 1)}
+              count={archiveImages.length}
+              date={entry?.postDate}
+              gear={exifDataParsed.cameras?.slice(0, 2).join(" · ")}
+              aspect={plate.aspect}
+              layout={plate.role === "bleed" ? "bleed" : "plate"}
+              sizes={plate.sizes}
+              lazy={!isFirst}
+              preload={isFirst}
+              fetchPriority={isFirst ? "high" : "auto"}
+              waypoint={!isFirst}
+              {headingTag}
+              className={isFirst ? undefined : "is-fadeInUp"}
+            />
+          </li>
         {/each}
       </ul>
     {/key}
 
     {#if showPagination && totalItems && totalPages && totalPages > 1 && page}
-      <Pagination {totalItems} {totalPages} currentPage={page} theme="photos" uri="/photos" />
+      <Pagination {totalItems} {totalPages} currentPage={page} uri="/photos" className="stack-pagination" />
     {/if}
   </div>
 {/if}
 
 <style>
   @layer components {
-    .stack-list {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      border-block: 1px solid var(--color-neutral-200);
+    .stack-photos {
+      row-gap: clamp(3rem, 8vw, 7rem);
     }
 
-    ul > li:nth-child(n + 5) {
-      content-visibility: auto;
-      contain-intrinsic-block-size: auto 14rem;
+    .plates {
+      grid-column: full;
+      row-gap: clamp(3.5rem, 9vw, 9rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .stack-item + .stack-item {
-      border-block-start: 1px solid var(--color-neutral-200);
-    }
-
-    .stack-link {
-      display: flex;
-      flex-direction: column;
-      block-size: 100%;
-      gap: calc(var(--spacing) * 6);
-      padding-block: calc(var(--spacing) * 6);
-      background-color: var(--color-white);
-      transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
-
-      &:hover {
-        background-color: var(--color-neutral-50);
-      }
-
-      @media (width >= 64rem) {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: calc(var(--spacing) * 10);
-        padding-inline: calc(var(--spacing) * 6);
-      }
-    }
-
-    .stack-text {
-      inline-size: 100%;
-
-      @media (width >= 64rem) {
-        inline-size: 50%;
-      }
-    }
-
-    .stack-meta-row {
-      display: flex;
-      gap: calc(var(--spacing) * 4);
-      align-items: center;
-    }
-
-    .stack-count {
-      transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
-      margin-block-end: calc(var(--spacing) * 2);
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      font-weight: var(--font-weight-bold);
-      color: var(--color-white);
-      background-color: var(--color-black);
-      line-height: 1;
-      inline-size: calc(var(--spacing) * 10);
-      block-size: calc(var(--spacing) * 10);
-      border-radius: var(--radius-full);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stack-link:hover .stack-count {
-      background-color: red;
-    }
-
-    .gear-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: calc(var(--spacing) * 2);
-    }
-
-    .gear-list {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      line-height: var(--text-xs--line-height);
-      font-weight: var(--font-weight-medium);
-      color: var(--color-neutral-400);
-    }
-
-    .stack-images {
-      display: flex;
-      gap: calc(var(--spacing) * 2);
-      inline-size: 100%;
-      block-size: 100%;
-
-      @media (width >= 64rem) {
-        inline-size: 50%;
-      }
-    }
-
-    .preview-frame {
-      border-radius: var(--radius-md);
+    .plate {
+      grid-column: content;
       min-inline-size: 0;
-      flex: 1 1 0%;
-      overflow: hidden;
-      display: flex;
-      block-size: 100%;
+
+      &:nth-child(n + 5) {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 36rem;
+      }
+    }
+
+    /* Mobile: one plate per row, indented left/right for rhythm. */
+    [data-role="bleed"] {
+      grid-column: full;
+    }
+
+    [data-role="half-start"] {
+      grid-column: col-1 / span 10;
+    }
+
+    [data-role="half-end"] {
+      grid-column: col-3 / span 10;
+    }
+
+    [data-role="small"] {
+      grid-column: col-5 / span 8;
+    }
+
+    [data-role="inset"] {
+      grid-column: col-2 / span 10;
+    }
+
+    @media (width >= 48rem) {
+      [data-role="half-start"] {
+        grid-column: col-1 / span 6;
+      }
+
+      /* Second half-page drops lower, like a facing page set on a different line. */
+      [data-role="half-end"] {
+        grid-column: col-8 / span 5;
+        margin-block-start: clamp(4rem, 12vw, 12rem);
+      }
+
+      [data-role="wide"] {
+        grid-column: col-1 / span 8;
+      }
+
+      [data-role="small"] {
+        grid-column: col-10 / span 3;
+        align-self: end;
+      }
+
+      [data-role="inset"] {
+        grid-column: col-4 / span 6;
+      }
     }
   }
 
   @layer utilities {
-    .stack-photos :global(.stack-time) {
-      font-size: var(--text-xs);
-      line-height: var(--text-xs--line-height);
-      margin-block-start: calc(var(--spacing) * -2);
-    }
-
-    .stack-photos :global(.stack-headline) {
-      font-family: var(--font-mono);
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-medium);
-      line-height: var(--leading-tight);
-    }
-
-    .stack-photos :global(.preview-image) {
-      inline-size: 100%;
-      block-size: 100%;
-      transition: transform var(--default-transition-duration) var(--default-transition-timing-function);
-    }
-
-    .stack-photos :global(.preview-image:hover) {
-      scale: 1.05;
+    .stack-photos :global(.stack-pagination) {
+      grid-column: content;
     }
   }
 </style>

@@ -11,7 +11,7 @@ import shell from "shiki/langs/shell.mjs";
 import twig from "shiki/langs/twig.mjs";
 import typescript from "shiki/langs/typescript.mjs";
 import yaml from "shiki/langs/yaml.mjs";
-import theme from "shiki/themes/synthwave-84.mjs";
+import { sumiTheme as theme } from "#lib/server/shiki-theme.js";
 import { isContentBlockType, type ContentBuilderBlock } from "#lib/components/builders/content-blocks.js";
 
 const languageMap: Record<string, LanguageRegistration[]> = {

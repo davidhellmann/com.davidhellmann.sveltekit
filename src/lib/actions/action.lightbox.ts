@@ -64,7 +64,9 @@ export const useLightbox = (node: HTMLElement, initialParams: LightboxParams) =>
   const unlockScroll = () => document.documentElement.classList.remove(NO_SCROLL_CLASS);
   const openAtClickedImage = async (e: MouseEvent) => {
     const target = e.target as HTMLElement | null;
-    const rawIndex = target?.tagName === "IMG" ? target.getAttribute("data-index") || "0" : "0";
+    // Image or any trigger (e.g. a <button data-index>) — keyboard clicks target the button itself.
+    const trigger = target?.closest<HTMLElement>("[data-index]");
+    const rawIndex = trigger && node.contains(trigger) ? trigger.getAttribute("data-index") || "0" : "0";
     const parsedIndex = Number.parseInt(rawIndex, 10);
     const index = Number.isNaN(parsedIndex) ? 0 : parsedIndex;
 

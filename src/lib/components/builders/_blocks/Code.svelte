@@ -14,7 +14,7 @@
 </script>
 
 {#if code}
-  <div class="span-content" data-comp={compName}>
+  <div data-comp={compName} data-width="code">
     <Code {code} {language} {name} {html} {highlightedHtml} />
   </div>
 {/if}

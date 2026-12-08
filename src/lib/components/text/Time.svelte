@@ -13,14 +13,7 @@
     icon?: HeroiconsIcons | false;
   };
 
-  const {
-    compName = "Time",
-    className,
-    timestamp,
-    text,
-    format = "DD. MMM YYYY",
-    icon = "calendar-outline"
-  }: TimeProps = $props();
+  const { compName = "Time", className, timestamp, text, format = "DD. MMM YYYY", icon = false }: TimeProps = $props();
 
   const formattedTimestamp = $derived(toDateTimeString(timestamp));
   const formattedLabel = $derived(formatDate(formattedTimestamp, format));
@@ -40,13 +33,16 @@
 
 <style>
   @layer components {
+    /* Printed date: Figtree with tabular numerals, like a folio. */
     .time {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: calc(var(--spacing) * 2);
-      font-family: var(--font-mono);
+      font-family: var(--font-body);
       font-size: var(--text-sm);
       line-height: var(--text-sm--line-height);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
 
       & :global([data-comp="IconSprite"]) {
         translate: 0 -1px;

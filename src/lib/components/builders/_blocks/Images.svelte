@@ -3,8 +3,13 @@
   import Grid from "#lib/components/containers/Grid.svelte";
   import Lightbox from "#lib/components/modals/Lightbox.svelte";
   import ImageGridCalculated from "#lib/components/containers/ImageGridCalculated.svelte";
+  import Caption from "#lib/components/text/Caption.svelte";
   import type { ComponentProps } from "svelte";
 
+  /**
+   * Image sets as book plates: grayscale until hovered, optional numbered
+   * handwritten captions ("Fig. 03").
+   */
   type BlockImage = {
     compName?: string;
     images: ComponentProps<typeof Image>["image"][];
@@ -13,28 +18,33 @@
     imagesViewMode?: string;
   };
 
-  const { compName = "BlockImages", images, ratio, imagesViewMode }: BlockImage = $props();
+  const { compName = "BlockImages", images, ratio, showCaption, imagesViewMode }: BlockImage = $props();
 
   type Columns = 1 | 2 | 3 | 4 | 5 | 6;
 
-  const getColumns = (): Columns => {
-    let colCount = imagesViewMode?.replace("grid-cols-", "");
-    const parsedColCount = colCount ? parseInt(colCount) : 1;
+  const columns = $derived.by((): Columns => {
+    const parsed = Number.parseInt(imagesViewMode?.replace("grid-cols-", "") ?? "", 10);
+    return ([1, 2, 3, 4, 5, 6] as const).find((value) => value === parsed) ?? 1;
+  });
 
-    if ([1, 2, 3, 4, 5, 6].includes(parsedColCount)) {
-      return parsedColCount as Columns;
-    }
-
-    return 1;
-  };
+  const getCaption = (image: ComponentProps<typeof Image>["image"]) =>
+    showCaption ? image?.caption || image?.customTitle || undefined : undefined;
 </script>
 
 {#if images}
-  <div data-comp={compName} class="span-popout-lg cq-container">
+  <div data-comp={compName} class="block-images cq-container" data-width="popout">
     {#if imagesViewMode && imagesViewMode.startsWith("grid-cols-")}
-      <Grid columns={getColumns()}>
-        {#each images as image (image)}
-          <Image {image} className={ratio} />
+      <Grid {columns} gap={8}>
+        {#each images as image, index (image?.id ?? index)}
+          {@const caption = getCaption(image)}
+          <figure class="plate">
+            <div class="plate-frame">
+              <Image {image} className={ratio} />
+            </div>
+            {#if caption}
+              <Caption text={caption} source={image?.source} size="sm" className="plate-caption" />
+            {/if}
+          </figure>
         {/each}
       </Grid>
     {:else if imagesViewMode === "gallery"}
@@ -44,3 +54,34 @@
     {/if}
   </div>
 {/if}
+
+<style>
+  @layer components {
+    .plate {
+      display: grid;
+      align-content: start;
+      gap: 0.6rem;
+      margin: 0;
+    }
+
+    .plate-frame {
+      overflow: hidden;
+    }
+
+    .plate-frame :global(img) {
+      display: block;
+      filter: grayscale(1) contrast(1.05);
+      transition: filter 450ms var(--ease-out);
+    }
+
+    .plate:hover .plate-frame :global(img) {
+      filter: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .plate-frame :global(img) {
+        transition: none;
+      }
+    }
+  }
+</style>

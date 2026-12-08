@@ -4,11 +4,15 @@
   import Category from "#lib/components/text/Category.svelte";
   import Time from "#lib/components/text/Time.svelte";
   import PlainText from "#lib/components/text/PlainText.svelte";
-  import Link from "#lib/components/text/Link.svelte";
 
   type CardBlogTheme = "high" | "middle" | "low" | "default" | "dark";
   type CardBlogSize = "large" | "default";
 
+  /**
+   * A diary entry as a printed card: square, ruled, ink on paper.
+   * `theme` sets the weight of the top rule (high → thick brush, low → hairline);
+   * `dark` renders an ink page. Props are unchanged from the previous card.
+   */
   type CardBlogProps = {
     compName?: string;
     className?: string;
@@ -32,36 +36,30 @@
     theme = "default",
     size = "default"
   }: CardBlogProps = $props();
+
+  const title = $derived(headline?.replaceAll("$", " "));
 </script>
 
 {#if headline && url}
   <a
     href={url}
-    class={cx("card-blog group/card stack-4", className)}
+    class={cx("card-blog", className)}
     data-comp={compName}
-    data-theme={theme}
+    data-tone={theme}
+    data-theme={theme === "dark" ? "dark" : undefined}
     data-size={size}
     data-waypoint-target
   >
     <div class="meta">
       <Category title={categoryTitle} />
-      <Time timestamp={postDate} />
+      <span class="leader" aria-hidden="true"></span>
+      <Time timestamp={postDate} className="card-time" />
     </div>
-    {#if theme}
-      <Headline preset={size === "large" ? "h1" : "h5"} text={headline} className="card-headline" />
-    {/if}
+    <Headline preset={size === "large" ? "h3" : "h5"} text={title} className="card-headline" />
     {#if descriptionPlain}
       <PlainText text={descriptionPlain} className="card-excerpt" />
     {/if}
-    <Link
-      className="blog-fake-link"
-      href={url}
-      text="This way!"
-      fakeLink={true}
-      variant="secondary"
-      icon="arrow-right-outline"
-      iconPosition="right"
-    />
+    <span class="read" aria-hidden="true">Read entry →</span>
   </a>
 {/if}
 
@@ -69,105 +67,96 @@
   @layer components {
     .card-blog {
       container-type: inline-size;
-      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      color: var(--color-neutral-50);
-      padding-inline: calc(var(--spacing) * 8);
-      padding-block: calc(var(--spacing) * 12) calc(var(--spacing) * 20);
-      border-radius: var(--radius-3xl);
-      transform: translateZ(0);
-      box-shadow: var(--shadow-md);
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+      align-items: stretch;
+      gap: 0.9rem;
+      block-size: 100%;
+      padding-block: 1.1rem 1.4rem;
+      border-block-start: var(--rule-thin) solid currentColor;
+      color: var(--color-ink);
+      text-decoration: none;
 
-      @media (width >= 48rem) {
-        padding-inline: calc(var(--spacing) * 10);
+      &[data-tone="high"] {
+        border-block-start-width: var(--rule-thick);
       }
 
-      &:hover {
-        box-shadow: var(--shadow-xl);
-        translate: 0 calc(var(--spacing) * -0.5);
+      &[data-tone="low"],
+      &[data-tone="default"] {
+        border-block-start-width: var(--rule-hair);
       }
 
-      &[data-theme="high"],
-      &[data-theme="middle"],
-      &[data-theme="low"] {
-        border: 4px solid color-mix(in oklch, var(--color-accent-purple-50) 20%, transparent);
-
-        @media (width >= 48rem) {
-          padding-inline: calc(var(--spacing) * 16);
-          padding-block: calc(var(--spacing) * 20);
-        }
+      &[data-tone="dark"] {
+        padding-inline: clamp(1rem, 3vw, 1.75rem);
+        background-color: var(--color-ink);
+        color: var(--color-paper);
       }
 
-      &[data-theme="high"] {
-        background-color: var(--color-accent-purple-600);
-      }
-
-      &[data-theme="middle"] {
-        background-color: var(--color-accent-purple-500);
-      }
-
-      &[data-theme="low"] {
-        background-color: var(--color-accent-purple-400);
-      }
-
-      &[data-theme="default"] {
-        background-color: color-mix(in oklch, var(--color-neutral-300) 50%, transparent);
-        color: var(--color-neutral-500);
-        border: 4px solid var(--color-neutral-200);
-      }
-
-      &[data-theme="dark"] {
-        background-color: color-mix(in oklch, var(--color-neutral-950) 60%, transparent);
-        border: 2px solid color-mix(in oklch, var(--color-neutral-800) 50%, transparent);
-        box-shadow: var(--shadow-lg);
-        color: var(--color-neutral-100);
-      }
-
-      @media (hover: hover) {
-        &:hover :global(.blog-fake-link),
-        &:focus-visible :global(.blog-fake-link) {
-          translate: 0 -50%;
-          scale: 1;
-          opacity: 1;
-        }
+      &[data-size="large"] {
+        gap: 1.1rem;
+        padding-block-end: 1.75rem;
       }
     }
 
     .meta {
       display: flex;
-      flex-direction: column;
-      flex-wrap: wrap;
-      column-gap: calc(var(--spacing) * 6);
-
-      @container (width >= 24rem) {
-        flex-direction: row;
-        align-items: center;
-      }
+      align-items: baseline;
+      gap: 0.6rem;
     }
 
+    .leader {
+      flex: 1 1 1rem;
+      min-inline-size: 1rem;
+      border-block-end: var(--leader);
+      translate: 0 -0.3em;
+    }
+
+    .read {
+      margin-block-start: auto;
+      font-family: var(--font-hand);
+      font-size: var(--text-sm);
+      transition: translate var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .card-blog:hover .read,
+    .card-blog:focus-visible .read {
+      translate: 0.35em 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .read {
+        transition: none;
+      }
+    }
+  }
+
+  @layer utilities {
     .card-blog :global(.card-headline) {
-      max-inline-size: 22ch;
+      max-inline-size: 24ch;
+      color: inherit;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .card-blog:is(:hover, :focus-visible) :global(.card-headline) {
+      text-decoration: underline var(--rule-thin);
+      text-underline-offset: 0.18em;
+    }
+
+    .card-blog :global(.card-time) {
+      font-size: var(--text-xs);
     }
 
     .card-blog :global(.card-excerpt) {
+      max-inline-size: var(--measure);
+      font-size: var(--text-sm);
+      line-height: var(--leading-relaxed);
       display: -webkit-box;
       -webkit-line-clamp: 3;
       line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
-    }
-
-    .card-blog :global(.blog-fake-link) {
-      position: absolute;
-      inset-inline-end: calc(var(--spacing) * 6);
-      inset-block-end: 0;
-      translate: 0 50%;
-      scale: 0.5;
-      opacity: 0;
-      transition: all 300ms var(--ease-out);
     }
   }
 </style>

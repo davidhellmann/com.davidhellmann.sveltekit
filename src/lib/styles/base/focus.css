@@ -2,8 +2,8 @@
   :root {
     --focus-outline-width: 2px;
     --focus-outline-offset: 3px;
-    --focus-outline-color: var(--color-neon-green);
-    --focus-outline-style: dashed;
+    --focus-outline-color: var(--color-ink);
+    --focus-outline-style: solid;
     --focus-form-outline-width: 3px;
     --focus-form-outline-offset: 0;
     --focus-form-outline-color: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
@@ -31,8 +31,13 @@
     outline-style: var(--focus-form-outline-style, solid);
   }
 
+  :where([data-theme="dark"]) *:focus-visible {
+    outline-color: var(--color-paper);
+  }
+
   mark {
-    background-color: var(--color-primary-500);
-    color: var(--color-white);
+    background-color: var(--color-butter);
+    color: var(--color-ink);
+    padding-inline: 0.15em;
   }
 }

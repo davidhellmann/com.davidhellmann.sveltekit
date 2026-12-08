@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveWorkMediaGroups } from "./work-media";
+import { numberWorkMediaGroups, resolveWorkMediaGroups } from "./work-media";
 
 const image = (id: string) => ({
   id,
@@ -34,7 +34,8 @@ describe("work media groups", () => {
     expect(groups).toEqual([
       {
         images: [image("builder")],
-        ratio: "aspect-square"
+        ratio: "aspect-square",
+        showCaption: false
       }
     ]);
   });
@@ -59,5 +60,15 @@ describe("work media groups", () => {
     } as never);
 
     expect(groups).toEqual([]);
+  });
+
+  it("numbers plates continuously across groups", () => {
+    const numbered = numberWorkMediaGroups([
+      { images: [image("a"), image("b")] },
+      { images: [image("c")] },
+      { images: [image("d"), image("e"), image("f")] }
+    ] as never);
+
+    expect(numbered.map((group) => group.firstPlate)).toEqual([1, 3, 4]);
   });
 });

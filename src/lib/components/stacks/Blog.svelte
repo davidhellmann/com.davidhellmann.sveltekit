@@ -2,10 +2,15 @@
   import type { BlogEntry } from "#lib/types/content.js";
   import { cx } from "#lib/utils/classNames.js";
   import Pagination from "#lib/components/navigation/Pagination.svelte";
-  import CardBlog from "#lib/components/cards/Blog.svelte";
-  import { type ComponentProps } from "svelte";
+  import DiaryEntry from "#lib/components/blog/DiaryEntry.svelte";
+  import { groupByYear, toFolio, UNDATED } from "#lib/components/blog/diary.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
+  import { jp } from "#lib/data/japanese.js";
 
+  /**
+   * The diary index: entries as a table of contents, grouped by year with big
+   * year numerals in the margin (sticky on wide screens).
+   */
   type StackBlogProps = {
     compName?: string;
     className?: string;
@@ -15,6 +20,8 @@
     totalItems?: number;
     totalPages?: number;
     page?: number;
+    /** Show the plain-text description under each title. */
+    showExcerpt?: boolean;
   };
 
   let {
@@ -25,115 +32,152 @@
     paginationUri = "/blog",
     totalItems,
     totalPages,
-    page
+    page,
+    showExcerpt = true
   }: StackBlogProps = $props();
 
-  const getCardMeta = (
-    index: number,
-    currentPage: number = 1
-  ): {
-    featured: boolean;
-    theme: ComponentProps<typeof CardBlog>["theme"];
-    size: ComponentProps<typeof CardBlog>["size"];
-  } => {
-    let featured = false;
-    let theme: ComponentProps<typeof CardBlog>["theme"] = "default";
-    let size: ComponentProps<typeof CardBlog>["size"] = "default";
-    if (currentPage === 1) {
-      featured = index <= 2;
-      if (index === 0) {
-        theme = "high";
-        size = "large";
-      } else if (index === 1) {
-        theme = "middle";
-        size = "large";
-      } else if (index === 2) {
-        theme = "low";
-        size = "large";
-      }
-    }
+  const renderable = $derived(
+    (entries ?? []).filter(
+      (entry): entry is BlogEntry & { url: string; title: string } =>
+        entry?.__typename === "page_blogSingle_Entry" && Boolean(entry.title && entry.url)
+    )
+  );
 
-    return {
-      featured,
-      theme,
-      size
-    };
-  };
+  const groups = $derived(groupByYear(renderable));
+  const entriesLabel = (count: number) => `${count} ${count === 1 ? "entry" : "entries"}`;
 </script>
 
-{#if entries}
+{#if renderable.length > 0}
   <div class={cx("stack-blog", className)} data-comp={compName}>
     {#key page}
-      <ul class="stack-list" use:useWaypoint data-waypoint>
-        {#each entries as entry, i (entry.id)}
-          {#if entry?.__typename === "page_blogSingle_Entry"}
-            {#if entry?.title && entry?.url && entry?.postDate && entry.category[0]?.title}
-              {@const cardMeta = getCardMeta(i, page)}
-              <li
-                class="stack-item is-zoomInUp"
-                data-featured={cardMeta.featured ? "" : undefined}
+      {#each groups as group (group.year)}
+        {@const headingId = `diary-year-${group.year.toLowerCase()}`}
+        <section class="year-group" aria-labelledby={headingId} use:useWaypoint data-waypoint>
+          <header class="year-head">
+            <h2 class="year" id={headingId}>{group.year}</h2>
+            <p class="year-meta">
+              {#if group.year !== UNDATED}<span class="year-jp" lang="ja" aria-hidden="true">{jp.year}</span>{/if}
+              <span class="year-count">
+                <span aria-hidden="true">{toFolio(group.entries.length)}</span>
+                <span class="sr-only">{entriesLabel(group.entries.length)}</span>
+                <span aria-hidden="true">{group.entries.length === 1 ? "entry" : "entries"}</span>
+              </span>
+            </p>
+          </header>
+          <ol class="entries" role="list">
+            {#each group.entries as entry (entry.id)}
+              <DiaryEntry
+                className="is-fadeInUp"
+                href={entry.url}
+                title={entry.title}
+                postDate={entry.postDate}
+                category={entry.category?.[0]?.title}
+                excerpt={showExcerpt ? entry.descriptionPlain : undefined}
                 data-waypoint-target
-              >
-                <CardBlog
-                  headline={entry.title}
-                  url={entry?.url}
-                  postDate={entry?.postDate}
-                  categoryTitle={entry.category[0].title}
-                  className="stack-card"
-                  theme={cardMeta.theme}
-                  size={cardMeta.size}
-                />
-              </li>
-            {/if}
-          {/if}
-        {/each}
-      </ul>
+              />
+            {/each}
+          </ol>
+        </section>
+      {/each}
     {/key}
 
     {#if showPagination && totalItems && totalPages && totalPages > 1 && page}
       <Pagination {totalItems} {totalPages} currentPage={page} uri={paginationUri} />
     {/if}
   </div>
+{:else}
+  <p class={cx("stack-blog-empty", className)} data-comp={compName}>No entries in this chapter yet.</p>
 {/if}
 
 <style>
   @layer components {
     .stack-blog {
-      container-type: inline-size;
-    }
-
-    .stack-list {
       display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: var(--spacing-fluid);
+      row-gap: clamp(3rem, 7vw, 6.5rem);
+    }
 
-      @container (width >= 48rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .year-group {
+      display: grid;
+      gap: 1.25rem var(--col-gap);
+      grid-template-columns: minmax(0, 1fr);
 
-      @container (width >= 72rem) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
       }
     }
 
-    .stack-item {
-      grid-column: span 1 / span 1;
+    .year-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      border-block-end: var(--rule-thick) solid currentColor;
+      padding-block-end: 0.5rem;
 
-      &[data-featured] {
-        @container (width >= 48rem) {
-          grid-column: span 2 / span 2;
-        }
-
-        @container (width >= 72rem) {
-          grid-column: span 3 / span 3;
-        }
+      @media (width >= 64rem) {
+        position: sticky;
+        inset-block-start: 6rem;
+        align-self: start;
+        flex-direction: column;
+        align-items: flex-start;
+        border-block-end: 0;
+        padding-block-end: 0;
       }
     }
-  }
 
-  @layer utilities {
-    .stack-blog :global(.stack-card) {
-      block-size: 100%;
+    .year {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: var(--text-6xl);
+      line-height: 0.82;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      font-variant-numeric: lining-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .year-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+    }
+
+    .year-jp {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.9em;
+      block-size: 1.9em;
+      background-color: var(--color-ink);
+      color: var(--color-paper);
+      font-size: 0.9rem;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    .year-count {
+      display: inline-flex;
+      gap: 0.4em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entries {
+      margin: 0;
+      padding: 0;
+      border-block-end: var(--rule-hair) solid var(--color-pencil);
+    }
+
+    .stack-blog-empty {
+      font-family: var(--font-hand);
+      font-size: var(--text-lg);
+    }
+
+    :global(:where([data-theme="dark"])) .year-jp {
+      background-color: var(--color-paper);
+      color: var(--color-ink);
     }
   }
 </style>

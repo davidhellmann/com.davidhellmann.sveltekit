@@ -2,11 +2,17 @@
   import { cx } from "#lib/utils/classNames.js";
   import type { ComponentProps } from "svelte";
   import Image from "#lib/components/media/Image.svelte";
-  import Headline from "#lib/components/text/Headline.svelte";
-  import Exif from "#lib/components/text/Exif.svelte";
-  import Polaroid from "#lib/components/decorative/Polaroid.svelte";
-  import { getRandomNumberFromRange } from "#lib/utils/getRandomNumberFromRange.js";
+  import Time from "#lib/components/text/Time.svelte";
+  import NumberDot from "#lib/components/diary/NumberDot.svelte";
+  import HandNote from "#lib/components/diary/HandNote.svelte";
+  import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
+  import type { PlateAspect } from "#lib/components/photos/plates.js";
 
+  /**
+   * A photo collection as a book plate: the picture on white paper with a
+   * printed caption underneath (❶ Title ——— frames, date · camera) and an
+   * optional handwritten aside. Photos stay in colour.
+   */
   type CardPhotosProps = {
     compName?: string;
     className?: string;
@@ -14,80 +20,250 @@
     url: string;
     image: ComponentProps<typeof Image>["image"];
     fetchPriority?: ComponentProps<typeof Image>["fetchPriority"];
+    lazy?: boolean;
+    preload?: boolean;
+    sizes?: string;
+    /** Plate number shown as ❶. */
+    n?: number | string;
+    /** Number of photos in the collection, set like a folio. */
+    count?: number;
+    date?: unknown;
+    gear?: string;
+    /** Handwritten aside. Defaults to the parenthetical part of `headline`. */
+    note?: string;
+    aspect?: PlateAspect;
+    /** `bleed`: the image spans the viewport and the caption aligns to the content column. */
+    layout?: "plate" | "bleed";
+    headingTag?: "h2" | "h3" | "h4";
+    /** Let the surrounding `useWaypoint` holder fade this plate in. */
+    waypoint?: boolean;
   };
 
-  let { compName = "CardPhotos", className, headline, url, image, fetchPriority = "auto" }: CardPhotosProps = $props();
-  const _headline = $derived(headline?.split(" (")?.[0] ?? headline);
-  const rotation = getRandomNumberFromRange(-4, 4);
+  const {
+    compName = "CardPhotos",
+    className,
+    headline,
+    url,
+    image,
+    fetchPriority = "auto",
+    lazy = true,
+    preload = false,
+    sizes = "(min-width: 64rem) 25vw, 50vw",
+    n,
+    count,
+    date,
+    gear,
+    note,
+    aspect = "portrait",
+    layout = "plate",
+    headingTag = "h3",
+    waypoint = true
+  }: CardPhotosProps = $props();
+
+  const parts = $derived(splitPhotoTitle(headline));
+  const aside = $derived(note ?? parts.note);
 </script>
 
-{#if _headline && url}
+{#if parts.title && url}
+  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
   <a
     href={url}
     class={cx("card-photos", className)}
-    style={`rotate: ${rotation}deg;`}
     data-comp={compName}
-    data-waypoint-target
+    data-layout={layout}
+    data-aspect={aspect}
+    data-waypoint-target={waypoint ? "" : undefined}
   >
     {#if image}
-      <Polaroid>
-        <div class="image-frame">
-          <Image {image} {fetchPriority} noscript={false} className="photo-card-image aspect-instagram" />
-        </div>
-        <div class="content">
-          {#if image?.__typename === "images_Asset" && image?.exif}
-            <Exif exif={image?.exif} showSettings={false} spacing="compact" className="photo-card-exif" />
-          {/if}
-          <Headline text={_headline} className="photo-card-headline" />
-        </div>
-      </Polaroid>
+      <div class="frame">
+        <Image {image} {fetchPriority} {lazy} {preload} {sizes} decorative className="plate-image" />
+      </div>
     {/if}
+
+    <div class="caption">
+      <div class="title-row">
+        {#if n !== undefined}
+          <NumberDot {n} decorative className="plate-number" />
+        {/if}
+        <svelte:element this={headingTag} class="title">{parts.title}</svelte:element>
+        {#if count}
+          <span class="leader" aria-hidden="true"></span>
+          <span class="count">{count} <span class="sr-only">photos</span></span>
+        {/if}
+      </div>
+
+      {#if date || gear}
+        <div class="meta">
+          {#if date}
+            <Time timestamp={date} icon={false} className="plate-date" />
+          {/if}
+          {#if gear}<span class="gear">{gear}</span>{/if}
+        </div>
+      {/if}
+
+      {#if aside}
+        <HandNote tag="span" size="sm" className="plate-note">{aside}</HandNote>
+      {/if}
+    </div>
   </a>
 {/if}
 
 <style>
   @layer components {
     .card-photos {
-      display: block;
-      position: relative;
-      font-family: var(--font-mono);
-      container-type: inline-size;
+      --plate-keyline: var(--rule-hair);
+      --plate-keyline-offset: clamp(0.3rem, 0.6vw, 0.5rem);
 
-      &:hover :global(.photo-card-image) {
-        scale: 1.05;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--plate-keyline-offset) + clamp(0.75rem, 1.4vw, 1.1rem));
+      color: var(--color-ink);
+      text-decoration: none;
+    }
+
+    .frame {
+      /* Passe-partout keyline, like a mounted print on the page. */
+      outline: var(--plate-keyline) solid var(--color-ink);
+      outline-offset: var(--plate-keyline-offset);
+      transition:
+        outline-width var(--default-transition-duration) var(--default-transition-timing-function),
+        outline-offset var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    .card-photos :global(.plate-image) {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: var(--aspect-instagram);
+    }
+
+    [data-aspect="square"] :global(.plate-image) {
+      aspect-ratio: 1 / 1;
+    }
+
+    [data-aspect="landscape"] :global(.plate-image) {
+      aspect-ratio: 3 / 2;
+    }
+
+    [data-aspect="cinema"] :global(.plate-image) {
+      aspect-ratio: 4 / 3;
+
+      @media (width >= 48rem) {
+        aspect-ratio: 21 / 9;
       }
     }
 
-    .image-frame {
-      inline-size: 100%;
-      overflow: hidden;
+    .caption {
+      display: grid;
+      gap: 0.4rem;
+      min-inline-size: 0;
     }
 
-    .card-photos :global(.photo-card-image) {
-      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6em;
+      min-inline-size: 0;
     }
 
-    .content {
-      padding-inline: calc(var(--spacing) * 3);
-      padding-block: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    .card-photos :global(.plate-number) {
+      align-self: center;
     }
 
-    .card-photos :global(.photo-card-exif) {
-      color: var(--color-neutral-700);
+    .title {
+      margin: 0;
+      min-inline-size: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
     }
 
-    .card-photos :global(.photo-card-headline) {
-      color: var(--color-neutral-500);
-      margin-block-start: var(--spacing);
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .leader {
+      flex: 1 1 1.5rem;
+      min-inline-size: 1.5rem;
+      border-block-end: var(--leader);
+      translate: 0 -0.3em;
+    }
+
+    .count {
       font-size: var(--text-sm);
-      line-height: var(--text-sm--line-height);
-      font-family: var(--font-mono);
-      font-weight: var(--font-weight-semibold);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 0.5em;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      line-height: var(--leading-snug);
+      color: var(--color-ink-soft);
+    }
+
+    .meta > :global(* + *)::before {
+      content: "·" / "";
+      margin-inline-end: 0.5em;
+    }
+
+    .card-photos :global(.plate-note) {
+      justify-self: start;
+      margin-block-start: 0.15rem;
+    }
+
+    /* Full-bleed plate: image edge to edge, caption back on the content column. */
+    [data-layout="bleed"] {
+      .frame {
+        outline: 0;
+      }
+
+      .caption {
+        padding-inline: calc(
+          (
+              100% -
+                min(100% - var(--padding-left) - var(--padding-right) - 2 * var(--col-gap), var(--content-max-width))
+            ) /
+            2
+        );
+
+        @media (width >= 48rem) {
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: baseline;
+          column-gap: var(--col-gap);
+        }
+      }
+
+      .title {
+        font-size: var(--text-2xl);
+      }
+
+      :global(.plate-note) {
+        @media (width >= 48rem) {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+          align-self: center;
+        }
+      }
+    }
+
+    .card-photos:hover,
+    .card-photos:focus-visible {
+      --plate-keyline: var(--rule-thin);
+      --plate-keyline-offset: clamp(0.15rem, 0.3vw, 0.25rem);
+
+      .leader {
+        border-block-end: 3px solid currentColor;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .frame {
+        transition: none;
+      }
     }
   }
 </style>

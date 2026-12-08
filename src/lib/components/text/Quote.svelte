@@ -2,8 +2,11 @@
   import { cx } from "#lib/utils/classNames.js";
   import Link from "#lib/components/text/Link.svelte";
   import type { Hyperlink } from "#lib/types/content.js";
-  import type { ComponentProps } from "svelte";
 
+  /**
+   * Pull quote, written by hand into the margin of the page (Kalam), with a
+   * brush quotation mark and the source set in small caps underneath.
+   */
   type QuoteProps = {
     compName?: string;
     className?: string;
@@ -13,77 +16,75 @@
   };
 
   const { compName = "Quote", className, quote, source, link }: QuoteProps = $props();
+
+  const linkUrl = $derived(link?.url && "linkStyle" in link ? link.url : undefined);
 </script>
 
 {#if quote}
-  <div data-comp={compName} class={cx("quote-wrapper stack-8", className)}>
+  <figure data-comp={compName} class={cx("quote", className)}>
+    <span class="mark" aria-hidden="true">“</span>
     <blockquote class="blockquote">
       <p>{quote}</p>
     </blockquote>
     {#if source}
-      <p class="source">
-        {#if !link}
+      <figcaption class="source">
+        <span class="dash" aria-hidden="true">—</span>
+        {#if linkUrl}
+          <Link href={linkUrl} text={source} variant="inline" className="source-link" />
+        {:else}
           {source}
-        {:else if link?.url && "linkStyle" in link}
-          <Link
-            href={link.url}
-            text={source ?? link.text}
-            icon="arrow-right-outline"
-            variant={link.linkStyle as ComponentProps<typeof Link>["variant"]}
-            className="source-link"
-          />
         {/if}
-      </p>
+      </figcaption>
     {/if}
-  </div>
+  </figure>
 {/if}
 
 <style>
   @layer components {
-    .quote-wrapper {
-      display: flex;
-      flex-direction: column;
-      padding-block: calc(var(--spacing) * 16);
+    .quote {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+      padding-block: clamp(1.5rem, 4vw, 3rem);
+      padding-inline-start: clamp(2.25rem, 5vw, 4.5rem);
+    }
+
+    .mark {
+      position: absolute;
+      inset-block-start: clamp(0.5rem, 2vw, 1.25rem);
+      inset-inline-start: 0;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(4.5rem, 9vw, 8rem);
+      line-height: 0.8;
     }
 
     .blockquote {
-      font-size: var(--text-5xl);
-      line-height: var(--text-5xl--line-height);
+      margin: 0;
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: var(--text-2xl);
+      line-height: 1.22;
       text-wrap: balance;
-      font-family: var(--font-serif);
-      font-weight: var(--font-weight-bold);
-      color: var(--color-neutral-700);
-      position: relative;
-      z-index: 10;
-
-      @media (width >= 48rem) {
-        line-height: 0.9;
-      }
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset-inline-start: 0;
-        inset-block-start: calc(var(--spacing) * 24);
-        inline-size: calc(var(--spacing) * 56);
-        block-size: 100%;
-        background-color: var(--color-neutral-300);
-        translate: -33.333% 0;
-        z-index: -10;
-      }
+      rotate: -0.8deg;
+      transform-origin: left top;
     }
 
     .source {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg--line-height);
-      color: var(--color-neon-green);
-      position: relative;
-      z-index: 10;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5em;
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
     }
 
-    .source :global(.source-link) {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg--line-height);
+    .quote :global(.source-link) {
+      font-size: inherit;
+      letter-spacing: inherit;
     }
   }
 </style>

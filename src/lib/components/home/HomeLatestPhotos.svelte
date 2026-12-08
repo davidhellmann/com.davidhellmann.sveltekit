@@ -1,0 +1,235 @@
+<script lang="ts">
+  import { cx } from "#lib/utils/classNames.js";
+  import Image from "#lib/components/media/Image.svelte";
+  import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
+  import RunningHead from "#lib/components/diary/RunningHead.svelte";
+  import NumberDot from "#lib/components/diary/NumberDot.svelte";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
+  import { getExifData } from "#lib/utils/getExifData.js";
+  import { jp } from "#lib/data/japanese.js";
+  import { pluralize } from "#lib/components/home/home-content.js";
+  import type { PhotoCardEntry } from "#lib/types/content.js";
+
+  /** Latest photo sets as book plates on white with numbered captions (colour kept: it is photography). */
+  type HomeLatestPhotosProps = {
+    compName?: string;
+    className?: string;
+    entries: PhotoCardEntry[];
+    total: number;
+    folio: number;
+  };
+
+  const { compName = "HomeLatestPhotos", className, entries, total, folio }: HomeLatestPhotosProps = $props();
+
+  let plates = $derived(
+    entries
+      .filter((entry) => entry.image?.[0] && entry.url)
+      .slice(0, 3)
+      .map((entry) => ({
+        entry,
+        image: entry.image?.[0],
+        camera: getExifData(entry.image ?? []).cameras?.[0]
+      }))
+  );
+
+  const plateSizes = [
+    "(min-width: 64rem) 36vw, 100vw",
+    "(min-width: 64rem) 46vw, 50vw",
+    "(min-width: 64rem) 22vw, 50vw"
+  ];
+</script>
+
+{#if plates.length}
+  <section
+    class={cx("home-latest-photos fluid-grid", className)}
+    data-comp={compName}
+    aria-labelledby="home-latest-photos-title"
+    use:useWaypoint={{ staggeringDelay: 120 }}
+    data-waypoint
+  >
+    <RunningHead section="Photos" jp={jp.photos} {folio} className="spread-head span-content" />
+
+    <div class="heading">
+      <SectionTitle
+        id="home-latest-photos-title"
+        title="Latest plates"
+        jp={jp.photoSet}
+        kicker="From the photo chapter"
+        size="lg"
+      />
+      <a class="chapter-link" href="/photos">
+        All {pluralize(total, "photo set")} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ol class="plates" data-count={plates.length}>
+      {#each plates as plate, i (plate.entry.id)}
+        <li class="plate is-fadeInUp" data-waypoint-target data-plate={i + 1}>
+          <a class="plate-link" href={plate.entry.url}>
+            <figure class="plate-figure">
+              <Image className="plate-image" image={plate.image} sizes={plateSizes[i]} />
+              <figcaption class="plate-caption">
+                <NumberDot n={i + 1} size="sm" decorative />
+                <span class="caption-text">
+                  <span class="caption-title">{plate.entry.title}</span>
+                  {#if plate.entry.postDate || plate.camera}
+                    <span class="caption-meta">
+                      {[plate.entry.postDate, plate.camera].filter(Boolean).join(" · ")}
+                    </span>
+                  {/if}
+                </span>
+              </figcaption>
+            </figure>
+          </a>
+        </li>
+      {/each}
+    </ol>
+  </section>
+{/if}
+
+<style>
+  @layer components {
+    .home-latest-photos {
+      row-gap: clamp(2rem, 4vw, 3.5rem);
+      padding-block: clamp(3rem, 7vw, 7rem) clamp(4rem, 9vw, 9rem);
+      color: var(--color-ink);
+    }
+
+    .heading,
+    .plates {
+      grid-column: content;
+      min-inline-size: 0;
+    }
+
+    .heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+    }
+
+    .plates {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem) var(--col-gap);
+      align-items: start;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .plate[data-plate="1"] {
+      grid-column: 1 / -1;
+    }
+
+    .plate-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+
+      &:hover .caption-title {
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.18em;
+      }
+    }
+
+    .plate-figure {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+    }
+
+    .plate-caption {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: var(--text-sm);
+      line-height: var(--leading-snug);
+    }
+
+    .caption-text {
+      display: grid;
+      gap: 0.15rem;
+      min-inline-size: 0;
+    }
+
+    .caption-title {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .caption-meta {
+      font-family: var(--font-hand);
+      font-size: var(--text-sm);
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      gap: 0.5em;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: inherit;
+      text-decoration: none;
+      padding-block-end: 0.2em;
+      border-block-end: var(--rule-thin) solid currentColor;
+
+      &:hover {
+        border-block-end-width: 3px;
+      }
+    }
+
+    /* Wide: three plates of different sizes, hung at different heights. */
+    @media (width >= 64rem) {
+      .plates {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .plate[data-plate="1"] {
+        grid-column: 1 / span 5;
+        grid-row: 1 / span 2;
+      }
+
+      .plate[data-plate="2"] {
+        grid-column: 7 / span 6;
+        grid-row: 1;
+        margin-block-start: clamp(3rem, 7vw, 7rem);
+      }
+
+      .plate[data-plate="3"] {
+        grid-column: 7 / span 3;
+        grid-row: 2;
+      }
+    }
+  }
+
+  @layer utilities {
+    .home-latest-photos :global(.spread-head) {
+      padding-block-end: 0.85rem;
+      border-block-end: var(--rule-hair) solid currentColor;
+    }
+
+    .home-latest-photos :global(.plate-image) {
+      display: block;
+      block-size: auto;
+      aspect-ratio: 4 / 5;
+    }
+
+    .home-latest-photos :global(.plate[data-plate="1"] .plate-image) {
+      aspect-ratio: 4 / 3;
+
+      @media (width >= 64rem) {
+        aspect-ratio: 4 / 5;
+      }
+    }
+
+    @media (width >= 64rem) {
+      .home-latest-photos :global(.plate[data-plate="2"] .plate-image) {
+        aspect-ratio: 3 / 2;
+      }
+    }
+  }
+</style>

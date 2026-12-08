@@ -1,28 +1,18 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
+  import { getCameraLabel, getExifSettings, parseExif } from "#lib/components/photos/exif.js";
 
-  type Exif =
-    | {
-        focalLength: string;
-        lensMake: string;
-        lensModel: string;
-        cameraMake: string;
-        cameraModel: string;
-        iso: string;
-        aperture: string;
-        focalLengthFilm: string;
-        shutterSpeed: string;
-        dateTime: string;
-        dateTimeOriginal: string;
-      }
-    | undefined;
-
+  /**
+   * Camera "ingredients" set in small print: body · lens, then
+   * focal length · aperture · shutter · ISO. Invalid EXIF renders nothing.
+   */
   type ExifProps = {
     compName?: string;
     className?: string;
-    exif?: string;
+    exif?: string | null;
     spacing?: "default" | "compact";
     showCamera?: boolean;
+    showLens?: boolean;
     showSettings?: boolean;
   };
 
@@ -32,86 +22,75 @@
     exif,
     spacing = "default",
     showCamera = true,
+    showLens = false,
     showSettings = true
   }: ExifProps = $props();
 
-  const exifParsed = $derived<Exif>(exif ? JSON.parse(exif) : undefined);
+  const parsed = $derived(parseExif(exif));
+  const camera = $derived(showCamera ? getCameraLabel(parsed) : undefined);
+  const lens = $derived(showLens && parsed?.lensModel !== parsed?.cameraModel ? parsed?.lensModel : undefined);
+  const settings = $derived(showSettings ? getExifSettings(parsed) : []);
 </script>
 
-{#if exif}
-  <div data-comp={compName} data-spacing={spacing} class={cx("exif", className)}>
-    {#if showCamera}
-      <div class="camera">
-        {#if exifParsed?.cameraMake && exifParsed.cameraModel && exifParsed.lensModel}
-          <span>
-            {#if exifParsed.lensModel.includes(exifParsed.cameraModel)}{exifParsed.cameraMake}
-            {/if}
-            {exifParsed.cameraModel}
-          </span>
-        {/if}
-      </div>
+{#if camera || lens || settings.length > 0}
+  <span data-comp={compName} data-spacing={spacing} class={cx("exif", className)}>
+    {#if camera || lens}
+      <span class="gear">
+        {#if camera}<span class="item">{camera}</span>{/if}
+        {#if lens}<span class="item">{lens}</span>{/if}
+      </span>
     {/if}
-    {#if showSettings}
-      <div class="settings">
-        {#if exifParsed?.focalLength}
-          <span>{exifParsed?.focalLength}</span>
-        {/if}
-        {#if exifParsed?.aperture}
-          <span>{exifParsed?.aperture}</span>
-        {/if}
-        {#if exifParsed?.shutterSpeed}
-          <span>{exifParsed?.shutterSpeed}</span>
-        {/if}
-        {#if exifParsed?.iso}
-          <span>ISO{exifParsed?.iso}</span>
-        {/if}
-      </div>
+    {#if settings.length > 0}
+      <span class="settings">
+        {#each settings as setting, i (`${setting}-${i}`)}
+          <span class="item">{setting}</span>
+        {/each}
+      </span>
     {/if}
-  </div>
+  </span>
 {/if}
 
 <style>
   @layer components {
     .exif {
-      font-family: var(--font-mono);
-      font-size: var(--text-2xs);
-      line-height: var(--text-2xs--line-height);
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
-      justify-content: space-between;
-      column-gap: calc(var(--spacing) * 8);
-
-      @container (width >= 20rem) {
-        font-size: var(--text-xs);
-        line-height: var(--text-xs--line-height);
-      }
+      gap: 0.2em;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      line-height: var(--leading-snug);
+      font-variant-numeric: tabular-nums;
 
       &[data-spacing="compact"] {
-        column-gap: calc(var(--spacing) * 4);
+        font-size: var(--text-xs);
+        gap: 0;
       }
     }
 
-    .camera {
+    .gear,
+    .settings {
       display: flex;
-      column-gap: calc(var(--spacing) * 4);
+      flex-wrap: wrap;
+      column-gap: 0.45em;
+    }
 
-      [data-spacing="compact"] & {
-        column-gap: calc(var(--spacing) * 2);
-      }
+    .gear {
+      font-weight: 700;
     }
 
     .settings {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-inline-start: 1px solid var(--color-neutral-200);
-      border-block-start: 1px solid var(--color-neutral-200);
+      font-weight: 500;
+      color: var(--color-ink-soft);
+    }
 
-      & > :global(*) {
-        border-inline-end: 1px solid var(--color-neutral-200);
-        border-block-end: 1px solid var(--color-neutral-200);
-        padding-inline: calc(var(--spacing) * 1.5);
-        padding-block: calc(var(--spacing) * 0.5);
-      }
+    .item + .item::before {
+      content: "·" / "";
+      margin-inline-end: 0.45em;
+      font-weight: 400;
+    }
+
+    :global(:where([data-theme="dark"], [data-theme="dark"] *)) .settings {
+      color: inherit;
     }
   }
 </style>

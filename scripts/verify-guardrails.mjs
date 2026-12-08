@@ -171,8 +171,11 @@ function runBundleGuardrails() {
     ["GSAP", gsapFiles],
     ["LightGallery", lightGalleryFiles]
   ]) {
-    const isDynamicOnly = files.length > 0 && files.every((file) => !staticReachableFiles.has(file));
-    summary.push(`  ${isDynamicOnly ? "PASS" : "FAIL"}  ${label} loading: ${isDynamicOnly ? "dynamic-only" : "eager"}`);
+    // Not bundled at all is stricter than dynamic-only, so it passes too.
+    const isAbsent = files.length === 0;
+    const isDynamicOnly = isAbsent || files.every((file) => !staticReachableFiles.has(file));
+    const state = isAbsent ? "not bundled" : isDynamicOnly ? "dynamic-only" : "eager";
+    summary.push(`  ${isDynamicOnly ? "PASS" : "FAIL"}  ${label} loading: ${state}`);
     if (!isDynamicOnly) {
       failures.push(`${label} must remain dynamic-only and not reachable from static entry chunks.`);
     }

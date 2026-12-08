@@ -1,60 +1,79 @@
 @layer tokens {
   :root {
-    /* Colors */
-    --color-black: #000;
-    --color-white: #fff;
+    /* ─── Palette: "ink on paper" ───────────────────────────────────────────
+       The site is black & white first. Butter, cream and sand are page tints
+       (whole sections / spreads), never text colors. Shu (vermilion) is only
+       for the hanko seal and tiny marks. Wash is the watercolor blue of maps. */
+    --color-ink: oklch(0.2 0 0); /* #1b1b1b — text, rules, banners */
+    --color-ink-soft: oklch(0.36 0 0); /* secondary text */
+    --color-graphite: oklch(0.55 0 0); /* captions, folios, leader lines */
+    --color-pencil: oklch(0.82 0 0); /* hairlines on paper */
+    --color-paper: oklch(1 0 0); /* page */
+    --color-paper-warm: oklch(0.985 0.012 95); /* #fdfbf2 — recipe-page off-white */
+    --color-butter: oklch(0.965 0.05 96); /* #fcf3c8 — itinerary spread yellow */
+    --color-cream: oklch(0.975 0.025 92); /* #fdf8e6 — soft beige */
+    --color-sand: oklch(0.89 0.06 75); /* #f1d6ad — map land, illustration fill */
+    --color-wash: oklch(0.86 0.035 230); /* #c3d6e2 — watercolor water */
+    --color-shu: oklch(0.6 0.19 33); /* #d5462a — hanko vermilion */
+
+    --color-black: var(--color-ink);
+    --color-white: var(--color-paper);
     --color-inherit: inherit;
     --color-current: currentColor;
     --color-transparent: transparent;
 
-    /* Neutral */
-    --color-neutral-50: oklch(0.985 0.001 106.423);
-    --color-neutral-100: oklch(0.97 0.001 106.424);
-    --color-neutral-200: oklch(0.923 0.003 48.717);
-    --color-neutral-300: oklch(0.869 0.005 56.366);
-    --color-neutral-400: oklch(0.709 0.01 56.259);
-    --color-neutral-500: oklch(0.553 0.013 58.071);
-    --color-neutral-600: oklch(0.444 0.011 73.639);
-    --color-neutral-700: oklch(0.374 0.01 67.558);
-    --color-neutral-800: oklch(0.268 0.007 34.298);
-    --color-neutral-900: oklch(0.216 0.006 56.043);
-    --color-neutral-950: oklch(0.147 0.004 49.25);
+    /* Neutral (true gray, mapped to ink) */
+    --color-neutral-50: oklch(0.985 0 0);
+    --color-neutral-100: oklch(0.965 0 0);
+    --color-neutral-200: oklch(0.92 0 0);
+    --color-neutral-300: oklch(0.86 0 0);
+    --color-neutral-400: oklch(0.71 0 0);
+    --color-neutral-500: oklch(0.55 0 0);
+    --color-neutral-600: oklch(0.44 0 0);
+    --color-neutral-700: oklch(0.36 0 0);
+    --color-neutral-800: oklch(0.27 0 0);
+    --color-neutral-900: oklch(0.2 0 0);
+    --color-neutral-950: oklch(0.14 0 0);
 
-    /* Neon */
-    --color-neon-green: oklch(0.85 0.357 146.65);
-    --color-neon-orange: oklch(0.652 0.296 25.94);
-    --color-neon-pink: oklch(0.652 0.293 17.47);
-    --color-neon-yellow: oklch(0.96 0.243 110.65);
+    /* Legacy accent names, remapped into the new palette so untouched
+       components stay on-brand until they are rebuilt. Do not use in new code. */
+    --color-neon-green: var(--color-butter);
+    --color-neon-orange: var(--color-shu);
+    --color-neon-pink: var(--color-shu);
+    --color-neon-yellow: var(--color-butter);
+    --color-accent-pink-50: var(--color-cream);
+    --color-accent-pink-500: var(--color-shu);
+    --color-accent-purple-50: var(--color-neutral-50);
+    --color-accent-purple-100: var(--color-neutral-100);
+    --color-accent-purple-200: var(--color-neutral-200);
+    --color-accent-purple-300: var(--color-neutral-300);
+    --color-accent-purple-400: var(--color-neutral-500);
+    --color-accent-purple-500: var(--color-ink);
+    --color-accent-purple-600: var(--color-ink);
+    --color-accent-purple-700: var(--color-ink);
+    --color-accent-purple-800: var(--color-ink);
+    --color-accent-purple-900: var(--color-ink);
+    --color-accent-purple-950: var(--color-ink);
+    --color-primary-500: var(--color-ink);
 
-    /* Accent Pink */
-    --color-accent-pink-50: oklch(0.681 0.2997 337.08);
-    --color-accent-pink-500: oklch(0.681 0.2997 337.08);
+    /* ─── Typography ───────────────────────────────────────────────────── */
+    --font-body:
+      "Figtree Variable", "Avenir Next", Avenir, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji";
+    /* Brush display caps — cover title, section titles. Always uppercase. */
+    --font-display: "Londrina Solid", "Dela Gothic One", Impact, "Arial Black", sans-serif;
+    /* Japanese labels (subset!) — only strings from src/lib/data/japanese.ts */
+    --font-jp: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    /* Handwritten notes, map labels, pull quotes */
+    --font-hand: Kalam, "Bradley Hand", "Segoe Print", cursive;
 
-    /* Accent Purple */
-    --color-accent-purple-50: oklch(0.977 0.014 308.299);
-    --color-accent-purple-100: oklch(0.946 0.033 307.174);
-    --color-accent-purple-200: oklch(0.852 0.063 306.703);
-    --color-accent-purple-300: oklch(0.777 0.119 306.383);
-    --color-accent-purple-400: oklch(0.664 0.203 305.504);
-    --color-accent-purple-500: oklch(0.577 0.265 303.9);
-    --color-accent-purple-600: oklch(0.508 0.288 302.321);
-    --color-accent-purple-700: oklch(0.446 0.265 301.924);
-    --color-accent-purple-800: oklch(0.388 0.218 303.724);
-    --color-accent-purple-900: oklch(0.331 0.176 304.987);
-    --color-accent-purple-950: oklch(0.241 0.149 302.717);
-    --color-primary-500: var(--color-accent-purple-500);
-
-    /* Typography */
-    --font-sans:
-      Poppins, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-      "Noto Color Emoji";
-    --font-serif: "Bitter Variable", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    /* Legacy family names, remapped. */
+    --font-sans: var(--font-body);
+    --font-serif: var(--font-body);
+    --font-decorative: var(--font-display);
     --font-mono:
       "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --font-decorative:
-      "Geomanist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-      "Noto Color Emoji";
 
     --font-weight-hairline: 100;
     --font-weight-thin: 200;
@@ -153,6 +172,14 @@
     --blur-sm: 8px;
     --blur-lg: 16px;
     --blur-3xl: 64px;
+
+    /* ─── Print details ────────────────────────────────────────────────── */
+    --rule-hair: 1px;
+    --rule-thin: 1.5px;
+    --rule-thick: clamp(5px, 0.6vw, 9px);
+    --leader: 1px solid var(--color-graphite); /* TOC leader line */
+    --measure: 64ch; /* body text column */
+    --measure-narrow: 38ch; /* book column */
 
     /* Transitions */
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);

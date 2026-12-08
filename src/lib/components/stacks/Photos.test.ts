@@ -4,34 +4,41 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
-const photosComponentPath = resolve(currentDir, "Photos.svelte");
-const doubleQuote = String.fromCharCode(34);
-
-const readPhotosComponent = () => readFileSync(photosComponentPath, "utf8");
+const read = (path: string) => readFileSync(resolve(currentDir, path), "utf8");
+const readStack = () => read("Photos.svelte");
+const readCard = () => read("../cards/Photos.svelte");
 
 describe("Photos stack post date", () => {
-  it("renders entry.postDate with the shared Time component", () => {
-    const source = readPhotosComponent();
+  it("passes entry.postDate to the plate, which renders it with the shared Time component", () => {
+    expect(readStack()).toContain("date={entry?.postDate}");
 
-    expect(source).toContain(`import Time from ${doubleQuote}#lib/components/text/Time.svelte${doubleQuote};`);
-    expect(source).toContain("{#if entry?.postDate}");
-    expect(source).toMatch(/<Time[\s\S]*timestamp=\{entry\?\.postDate\}[\s\S]*\/>/);
+    const card = readCard();
+    expect(card).toContain('import Time from "#lib/components/text/Time.svelte";');
+    expect(card).toMatch(/<Time[\s\S]*timestamp=\{date\}[\s\S]*\/>/);
   });
 });
 
 describe("Photos stack archive projection", () => {
   it("uses lightweight archive metadata for the count and EXIF summary", () => {
-    const source = readPhotosComponent();
+    const source = readStack();
 
     expect(source).toContain("entry?.archiveImages ?? []");
     expect(source).toContain("getExifData(archiveImages)");
-    expect(source).toContain("{archiveImages.length}");
+    expect(source).toContain("count={archiveImages.length}");
   });
 
-  it("renders the dedicated preview image projection", () => {
-    const source = readPhotosComponent();
+  it("uses the first image of the dedicated preview projection as the plate", () => {
+    const source = readStack();
 
     expect(source).toContain("entry?.previewImages ?? []");
-    expect(source).toContain("{#each previewImages as image (image.id)}");
+    expect(source).toContain("image={previewImages[0]}");
+  });
+
+  it("loads only the first plate eagerly and lets the rest lazy-load", () => {
+    const source = readStack();
+
+    expect(source).toContain("lazy={!isFirst}");
+    expect(source).toContain("preload={isFirst}");
+    expect(source).toContain('fetchPriority={isFirst ? "high" : "auto"}');
   });
 });

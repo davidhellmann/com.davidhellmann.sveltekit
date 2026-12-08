@@ -2,6 +2,12 @@
   import { cx } from "#lib/utils/classNames.js";
   import Figure from "#lib/components/blocks/Figure.svelte";
 
+  /**
+   * Code listing as an ink-black plate: file name + language on a running line,
+   * JetBrains Mono, line numbers in the gutter, handwritten caption below.
+   * Syntax colours from the server highlighter are pressed to greyscale so the
+   * page stays black & white while keeping tonal contrast between tokens.
+   */
   type CodeProps = {
     compName?: string;
     className?: string;
@@ -17,98 +23,115 @@
 
 {#if code && language}
   <div data-comp={compName} class={cx("code-block", className)}>
-    <Figure {html}>
-      {#if name}
-        <span class="label">{name}</span>
-      {/if}
-      {#if highlightedHtml}
-        <div>
-          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-          {@html highlightedHtml}
+    <Figure {html} variant="default">
+      <div class="sheet">
+        <div class="head">
+          <span class="name">{name ?? "Listing"}</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="lang">{language}</span>
         </div>
-      {:else}
-        <pre><code>{code}</code></pre>
-      {/if}
+        {#if highlightedHtml}
+          <div class="listing">
+            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+            {@html highlightedHtml}
+          </div>
+        {:else}
+          <div class="listing">
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <pre tabindex="0"><code>{code}</code></pre>
+          </div>
+        {/if}
+      </div>
     </Figure>
   </div>
 {/if}
 
 <style>
   @layer components {
-    .code-block {
-      margin-block-start: calc(var(--spacing) * 10);
+    .sheet {
+      background-color: var(--color-ink);
+      color: var(--color-paper);
     }
 
-    .label {
+    .head {
       display: flex;
-      align-items: center;
-      gap: calc(var(--spacing) * 3);
-      align-self: flex-start;
-      background-color: #262335;
-      color: var(--color-neutral-200);
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.85rem clamp(1rem, 2.5vw, 1.5rem) 0.7rem;
+      border-block-end: var(--rule-hair) solid color-mix(in oklch, var(--color-paper) 22%, transparent);
       font-size: var(--text-xs);
-      line-height: var(--text-xs--line-height);
-      padding-inline: calc(var(--spacing) * 4);
-      padding-block: calc(var(--spacing) * 2);
-      margin-block: calc(var(--spacing) * -10) calc(var(--spacing) * -8);
-      margin-inline-start: var(--spacing-fluid);
-      border-top-left-radius: var(--radius-xl);
-      border-top-right-radius: var(--radius-xl);
-
-      @media (width >= 48rem) {
-        margin-block-end: calc(var(--spacing-fluid) * -1);
-      }
-
-      &::after {
-        content: "";
-        display: block;
-        inline-size: calc(var(--spacing) * 2);
-        block-size: calc(var(--spacing) * 2);
-        background-color: var(--color-accent-purple-400);
-        border-radius: var(--radius-full);
-      }
+      line-height: 1.3;
     }
 
-    .code-block :global(pre) {
-      padding: 0;
+    .name {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .leader {
+      flex: 1 1 1rem;
+      border-block-end: var(--rule-hair) dotted color-mix(in oklch, var(--color-paper) 40%, transparent);
+    }
+
+    .lang {
+      font-family: var(--font-body);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+    }
+
+    /* The highlighter sets an inline background; the plate is always ink. */
+    .listing :global(pre) {
+      margin: 0;
+      padding-block: 1rem;
       overflow-x: auto;
-      border-radius: 0.875rem;
+      background-color: transparent !important;
+      color: var(--color-paper) !important;
+      font-family: var(--font-mono);
+      tab-size: 2;
     }
 
-    .code-block :global(code) {
+    .listing :global(code) {
       counter-reset: step;
-      inline-size: 100%;
       counter-increment: step calc(var(--start, 1) - 1);
-      font-size: 15px;
-      line-height: 1.5;
       display: flex;
       flex-flow: column wrap;
-    }
-
-    .code-block :global(code .line::before) {
-      content: counter(step);
-      counter-increment: step;
-      inline-size: 3rem;
-      text-align: end;
-      margin-inline-end: 0.5rem;
-      padding-inline-end: 0.5rem;
-      display: inline-block;
-      color: rgb(255 255 255 / 0.2);
+      min-inline-size: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.65;
 
       @media (width >= 64rem) {
-        border-inline-end: 1px solid rgb(255 255 255 / 0.2);
-        inline-size: 5rem;
-        margin-inline-end: 1.5rem;
-        padding-inline-end: 1rem;
+        font-size: 0.9375rem;
       }
     }
 
-    .code-block :global(code .line:first-of-type::before) {
-      padding-block-start: 1rem;
+    /* Plain (unhighlighted) fallback keeps a readable left padding. */
+    .listing :global(pre > code:not(:has(.line))) {
+      padding-inline: clamp(1rem, 2.5vw, 1.5rem);
     }
 
-    .code-block :global(code .line:last-of-type::before) {
-      padding-block-end: 1rem;
+    .listing :global(code .line) {
+      padding-inline-end: 1.5rem;
+    }
+
+    .listing :global(code .line::before) {
+      content: counter(step, decimal-leading-zero);
+      counter-increment: step;
+      display: inline-block;
+      inline-size: 3rem;
+      margin-inline-end: 1rem;
+      padding-inline-end: 0.75rem;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in oklch, var(--color-paper) 38%, transparent);
+      border-inline-end: var(--rule-hair) solid color-mix(in oklch, var(--color-paper) 18%, transparent);
+
+      @media (width >= 64rem) {
+        inline-size: 4rem;
+        margin-inline-end: 1.25rem;
+      }
     }
   }
 </style>
