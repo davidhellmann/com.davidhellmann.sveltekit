@@ -89,8 +89,6 @@
       flex-wrap: wrap;
       column-gap: calc(var(--spacing) * 6);
       row-gap: calc(var(--spacing) * 2);
-      border-style: dashed;
-      border-color: var(--color-neutral-700);
       font-family: var(--font-mono);
       font-size: var(--text-xs);
       line-height: var(--text-xs--line-height);
