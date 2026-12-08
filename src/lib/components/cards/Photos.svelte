@@ -237,22 +237,27 @@
 
     /* Feature plate: the opener, a larger title with the aside beside it. */
     [data-layout="feature"] {
+      /* Date, title and camera stack on the left like every other card;
+         only the handwritten aside sits beside them. */
       .caption {
         @media (width >= 48rem) {
           grid-template-columns: minmax(0, 1fr) auto;
-          align-items: baseline;
           column-gap: var(--col-gap);
+
+          & > :global(:not(.plate-note)) {
+            grid-column: 1;
+          }
         }
       }
 
       .title {
-        font-size: var(--text-2xl);
+        font-size: var(--text-3xl);
       }
 
       :global(.plate-note) {
         @media (width >= 48rem) {
           grid-column: 2;
-          grid-row: 1 / span 2;
+          grid-row: 1 / span 3;
           align-self: center;
         }
       }
