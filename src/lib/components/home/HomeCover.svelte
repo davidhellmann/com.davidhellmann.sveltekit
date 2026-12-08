@@ -1,6 +1,6 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import Image, { type Asset } from "#lib/components/media/Image.svelte";
+  import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
   import InkRule from "#lib/components/diary/InkRule.svelte";
@@ -11,37 +11,27 @@
 
   /**
    * The book cover: brush title over a thick brushed rule, the tall vertical
-   * 制作の旅日記 banner crossing title and plate, and the CMS hero image
-   * printed as ink on paper.
+   * 制作の旅日記 banner crossing title and plate, and the ink drawing of the
+   * desk as the cover art, collaged onto torn sand paper.
    */
   type HomeCoverProps = {
     compName?: string;
     className?: string;
     customTitle?: string;
     description?: string;
-    heroImage?: Asset;
     blurb?: string;
     nextId: string;
   };
 
-  const {
-    compName = "HomeCover",
-    className,
-    customTitle,
-    description,
-    heroImage,
-    blurb,
-    nextId
-  }: HomeCoverProps = $props();
+  const { compName = "HomeCover", className, customTitle, description, blurb, nextId }: HomeCoverProps = $props();
 
   let title = $derived(parseCoverTitle(customTitle));
-  let caption = $derived(heroImage?.caption?.trim() || undefined);
 </script>
 
 <section
   class={cx("home-cover", className)}
   data-comp={compName}
-  data-has-plate={heroImage ? "" : undefined}
+  data-has-plate=""
   aria-labelledby="home-cover-title"
   style:--cover-fit={title.fit}
 >
@@ -68,24 +58,16 @@
     <p class="cover-author">Words, pixels &amp; photographs by David Hellmann</p>
   </div>
 
-  {#if heroImage}
-    <figure class="cover-plate">
-      <span class="plate-paper" aria-hidden="true"></span>
-      <Image
-        className="plate-image"
-        image={heroImage}
-        lazy={false}
-        fetchPriority="high"
-        preload={true}
-        sizes="(min-width: 64rem) 58vw, 100vw"
-      />
-      {#if caption}
-        <figcaption class="plate-caption">
-          <HandNote tag="span" size="sm" arrow="up">{caption}</HandNote>
-        </figcaption>
-      {/if}
-    </figure>
-  {/if}
+  <figure class="cover-plate">
+    <span class="plate-paper" aria-hidden="true"></span>
+    <InkIllustration
+      className="plate-image"
+      name="cover-desk"
+      alt="Ink drawing of a desk: an open laptop with code, a mechanical keyboard, a camera, a sketchbook with wireframes, a coffee, a plant and a desk lamp."
+      priority
+      sizes="(min-width: 64rem) 46vw, 92vw"
+    />
+  </figure>
 
   {#if description}
     <RichText className="cover-intro" html={description} />
@@ -253,14 +235,6 @@
       );
     }
 
-    .plate-caption {
-      grid-row: 2;
-      justify-self: end;
-      max-inline-size: 28ch;
-      padding-block-start: 0.75rem;
-      text-align: end;
-    }
-
     /* ── Imprint ──────────────────────────────────────────────────────── */
     .cover-imprint {
       grid-column: 1 / -1;
@@ -345,17 +319,8 @@
     .home-cover :global(.plate-image) {
       grid-area: 1 / 1;
       position: relative;
-      display: block;
-      inline-size: 100%;
-      block-size: auto;
-      aspect-ratio: 4 / 3;
-      /* print the photograph as ink: grayscale, punchy, multiplied onto paper */
-      filter: grayscale(1) contrast(1.28) brightness(1.06);
-      mix-blend-mode: multiply;
-
-      @media (width >= 64rem) {
-        aspect-ratio: 3 / 2;
-      }
+      inline-size: min(100%, 40rem);
+      justify-self: center;
     }
 
     .home-cover :global(.cover-intro) {

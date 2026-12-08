@@ -25,7 +25,6 @@
       className="span-content"
       customTitle={entry?.customTitle}
       description={entry?.description}
-      heroImage={entry?.heroImage?.[0]}
       {blurb}
       nextId="itinerary"
     />
