@@ -14,7 +14,7 @@
   let workEntries = $derived(data.workEntries ?? []);
   let platesCount = $derived(workEntries.filter((entry) => entry?.title && entry?.url).length);
 
-  /** CMS titles use `$` as a manual line break; here they read as one lede sentence. */
+  /** The CMS title is the page headline; `$` marks a manual line break, read here as one line. */
   let lede = $derived(
     workEntry?.customTitle
       ?.split("$")
@@ -34,14 +34,11 @@
       <SectionTitle
         tag="h1"
         id="work-title"
-        title="Work"
+        title={lede || "Work"}
         jp={jp.work}
-        kicker="Chapter one · Selected projects"
+        kicker="Work · Selected projects"
         size="xl"
       />
-      {#if lede}
-        <p class="opener-lede">{lede}</p>
-      {/if}
       {#if workEntry?.description}
         <RichText className="opener-description" html={workEntry.description} />
       {/if}
@@ -84,15 +81,6 @@
       @media (width >= 64rem) {
         grid-column: 1 / span 7;
       }
-    }
-
-    .opener-lede {
-      max-inline-size: 22ch;
-      font-size: var(--text-3xl);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
     }
 
     .opener-art {
