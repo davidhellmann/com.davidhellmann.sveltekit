@@ -303,6 +303,42 @@
   }
 
   /* Ink pages (inverse spreads) and tinted paper spreads. */
+  /* Hand-cut sheet: the top edge rises to the right, the bottom falls to the
+     right, both slightly uneven instead of ruler-straight. Components add
+     var(--cut-tilt) to their block padding so content clears the cut. */
+  .cut-sheet {
+    --cut-tilt: clamp(1.25rem, 3.5vw, 3.5rem);
+
+    clip-path: polygon(
+      0 var(--cut-tilt),
+      23% calc(var(--cut-tilt) * 0.72),
+      51% calc(var(--cut-tilt) * 0.5),
+      78% calc(var(--cut-tilt) * 0.18),
+      100% 0,
+      100% 100%,
+      74% calc(100% - var(--cut-tilt) * 0.3),
+      47% calc(100% - var(--cut-tilt) * 0.55),
+      22% calc(100% - var(--cut-tilt) * 0.8),
+      0 calc(100% - var(--cut-tilt))
+    );
+
+    /* Mirrored: falls to the right on top, rises on the bottom. */
+    &[data-cut="mirror"] {
+      clip-path: polygon(
+        0 0,
+        22% calc(var(--cut-tilt) * 0.2),
+        49% calc(var(--cut-tilt) * 0.55),
+        77% calc(var(--cut-tilt) * 0.8),
+        100% var(--cut-tilt),
+        100% calc(100% - var(--cut-tilt)),
+        76% calc(100% - var(--cut-tilt) * 0.75),
+        52% calc(100% - var(--cut-tilt) * 0.45),
+        26% calc(100% - var(--cut-tilt) * 0.22),
+        0 100%
+      );
+    }
+  }
+
   .page-butter {
     background-color: var(--color-butter);
   }

@@ -68,7 +68,12 @@
   ];
 </script>
 
-<section class={cx("about-tools page-butter", className)} data-comp={compName} aria-labelledby="about-tools-title">
+<section
+  class={cx("about-tools page-butter cut-sheet", className)}
+  data-cut="mirror"
+  data-comp={compName}
+  aria-labelledby="about-tools-title"
+>
   <div class="spread fluid-grid">
     <div class="page page-verso">
       <SectionTitle
@@ -116,13 +121,13 @@
 <style>
   @layer components {
     .about-tools {
-      padding-block: clamp(3rem, 8vw, 7rem);
+      padding-block: calc(clamp(3rem, 8vw, 7rem) + var(--cut-tilt));
     }
 
     .spread {
       row-gap: clamp(3rem, 8vw, 5rem);
 
-      /* Gutter rule between the two pages on wide screens. */
+      /* Gutter rule between the two pages on wide screens, set slightly askew. */
       @media (width >= 64rem) {
         &::after {
           content: "";
@@ -132,6 +137,7 @@
           inline-size: var(--rule-hair);
           background-color: currentColor;
           opacity: 0.25;
+          rotate: 1.2deg;
         }
       }
     }

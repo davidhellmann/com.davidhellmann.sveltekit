@@ -20,7 +20,7 @@
 </script>
 
 <section
-  class={cx("home-contents fluid-grid page-butter", className)}
+  class={cx("home-contents fluid-grid page-butter cut-sheet", className)}
   data-comp={compName}
   {id}
   aria-labelledby={`${id}-title`}
@@ -50,24 +50,8 @@
   @layer components {
     .home-contents {
       row-gap: clamp(2rem, 5vw, 3.5rem);
-      --tilt: clamp(1.25rem, 3.5vw, 3.5rem);
-
-      padding-block: calc(clamp(3.5rem, 8vw, 8rem) + var(--tilt));
+      padding-block: calc(clamp(3.5rem, 8vw, 8rem) + var(--cut-tilt));
       color: var(--color-ink);
-      /* Hand-cut sheet: the top edge rises to the right, the bottom falls to
-         the right, both slightly uneven instead of ruler-straight. */
-      clip-path: polygon(
-        0 var(--tilt),
-        23% calc(var(--tilt) * 0.72),
-        51% calc(var(--tilt) * 0.5),
-        78% calc(var(--tilt) * 0.18),
-        100% 0,
-        100% 100%,
-        74% calc(100% - var(--tilt) * 0.3),
-        47% calc(100% - var(--tilt) * 0.55),
-        22% calc(100% - var(--tilt) * 0.8),
-        0 calc(100% - var(--tilt))
-      );
     }
 
     .contents-title,
