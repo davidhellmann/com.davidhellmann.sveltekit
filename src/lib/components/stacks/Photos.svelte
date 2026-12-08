@@ -8,9 +8,8 @@
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
 
   /**
-   * Photo collections as photo-book plates. The list spans the full grid so a
-   * plate can bleed edge to edge; the others sit on the 12 content columns in
-   * an asymmetric rhythm (see `getArchivePlate`).
+   * Photo collections as photo-book plates on the 12 content columns, in an
+   * asymmetric rhythm (see `getArchivePlate`). Nothing bleeds edge to edge.
    */
   type StackPhotosProps = {
     compName?: string;
@@ -63,7 +62,7 @@
               date={entry?.postDate}
               gear={exifDataParsed.cameras?.slice(0, 2).join(" · ")}
               aspect={plate.aspect}
-              layout={plate.role === "bleed" ? "bleed" : "plate"}
+              layout={plate.role === "feature" ? "feature" : "plate"}
               sizes={plate.sizes}
               lazy={!isFirst}
               preload={isFirst}
@@ -108,15 +107,11 @@
            keyline, which sits outside the image (outline-offset). */
         padding: 0.75rem;
       }
-
-      &:nth-child(n + 5)[data-role="bleed"] {
-        padding-inline: 0;
-      }
     }
 
     /* Mobile: one plate per row, indented left/right for rhythm. */
-    [data-role="bleed"] {
-      grid-column: full;
+    [data-role="feature"] {
+      grid-column: content;
     }
 
     [data-role="half-start"] {
@@ -133,6 +128,12 @@
 
     [data-role="inset"] {
       grid-column: col-2 / span 10;
+    }
+
+    @media (width >= 64rem) {
+      [data-role="feature"] {
+        grid-column: col-2 / span 10;
+      }
     }
 
     @media (width >= 48rem) {

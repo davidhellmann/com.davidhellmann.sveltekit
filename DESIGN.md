@@ -4,12 +4,12 @@ A guide to the existing UI, not a redesign brief. The components and CSS are the
 
 ## Preserve the existing visual language
 
-The site is designed as a printed travel diary ("制作の旅日記 — a design & code travel diary"): black ink on white paper, brush display caps, vertical black kanji banners, table-of-contents leader lines, running heads with folios, numbered keys, handwritten asides. Each section is a chapter; each project is a recipe. The full rationale lives in `.scratch/jpn-redesign/BRIEF.md`.
+The site is designed as a printed design & code notebook ("制作ノート — notes on making"); no travel motifs (no itineraries, maps, routes or "lost" metaphors): black ink on white paper, brush display caps, vertical black kanji banners, table-of-contents leader lines, running heads, handwritten asides. Each section is a chapter; each project is a recipe. The full rationale lives in `.scratch/jpn-redesign/BRIEF.md`.
 
 - Black & white first. Tints (`--color-butter`, `--color-cream`, `--color-paper-warm`) are backgrounds for whole spreads, never text or small chips. `--color-shu` (vermilion) is reserved for the Hanko seal.
 - No gradients, glass, drop shadows or rounded cards. Square images; thumbnails are grayscale and return to colour on hover/focus. Photo pages stay in colour.
 - Reuse the book primitives in `src/lib/components/diary/` (`KanjiTag`, `SectionTitle`, `RunningHead`, `TocEntry`, `NumberDot`, `HandNote`, `InkRule`, `Hanko`, `InkIllustration`) before creating new variants.
-- Restraint with print devices: numbering is content, not decoration. Use numbers only where they mean something (years, dates, counts, the running-head page folio, the numbered tool keys on About). No ❶ dots on meta labels, captions, plates or list rows, no 01–NN row numbers.
+- Restraint with print devices: numbering is content, not decoration. Use numbers only where they mean something (years, dates, counts written as words, the numbered tool keys on About). Running heads carry no page numbers; pagination uses plain 1, 2, 3. No ❶ dots on meta labels, captions, plates or list rows, no 01–NN row numbers.
 - One line per row: a list uses either TOC leaders or hairline separators, never both. Never stack two rules close together (running-head rule + section rule + meta box). Meta blocks get at most one hairline.
 - Hover never changes layout: thicken lines with `background-size` (underlines drawn as `linear-gradient(currentColor 0 0)`), fixed-height leader boxes or `outline`, never by changing `border-width` or padding.
 - `data-theme="dark"` marks an ink page (black paper, white ink), used sparingly (footer, code plates).

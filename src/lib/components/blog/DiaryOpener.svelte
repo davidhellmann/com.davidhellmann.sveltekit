@@ -5,7 +5,6 @@
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import InkRule from "#lib/components/diary/InkRule.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
-  import { toFolio } from "#lib/components/blog/diary.js";
 
   /**
    * Chapter opener for the diary index, category and tag pages:
@@ -46,11 +45,11 @@
     backLink
   }: DiaryOpenerProps = $props();
 
-  const pageLabel = $derived(totalPages > 1 ? `Page ${toFolio(page)} of ${toFolio(totalPages)}` : undefined);
+  const pageLabel = $derived(totalPages > 1 ? `Page ${page} of ${totalPages}` : undefined);
 </script>
 
 <header class={cx("diary-opener", className)} data-comp={compName}>
-  <RunningHead section={runningSection} jp={runningJp} folio={page} className="opener-running-head" />
+  <RunningHead section={runningSection} jp={runningJp} className="opener-running-head" />
 
   <div class="spread">
     <SectionTitle tag="h1" {title} {jp} {kicker} size="xl" className="opener-title" />

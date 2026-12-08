@@ -8,15 +8,14 @@
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import { toYearSpan } from "./about-dates.js";
 
-  /** Career as a travel itinerary: role ——— years, then "at Company · Location". */
+  /** Career as a contents list: role ——— years, then "at Company · Location". */
   type AboutCareerProps = {
     compName?: string;
     className?: string;
     items?: (CurriculumVitaeEntry | undefined | null)[] | null;
-    folio?: number;
   };
 
-  const { compName = "AboutCareer", className, items, folio }: AboutCareerProps = $props();
+  const { compName = "AboutCareer", className, items }: AboutCareerProps = $props();
 
   let stops = $derived(
     (items ?? []).flatMap((item) => {
@@ -40,18 +39,18 @@
 
 {#if stops.length}
   <section class={cx("about-career fluid-grid", className)} data-comp={compName} aria-labelledby="about-career-title">
-    <RunningHead className="career-head" section="Career" jp={jp.career} {folio} />
+    <RunningHead className="career-head" section="Career" jp={jp.career} />
 
     <SectionTitle
       className="career-title"
       id="about-career-title"
       title="Career"
-      kicker="The itinerary so far"
+      kicker="Career so far"
       jp={jp.career}
       size="lg"
     />
 
-    <ol class="itinerary">
+    <ol class="career-list">
       {#each stops as stop (stop.id)}
         <TocEntry
           className="stop"
@@ -89,7 +88,7 @@
       row-gap: clamp(2rem, 5vw, 3.5rem);
     }
 
-    .itinerary {
+    .career-list {
       grid-column: content;
       list-style: none;
       margin: 0;

@@ -2,7 +2,7 @@
   import type { PageProps } from "./$types";
   import Seo from "#lib/components/seo/Seo.svelte";
   import HomeCover from "#lib/components/home/HomeCover.svelte";
-  import HomeItinerary from "#lib/components/home/HomeItinerary.svelte";
+  import HomeContents from "#lib/components/home/HomeContents.svelte";
   import HomeLatestWork from "#lib/components/home/HomeLatestWork.svelte";
   import HomeLatestBlog from "#lib/components/home/HomeLatestBlog.svelte";
   import HomeLatestPhotos from "#lib/components/home/HomeLatestPhotos.svelte";
@@ -26,16 +26,15 @@
       customTitle={entry?.customTitle}
       description={entry?.description}
       {blurb}
-      nextId="itinerary"
+      nextId="contents"
     />
   </div>
 
-  <HomeItinerary id="itinerary" {chapters} />
+  <HomeContents id="contents" {chapters} />
 
-  <!-- Book folios continue from the cover (01) and the itinerary spread (02–03). -->
-  <HomeLatestWork entries={data.workEntries} total={counts.work} folio={4} />
-  <HomeLatestBlog entries={data.blogEntries} total={counts.blog} folio={6} />
-  <HomeLatestPhotos entries={data.photoEntries} total={counts.photos} folio={8} />
+  <HomeLatestWork entries={data.workEntries} total={counts.work} />
+  <HomeLatestBlog entries={data.blogEntries} total={counts.blog} />
+  <HomeLatestPhotos entries={data.photoEntries} total={counts.photos} />
 </main>
 
 <style>

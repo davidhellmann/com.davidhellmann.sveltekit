@@ -72,7 +72,7 @@
   <div class="opener span-content">
     <KanjiTag text={jp.end} label="The end" size="xl" tone="paper" className="footer-end-tag" />
     <div class="opener-text">
-      <p class="display-caps closing">Thanks for<br />reading along.</p>
+      <p class="display-caps closing">Thanks for<br />reading.</p>
       <HandNote size="lg" arrow="down" className="footer-note">Say hello — any of these will reach me</HandNote>
     </div>
     <Hanko text={jp.monogram} size="lg" className="footer-hanko" />

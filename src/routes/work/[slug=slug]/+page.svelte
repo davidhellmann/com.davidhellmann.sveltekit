@@ -13,7 +13,7 @@
   <Seo seo={entry.seomatic} />
 {/if}
 
-<HeroWork {entry} plate={data.plate} />
+<HeroWork {entry} />
 
 <WorkMedia {entry} />
 

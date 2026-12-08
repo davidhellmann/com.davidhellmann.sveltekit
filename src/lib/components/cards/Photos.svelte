@@ -29,8 +29,8 @@
     /** Handwritten aside. Defaults to the parenthetical part of `headline`. */
     note?: string;
     aspect?: PlateAspect;
-    /** `bleed`: the image spans the viewport and the caption aligns to the content column. */
-    layout?: "plate" | "bleed";
+    /** `feature`: the large opener plate, with a bigger title. */
+    layout?: "plate" | "feature";
     headingTag?: "h2" | "h3" | "h4";
     /** Let the surrounding `useWaypoint` holder fade this plate in. */
     waypoint?: boolean;
@@ -57,7 +57,11 @@
   }: CardPhotosProps = $props();
 
   const parts = $derived(splitPhotoTitle(headline));
-  const aside = $derived(note ?? parts.note);
+  /** A bare ISO date in the title repeats the printed date line, so it is not shown again. */
+  const aside = $derived.by(() => {
+    const value = note ?? parts.note;
+    return value && !/^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
+  });
 </script>
 
 {#if parts.title && url}
@@ -206,21 +210,9 @@
       margin-block-start: 0.15rem;
     }
 
-    /* Full-bleed plate: image edge to edge, caption back on the content column. */
-    [data-layout="bleed"] {
-      .frame {
-        outline: 0;
-      }
-
+    /* Feature plate: the opener, a larger title with the aside beside it. */
+    [data-layout="feature"] {
       .caption {
-        padding-inline: calc(
-          (
-              100% -
-                min(100% - var(--padding-left) - var(--padding-right) - 2 * var(--col-gap), var(--content-max-width))
-            ) /
-            2
-        );
-
         @media (width >= 48rem) {
           grid-template-columns: minmax(0, 1fr) auto;
           align-items: baseline;

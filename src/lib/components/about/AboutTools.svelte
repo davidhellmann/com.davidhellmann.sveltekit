@@ -16,11 +16,9 @@
   type AboutToolsProps = {
     compName?: string;
     className?: string;
-    /** Folio of the left-hand page; the right-hand page gets the next number. */
-    folio?: number;
   };
 
-  const { compName = "AboutTools", className, folio }: AboutToolsProps = $props();
+  const { compName = "AboutTools", className }: AboutToolsProps = $props();
 
   type Tool = {
     id: string;
@@ -74,7 +72,7 @@
 <section class={cx("about-tools page-butter", className)} data-comp={compName} aria-labelledby="about-tools-title">
   <div class="spread fluid-grid">
     <div class="page page-verso">
-      <RunningHead className="tools-head" verso section="About" jp={jp.titleShort} {folio} />
+      <RunningHead className="tools-head" section="About" jp={jp.titleShort} />
       <SectionTitle
         className="tools-title"
         id="about-tools-title"
@@ -103,12 +101,7 @@
     </div>
 
     <div class="page page-recto">
-      <RunningHead
-        className="tools-head"
-        section="Basic tools"
-        jp={jp.tools}
-        folio={folio === undefined ? undefined : folio + 1}
-      />
+      <RunningHead className="tools-head" section="Basic tools" jp={jp.tools} />
       <div
         class="drawings"
         role="img"

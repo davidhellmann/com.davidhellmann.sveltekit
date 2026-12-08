@@ -2,7 +2,7 @@
  * Photo-book layout rules for the photos section.
  *
  * Archive: collections cycle through a six-beat rhythm of plate sizes, like the
- * page turns of a photo book (full-bleed opener, a pair of half pages, a wide
+ * page turns of a photo book (a large feature opener, a pair of half pages, a wide
  * plate with a small companion, a centred inset).
  *
  * Gallery: images keep their own proportions. Landscapes become wide plates,
@@ -11,7 +11,7 @@
  * side-by-side.
  */
 
-export type ArchivePlateRole = "bleed" | "half-start" | "half-end" | "wide" | "small" | "inset";
+export type ArchivePlateRole = "feature" | "half-start" | "half-end" | "wide" | "small" | "inset";
 export type PlateAspect = "cinema" | "landscape" | "portrait" | "square";
 
 export type ArchivePlate = {
@@ -21,7 +21,11 @@ export type ArchivePlate = {
 };
 
 const ARCHIVE_RHYTHM: ArchivePlate[] = [
-  { role: "bleed", aspect: "cinema", sizes: "100vw" },
+  {
+    role: "feature",
+    aspect: "landscape",
+    sizes: "(min-width: 1700px) 1280px, (min-width: 64rem) 80vw, 94vw"
+  },
   {
     role: "half-start",
     aspect: "portrait",

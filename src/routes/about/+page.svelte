@@ -33,12 +33,6 @@
         : []
     )
   );
-
-  /* Page numbers, as if this were a printed chapter: cover is page 1, the tools spread takes two. */
-  const FOLIO_INTRO = 2;
-  const FOLIO_TOOLS = 3;
-  let folioChapters = $derived(FOLIO_TOOLS + 2);
-  let folioCareer = $derived(folioChapters + chapters.length);
 </script>
 
 {#if entry.seomatic}
@@ -53,25 +47,15 @@
 />
 
 {#if entry.aboutMeRichText}
-  <AboutIntroduction html={entry.aboutMeRichText as string} folio={FOLIO_INTRO} />
+  <AboutIntroduction html={entry.aboutMeRichText as string} />
 {/if}
 
-<AboutTools folio={FOLIO_TOOLS} />
+<AboutTools />
 
 {#each chapters as chapter, index (chapter.heading)}
-  <AboutChapter
-    index={index + 1}
-    heading={chapter.heading}
-    html={chapter.html}
-    images={chapter.images}
-    folio={folioChapters + index}
-  />
+  <AboutChapter index={index + 1} heading={chapter.heading} html={chapter.html} images={chapter.images} />
 {/each}
 
-<AboutCareer items={entry.curriculumVitae} folio={folioCareer} />
+<AboutCareer items={entry.curriculumVitae} />
 
-<AboutAwards
-  html={(entry.awardsRichText as string | null) ?? undefined}
-  awards={entry.awards}
-  folio={folioCareer + 1}
-/>
+<AboutAwards html={(entry.awardsRichText as string | null) ?? undefined} awards={entry.awards} />

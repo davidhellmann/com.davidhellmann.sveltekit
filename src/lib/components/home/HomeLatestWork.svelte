@@ -17,10 +17,9 @@
     className?: string;
     entries: WorkCardEntry[];
     total: number;
-    folio: number;
   };
 
-  const { compName = "HomeLatestWork", className, entries, total, folio }: HomeLatestWorkProps = $props();
+  const { compName = "HomeLatestWork", className, entries, total }: HomeLatestWorkProps = $props();
 
   let featured = $derived(entries[0]);
   let menu = $derived(entries.slice(1, 4));
@@ -48,7 +47,7 @@
     use:useWaypoint
     data-waypoint
   >
-    <RunningHead section="Work" jp={jp.work} {folio} className="spread-head span-content" />
+    <RunningHead section="Work" jp={jp.work} className="spread-head span-content" />
 
     <div class="plate is-fadeInUp" data-waypoint-target>
       {#if featured.image?.[0]}

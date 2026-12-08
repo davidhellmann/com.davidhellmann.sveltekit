@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  findPlateNumber,
   formatPlateNumber,
   getLinkHost,
   getWorkAreas,
@@ -21,13 +20,6 @@ describe("work recipe helpers", () => {
     expect(getWorkYear("2021-06-01T10:00:00+02:00")).toBe("2021");
     expect(getWorkYear(undefined)).toBeUndefined();
     expect(getWorkYear("not a date")).toBeUndefined();
-  });
-
-  it("finds the plate number of a project in archive order", () => {
-    const entries = [{ id: "a" }, { id: "b" }, { id: "c" }];
-    expect(findPlateNumber(entries, "b")).toEqual({ number: 2, total: 3 });
-    expect(findPlateNumber(entries, "x")).toBeUndefined();
-    expect(findPlateNumber(undefined, "a")).toBeUndefined();
   });
 
   it("builds the meta row only from available fields", () => {

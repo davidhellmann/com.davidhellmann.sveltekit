@@ -19,10 +19,9 @@
     heading: string;
     html?: string;
     images?: (ImageAsset | undefined)[] | null;
-    folio?: number;
   };
 
-  const { compName = "AboutChapter", className, index, heading, html, images, folio }: AboutChapterProps = $props();
+  const { compName = "AboutChapter", className, index, heading, html, images }: AboutChapterProps = $props();
 
   const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
@@ -45,13 +44,7 @@
 </script>
 
 <section class={cx("about-chapter fluid-grid", className)} data-comp={compName} aria-labelledby={headingId}>
-  <RunningHead
-    className="chapter-head"
-    verso={index % 2 === 0}
-    section={`Chapter ${roman}`}
-    jp={jp.titleShort}
-    {folio}
-  />
+  <RunningHead className="chapter-head" section={`Chapter ${roman}`} jp={jp.titleShort} />
 
   <div class="chapter-title-wrap">
     <p class="chapter-kicker">Chapter {roman}</p>

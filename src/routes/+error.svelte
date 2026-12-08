@@ -9,49 +9,43 @@
   let isNotFound = $derived(page.status === 404);
 
   const ways = [
-    { href: "/", title: "Index", description: "Back to the cover and the itinerary." },
+    { href: "/", title: "Index", description: "Back to the cover and the contents." },
     { href: "/work", title: "Work", description: "Projects, written up like recipes." },
-    { href: "/blog", title: "Blog", description: "Notes from the road." },
-    { href: "/photos", title: "Photos", description: "Plates from the camera bag." }
+    { href: "/blog", title: "Blog", description: "Notes on design and code." },
+    { href: "/photos", title: "Photos", description: "Photographs, printed as plates." }
   ];
 </script>
 
 <svelte:head>
-  <title>{isNotFound ? "Lost — page not found" : "Something went wrong"} · David Hellmann</title>
+  <title>{isNotFound ? "Page not found" : "Something went wrong"} · David Hellmann</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
 <main id="content" class="error fluid-grid">
-  <RunningHead className="error-head span-content" section="Detour" jp={jp.titleShort} folio={page.status} />
+  <RunningHead className="error-head span-content" section={isNotFound ? "Missing page" : "Error"} jp={jp.titleShort} />
 
   <div class="body span-content">
     <SectionTitle
       tag="h1"
-      jp={jp.lost}
+      jp={jp.missing}
       size="xl"
-      title={isNotFound ? "Lost" : "Detour"}
-      kicker={isNotFound ? "Page not found" : `Error ${page.status}`}
+      title={isNotFound ? "Missing page" : "Error"}
+      kicker={isNotFound ? "404 · Not found" : `Error ${page.status}`}
     />
 
     <div class="copy">
       <p class="lead">
         {#if isNotFound}
-          This page isn't in the diary. Maybe it was torn out, maybe it never existed. Here are a few roads back.
+          This page isn't in the notebook. Maybe it was torn out, maybe it never existed. Try one of these instead.
         {:else}
           Something went wrong on the way to this page.
           {#if page.error?.message}<span class="message">{page.error.message}</span>{/if}
         {/if}
       </p>
-      <HandNote arrow="down">pick a road</HandNote>
+      <HandNote arrow="down">start here</HandNote>
       <ol class="ways">
-        {#each ways as way, i (way.href)}
-          <TocEntry
-            headingTag="h2"
-            href={way.href}
-            title={way.title}
-            folio={String(i + 1).padStart(2, "0")}
-            description={way.description}
-          />
+        {#each ways as way (way.href)}
+          <TocEntry headingTag="h2" href={way.href} title={way.title} description={way.description} />
         {/each}
       </ol>
     </div>

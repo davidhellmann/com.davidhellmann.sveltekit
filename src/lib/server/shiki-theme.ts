@@ -3,7 +3,7 @@ import type { ThemeRegistration } from "shiki/core";
 /**
  * "Sumi" — a monochrome ink theme for code plates on the black page.
  * Tokens differ by lightness and weight/style rather than hue, so code blocks
- * stay black & white like the rest of the travel diary.
+ * stay black & white like the rest of the site.
  */
 export const sumiTheme: ThemeRegistration = {
   name: "sumi",

@@ -30,7 +30,7 @@
   <Seo seo={workEntry.seomatic} />
 {/if}
 
-<RunningHead className="work-running-head span-content" section="Work" jp={jp.titleShort} folio={1} />
+<RunningHead className="work-running-head span-content" section="Work" jp={jp.titleShort} />
 
 <section class="opener span-content" aria-labelledby="work-title">
   <div class="opener-text">

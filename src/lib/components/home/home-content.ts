@@ -1,6 +1,6 @@
 import { jp } from "#lib/data/japanese.js";
 
-/** Pure helpers for the home "book cover + itinerary" so the layout logic stays testable. */
+/** Pure helpers for the home cover and contents so the layout logic stays testable. */
 
 export const COVER_TITLE_FALLBACK = "David$Hellmann";
 
@@ -25,9 +25,6 @@ export const parseCoverTitle = (customTitle?: string | null): CoverTitle => {
   return { lines, fit: Math.max(longestWord, 5) };
 };
 
-/** Book-style folio: zero-padded to two digits. */
-export const formatFolio = (value: number) => String(Math.max(0, Math.trunc(value))).padStart(2, "0");
-
 export const pluralize = (count: number, singular: string, plural = `${singular}s`) =>
   `${count} ${count === 1 ? singular : plural}`;
 
@@ -35,15 +32,12 @@ export type ChapterKey = "work" | "blog" | "photos" | "about";
 
 export type HomeChapter = {
   key: ChapterKey;
-  number: number;
   title: string;
   href: "/work" | "/blog" | "/photos" | "/about";
   jp: string;
   description: string;
-  /** Zero-padded folio shown after the leader line. */
-  folio: string;
-  /** Spoken version of the folio, e.g. "12 projects". */
-  folioLabel: string;
+  /** What the chapter holds, in words ("12 projects"). Omitted for About. */
+  count?: string;
 };
 
 export type HomeCounts = { work: number; blog: number; photos: number };
@@ -51,43 +45,34 @@ export type HomeCounts = { work: number; blog: number; photos: number };
 export const buildChapters = (counts: HomeCounts): HomeChapter[] => [
   {
     key: "work",
-    number: 1,
     title: "Work",
     href: "/work",
     jp: jp.work,
     description: "Client and side projects, written up like recipes: the ingredients, the process, the result.",
-    folio: formatFolio(counts.work),
-    folioLabel: pluralize(counts.work, "project")
+    count: pluralize(counts.work, "project")
   },
   {
     key: "blog",
-    number: 2,
     title: "Blog",
     href: "/blog",
     jp: jp.blog,
-    description: "Diary entries from the workbench: notes, how-tos and opinions on design and code.",
-    folio: formatFolio(counts.blog),
-    folioLabel: pluralize(counts.blog, "diary entry", "diary entries")
+    description: "Notes, how-tos and opinions on design and code.",
+    count: pluralize(counts.blog, "article")
   },
   {
     key: "photos",
-    number: 3,
     title: "Photos",
     href: "/photos",
     jp: jp.photos,
-    description: "Photographs from walks and travels, printed as plates on white paper.",
-    folio: formatFolio(counts.photos),
-    folioLabel: pluralize(counts.photos, "photo set")
+    description: "Photographs, printed as plates on white paper.",
+    count: pluralize(counts.photos, "photo set")
   },
   {
     key: "about",
-    number: 4,
     title: "About",
     href: "/about",
     jp: jp.about,
-    description: "Who keeps this diary, the tools on the desk, and the places I have worked so far.",
-    folio: formatFolio(1),
-    folioLabel: "1 page"
+    description: "Who I am, the tools on my desk, and where I have worked so far."
   }
 ];
 
@@ -95,7 +80,7 @@ export const buildChapters = (counts: HomeCounts): HomeChapter[] => [
 export const buildCoverBlurb = (counts: HomeCounts) => {
   const parts = [
     counts.work > 0 ? pluralize(counts.work, "project") : undefined,
-    counts.blog > 0 ? pluralize(counts.blog, "diary entry", "diary entries") : undefined,
+    counts.blog > 0 ? pluralize(counts.blog, "article") : undefined,
     counts.photos > 0 ? pluralize(counts.photos, "photo set") : undefined
   ].filter((part): part is string => Boolean(part));
 

@@ -57,7 +57,6 @@
   const topicList = $derived((topics ?? []).filter((item) => item?.title));
   const primaryCategory = $derived(categories[0]?.title);
   const runningSection = $derived(primaryCategory ? `Blog · ${primaryCategory}` : "Blog");
-  const runningFolio = $derived(published ? `${published.day}·${published.month}·${published.year}` : undefined);
 </script>
 
 {#snippet linkList(items: LinkItem[], prefix: string)}
@@ -72,7 +71,7 @@
 
 {#if title}
   <header data-comp={compName} class={cx("hero-blog", className)}>
-    <RunningHead section={runningSection} jp={jp.titleShort} folio={runningFolio} className="hero-running-head" />
+    <RunningHead section={runningSection} jp={jp.titleShort} className="hero-running-head" />
 
     <div class="spread">
       <div class="title-col">

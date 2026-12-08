@@ -8,12 +8,10 @@
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import { resolveWorkMediaGroups } from "#lib/components/sections/work-media.js";
   import {
-    formatPlateNumber,
     getLinkHost,
     getWorkAreas,
     getWorkMeta,
     getWorkPalette,
-    getWorkYear,
     toPlainText,
     type WorkMetaItem
   } from "#lib/components/work/work-recipe.js";
@@ -27,10 +25,9 @@
     compName?: string;
     className?: string;
     entry: WorkEntry;
-    plate?: { number: number; total: number };
   };
 
-  const { compName = "HeroWork", className, entry, plate }: HeroWorkProps = $props();
+  const { compName = "HeroWork", className, entry }: HeroWorkProps = $props();
 
   const titleLines = $derived(
     (entry.customTitle || entry.title || "")
@@ -39,8 +36,6 @@
       .filter(Boolean)
   );
   const heroImage = $derived(entry.image?.[0]);
-  const plateLabel = $derived(plate ? formatPlateNumber(plate.number) : undefined);
-  const year = $derived(getWorkYear(entry.postDate));
 
   /** "Makes 12 plates": an honest recipe yield, counted from the project media. */
   const mediaCount = $derived(resolveWorkMediaGroups(entry).reduce((count, group) => count + group.images.length, 0));
@@ -67,12 +62,7 @@
   data-comp={compName}
   aria-labelledby="recipe-title"
 >
-  <RunningHead
-    className="recipe-running-head span-content"
-    section="Work"
-    jp={jp.titleShort}
-    folio={plateLabel ?? year}
-  />
+  <RunningHead className="recipe-running-head span-content" section="Work" jp={jp.titleShort} />
 
   {#if meta.length > 0}
     <dl class="recipe-meta span-content">

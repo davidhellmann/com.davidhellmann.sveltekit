@@ -16,10 +16,9 @@
     className?: string;
     entries: PhotoCardEntry[];
     total: number;
-    folio: number;
   };
 
-  const { compName = "HomeLatestPhotos", className, entries, total, folio }: HomeLatestPhotosProps = $props();
+  const { compName = "HomeLatestPhotos", className, entries, total }: HomeLatestPhotosProps = $props();
 
   let plates = $derived(
     entries
@@ -47,7 +46,7 @@
     use:useWaypoint={{ staggeringDelay: 120 }}
     data-waypoint
   >
-    <RunningHead section="Photos" jp={jp.photos} {folio} className="spread-head span-content" />
+    <RunningHead section="Photos" jp={jp.photos} className="spread-head span-content" />
 
     <div class="heading">
       <SectionTitle

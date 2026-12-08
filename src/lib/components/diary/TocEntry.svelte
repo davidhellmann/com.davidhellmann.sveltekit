@@ -4,6 +4,7 @@
 
   /**
    * Table-of-contents row: Title ———————— folio, with an optional description.
+   * Without a folio there is no leader line either.
    * Use inside a list (`<ol>`/`<ul>`); the component renders the `<li>`.
    */
   type TocEntryProps = {
@@ -35,8 +36,8 @@
 <li class={cx("toc-entry", className)} data-comp={compName}>
   <svelte:element this={href ? "a" : "div"} class="row" {href}>
     <svelte:element this={headingTag} class="title">{title}</svelte:element>
-    <span class="leader" aria-hidden="true"></span>
     {#if folio !== undefined}
+      <span class="leader" aria-hidden="true"></span>
       {#if folioLabel}
         <span class="folio" aria-hidden="true">{folio}</span><span class="sr-only">{folioLabel}</span>
       {:else}

@@ -15,10 +15,9 @@
     className?: string;
     entries: BlogCardEntry[];
     total: number;
-    folio: number;
   };
 
-  const { compName = "HomeLatestBlog", className, entries, total, folio }: HomeLatestBlogProps = $props();
+  const { compName = "HomeLatestBlog", className, entries, total }: HomeLatestBlogProps = $props();
 
   const excerpt = (text?: string, max = 150) => {
     const clean = text?.replace(/\s+/g, " ").trim();
@@ -39,7 +38,7 @@
     data-comp={compName}
     aria-labelledby="home-latest-blog-title"
   >
-    <RunningHead section="Blog" jp={jp.blog} {folio} verso className="spread-head span-content" />
+    <RunningHead section="Blog" jp={jp.blog} className="spread-head span-content" />
 
     <div class="intro">
       <SectionTitle id="home-latest-blog-title" title="From the diary" jp={jp.blog} kicker="Latest entries" size="lg" />

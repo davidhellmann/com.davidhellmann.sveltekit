@@ -14,10 +14,9 @@
     className?: string;
     html?: string;
     awards?: (AwardBlock | null | undefined)[] | null;
-    folio?: number;
   };
 
-  const { compName = "AboutAwards", className, html, awards, folio }: AboutAwardsProps = $props();
+  const { compName = "AboutAwards", className, html, awards }: AboutAwardsProps = $props();
 
   let entries = $derived(
     (awards ?? []).flatMap((block, index) => {
@@ -37,7 +36,7 @@
 
 {#if entries.length || html}
   <section class={cx("about-awards fluid-grid", className)} data-comp={compName} aria-labelledby="about-awards-title">
-    <RunningHead className="awards-head" verso section="Awards" {folio} />
+    <RunningHead className="awards-head" section="Awards" />
 
     <div class="awards-intro">
       <h2 class="awards-title" id="about-awards-title">Awards</h2>

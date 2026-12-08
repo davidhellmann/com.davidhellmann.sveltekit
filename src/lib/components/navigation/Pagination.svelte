@@ -43,7 +43,7 @@
   const getPageRange = (start: number, end: number): number[] =>
     Array.from({ length: Math.max(0, end - start + 1) }, (_, index) => start + index);
 
-  const folio = (pageNumber: number) => String(pageNumber).padStart(2, "0");
+  const folio = (pageNumber: number) => String(pageNumber);
   // Page 1 lives at the canonical URI (`/blog`, not `/blog/1`, which only redirects).
   const pageHref = (pageNumber: number) => (pageNumber <= 1 ? uri : `${uri}/${pageNumber}`);
 

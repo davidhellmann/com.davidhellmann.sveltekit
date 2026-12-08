@@ -15,26 +15,13 @@ describe("work single page server load", () => {
   beforeEach(() => {
     cmsMocks.getWorkProject.mockReset();
     cmsMocks.getWorkArchivePage.mockReset();
-    cmsMocks.getWorkArchivePage.mockResolvedValue({
-      workEntry: undefined,
-      workEntries: [{ id: "a" }, { id: "b" }, { id: "c" }]
-    });
   });
 
-  it("returns the entry with its plate number from the shared archive query", async () => {
+  it("returns the entry without querying the archive", async () => {
     cmsMocks.getWorkProject.mockResolvedValue({ id: "b", title: "Project B" });
 
-    const result = await run();
-
-    expect(cmsMocks.getWorkArchivePage).toHaveBeenCalledWith(100);
-    expect(result).toEqual({ entry: { id: "b", title: "Project B" }, plate: { number: 2, total: 3 } });
-  });
-
-  it("still renders when the archive query fails", async () => {
-    cmsMocks.getWorkProject.mockResolvedValue({ id: "b" });
-    cmsMocks.getWorkArchivePage.mockRejectedValue(new Error("CMS down"));
-
-    await expect(run()).resolves.toEqual({ entry: { id: "b" }, plate: undefined });
+    await expect(run()).resolves.toEqual({ entry: { id: "b", title: "Project B" } });
+    expect(cmsMocks.getWorkArchivePage).not.toHaveBeenCalled();
   });
 
   it("404s for unknown projects", async () => {

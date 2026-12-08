@@ -7,13 +7,6 @@ export const formatPlateNumber = (value: number): string => String(Math.max(0, M
 /** Four-digit year of a Craft `postDate`, or `undefined` when it cannot be parsed. */
 export const getWorkYear = (postDate: unknown): string | undefined => formatDate(postDate, "YYYY");
 
-/** Position (1-based) of a project in the archive order, used as its plate number. */
-export const findPlateNumber = (entries: { id?: string | null }[] | undefined, id: string | undefined) => {
-  if (!entries?.length || !id) return undefined;
-  const index = entries.findIndex((entry) => entry?.id === id);
-  return index === -1 ? undefined : { number: index + 1, total: entries.length };
-};
-
 export type WorkMetaItem = { label: string; value: string; datetime?: string };
 
 type TitledList = ({ title?: string | null } | null | undefined)[] | null | undefined;

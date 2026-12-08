@@ -5,7 +5,7 @@
 
   /**
    * Section opener: vertical kanji banner + brush display title, like
-   * "旅行 OUR ITINERARY". The kanji is decorative; the heading carries meaning.
+   * "目次 CONTENTS". The kanji is decorative; the heading carries meaning.
    */
   type SectionTitleProps = {
     compName?: string;

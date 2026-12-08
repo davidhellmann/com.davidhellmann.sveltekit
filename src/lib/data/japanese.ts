@@ -11,18 +11,16 @@
  * visually hidden translation).
  */
 export const jp = {
-  /** seisaku no tabi nikki — "a travel diary of making" (cover banner) */
-  title: "制作の旅日記",
-  /** seisaku no tabi — short form for running heads */
-  titleShort: "制作の旅",
+  /** seisaku nōto — "notes on making" (cover banner) */
+  title: "制作ノート",
+  /** seisaku — making / production; short form for running heads */
+  titleShort: "制作",
   /** Deibiddo Heruman */
   name: "デイビッド・ヘルマン",
   /** He — single-glyph monogram for the seal */
   monogram: "ヘ",
   /** mokuji — table of contents */
   contents: "目次",
-  /** ryotei — itinerary */
-  itinerary: "旅程",
   /** sakuhin — works */
   work: "作品",
   /** nikki — diary (blog) */
@@ -53,8 +51,8 @@ export const jp = {
   next: "次",
   /** mae — previous */
   prev: "前",
-  /** maigo — lost (404) */
-  lost: "迷子",
+  /** rakuchō — a missing page in a book (404) */
+  missing: "落丁",
   /** owari — the end (footer) */
   end: "終",
   /** konnichiwa — hello */
@@ -73,8 +71,6 @@ export const jp = {
   role: "役割",
   /** nen — year */
   year: "年",
-  /** ichiran — overview / list */
-  overview: "一覧",
   /** shashin-shū — photo collection */
   photoSet: "写真集",
   /** hon — book; also used as a generic "reading" mark */

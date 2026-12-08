@@ -1,5 +1,5 @@
 /**
- * Year helpers for the About itinerary. Craft returns dates through
+ * Year helpers for the About career list. Craft returns dates through
  * `@formatDateTime(format: "short")`, whose shape depends on the site locale
  * (`6/27/24`, `27.06.2024`, ISO …), so only the year is read, and read defensively.
  */
@@ -40,7 +40,7 @@ export type YearSpan = {
   spoken: string;
 };
 
-/** Itinerary span between two Craft dates. `current` wins over `end`. */
+/** Career span between two Craft dates. `current` wins over `end`. */
 export const toYearSpan = (start: unknown, end: unknown, current = false): YearSpan | undefined => {
   const from = toYear(start);
   const to = current ? "today" : toYear(end);

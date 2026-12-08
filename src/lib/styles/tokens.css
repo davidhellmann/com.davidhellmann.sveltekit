@@ -10,7 +10,7 @@
     --color-pencil: oklch(0.82 0 0); /* hairlines on paper */
     --color-paper: oklch(1 0 0); /* page */
     --color-paper-warm: oklch(0.985 0.012 95); /* #fdfbf2 — recipe-page off-white */
-    --color-butter: oklch(0.965 0.05 96); /* #fcf3c8 — itinerary spread yellow */
+    --color-butter: oklch(0.965 0.05 96); /* #fcf3c8 — contents spread yellow */
     --color-cream: oklch(0.975 0.025 92); /* #fdf8e6 — soft beige */
     --color-sand: oklch(0.89 0.06 75); /* #f1d6ad — map land, illustration fill */
     --color-wash: oklch(0.86 0.035 230); /* #c3d6e2 — watercolor water */

@@ -36,7 +36,7 @@
   style:--cover-fit={title.fit}
 >
   <p class="cover-kicker">
-    <span>A portfolio in four chapters</span>
+    <span>Portfolio · four chapters</span>
     <span>Design · Code · Photography</span>
   </p>
 
@@ -47,14 +47,17 @@
   </div>
 
   <div class="cover-tag-slot">
-    <KanjiTag text={jp.title} label="Seisaku no tabi nikki: a travel diary of making" size="xl" className="cover-tag" />
+    <KanjiTag text={jp.title} label="Seisaku nōto: notes on making" size="xl" className="cover-tag" />
   </div>
 
   <InkRule weight="thick" className="cover-rule" />
 
-  <div class="cover-byline">
-    <p class="cover-subtitle">A Design &amp; Code Travel Diary</p>
+  <div class="cover-text">
+    <p class="cover-subtitle">A Design &amp; Code Notebook</p>
     <p class="cover-author">Words, pixels &amp; photographs by David Hellmann</p>
+    {#if description}
+      <RichText className="cover-intro" html={description} />
+    {/if}
   </div>
 
   <figure class="cover-plate">
@@ -67,10 +70,6 @@
       sizes="(min-width: 64rem) 46vw, 92vw"
     />
   </figure>
-
-  {#if description}
-    <RichText className="cover-intro" html={description} />
-  {/if}
 
   <div class="cover-imprint">
     <Hanko text={jp.monogram} size="sm" className="cover-hanko" />
@@ -156,23 +155,25 @@
 
     /* ── Brushed rule ─────────────────────────────────────────────────── */
     .cover-title-box,
-    .cover-byline {
+    .cover-text {
       position: relative;
       z-index: 1;
     }
 
-    /* ── Byline ───────────────────────────────────────────────────────── */
-    .cover-byline {
-      grid-column: 1;
+    /* ── Subtitle, byline and intro: one block, centred against the plate on wide ── */
+    .cover-text {
+      grid-column: 1 / -1;
       grid-row: 4;
-      padding-block: clamp(1rem, 2vw, 1.75rem) clamp(1.5rem, 3vw, 2.5rem);
+      display: grid;
+      align-content: center;
+      padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(1.75rem, 3.5vw, 2.75rem);
     }
 
     .cover-subtitle {
-      font-size: var(--text-lg);
+      font-size: clamp(var(--text-2xl), 3.4vw, var(--text-5xl));
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.035em;
+      line-height: 0.98;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
       text-wrap: balance;
     }
@@ -271,14 +272,16 @@
         justify-self: end;
       }
 
-      .cover-byline {
+      .cover-text {
         grid-column: 1 / 6;
-        padding-block-end: 1.5rem;
+        align-self: center;
+        padding-block: clamp(1.75rem, 2.5vw, 2.5rem) clamp(2.5rem, 4vw, 4rem);
+        padding-inline-end: clamp(0rem, 1.5vw, 1.5rem);
       }
 
       .cover-plate {
         grid-column: 6 / 13;
-        grid-row: 4 / 7;
+        grid-row: 4;
         margin-block: clamp(1.75rem, 2.5vw, 2.5rem) 0;
       }
 
@@ -311,17 +314,10 @@
     }
 
     .home-cover :global(.cover-intro) {
-      grid-column: 1 / -1;
-      grid-row: 6;
+      margin-block-start: clamp(1.5rem, 2.5vw, 2.25rem);
       max-inline-size: var(--measure);
-      font-size: var(--text-base);
-      line-height: var(--leading-relaxed);
-
-      @media (width >= 64rem) {
-        grid-column: 1 / 6;
-        grid-row: 5;
-        padding-inline-end: clamp(0rem, 2vw, 2rem);
-      }
+      font-size: var(--text-lg);
+      line-height: var(--leading-normal);
     }
 
     .home-cover :global(.cover-intro :is(p, li)) {

@@ -22,13 +22,7 @@
   <Seo seo={entry.seomatic} />
 {/if}
 
-<RunningHead
-  className="span-content"
-  section={`Photos · ${splitPhotoTitle(headline).title}`}
-  jp={jp.photoSet}
-  folio={images.length}
-  verso
-/>
+<RunningHead className="span-content" section={`Photos · ${splitPhotoTitle(headline).title}`} jp={jp.photoSet} />
 
 <HeroPhotos
   className="span-content"

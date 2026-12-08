@@ -20,7 +20,7 @@
       <KanjiTag text={jp.monogram} size="xs" className="brand-tag" />
       <span class="brand-text">
         <span class="wordmark">David Hellmann</span>
-        <span class="tagline">Design &amp; Code — a travel diary</span>
+        <span class="tagline">Design, Code &amp; Photography</span>
       </span>
     </a>
     <NavigationMain className="header-nav" />

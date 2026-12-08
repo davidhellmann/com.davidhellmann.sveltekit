@@ -3,7 +3,7 @@
   import { cx } from "#lib/utils/classNames.js";
   import Pagination from "#lib/components/navigation/Pagination.svelte";
   import DiaryEntry from "#lib/components/blog/DiaryEntry.svelte";
-  import { groupByYear, toFolio, UNDATED } from "#lib/components/blog/diary.js";
+  import { groupByYear, UNDATED } from "#lib/components/blog/diary.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { jp } from "#lib/data/japanese.js";
 
@@ -58,7 +58,7 @@
             <p class="year-meta">
               {#if group.year !== UNDATED}<span class="year-jp" lang="ja" aria-hidden="true">{jp.year}</span>{/if}
               <span class="year-count">
-                <span aria-hidden="true">{toFolio(group.entries.length)}</span>
+                <span aria-hidden="true">{group.entries.length}</span>
                 <span class="sr-only">{entriesLabel(group.entries.length)}</span>
                 <span aria-hidden="true">{group.entries.length === 1 ? "entry" : "entries"}</span>
               </span>

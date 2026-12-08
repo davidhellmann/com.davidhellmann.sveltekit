@@ -11,20 +11,13 @@
     className?: string;
     html: string;
     title?: string;
-    folio?: number;
   };
 
-  const {
-    compName = "AboutIntroduction",
-    className,
-    html,
-    title = "Introduction",
-    folio
-  }: AboutIntroductionProps = $props();
+  const { compName = "AboutIntroduction", className, html, title = "Introduction" }: AboutIntroductionProps = $props();
 </script>
 
 <section class={cx("about-intro fluid-grid", className)} data-comp={compName} aria-labelledby="about-intro-title">
-  <RunningHead className="intro-head" section="About" jp={jp.titleShort} {folio} />
+  <RunningHead className="intro-head" section="About" jp={jp.titleShort} />
   <SectionTitle className="intro-title" id="about-intro-title" {title} jp={jp.hello} size="lg" />
   <RichText className="intro-columns" {html} />
 </section>

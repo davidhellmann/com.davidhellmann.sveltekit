@@ -36,7 +36,7 @@
   <Seo seo={photosEntry.seomatic} />
 {/if}
 
-<RunningHead className="span-content" section="Photos" jp={jp.photos} folio={page} />
+<RunningHead className="span-content" section="Photos" jp={jp.photos} />
 
 <header class="photos-opener span-content">
   <div class="opener-grid">
