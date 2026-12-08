@@ -10,7 +10,7 @@
 
   /**
    * A photo collection as a book plate: the picture on white paper with a
-   * printed caption underneath (Title ——— frames, date · camera) and an
+   * caption underneath (date, title, camera) and an
    * optional handwritten aside. Photos stay in colour.
    */
   type CardPhotosProps = {
@@ -89,19 +89,15 @@
     {/if}
 
     <div class="caption">
+      {#if date}
+        <Time timestamp={date} icon={false} className="plate-date" />
+      {/if}
       <div class="title-row">
         <svelte:element this={headingTag} class="title">{parts.title}</svelte:element>
         {#if count}<span class="sr-only">, {count} photos</span>{/if}
       </div>
 
-      {#if date || gear}
-        <div class="meta">
-          {#if date}
-            <Time timestamp={date} icon={false} className="plate-date" />
-          {/if}
-          {#if gear}<span class="gear">{gear}</span>{/if}
-        </div>
-      {/if}
+      {#if gear}<p class="gear">{gear}</p>{/if}
 
       {#if aside}
         <HandNote tag="span" size="sm" className="plate-note">{aside}</HandNote>
@@ -216,20 +212,22 @@
       opacity: 1;
     }
 
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      column-gap: 0.5em;
+    /* Date above the title, camera below: both in the same small tracked caps,
+       so the title is the only voice of its own. */
+    .card-photos :global(.plate-date),
+    .gear {
+      justify-self: start;
+      margin: 0;
+      font-family: var(--font-body);
       font-size: var(--text-xs);
-      font-weight: 600;
+      font-weight: 700;
       line-height: var(--leading-snug);
-      color: var(--color-ink-soft);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
     }
 
-    .meta > :global(* + *)::before {
-      content: "·" / "";
-      margin-inline-end: 0.5em;
+    .gear {
+      color: var(--color-ink-soft);
     }
 
     .card-photos :global(.plate-note) {
