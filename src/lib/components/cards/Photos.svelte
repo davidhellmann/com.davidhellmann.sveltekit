@@ -115,7 +115,7 @@
     .card-photos {
       display: flex;
       flex-direction: column;
-      gap: clamp(1.25rem, 2vw, 1.75rem);
+      gap: clamp(1.75rem, 3vw, 2.5rem);
       color: var(--color-ink);
       text-decoration: none;
     }
@@ -148,10 +148,12 @@
       }
     }
 
+    /* Caption set in a little from the photo's edge. */
     .caption {
       display: grid;
-      gap: 0.4rem;
+      gap: 0.5rem;
       min-inline-size: 0;
+      padding-inline-start: clamp(0.75rem, 2vw, 1.75rem);
     }
 
     .title-row {
@@ -164,11 +166,12 @@
     .title {
       margin: 0;
       min-inline-size: 0;
-      font-family: var(--font-body);
-      font-size: var(--text-lg);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
       overflow-wrap: break-word;
     }
 
@@ -183,7 +186,7 @@
       background-color: var(--color-paper);
       color: var(--color-ink);
       font-family: var(--font-display);
-      font-size: var(--text-3xl);
+      font-size: var(--text-xl);
       font-weight: 900;
       line-height: 1;
       font-variant-numeric: tabular-nums;

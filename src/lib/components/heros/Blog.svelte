@@ -1,10 +1,7 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
-  import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import { cleanTitle, isShortTitle, toFolioDate } from "#lib/components/blog/diary.js";
-  import { jp } from "#lib/data/japanese.js";
 
   type LinkItem = { title?: string; url?: string } | undefined;
 
@@ -79,14 +76,12 @@
           </p>
         {/if}
         <h1 class="title" data-style={isShort ? "brush" : "heavy"}>{title}</h1>
-        <InkRule weight="thick" className="hero-rule" />
         {#if lede}
           <RichText html={lede} className="hero-lede" />
         {/if}
       </div>
 
       <div class="margin-col">
-        <KanjiTag text={jp.blog} label="Diary" size="lg" className="hero-tag" />
         <dl class="meta">
           {#if published}
             <div class="meta-row">
@@ -171,19 +166,20 @@
       }
     }
 
+    /* Meta as one horizontal strip under the title: items side by side,
+       hairlines above, below and between them; the back link closes the row. */
     .margin-col {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: start;
-      align-content: start;
-      gap: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-block: 1rem;
+      border-block: var(--rule-hair) solid currentColor;
 
       @media (width >= 64rem) {
-        grid-column: col-1 / span 3;
-        grid-row: 1;
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: start;
-        gap: 1.75rem;
+        grid-column: col-4 / content-end;
+        grid-row: 2;
       }
     }
 
@@ -224,8 +220,9 @@
     }
 
     .meta {
-      display: grid;
-      gap: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 0;
       margin: 0;
       font-size: var(--text-sm);
       line-height: 1.35;
@@ -233,9 +230,14 @@
 
     .meta-row {
       display: grid;
-      gap: 0.15rem;
-      padding-block-start: 0.6rem;
-      border-block-start: var(--rule-hair) solid currentColor;
+      gap: 0.2rem;
+      padding-inline: 1.25rem;
+      border-inline-start: var(--rule-hair) solid currentColor;
+
+      &:first-child {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+      }
     }
 
     dt {
@@ -266,7 +268,6 @@
     }
 
     .back {
-      grid-column: 1 / -1;
       font-size: var(--text-xs);
       font-weight: 700;
       letter-spacing: var(--tracking-widest);
@@ -281,10 +282,6 @@
   }
 
   @layer utilities {
-    .hero-blog :global(.hero-rule) {
-      inline-size: min(100%, 22rem);
-    }
-
     .hero-blog :global(.hero-lede) {
       max-inline-size: var(--measure);
       font-size: var(--text-lg);
