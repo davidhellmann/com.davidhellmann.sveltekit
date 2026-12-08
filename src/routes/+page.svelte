@@ -205,8 +205,7 @@
       margin-block: calc(var(--spacing) * -12) calc(var(--spacing) * 18);
       z-index: 10;
       align-items: center;
-      content-visibility: auto;
-      contain-intrinsic-block-size: auto 32rem;
+      /* No content-visibility: its paint containment clips the polaroid shadows. */
 
       @media (width >= 64rem) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -264,8 +263,7 @@
       padding-block-end: calc(var(--spacing) * 8);
       margin-block: calc(var(--spacing) * -6) calc(var(--spacing) * 16);
       z-index: 10;
-      content-visibility: auto;
-      contain-intrinsic-block-size: auto 80rem;
+      /* No content-visibility: its paint containment clips the card rings at the edges. */
     }
   }
 </style>
