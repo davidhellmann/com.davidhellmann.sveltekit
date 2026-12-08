@@ -4,13 +4,12 @@
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import type { ImageAsset } from "#lib/types/content.js";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
 
   /**
    * One About chapter (the CMS image sliders): title and copy set as a book page,
-   * followed by its photographs as numbered plates on a strict grid.
+   * followed by its photographs as plates on a strict grid.
    */
   type AboutChapterProps = {
     compName?: string;
@@ -31,6 +30,17 @@
   let headingId = $derived(`about-chapter-${index}`);
   let plates = $derived(
     (images ?? []).filter((image): image is ImageAsset => Boolean(image?.url && image.width && image.height))
+  );
+  /* Wide screens: as many columns as the plates fill (max 6), so a short set
+     spans the measure instead of leaving an empty gap at the end of the row. */
+  let plateColumns = $derived(
+    Math.min(
+      6,
+      Math.max(
+        4,
+        plates.reduce((units, image) => units + ((image.width ?? 0) > (image.height ?? 0) ? 2 : 1), 0)
+      )
+    )
   );
 </script>
 
@@ -53,7 +63,7 @@
   {/if}
 
   {#if plates.length}
-    <ol class="plates" use:useWaypoint={{ staggeringDelay: 60 }} data-waypoint>
+    <ol class="plates" style:--plate-columns={plateColumns} use:useWaypoint={{ staggeringDelay: 60 }} data-waypoint>
       {#each plates as image, plateIndex (image.id ?? plateIndex)}
         {@const landscape = (image.width ?? 0) > (image.height ?? 0)}
         <li class="plate is-fadeInUp" data-orientation={landscape ? "landscape" : "portrait"} data-waypoint-target>
@@ -63,12 +73,8 @@
               {image}
               sizes={landscape
                 ? "(min-width: 80rem) 30vw, (min-width: 48rem) 46vw, 92vw"
-                : "(min-width: 80rem) 15vw, (min-width: 48rem) 23vw, 46vw"}
+                : "(min-width: 80rem) 18vw, (min-width: 48rem) 23vw, 46vw"}
             />
-            <figcaption class="plate-caption" aria-hidden="true">
-              <NumberDot n={plateIndex + 1} size="sm" />
-              <span class="plate-label">Pl. {roman}.{plateIndex + 1}</span>
-            </figcaption>
           </figure>
         </li>
       {/each}
@@ -129,7 +135,7 @@
       }
 
       @media (width >= 80rem) {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--plate-columns, 6), minmax(0, 1fr));
       }
     }
 
@@ -139,20 +145,6 @@
 
     .plate-figure {
       margin: 0;
-    }
-
-    .plate-caption {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-block-start: 0.6rem;
-    }
-
-    .plate-label {
-      font-size: var(--text-xs);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
     }
   }
 

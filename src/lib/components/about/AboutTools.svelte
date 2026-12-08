@@ -83,7 +83,9 @@
         jp={jp.tools}
         size="lg"
       />
-      <p class="tools-intro">A short key to the drawings opposite, and to the chapters they belong to.</p>
+      <p class="tools-intro">
+        What is on the desk every day, drawn opposite, and where each one shows up in this diary.
+      </p>
 
       <ol class="tool-list">
         {#each tools as tool, index (tool.id)}
@@ -112,9 +114,8 @@
         role="img"
         aria-label="Ink drawings of a laptop, a keyboard, a camera, a notebook with a pen, and a cup of coffee"
       >
-        {#each tools as tool, index (tool.id)}
+        {#each tools as tool (tool.id)}
           <div class="drawing" data-tool={tool.id}>
-            <NumberDot n={index + 1} decorative className="drawing-dot" />
             <InkIllustration name={tool.drawing} className="drawing-art" sizes="(min-width: 64rem) 24vw, 46vw" />
           </div>
         {/each}
@@ -184,12 +185,7 @@
       display: flex;
       align-items: flex-start;
       gap: 1rem;
-      padding-block: 1rem;
-      border-block-start: var(--rule-hair) solid color-mix(in oklab, currentColor 30%, transparent);
-
-      &:last-child {
-        border-block-end: var(--rule-hair) solid color-mix(in oklab, currentColor 30%, transparent);
-      }
+      padding-block: 0.75rem;
     }
 
     .tool-text {
@@ -233,8 +229,6 @@
 
     .drawing {
       position: relative;
-      padding-block-start: 0.5rem;
-      padding-inline-start: 0.5rem;
 
       &[data-tool="laptop"] {
         grid-column: 1 / span 4;
@@ -267,13 +261,6 @@
     .about-tools :global(.tools-head) {
       padding-block-end: 0.75rem;
       border-block-end: var(--rule-hair) solid color-mix(in oklab, currentColor 30%, transparent);
-    }
-
-    .about-tools :global(.drawing-dot) {
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline-start: 0;
-      z-index: 1;
     }
 
     .about-tools :global(.tools-scale) {

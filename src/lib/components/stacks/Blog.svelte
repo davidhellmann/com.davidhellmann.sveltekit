@@ -167,7 +167,6 @@
     .entries {
       margin: 0;
       padding: 0;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
     }
 
     .stack-blog-empty {

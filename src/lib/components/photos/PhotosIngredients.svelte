@@ -3,7 +3,6 @@
   import { cx } from "#lib/utils/classNames.js";
   import type Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import Exif from "#lib/components/text/Exif.svelte";
   import { getExifSettings, parseExif } from "#lib/components/photos/exif.js";
   import { toFolio } from "#lib/components/photos/plates.js";
@@ -11,8 +10,7 @@
 
   /**
    * "Ingredients" of a photo series: the EXIF of every plate, keyed by the
-   * same ❶ numbers as the plate captions — like a cookbook's numbered
-   * ingredient list. Plates without EXIF are skipped.
+   * same plate numbers as the captions — like a cookbook's ingredient list. Plates without EXIF are skipped.
    */
   type PhotosIngredientsProps = {
     compName?: string;
@@ -53,7 +51,7 @@
     <ol class="key">
       {#each rows as row (row.n)}
         <li class="key-item" value={row.n}>
-          <NumberDot n={toFolio(row.n)} decorative />
+          <span class="key-no" aria-hidden="true">{toFolio(row.n)}</span>
           <span class="sr-only">Plate {row.n}:</span>
           <Exif exif={row.exif} showCamera={mixedCameras} showLens={mixedLenses} spacing="compact" />
         </li>
@@ -81,11 +79,19 @@
 
     .key-item {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 0.75rem;
-      padding-block: 0.6rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
+      padding-block: 0.45rem;
       break-inside: avoid;
+    }
+
+    .key-no {
+      flex: none;
+      min-inline-size: 2ch;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-graphite);
     }
   }
 </style>

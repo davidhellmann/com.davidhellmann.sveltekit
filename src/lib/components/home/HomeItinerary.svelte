@@ -3,7 +3,6 @@
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import SiteMapArchipelago from "#lib/components/illustrations/SiteMapArchipelago.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -42,7 +41,6 @@
           description={chapter.description}
         >
           <span class="entry-mark" aria-hidden="true">
-            <NumberDot n={chapter.number} size="md" decorative />
             <span class="entry-jp" lang="ja">{chapter.jp}</span>
           </span>
         </TocEntry>
@@ -115,16 +113,13 @@
 
     .entry-mark {
       position: absolute;
-      inset-block-start: 0.1em;
+      inset-block-start: 0.2em;
       inset-inline-start: 0;
-      display: grid;
-      justify-items: center;
-      gap: 0.5rem;
     }
 
     .entry-jp {
       font-family: var(--font-jp);
-      font-size: var(--text-xs);
+      font-size: var(--text-sm);
       line-height: 1;
       writing-mode: vertical-rl;
       text-orientation: upright;
@@ -172,7 +167,7 @@
 
     .home-itinerary :global(.itinerary-entry) {
       position: relative;
-      padding-inline-start: 2.75rem;
+      padding-inline-start: 2.25rem;
     }
 
     .home-itinerary :global(.itinerary-entry .title) {
@@ -185,7 +180,7 @@
     }
 
     .home-itinerary :global(.itinerary-entry .leader) {
-      border-block-end-color: var(--color-ink);
+      background-image: linear-gradient(var(--color-ink) 0 0);
     }
 
     .home-itinerary :global(.itinerary-entry .description) {

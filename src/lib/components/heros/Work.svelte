@@ -4,7 +4,6 @@
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import InkRule from "#lib/components/diary/InkRule.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import { resolveWorkMediaGroups } from "#lib/components/sections/work-media.js";
@@ -105,12 +104,6 @@
           <div class="plate-empty"><WorkSketchbook className="ink-art" /></div>
         {/if}
       </div>
-      {#if plateLabel}
-        <figcaption class="plate-caption">
-          <NumberDot n={plate?.number ?? ""} decorative={true} />
-          <span>Plate {plateLabel}{plate ? ` of ${formatPlateNumber(plate.total)}` : ""}</span>
-        </figcaption>
-      {/if}
     </figure>
 
     <div class="recipe-body">
@@ -133,11 +126,11 @@
             </h2>
 
             {#if areas.length > 0}
-              <ol class="ingredient-list">
-                {#each areas as area, i (area)}
-                  <li><NumberDot n={i + 1} size="sm" decorative={true} /><span>{area}</span></li>
+              <ul class="ingredient-list">
+                {#each areas as area (area)}
+                  <li>{area}</li>
                 {/each}
-              </ol>
+              </ul>
             {/if}
 
             {#if palette.length > 0}
@@ -199,23 +192,16 @@
     .recipe-meta {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.25rem clamp(1.5rem, 3vw, 2.75rem);
       margin: 0;
-      border-block: var(--rule-hair) solid var(--color-ink);
+      padding-block-end: 0.7rem;
+      border-block-end: var(--rule-hair) solid var(--color-ink);
     }
 
     .meta-item {
       display: flex;
       align-items: baseline;
       gap: 0.5rem;
-      padding-block: 0.7rem;
-      padding-inline: 0 1.25rem;
-      margin-inline-end: 1.25rem;
-      border-inline-end: var(--rule-hair) solid var(--color-pencil);
-
-      &:last-child {
-        border-inline-end: 0;
-        margin-inline-end: 0;
-      }
 
       & dt {
         font-size: var(--text-xs);
@@ -260,7 +246,6 @@
       aspect-ratio: 4 / 5;
       overflow: clip;
       background-color: var(--color-paper);
-      border: var(--rule-hair) solid var(--color-ink);
 
       @media (width < 48rem) {
         aspect-ratio: 4 / 3;
@@ -278,16 +263,6 @@
       place-items: center;
       block-size: 100%;
       padding: 14%;
-    }
-
-    .plate-caption {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: var(--text-xs);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
     }
 
     .recipe-body {
@@ -372,14 +347,9 @@
       & li {
         display: flex;
         align-items: baseline;
-        gap: 0.6rem;
         font-size: var(--text-sm);
         font-weight: 700;
         line-height: 1.3;
-      }
-
-      & li :global(.number-dot) {
-        translate: 0 0.15em;
       }
     }
 

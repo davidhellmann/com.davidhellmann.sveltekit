@@ -3,14 +3,13 @@
   import type { ComponentProps } from "svelte";
   import Image from "#lib/components/media/Image.svelte";
   import Time from "#lib/components/text/Time.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
   import type { PlateAspect } from "#lib/components/photos/plates.js";
 
   /**
    * A photo collection as a book plate: the picture on white paper with a
-   * printed caption underneath (❶ Title ——— frames, date · camera) and an
+   * printed caption underneath (Title ——— frames, date · camera) and an
    * optional handwritten aside. Photos stay in colour.
    */
   type CardPhotosProps = {
@@ -23,8 +22,6 @@
     lazy?: boolean;
     preload?: boolean;
     sizes?: string;
-    /** Plate number shown as ❶. */
-    n?: number | string;
     /** Number of photos in the collection, set like a folio. */
     count?: number;
     date?: unknown;
@@ -49,7 +46,6 @@
     lazy = true,
     preload = false,
     sizes = "(min-width: 64rem) 25vw, 50vw",
-    n,
     count,
     date,
     gear,
@@ -82,9 +78,6 @@
 
     <div class="caption">
       <div class="title-row">
-        {#if n !== undefined}
-          <NumberDot {n} decorative className="plate-number" />
-        {/if}
         <svelte:element this={headingTag} class="title">{parts.title}</svelte:element>
         {#if count}
           <span class="leader" aria-hidden="true"></span>
@@ -166,10 +159,6 @@
       min-inline-size: 0;
     }
 
-    .card-photos :global(.plate-number) {
-      align-self: center;
-    }
-
     .title {
       margin: 0;
       min-inline-size: 0;
@@ -184,8 +173,10 @@
     .leader {
       flex: 1 1 1.5rem;
       min-inline-size: 1.5rem;
-      border-block-end: var(--leader);
-      translate: 0 -0.3em;
+      block-size: 3px;
+      background: linear-gradient(var(--color-graphite) 0 0) 0 100% / 100% 1px no-repeat;
+      translate: 0 calc(-0.3em + 1px);
+      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
     }
 
     .count {
@@ -256,7 +247,8 @@
       --plate-keyline-offset: clamp(0.15rem, 0.3vw, 0.25rem);
 
       .leader {
-        border-block-end: 3px solid currentColor;
+        background-image: linear-gradient(currentColor 0 0);
+        background-size: 100% 3px;
       }
     }
 

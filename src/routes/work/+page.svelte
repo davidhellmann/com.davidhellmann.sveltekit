@@ -9,7 +9,6 @@
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import WorkIndex from "#lib/components/work/WorkIndex.svelte";
   import WorkPlates from "#lib/components/work/WorkPlates.svelte";
-  import { formatPlateNumber } from "#lib/components/work/work-recipe.js";
   import { jp } from "#lib/data/japanese.js";
 
   let { data }: PageProps = $props();
@@ -35,7 +34,7 @@
 
 <section class="opener span-content" aria-labelledby="work-title">
   <div class="opener-text">
-    <SectionTitle tag="h1" id="work-title" title="Work" jp={jp.work} kicker="Chapter 01 — Recipes" size="xl" />
+    <SectionTitle tag="h1" id="work-title" title="Work" jp={jp.work} kicker="Chapter one · Recipes" size="xl" />
     <InkRule weight="thick" className="opener-rule" />
     {#if lede}
       <p class="opener-lede">{lede}</p>
@@ -56,10 +55,7 @@
   <section class="plates span-content" aria-labelledby="work-plates-title">
     <header class="plates-head">
       <h2 class="plates-title" id="work-plates-title">The plates</h2>
-      <p class="plates-count">
-        <span class="sr-only">{platesCount} projects, newest first</span>
-        <span aria-hidden="true">01 — {formatPlateNumber(platesCount)}</span>
-      </p>
+      <p class="plates-count">{platesCount} projects, newest first</p>
     </header>
     <WorkPlates entries={workEntries} />
   </section>

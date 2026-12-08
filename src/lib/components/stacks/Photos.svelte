@@ -4,7 +4,7 @@
   import Pagination from "#lib/components/navigation/Pagination.svelte";
   import CardPhotos from "#lib/components/cards/Photos.svelte";
   import { getExifData } from "#lib/utils/getExifData.js";
-  import { getArchivePlate, toFolio } from "#lib/components/photos/plates.js";
+  import { getArchivePlate } from "#lib/components/photos/plates.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
 
   /**
@@ -20,8 +20,6 @@
     totalItems?: number;
     totalPages?: number;
     page?: number;
-    /** Plate number of the first entry minus one (offset of the current archive page). */
-    startIndex?: number;
     headingTag?: "h2" | "h3";
   };
 
@@ -33,7 +31,6 @@
     totalItems,
     totalPages,
     page,
-    startIndex = 0,
     headingTag = "h2"
   }: StackPhotosProps = $props();
 
@@ -62,7 +59,6 @@
               headline={entry.title}
               url={entry.url}
               image={previewImages[0]}
-              n={toFolio(startIndex + i + 1)}
               count={archiveImages.length}
               date={entry?.postDate}
               gear={exifDataParsed.cameras?.slice(0, 2).join(" · ")}

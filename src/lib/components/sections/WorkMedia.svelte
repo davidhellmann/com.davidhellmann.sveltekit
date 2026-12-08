@@ -6,10 +6,9 @@
   import LightboxWork from "#lib/components/modals/LightboxWork.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import { jp } from "#lib/data/japanese.js";
-  import { formatPlateNumber } from "#lib/components/work/work-recipe.js";
   import { numberWorkMediaGroups, resolveWorkMediaGroups, type WorkMediaGroup } from "./work-media";
 
-  /** The project media as numbered book plates ("The handiwork" 手仕事). */
+  /** The project media as book plates ("The handiwork" 手仕事). */
   type WorkMediaProps = {
     compName?: string;
     className?: string;
@@ -29,8 +28,8 @@
     <header class="media-head">
       <SectionTitle id="work-media-title" tag="h2" title="The handiwork" jp={jp.craft} size="md" />
       <p class="media-count">
-        <span class="sr-only">{plateCount} {plateCount === 1 ? "image" : "images"}, select one to enlarge</span>
-        <span aria-hidden="true">Plates 01 — {formatPlateNumber(plateCount)}</span>
+        {plateCount}
+        {plateCount === 1 ? "image" : "images"}<span class="sr-only">, select one to enlarge</span>
       </p>
     </header>
 

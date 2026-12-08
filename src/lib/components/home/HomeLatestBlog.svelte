@@ -90,10 +90,9 @@
 
     .entries {
       display: grid;
-      gap: 0;
+      gap: clamp(1.75rem, 3vw, 2.5rem);
       margin: 0;
       padding: 0;
-      border-block-start: var(--rule-thin) solid currentColor;
     }
 
     .entry-category {
@@ -114,11 +113,12 @@
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding-block-end: 0.2em;
-      border-block-end: var(--rule-thin) solid currentColor;
+      padding-block-end: calc(0.2em + 3px);
+      background: linear-gradient(currentColor 0 0) 0 100% / 100% var(--rule-thin) no-repeat;
+      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
 
-      &:hover {
-        border-block-end-width: 3px;
+      &:is(:hover, :focus-visible) {
+        background-size: 100% 3px;
       }
     }
 
@@ -140,11 +140,6 @@
     .home-latest-blog :global(.spread-head) {
       padding-block-end: 0.85rem;
       border-block-end: var(--rule-hair) solid currentColor;
-    }
-
-    .home-latest-blog :global(.blog-entry) {
-      padding-block: clamp(1.1rem, 2vw, 1.6rem);
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
     }
 
     .home-latest-blog :global(.blog-entry .title) {

@@ -9,6 +9,9 @@ The site is designed as a printed travel diary ("制作の旅日記 — a design
 - Black & white first. Tints (`--color-butter`, `--color-cream`, `--color-paper-warm`) are backgrounds for whole spreads, never text or small chips. `--color-shu` (vermilion) is reserved for the Hanko seal.
 - No gradients, glass, drop shadows or rounded cards. Square images; thumbnails are grayscale and return to colour on hover/focus. Photo pages stay in colour.
 - Reuse the book primitives in `src/lib/components/diary/` (`KanjiTag`, `SectionTitle`, `RunningHead`, `TocEntry`, `NumberDot`, `HandNote`, `InkRule`, `Hanko`, `InkIllustration`) before creating new variants.
+- Restraint with print devices: numbering is content, not decoration. Use numbers only where they mean something (years, dates, counts, the running-head page folio, the numbered tool keys on About). No ❶ dots on meta labels, captions, plates or list rows, no 01–NN row numbers.
+- One line per row: a list uses either TOC leaders or hairline separators, never both. Never stack two rules close together (running-head rule + section rule + meta box). Meta blocks get at most one hairline.
+- Hover never changes layout: thicken lines with `background-size` (underlines drawn as `linear-gradient(currentColor 0 0)`), fixed-height leader boxes or `outline`, never by changing `border-width` or padding.
 - `data-theme="dark"` marks an ink page (black paper, white ink), used sparingly (footer, code plates).
 
 ## Typography and tokens

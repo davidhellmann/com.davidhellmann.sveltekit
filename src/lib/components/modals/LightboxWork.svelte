@@ -2,14 +2,13 @@
   import Image from "#lib/components/media/Image.svelte";
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
-  import { formatPlateNumber, toPlainText } from "#lib/components/work/work-recipe.js";
+  import { toPlainText } from "#lib/components/work/work-recipe.js";
 
   type LightboxImage = ComponentProps<typeof Image>["image"];
 
   /**
-   * A group of project images as numbered book plates. Clicking (or pressing
+   * A group of project images as book plates. Clicking (or pressing
    * Enter/Space on) a plate opens LightGallery, which `useLightbox` lazy-loads.
    */
   type LightboxWorkProps = {
@@ -64,14 +63,13 @@
     use:useLightbox={{ items, className: "is-dark" }}
   >
     {#each images as image, i (image?.id)}
-      {@const plate = formatPlateNumber(firstPlate + i)}
       {@const caption = getCaption(image)}
       {@const alt = image?.alt ?? image?.title}
       <figure class="plate" data-portrait={isPortrait(image) ? "" : undefined}>
         <button
           type="button"
           class="plate-trigger"
-          aria-label={`Enlarge plate ${plate}${alt ? `: ${alt}` : ""}`}
+          aria-label={`Enlarge image ${firstPlate + i}${alt ? `: ${alt}` : ""}`}
           onclick={forwardToImage}
         >
           <Image
@@ -84,11 +82,9 @@
             noscript={false}
           />
         </button>
-        <figcaption class="plate-caption">
-          <NumberDot n={firstPlate + i} size="sm" decorative={true} />
-          <span class="plate-label">Plate {plate}</span>
-          {#if caption}<span class="plate-text">{caption}</span>{/if}
-        </figcaption>
+        {#if caption}
+          <figcaption class="plate-caption">{caption}</figcaption>
+        {/if}
       </figure>
     {/each}
   </div>
@@ -173,31 +169,10 @@
     }
 
     .plate-caption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      column-gap: 0.6rem;
-      row-gap: 0.25rem;
-      font-size: var(--text-xs);
-      line-height: 1.4;
-
-      & :global(.number-dot) {
-        align-self: center;
-      }
-    }
-
-    .plate-label {
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .plate-text {
-      flex: 1 1 16rem;
       max-inline-size: var(--measure-narrow);
       font-family: var(--font-hand);
       font-size: var(--text-sm);
+      line-height: 1.4;
       color: var(--color-ink-soft);
     }
 

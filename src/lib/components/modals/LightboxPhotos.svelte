@@ -1,13 +1,12 @@
 <script lang="ts">
   import Image from "#lib/components/media/Image.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
   import { getGallerySizes, layoutGallery, toFolio } from "#lib/components/photos/plates.js";
 
   /**
-   * A photo series laid out as book plates with numbered captions (❶ ❷ …).
+   * A photo series laid out as book plates; captions carry a quiet plate number.
    * Images keep their proportions; each plate is a button that opens the
    * lazily loaded lightbox at that image.
    */
@@ -62,7 +61,7 @@
               <span class="sr-only">Enlarge plate {index + 1}</span>
             </button>
             <figcaption class="caption">
-              <NumberDot n={plateNumber} decorative size="sm" />
+              <span class="plate-no" aria-hidden="true">{plateNumber}</span>
               <span class="sr-only">Plate {index + 1}{caption ? ":" : ""}</span>
               {#if caption}<span class="caption-text">{caption}</span>{/if}
             </figcaption>
@@ -175,8 +174,11 @@
       line-height: var(--leading-snug);
     }
 
-    .caption :global([data-comp="NumberDot"]) {
-      align-self: center;
+    .plate-no {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-graphite);
     }
 
     .caption-text {

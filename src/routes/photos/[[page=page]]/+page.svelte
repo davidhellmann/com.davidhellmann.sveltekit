@@ -18,7 +18,6 @@
   const page = $derived(data.page);
   const entryCount = $derived(data.entryCount ?? 0);
   const totalPages = $derived(data.totalPages ?? 1);
-  const startIndex = $derived((page - 1) * (data.limit ?? entries.length));
 
   /** The CMS custom title uses `$` as a line break; here it becomes a handwritten aside. */
   const noteLines = $derived(
@@ -63,15 +62,7 @@
   <InkRule weight="thick" />
 </header>
 
-<StackPhotos
-  {entries}
-  showPagination={true}
-  totalItems={entryCount}
-  {totalPages}
-  {page}
-  {startIndex}
-  className="span-full"
-/>
+<StackPhotos {entries} showPagination={true} totalItems={entryCount} {totalPages} {page} className="span-full" />
 
 <style>
   @layer components {

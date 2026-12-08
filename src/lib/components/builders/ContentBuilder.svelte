@@ -20,7 +20,6 @@
    *   wide    → all twelve columns
    *   popout  → slightly wider than the content (image plates)
    *   full    → edge to edge (full-bleed plates, tinted spreads)
-   * Figure captions are numbered "Fig. 01 …" with a CSS counter.
    */
   type ContentBuilder = {
     compName?: string;
@@ -83,7 +82,6 @@
       --plate-space: clamp(2.5rem, 6vw, 5rem);
 
       grid-column: full;
-      counter-reset: plate;
     }
 
     .content-builder > :global(*) {
@@ -135,20 +133,6 @@
       @media (width >= 64rem) {
         grid-column: col-3 / span 8;
       }
-    }
-
-    /* Numbered, handwritten plate captions: "FIG. 01" + Kalam text. */
-    .content-builder :global(.plate-caption::before) {
-      counter-increment: plate;
-      content: "Fig. " counter(plate, decimal-leading-zero);
-      display: block;
-      margin-block-end: 0.15em;
-      font-family: var(--font-body);
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
     }
   }
 </style>

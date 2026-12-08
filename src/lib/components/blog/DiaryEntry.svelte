@@ -59,8 +59,8 @@
   @layer components {
     .diary-entry {
       list-style: none;
-      padding-block: clamp(1.1rem, 2vw, 1.6rem);
-      border-block-start: var(--rule-hair) solid var(--color-pencil);
+      /* One line per row: the leader. No separator rules between entries. */
+      padding-block: clamp(0.85rem, 1.6vw, 1.25rem);
     }
 
     .row {
@@ -102,9 +102,10 @@
     .leader {
       flex: 1 1 1.5rem;
       min-inline-size: 1.5rem;
-      border-block-end: var(--leader);
-      translate: 0 -0.3em;
-      transition: border-color var(--default-transition-duration) var(--default-transition-timing-function);
+      block-size: 3px;
+      background: linear-gradient(var(--color-graphite) 0 0) 0 100% / 100% 1px no-repeat;
+      translate: 0 calc(-0.3em + 1px);
+      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
     }
 
     .folio {
@@ -149,7 +150,8 @@
 
     .row:hover .leader,
     .row:focus-visible .leader {
-      border-block-end: 3px solid currentColor;
+      background-image: linear-gradient(currentColor 0 0);
+      background-size: 100% 3px;
     }
 
     :global(:where([data-theme="dark"])) .diary-entry {

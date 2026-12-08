@@ -115,12 +115,7 @@
     }
 
     .about-awards :global(.award) {
-      padding-block: 0.9rem;
-      border-block-start: var(--rule-hair) solid var(--color-pencil);
-    }
-
-    .about-awards :global(.award:last-child) {
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
+      padding-block: 0.6rem;
     }
   }
 </style>

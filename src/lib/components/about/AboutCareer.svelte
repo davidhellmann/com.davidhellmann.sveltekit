@@ -143,13 +143,9 @@
       }
     }
 
+    /* One line per stop: the leader. No row rules on top of it. */
     .about-career :global(.stop) {
-      padding-block: clamp(1rem, 2vw, 1.4rem);
-      border-block-start: var(--rule-hair) solid var(--color-pencil);
-    }
-
-    .about-career :global(.stop:last-child) {
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
+      padding-block: clamp(0.7rem, 1.4vw, 1rem);
     }
 
     .about-career :global(.stop .folio) {

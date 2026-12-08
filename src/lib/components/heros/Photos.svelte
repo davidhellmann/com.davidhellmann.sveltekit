@@ -129,7 +129,6 @@
       align-content: start;
       padding-block: 0.75rem;
       padding-inline-end: 1rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
     }
 
     dt {

@@ -4,7 +4,6 @@
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
@@ -57,7 +56,6 @@
           <Image className="plate-image" image={featured.image[0]} decorative sizes="(min-width: 64rem) 55vw, 100vw" />
         </a>
       {/if}
-      <p class="plate-label" aria-hidden="true">Plate {String(folio).padStart(2, "0")}</p>
     </div>
 
     <div class="recipe">
@@ -75,9 +73,9 @@
 
       {#if meta.length}
         <dl class="recipe-meta">
-          {#each meta as row, i (row.label)}
+          {#each meta as row (row.label)}
             <div class="meta-row">
-              <dt><NumberDot n={i + 1} size="sm" decorative /> {row.label}</dt>
+              <dt>{row.label}</dt>
               <dd>{row.value}</dd>
             </div>
           {/each}
@@ -146,11 +144,6 @@
       overflow: hidden;
     }
 
-    .plate-label {
-      font-family: var(--font-hand);
-      font-size: var(--text-sm);
-    }
-
     .recipe {
       display: grid;
       gap: clamp(1.25rem, 2vw, 1.75rem);
@@ -179,23 +172,20 @@
 
     .recipe-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-      border-block: var(--rule-thin) solid currentColor;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+      gap: 1rem clamp(1rem, 2vw, 1.75rem);
       margin: 0;
+      padding-block-start: 1rem;
+      border-block-start: var(--rule-hair) solid currentColor;
     }
 
     .meta-row {
       display: grid;
       gap: 0.3rem;
       align-content: start;
-      padding: 0.85rem 0.75rem 0.85rem 0;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
     }
 
     dt {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
       font-size: var(--text-xs);
       font-weight: 700;
       letter-spacing: var(--tracking-widest);
@@ -231,11 +221,12 @@
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding-block-end: 0.2em;
-      border-block-end: var(--rule-thin) solid currentColor;
+      padding-block-end: calc(0.2em + 3px);
+      background: linear-gradient(currentColor 0 0) 0 100% / 100% var(--rule-thin) no-repeat;
+      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
 
-      &:hover {
-        border-block-end-width: 3px;
+      &:is(:hover, :focus-visible) {
+        background-size: 100% 3px;
       }
     }
 
@@ -243,8 +234,7 @@
       display: grid;
       gap: 1.25rem;
       align-content: start;
-      padding-block-start: 1.25rem;
-      border-block-start: var(--rule-hair) solid currentColor;
+      padding-block-start: clamp(0.5rem, 2vw, 1.5rem);
     }
 
     .menu-title {

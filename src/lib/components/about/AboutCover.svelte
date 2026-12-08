@@ -74,7 +74,6 @@
         />
       </div>
       <figcaption class="cover-caption">
-        <span class="cover-plate" aria-hidden="true">Pl. 01</span>
         <HandNote tag="span" size="lg" arrow="up" className="cover-note">{note}</HandNote>
       </figcaption>
     </figure>
@@ -159,18 +158,8 @@
 
     .cover-caption {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
+      justify-content: flex-end;
       margin-block-start: 0.75rem;
-    }
-
-    .cover-plate {
-      font-size: var(--text-xs);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
-      padding-block-start: 0.35em;
     }
   }
 

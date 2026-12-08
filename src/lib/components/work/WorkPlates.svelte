@@ -3,13 +3,12 @@
   import type { WorkEntry } from "#lib/types/content.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import Image from "#lib/components/media/Image.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
   import { formatPlateNumber, getWorkYear } from "#lib/components/work/work-recipe.js";
 
   /**
-   * Work index as numbered book plates in an asymmetric print grid.
-   * Each plate: grayscale image (colour on hover/focus), ❶ ——— year, heavy title, meta.
+   * Work index as book plates in an asymmetric print grid.
+   * Each plate: grayscale image (colour on hover/focus), heavy title, then year · client · category.
    */
   type WorkPlatesProps = {
     compName?: string;
@@ -74,20 +73,16 @@
         </div>
 
         <div class="plate-caption">
-          <div class="plate-folio">
-            <NumberDot n={number} decorative={true} />
-            <span class="plate-rule" aria-hidden="true"></span>
-            {#if year}<time class="plate-year" datetime={year}>{year}</time>{/if}
-          </div>
           <svelte:element this={headingTag} class="plate-title">
             <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
             <a class="plate-link" href={entry.url}>
-              <span class="sr-only">Plate {number}:</span>
               {entry.title}
             </a>
           </svelte:element>
-          {#if client || category}
+          {#if year || client || category}
             <p class="plate-meta">
+              {#if year}<time datetime={year}>{year}</time>{/if}
+              {#if year && (client || category)}<span aria-hidden="true"> · </span>{/if}
               {#if client}<span>{client}</span>{/if}
               {#if client && category}<span aria-hidden="true"> · </span>{/if}
               {#if category}<span>{category}</span>{/if}
@@ -195,7 +190,6 @@
       aspect-ratio: var(--plate-ratio);
       overflow: clip;
       background-color: var(--color-paper-warm);
-      border: var(--rule-hair) solid var(--color-pencil);
     }
 
     .plate-media :global(.plate-image) {
@@ -225,24 +219,6 @@
       display: grid;
       gap: 0.4rem;
       max-inline-size: 40rem;
-    }
-
-    .plate-folio {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-block-end: 0.35rem;
-    }
-
-    .plate-rule {
-      flex: 1;
-      border-block-end: var(--rule-hair) solid var(--color-ink);
-    }
-
-    .plate-year {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
     }
 
     .plate-title {
@@ -276,6 +252,7 @@
     }
 
     .plate-meta {
+      font-variant-numeric: tabular-nums;
       font-size: var(--text-xs);
       font-weight: 600;
       letter-spacing: 0.08em;

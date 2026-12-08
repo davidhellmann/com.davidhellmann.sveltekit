@@ -76,9 +76,10 @@
     .leader {
       flex: 1 1 2rem;
       min-inline-size: 2rem;
-      border-block-end: var(--leader);
-      translate: 0 -0.3em;
-      transition: border-color var(--default-transition-duration) var(--default-transition-timing-function);
+      block-size: 3px;
+      background: linear-gradient(var(--color-graphite) 0 0) 0 100% / 100% 1px no-repeat;
+      translate: 0 calc(-0.3em + 1px);
+      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
     }
 
     .folio {
@@ -97,7 +98,8 @@
 
     a.row:hover .leader,
     a.row:focus-visible .leader {
-      border-block-end: 3px solid currentColor;
+      background-image: linear-gradient(currentColor 0 0);
+      background-size: 100% 3px;
     }
   }
 </style>

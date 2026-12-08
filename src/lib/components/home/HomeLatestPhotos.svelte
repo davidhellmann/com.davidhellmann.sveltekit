@@ -4,14 +4,13 @@
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
-  import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { getExifData } from "#lib/utils/getExifData.js";
   import { jp } from "#lib/data/japanese.js";
   import { pluralize } from "#lib/components/home/home-content.js";
   import type { PhotoCardEntry } from "#lib/types/content.js";
 
-  /** Latest photo sets as book plates on white with numbered captions (colour kept: it is photography). */
+  /** Latest photo sets as book plates on white with handwritten captions (colour kept: it is photography). */
   type HomeLatestPhotosProps = {
     compName?: string;
     className?: string;
@@ -70,7 +69,6 @@
             <figure class="plate-figure">
               <Image className="plate-image" image={plate.image} sizes={plateSizes[i]} />
               <figcaption class="plate-caption">
-                <NumberDot n={i + 1} size="sm" decorative />
                 <span class="caption-text">
                   <span class="caption-title">{plate.entry.title}</span>
                   {#if toFolioDate(plate.entry.postDate) || plate.camera}
@@ -144,8 +142,6 @@
 
     .plate-caption {
       display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
       font-size: var(--text-sm);
       line-height: var(--leading-snug);
     }
@@ -175,11 +171,12 @@
       text-transform: uppercase;
       color: inherit;
       text-decoration: none;
-      padding-block-end: 0.2em;
-      border-block-end: var(--rule-thin) solid currentColor;
+      padding-block-end: calc(0.2em + 3px);
+      background: linear-gradient(currentColor 0 0) 0 100% / 100% var(--rule-thin) no-repeat;
+      transition: background-size var(--default-transition-duration) var(--default-transition-timing-function);
 
-      &:hover {
-        border-block-end-width: 3px;
+      &:is(:hover, :focus-visible) {
+        background-size: 100% 3px;
       }
     }
 

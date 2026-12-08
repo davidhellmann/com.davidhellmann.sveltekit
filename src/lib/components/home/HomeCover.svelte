@@ -37,7 +37,6 @@
 >
   <p class="cover-kicker">
     <span>A portfolio in four chapters</span>
-    <span class="kicker-rule" aria-hidden="true"></span>
     <span>Design · Code · Photography</span>
   </p>
 
@@ -101,6 +100,7 @@
       grid-row: 1;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.9em;
       font-size: var(--text-xs);
       font-weight: 700;
@@ -116,17 +116,6 @@
         & > :last-child {
           display: inline;
         }
-      }
-    }
-
-    .kicker-rule {
-      flex: 1 1 auto;
-      block-size: var(--rule-hair);
-      background-color: currentColor;
-      display: none;
-
-      @media (width >= 40rem) {
-        display: block;
       }
     }
 
@@ -163,7 +152,6 @@
       block-size: 0;
       position: relative;
       z-index: 2;
-      margin-block-start: -0.75rem;
     }
 
     /* ── Brushed rule ─────────────────────────────────────────────────── */
@@ -281,7 +269,6 @@
       .cover-tag-slot {
         grid-column: 12 / 13;
         justify-self: end;
-        margin-block-start: -1.75rem;
       }
 
       .cover-byline {
@@ -345,10 +332,6 @@
       color: inherit;
       text-decoration-thickness: 1.5px;
       text-underline-offset: 0.2em;
-    }
-
-    .home-cover :global(.cover-intro > :first-child::first-letter) {
-      font-weight: 800;
     }
   }
 </style>

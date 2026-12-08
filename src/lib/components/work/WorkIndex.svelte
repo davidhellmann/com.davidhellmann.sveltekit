@@ -5,7 +5,7 @@
   import { jp } from "#lib/data/japanese.js";
   import { getWorkYear } from "#lib/components/work/work-recipe.js";
 
-  /** Recipe index: every project with a leader line to its year, numbered like the plates. */
+  /** Recipe index: every project with a leader line to its year — one line per row, no numbers, no rules. */
   type WorkIndexProps = {
     compName?: string;
     className?: string;
@@ -71,7 +71,6 @@
     }
 
     .index-list {
-      counter-reset: plate;
       margin: 0;
       padding: 0;
       columns: 2 17rem;
@@ -81,26 +80,12 @@
 
   @layer utilities {
     .index-list > :global(.index-entry) {
-      counter-increment: plate;
       break-inside: avoid;
-      padding-block: 0.45rem;
-      border-block-end: var(--rule-hair) solid var(--color-pencil);
+      padding-block: 0.6rem;
     }
 
     .index-list > :global(.index-entry .row) {
       gap: 0.5em;
-    }
-
-    /* Plate number in front of each title; hidden from AT where alt text is supported. */
-    .index-list > :global(.index-entry .row)::before {
-      content: counter(plate, decimal-leading-zero);
-      content: counter(plate, decimal-leading-zero) / "";
-      flex: none;
-      min-inline-size: 1.75em;
-      font-size: var(--text-xs);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--color-ink-soft);
     }
 
     .index-list > :global(.index-entry .title) {

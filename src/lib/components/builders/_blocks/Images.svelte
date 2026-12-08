@@ -7,8 +7,8 @@
   import type { ComponentProps } from "svelte";
 
   /**
-   * Image sets as book plates: grayscale until hovered (hover devices only), optional numbered
-   * handwritten captions ("Fig. 03").
+   * Image sets as book plates: grayscale until hovered (hover devices only), optional
+   * handwritten captions.
    */
   type BlockImage = {
     compName?: string;

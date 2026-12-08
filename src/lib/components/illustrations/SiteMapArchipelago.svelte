@@ -237,9 +237,7 @@
       </g>
 
       <g class="label">
-        <circle class="dot" cx={x - 16} cy={y - 39} r="10" />
-        <text class="dot-n" x={x - 16} y={y - 35}>{chapter.number}</text>
-        <text class="label-jp" lang="ja" x={x - 1} y={y - 34}>{chapter.jp}</text>
+        <text class="label-jp" lang="ja" {x} y={y - 34}>{chapter.jp}</text>
         <text class="label-name" {x} {y}>{chapter.title}</text>
         <text class="label-count" {x} y={y + 22}>{chapter.folioLabel}</text>
       </g>
@@ -372,18 +370,6 @@
       .ray {
         stroke-dasharray: 3 3;
       }
-    }
-
-    .dot {
-      fill: currentColor;
-    }
-
-    .dot-n {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 800;
-      fill: var(--color-paper);
-      text-anchor: middle;
     }
 
     .label-jp {
