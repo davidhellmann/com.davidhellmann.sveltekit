@@ -3,7 +3,7 @@
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
-  import { isUpright, toFolio } from "#lib/components/photos/plates.js";
+  import { isUpright } from "#lib/components/photos/plates.js";
   import { getCameraLabel, getExifSettings, parseExif } from "#lib/components/photos/exif.js";
 
   /**
@@ -11,7 +11,7 @@
    * row, uprights narrower than landscapes, rows offset and every photo on a
    * tilted black sheet. Each photo is a button that opens the lightbox, where
    * the full-size viewing happens. The caption under each photo carries its
-   * number, its camera settings and, if set, its title.
+   * camera settings and, if set, its title.
    */
   type LightboxPhotosProps = {
     compName?: string;
@@ -80,7 +80,6 @@
           <span class="sr-only">Enlarge photo {index + 1}</span>
         </button>
         <figcaption class="caption">
-          <span class="plate-no" aria-hidden="true">{toFolio(index + 1)}</span>
           <span class="caption-body">
             <span class="sr-only">Photo {index + 1}{caption || settings ? ":" : ""}</span>
             {#if caption}<span class="caption-text">{caption}</span>{/if}
@@ -178,12 +177,9 @@
       block-size: auto;
     }
 
-    /* Number in the gutter, then the title (if any) and the settings line. */
+    /* Title (if any) and the settings line; no numbering. */
     .caption {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: baseline;
-      gap: 0.75em;
       margin-block-start: 0.6rem;
       padding-inline-start: clamp(0.25rem, 1vw, 0.75rem);
       font-size: var(--text-sm);
@@ -201,13 +197,6 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--color-ink-soft);
-    }
-
-    .plate-no {
-      font-size: var(--text-xs);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--color-graphite);
     }
 
     .caption-text {
