@@ -6,7 +6,6 @@
   import PageBand from "#lib/components/diary/PageBand.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
-  import WorkIndex from "#lib/components/work/WorkIndex.svelte";
   import WorkPlates from "#lib/components/work/WorkPlates.svelte";
   import { jp } from "#lib/data/japanese.js";
 
@@ -53,8 +52,6 @@
     </div>
   </section>
 </PageBand>
-
-<WorkIndex className="work-index span-content" entries={workEntries} />
 
 {#if platesCount > 0}
   <section class="plates span-content" aria-labelledby="work-plates-title">
@@ -154,12 +151,6 @@
 
     .opener-art :global(.opener-note) {
       flex: 0 1 10rem;
-    }
-
-    :global(.work-index) {
-      @media (width >= 64rem) {
-        grid-column: col-6 / span 7;
-      }
     }
   }
 </style>
