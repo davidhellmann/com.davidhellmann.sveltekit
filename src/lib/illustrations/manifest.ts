@@ -3,10 +3,26 @@ import coverDesk800Avif from "./cover-desk-800.avif";
 import coverDesk800Webp from "./cover-desk-800.webp";
 import coverDesk1600Avif from "./cover-desk-1600.avif";
 import coverDesk1600Webp from "./cover-desk-1600.webp";
+import toolCamera800Avif from "./tool-camera-800.avif";
+import toolCamera800Webp from "./tool-camera-800.webp";
+import toolCamera806Avif from "./tool-camera-806.avif";
+import toolCamera806Webp from "./tool-camera-806.webp";
 import toolCoffee800Avif from "./tool-coffee-800.avif";
 import toolCoffee800Webp from "./tool-coffee-800.webp";
 import toolCoffee1600Avif from "./tool-coffee-1600.avif";
 import toolCoffee1600Webp from "./tool-coffee-1600.webp";
+import toolKeyboard800Avif from "./tool-keyboard-800.avif";
+import toolKeyboard800Webp from "./tool-keyboard-800.webp";
+import toolKeyboard981Avif from "./tool-keyboard-981.avif";
+import toolKeyboard981Webp from "./tool-keyboard-981.webp";
+import toolLaptop800Avif from "./tool-laptop-800.avif";
+import toolLaptop800Webp from "./tool-laptop-800.webp";
+import toolLaptop1191Avif from "./tool-laptop-1191.avif";
+import toolLaptop1191Webp from "./tool-laptop-1191.webp";
+import toolNotebook800Avif from "./tool-notebook-800.avif";
+import toolNotebook800Webp from "./tool-notebook-800.webp";
+import toolNotebook1029Avif from "./tool-notebook-1029.avif";
+import toolNotebook1029Webp from "./tool-notebook-1029.webp";
 
 export type IllustrationSource = { width: number; avif: string; webp: string };
 export type Illustration = { width: number; height: number; sources: IllustrationSource[] };
@@ -20,12 +36,44 @@ export const illustrations = {
       { width: 1600, avif: coverDesk1600Avif, webp: coverDesk1600Webp }
     ]
   },
+  "tool-camera": {
+    width: 806,
+    height: 561,
+    sources: [
+      { width: 800, avif: toolCamera800Avif, webp: toolCamera800Webp },
+      { width: 806, avif: toolCamera806Avif, webp: toolCamera806Webp }
+    ]
+  },
   "tool-coffee": {
     width: 1753,
     height: 1987,
     sources: [
       { width: 800, avif: toolCoffee800Avif, webp: toolCoffee800Webp },
       { width: 1600, avif: toolCoffee1600Avif, webp: toolCoffee1600Webp }
+    ]
+  },
+  "tool-keyboard": {
+    width: 981,
+    height: 620,
+    sources: [
+      { width: 800, avif: toolKeyboard800Avif, webp: toolKeyboard800Webp },
+      { width: 981, avif: toolKeyboard981Avif, webp: toolKeyboard981Webp }
+    ]
+  },
+  "tool-laptop": {
+    width: 1191,
+    height: 1142,
+    sources: [
+      { width: 800, avif: toolLaptop800Avif, webp: toolLaptop800Webp },
+      { width: 1191, avif: toolLaptop1191Avif, webp: toolLaptop1191Webp }
+    ]
+  },
+  "tool-notebook": {
+    width: 1029,
+    height: 713,
+    sources: [
+      { width: 800, avif: toolNotebook800Avif, webp: toolNotebook800Webp },
+      { width: 1029, avif: toolNotebook1029Avif, webp: toolNotebook1029Webp }
     ]
   }
 } as const satisfies Record<string, Illustration>;

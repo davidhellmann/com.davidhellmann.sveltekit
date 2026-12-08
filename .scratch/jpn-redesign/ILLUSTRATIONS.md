@@ -13,6 +13,12 @@ pages with `mix-blend-mode: multiply`, so **a pure white background is essential
 > asks for it. Monochrome black ink only, except where a flat accent colour is explicitly named. Plenty of empty
 > white space around the subject so it can be cut out. High resolution, crisp lines.
 
+## Status
+
+Done: `cover-desk.png` and `tool-coffee.png` (generated); `tool-laptop`, `tool-keyboard`, `tool-camera` and
+`tool-notebook` were cut out of `cover-desk.png`, so they match it exactly. **Still needed: items 7–10**
+(`chapter-work`, `chapter-blog`, `chapter-photos`, `lost-traveller`); item 11 is optional.
+
 ## Deliverables
 
 Save every image as PNG (≥ 2400 px on the long edge) into

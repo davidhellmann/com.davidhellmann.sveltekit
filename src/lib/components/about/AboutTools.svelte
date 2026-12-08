@@ -1,16 +1,12 @@
 <script lang="ts">
-  import type { Component } from "svelte";
+  import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
+  import type { IllustrationName } from "#lib/illustrations/manifest.js";
   import { cx } from "#lib/utils/classNames.js";
   import { jp } from "#lib/data/japanese.js";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
-  import AboutLaptop from "#lib/components/illustrations/AboutLaptop.svelte";
-  import AboutKeyboard from "#lib/components/illustrations/AboutKeyboard.svelte";
-  import AboutCamera from "#lib/components/illustrations/AboutCamera.svelte";
-  import AboutNotebook from "#lib/components/illustrations/AboutNotebook.svelte";
-  import AboutCoffee from "#lib/components/illustrations/AboutCoffee.svelte";
 
   /**
    * "Basic tools" spread, after the cookbook's "Basic ingredients" page: a numbered
@@ -32,7 +28,7 @@
     before: string;
     link?: { href: string; text: string };
     after?: string;
-    drawing: Component<{ className?: string }>;
+    drawing: IllustrationName;
   };
 
   const tools: Tool[] = [
@@ -42,7 +38,7 @@
       before: "The workbench. Design files and code for everything in the ",
       link: { href: "/work", text: "Work" },
       after: " chapter.",
-      drawing: AboutLaptop
+      drawing: "tool-laptop"
     },
     {
       id: "keyboard",
@@ -50,7 +46,7 @@
       before: "For typing code, and the longer notes in the ",
       link: { href: "/blog", text: "Blog" },
       after: ".",
-      drawing: AboutKeyboard
+      drawing: "tool-keyboard"
     },
     {
       id: "camera",
@@ -58,19 +54,19 @@
       before: "Behind the plates in the ",
       link: { href: "/photos", text: "Photos" },
       after: " chapter.",
-      drawing: AboutCamera
+      drawing: "tool-camera"
     },
     {
       id: "notebook",
       name: "Notebook & pen",
       before: "First sketches and loose ideas, before the first pixel.",
-      drawing: AboutNotebook
+      drawing: "tool-notebook"
     },
     {
       id: "coffee",
       name: "Coffee",
       before: "Keeps the other four running.",
-      drawing: AboutCoffee
+      drawing: "tool-coffee"
     }
   ];
 </script>
@@ -117,10 +113,9 @@
         aria-label="Ink drawings of a laptop, a keyboard, a camera, a notebook with a pen, and a cup of coffee"
       >
         {#each tools as tool, index (tool.id)}
-          {@const Drawing = tool.drawing}
           <div class="drawing" data-tool={tool.id}>
             <NumberDot n={index + 1} decorative className="drawing-dot" />
-            <Drawing className="ink-art drawing-art" />
+            <InkIllustration name={tool.drawing} className="drawing-art" sizes="(min-width: 64rem) 24vw, 46vw" />
           </div>
         {/each}
       </div>
