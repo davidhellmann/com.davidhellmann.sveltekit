@@ -66,9 +66,8 @@
   @layer components {
     .about-slider {
       display: grid;
+      /* No content-visibility here: its layout containment turns subgrid into none. */
       grid-template-columns: subgrid;
-      content-visibility: auto;
-      contain-intrinsic-block-size: auto 34rem;
     }
   }
 
