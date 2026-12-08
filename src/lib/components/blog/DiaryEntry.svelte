@@ -40,7 +40,7 @@
   <a class="row" {href}>
     {#if category}<span class="kicker">{category}</span>{/if}
     <div class="line">
-      <svelte:element this={headingTag} class="title">{title}</svelte:element>
+      <svelte:element this={headingTag} class="title"><span class="marker">{title}</span></svelte:element>
       <span class="leader" aria-hidden="true"></span>
       {#if date}
         <time class="folio" datetime={date.iso} title={date.long}>
@@ -79,7 +79,6 @@
     }
 
     .line {
-      position: relative;
       display: flex;
       align-items: baseline;
       align-items: last baseline;
@@ -141,30 +140,6 @@
       line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
-    }
-
-    /* Hover: a marker stroke is drawn across the whole line, left to right,
-       like the nav. White + difference inverts exactly what it covers (paper
-       turns black, ink turns white), so text never disappears mid-swipe. */
-    .line::after {
-      content: "";
-      position: absolute;
-      inset: -0.2em -0.45em;
-      background-color: #fff;
-      mix-blend-mode: difference;
-      rotate: -0.5deg;
-      clip-path: polygon(0 8%, 0 8%, 0.5% 94%, 0.5% 94%);
-      pointer-events: none;
-    }
-
-    .row:is(:hover, :focus-visible) .line::after {
-      clip-path: polygon(0 8%, 100% 0, 99.6% 100%, 0.5% 94%);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .line::after {
-        transition: clip-path 280ms var(--ease-out);
-      }
     }
 
     :global(:where([data-theme="dark"])) .diary-entry {
