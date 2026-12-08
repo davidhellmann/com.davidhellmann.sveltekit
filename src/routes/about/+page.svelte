@@ -41,7 +41,7 @@
 
 <PageBand>
   <AboutCover
-    className="span-full"
+    className="span-content"
     title={entry.customTitle || entry.title || "About"}
     lead={(entry.description as string | null) ?? undefined}
     image={portrait}

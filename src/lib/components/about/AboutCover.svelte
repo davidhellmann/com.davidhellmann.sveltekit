@@ -1,25 +1,26 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import { jp } from "#lib/data/japanese.js";
+  import { cleanTitle } from "#lib/components/blog/diary.js";
   import type { ImageAsset } from "#lib/types/content.js";
-  import KanjiTag from "#lib/components/diary/KanjiTag.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
-  import HandNote from "#lib/components/diary/HandNote.svelte";
+  import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
 
   /**
-   * About opener, laid out like a book cover: vertical 自己紹介 banner, brush caps
-   * title, brushed rule, lead text, and the portrait printed as an ink plate.
+   * About opener, built like the Work, Blog and Photos openers: eyebrow, large
+   * title over the kanji watermark and the lead on the left; the portrait on a
+   * tilted sheet on the right, in its own proportions.
    */
   type AboutCoverProps = {
     compName?: string;
     className?: string;
-    /** CMS title; `$` marks a line break. */
+    /** CMS title; `$` marks a line break and reads here as one line. */
     title: string;
     kicker?: string;
     lead?: string;
     image?: ImageAsset;
+    /** Optional caption under the portrait (from the CMS asset). */
     note?: string;
   };
 
@@ -27,166 +28,96 @@
     compName = "AboutCover",
     className,
     title,
-    kicker = "About · The author’s page",
+    kicker = "About · Design, code & photography",
     lead,
     image,
-    note = "that’s me, probably with a coffee"
+    note
   }: AboutCoverProps = $props();
 
-  let lines = $derived(
-    title
-      .split("$")
-      .map((line) => line.trim())
-      .filter(Boolean)
-  );
+  const heading = $derived(cleanTitle(title) || "About");
 </script>
 
-<header class={cx("about-cover fluid-grid", className)} data-comp={compName}>
-  <div class="cover-text">
-    <span class="cover-tag" aria-hidden="true">
-      <KanjiTag text={jp.about} size="xl" />
-    </span>
-
-    <div class="cover-title-wrap">
-      <p class="cover-kicker">{kicker}</p>
-      <h1 class="cover-title">
-        {#each lines as line, index (`${line}-${index}`)}
-          <span class="cover-line">{line}</span>
-        {/each}
-      </h1>
-      <InkRule weight="thick" className="cover-rule" />
+<header class={cx("about-cover", className)} data-comp={compName}>
+  <div class="spread" data-art={image?.url ? "" : undefined}>
+    <div class="text">
+      <SectionTitle tag="h1" title={heading} jp={jp.about} {kicker} size="xl" />
       {#if lead}
         <RichText className="cover-lead" html={lead} />
       {/if}
     </div>
-  </div>
 
-  {#if image?.url}
-    <figure class="cover-portrait">
-      <div class="cover-frame ink-sheet">
-        <Image
-          className="cover-image"
-          {image}
-          lazy={false}
-          preload={true}
-          fetchPriority="high"
-          sizes="(min-width: 64rem) 34vw, (min-width: 40rem) 60vw, 92vw"
-        />
-      </div>
-      <figcaption class="cover-caption">
-        <HandNote tag="span" size="lg" arrow="up" className="cover-note">{note}</HandNote>
-      </figcaption>
-    </figure>
-  {/if}
+    {#if image?.url}
+      <figure class="cover-portrait">
+        <div class="cover-frame ink-sheet">
+          <Image
+            className="cover-image"
+            {image}
+            lazy={false}
+            preload={true}
+            fetchPriority="high"
+            sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 60vw, 92vw"
+          />
+        </div>
+        {#if note}
+          <figcaption class="cover-caption">{note}</figcaption>
+        {/if}
+      </figure>
+    {/if}
+  </div>
 </header>
 
 <style>
   @layer components {
-    .about-cover {
-      row-gap: clamp(2.5rem, 6vw, 4rem);
-      align-items: end;
-    }
-
-    .cover-text {
-      grid-column: content;
-      display: flex;
-      align-items: flex-start;
-      gap: clamp(0.75rem, 2vw, 2rem);
-      min-inline-size: 0;
+    .spread {
+      display: grid;
+      gap: clamp(2.5rem, 5vw, 4rem) var(--col-gap);
 
       @media (width >= 64rem) {
-        grid-column: col-1 / span 7;
-        grid-row: 1;
-        align-self: start;
+        &[data-art] {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: center;
+        }
       }
     }
 
-    .cover-tag {
-      display: flex;
-      flex: none;
-    }
-
-    .cover-title-wrap {
-      container-type: inline-size;
-      flex: 1 1 auto;
+    .text {
+      display: grid;
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+      justify-items: start;
       min-inline-size: 0;
     }
 
-    .cover-kicker {
+    .cover-portrait {
+      display: grid;
+      gap: 1rem;
+      justify-self: end;
+      inline-size: 100%;
+      max-inline-size: 26rem;
+      margin: 0;
+    }
+
+    .cover-caption {
+      justify-self: end;
       font-size: var(--text-xs);
       font-weight: 700;
       letter-spacing: var(--tracking-widest);
       text-transform: uppercase;
-      margin-block-end: 1em;
-    }
-
-    .cover-title {
-      font-family: var(--font-display);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 0.86;
-      letter-spacing: 0.005em;
-      font-size: clamp(2.75rem, 15cqi, 10rem);
-      overflow-wrap: break-word;
-      hyphens: manual;
-      text-wrap: balance;
-    }
-
-    .cover-line {
-      display: block;
-    }
-
-    .cover-portrait {
-      grid-column: content;
-      margin: 0;
-
-      @media (width >= 40rem) {
-        grid-column: col-4 / span 9;
-      }
-
-      @media (width >= 64rem) {
-        grid-column: col-9 / span 4;
-        grid-row: 1;
-      }
-    }
-
-    .cover-frame :global(.cover-image) {
-      display: block;
-    }
-
-    .cover-caption {
-      display: flex;
-      justify-content: flex-end;
-      margin-block-start: 0.75rem;
     }
   }
 
   @layer utilities {
-    .about-cover :global(.cover-rule) {
-      margin-block-start: clamp(1rem, 2.5vw, 2rem);
-      max-inline-size: 28rem;
-    }
-
     .about-cover :global(.cover-lead) {
-      margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
-      max-inline-size: 36ch;
-      font-size: var(--text-lg);
+      max-inline-size: var(--measure);
+      font-size: var(--text-xl);
       line-height: var(--leading-snug);
-      font-weight: 500;
     }
 
-    /* The portrait as an ink print: grayscale, high contrast, square corners. */
+    /* The portrait in black and white, uncropped. */
     .about-cover :global(.cover-image) {
       display: block;
-      aspect-ratio: 4 / 5;
+      inline-size: 100%;
       block-size: auto;
-      filter: grayscale(1) contrast(1.3) brightness(1.04);
-    }
-
-    .about-cover :global(.cover-note) {
-      text-align: end;
-      max-inline-size: 16rem;
-      rotate: -2deg;
+      filter: grayscale(1) contrast(1.15);
     }
   }
 </style>
