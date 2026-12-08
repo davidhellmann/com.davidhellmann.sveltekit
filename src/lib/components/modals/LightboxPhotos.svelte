@@ -4,12 +4,14 @@
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
   import { isUpright, toFolio } from "#lib/components/photos/plates.js";
+  import { getCameraLabel, getExifSettings, parseExif } from "#lib/components/photos/exif.js";
 
   /**
    * A photo series as a dense, slightly unruly grid: two or three photos per
    * row, uprights narrower than landscapes, rows offset and every photo on a
    * tilted black sheet. Each photo is a button that opens the lightbox, where
-   * the full-size viewing happens.
+   * the full-size viewing happens. The caption under each photo carries its
+   * number, its camera settings and, if set, its title.
    */
   type LightboxPhotosProps = {
     compName?: string;
@@ -33,6 +35,21 @@
     wide: "(min-width: 1700px) 720px, (min-width: 48rem) 46vw, 94vw"
   } as const;
 
+  type GalleryImage = LightboxPhotosProps["images"][number];
+
+  const getExif = (image: GalleryImage) => (image?.__typename === "images_Asset" ? parseExif(image.exif) : undefined);
+
+  const exifs = $derived(images.map(getExif));
+
+  /** Name the camera per photo only when the series mixes bodies. */
+  const mixedCameras = $derived(new Set(exifs.map((exif) => exif?.cameraModel).filter(Boolean)).size > 1);
+
+  const getSettings = (index: number) => {
+    const exif = exifs[index];
+    const camera = mixedCameras ? getCameraLabel(exif) : undefined;
+    return [camera, ...getExifSettings(exif)].filter(Boolean).join(" · ");
+  };
+
   const getCaption = (image: LightboxPhotosProps["images"][number]) => {
     if (image?.__typename !== "images_Asset") return undefined;
     return image.customTitle?.trim() || image.caption?.trim() || undefined;
@@ -48,6 +65,7 @@
     {#each images as image, index (index)}
       {@const shape = isUpright(image) ? "upright" : "wide"}
       {@const caption = getCaption(image)}
+      {@const settings = getSettings(index)}
       <figure class="plate" data-shape={shape}>
         <button type="button" class="plate-open ink-sheet" data-index={index}>
           <Image
@@ -63,8 +81,11 @@
         </button>
         <figcaption class="caption">
           <span class="plate-no" aria-hidden="true">{toFolio(index + 1)}</span>
-          <span class="sr-only">Photo {index + 1}{caption ? ":" : ""}</span>
-          {#if caption}<span class="caption-text">{caption}</span>{/if}
+          <span class="caption-body">
+            <span class="sr-only">Photo {index + 1}{caption || settings ? ":" : ""}</span>
+            {#if caption}<span class="caption-text">{caption}</span>{/if}
+            {#if settings}<span class="settings">{settings}</span>{/if}
+          </span>
         </figcaption>
       </figure>
     {/each}
@@ -157,13 +178,29 @@
       block-size: auto;
     }
 
+    /* Number in the gutter, then the title (if any) and the settings line. */
     .caption {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: baseline;
-      gap: 0.55em;
+      gap: 0.75em;
       margin-block-start: 0.6rem;
+      padding-inline-start: clamp(0.25rem, 1vw, 0.75rem);
       font-size: var(--text-sm);
       line-height: var(--leading-snug);
+    }
+
+    .caption-body {
+      display: grid;
+      gap: 0.15rem;
+      min-inline-size: 0;
+    }
+
+    .settings {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-ink-soft);
     }
 
     .plate-no {

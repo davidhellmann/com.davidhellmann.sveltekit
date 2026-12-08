@@ -1,15 +1,15 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import type { ContentLink } from "#lib/types/content.js";
-  import { jp } from "#lib/data/japanese.js";
 
   type PrevNextTheme = "default" | "photos" | "work";
 
   /**
-   * Book-style entry navigation, like the last line of a spread:
-   *   ← 前 PREVIOUS                         NEXT 次 →
-   *   Title of the previous entry     Title of the next entry
-   * Ink on whatever paper it sits on (uses currentColor), so it also works on ink pages.
+   * Entry navigation in the same bold voice as the pagination: a small label
+   * and the neighbouring entry's title set large in the brush face, no rules.
+   *   ← PREVIOUS                                   NEXT →
+   *   TITLE OF THE PREVIOUS                 TITLE OF THE NEXT
+   * Uses currentColor, so it also works inside black bands.
    */
   type PrevNextProps = {
     prev?: ContentLink;
@@ -37,7 +37,6 @@
       <a href="/{prev.uri}" class="link" data-dir="prev">
         <span class="label">
           <span class="arrow" aria-hidden="true">←</span>
-          <span class="jp" lang="ja" aria-hidden="true">{jp.prev}</span>
           Previous
         </span>
         <span class="title marker">{getShortTitle(prev.title)}</span>
@@ -50,7 +49,6 @@
       <a href="/{next.uri}" class="link" data-dir="next">
         <span class="label">
           Next
-          <span class="jp" lang="ja" aria-hidden="true">{jp.next}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </span>
         <span class="title marker">{getShortTitle(next.title)}</span>
@@ -66,8 +64,7 @@
     .prev-next {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      border-block-start: var(--rule-thick) solid currentColor;
-      border-block-end: var(--rule-hair) solid currentColor;
+      gap: clamp(2rem, 5vw, 3rem) var(--col-gap);
       color: inherit;
 
       @media (width >= 48rem) {
@@ -78,27 +75,14 @@
     .link {
       display: grid;
       align-content: start;
-      gap: 0.6rem;
-      padding-block: clamp(1.25rem, 3vw, 2rem);
+      justify-items: start;
+      gap: 0.75rem;
       color: inherit;
       text-decoration: none;
 
       &[data-dir="next"] {
         justify-items: end;
         text-align: end;
-        border-block-start: var(--rule-hair) solid currentColor;
-
-        @media (width >= 48rem) {
-          border-block-start: 0;
-          border-inline-start: var(--rule-hair) solid currentColor;
-          padding-inline-start: var(--col-gap);
-        }
-      }
-
-      &[data-dir="prev"] {
-        @media (width >= 48rem) {
-          padding-inline-end: var(--col-gap);
-        }
       }
 
       &[data-empty] {
@@ -114,9 +98,9 @@
       display: inline-flex;
       align-items: baseline;
       gap: 0.5em;
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: var(--tracking-widest);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      letter-spacing: var(--tracking-wider);
       text-transform: uppercase;
     }
 
@@ -126,18 +110,14 @@
       transition: translate var(--default-transition-duration) var(--default-transition-timing-function);
     }
 
-    .jp {
-      font-family: var(--font-jp);
-      font-size: 1.15em;
-      letter-spacing: 0;
-    }
-
     .title {
-      max-inline-size: 28ch;
-      font-size: var(--text-lg);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.015em;
+      max-inline-size: 16ch;
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
       text-wrap: balance;
       overflow-wrap: break-word;
     }

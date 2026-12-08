@@ -4,7 +4,6 @@
   import Seo from "#lib/components/seo/Seo.svelte";
   import HeroPhotos from "#lib/components/heros/Photos.svelte";
   import LightboxPhotos from "#lib/components/modals/LightboxPhotos.svelte";
-  import PhotosExif from "#lib/components/photos/PhotosExif.svelte";
   import PrevNext from "#lib/components/navigation/PrevNext.svelte";
   import { getExifData } from "#lib/utils/getExifData.js";
 
@@ -33,7 +32,6 @@
 
 {#if images.length > 0}
   <LightboxPhotos {images} className="span-content" galleryId={entry.id || entry.slug} />
-  <PhotosExif {images} className="span-content" />
 {/if}
 
 <PrevNext prev={entry?.prev} next={entry?.next} className="span-content" />
