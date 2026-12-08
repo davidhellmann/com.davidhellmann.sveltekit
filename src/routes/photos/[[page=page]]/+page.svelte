@@ -6,7 +6,7 @@
   import Seo from "#lib/components/seo/Seo.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
-  import PhotosCamera from "#lib/components/illustrations/PhotosCamera.svelte";
+  import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
   import { jp } from "#lib/data/japanese.js";
 
   let { data }: PageProps = $props();
@@ -42,9 +42,9 @@
           <RichText className="photos-intro" html={photosEntry.description} />
         {/if}
         <div class="opener-sketch">
-          <PhotosCamera className="opener-camera" />
+          <InkIllustration name="chapter-photos" className="opener-drawing" sizes="(min-width: 64rem) 30vw, 90vw" />
           {#if page === 1 && noteLines.length > 0}
-            <HandNote size="lg" arrow="left" className="opener-note">
+            <HandNote size="lg" arrow="up" className="opener-note">
               {#each noteLines as line, index (`${line}-${index}`)}
                 {#if index > 0}<br />{/if}{line}
               {/each}
@@ -83,9 +83,10 @@
     }
 
     .opener-sketch {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.75rem, 2vw, 1.5rem);
+      display: grid;
+      justify-items: end;
+      gap: 0.5rem;
+      max-inline-size: 34rem;
     }
   }
 
@@ -96,9 +97,13 @@
       line-height: var(--leading-relaxed);
     }
 
-    .opener-sketch :global(.opener-camera) {
-      inline-size: clamp(6.5rem, 14vw, 10rem);
-      flex: none;
+    .opener-sketch :global(.opener-drawing) {
+      inline-size: 100%;
+    }
+
+    .opener-sketch :global(.opener-note) {
+      margin-inline-end: 10%;
+      rotate: -2deg;
     }
   }
 </style>

@@ -4,6 +4,7 @@
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
+  import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
   import { jp } from "#lib/data/japanese.js";
 
   let isNotFound = $derived(page.status === 404);
@@ -24,13 +25,18 @@
 <main id="content" class="error fluid-grid">
   <PageBand className="error-band">
     <div class="body span-content">
-      <SectionTitle
-        tag="h1"
-        jp={jp.missing}
-        size="xl"
-        title={isNotFound ? "Missing page" : "Error"}
-        kicker={isNotFound ? "404 · Not found" : `Error ${page.status}`}
-      />
+      <div class="title-col">
+        <SectionTitle
+          tag="h1"
+          jp={jp.missing}
+          size="xl"
+          title={isNotFound ? "Missing page" : "Error"}
+          kicker={isNotFound ? "404 · Not found" : `Error ${page.status}`}
+        />
+        {#if isNotFound}
+          <InkIllustration name="lost-traveller" className="lost-drawing" sizes="(min-width: 64rem) 28rem, 80vw" />
+        {/if}
+      </div>
 
       <div class="copy">
         <p class="lead">
@@ -66,6 +72,17 @@
         grid-template-columns: 1fr 1fr;
         align-items: end;
       }
+    }
+
+    .title-col {
+      display: grid;
+      gap: clamp(2rem, 4vw, 3rem);
+      min-inline-size: 0;
+    }
+
+    .title-col :global(.lost-drawing) {
+      inline-size: 100%;
+      max-inline-size: 28rem;
     }
 
     .copy {

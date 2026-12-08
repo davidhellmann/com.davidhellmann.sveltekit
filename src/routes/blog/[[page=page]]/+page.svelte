@@ -29,6 +29,7 @@
     kicker="Blog · notes on design & code"
     html={blogEntry?.description}
     {note}
+    illustration="chapter-blog"
     totalItems={entryCount}
     {page}
     {totalPages}

@@ -5,7 +5,7 @@
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import PageBand from "#lib/components/diary/PageBand.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
-  import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
+  import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
   import WorkPlates from "#lib/components/work/WorkPlates.svelte";
   import { jp } from "#lib/data/japanese.js";
 
@@ -47,8 +47,8 @@
       {/if}
     </div>
     <div class="opener-art">
-      <WorkSketchbook className="ink-art" />
-      <HandNote size="md" arrow="left" className="opener-note">sketches first, pixels later</HandNote>
+      <InkIllustration name="chapter-work" className="opener-drawing" sizes="(min-width: 64rem) 34vw, 90vw" />
+      <HandNote size="md" arrow="up" className="opener-note">sketches first, pixels later</HandNote>
     </div>
   </section>
 </PageBand>
@@ -96,10 +96,10 @@
     }
 
     .opener-art {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      max-inline-size: 34rem;
+      display: grid;
+      justify-items: end;
+      gap: 0.5rem;
+      max-inline-size: 36rem;
       margin-block-start: 0.5rem;
 
       @media (width >= 64rem) {
@@ -144,13 +144,13 @@
       color: var(--color-ink-soft);
     }
 
-    .opener-art :global(.work-sketchbook) {
-      flex: 0 1 18rem;
-      min-inline-size: 0;
+    .opener-art :global(.opener-drawing) {
+      inline-size: 100%;
     }
 
     .opener-art :global(.opener-note) {
-      flex: 0 1 10rem;
+      margin-inline-end: 12%;
+      rotate: -2deg;
     }
   }
 </style>

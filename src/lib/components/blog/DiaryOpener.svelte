@@ -3,6 +3,8 @@
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
+  import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
+  import type { IllustrationName } from "#lib/illustrations/manifest.js";
 
   /**
    * Chapter opener for the diary index, category and tag pages:
@@ -23,6 +25,8 @@
     page?: number;
     totalPages?: number;
     backLink?: { href: string; text: string };
+    /** Ink drawing under the lede, first page only. */
+    illustration?: IllustrationName;
   };
 
   const {
@@ -36,7 +40,8 @@
     totalItems,
     page = 1,
     totalPages = 1,
-    backLink
+    backLink,
+    illustration
   }: DiaryOpenerProps = $props();
 
   const pageLabel = $derived(totalPages > 1 ? `Page ${page} of ${totalPages}` : undefined);
@@ -49,6 +54,9 @@
     <div class="text">
       {#if html && page === 1}
         <RichText {html} className="opener-lede" />
+      {/if}
+      {#if illustration && page === 1}
+        <InkIllustration name={illustration} className="opener-drawing" sizes="(min-width: 64rem) 34vw, 90vw" />
       {/if}
       {#if note && page === 1}
         <HandNote size="lg" arrow="down" className="opener-note">{note}</HandNote>
@@ -110,6 +118,11 @@
     .diary-opener :global(.opener-lede) {
       font-size: var(--text-lg);
       line-height: var(--leading-snug);
+    }
+
+    .diary-opener :global(.opener-drawing) {
+      inline-size: 100%;
+      max-inline-size: 32rem;
     }
 
     .diary-opener :global(.opener-note) {
