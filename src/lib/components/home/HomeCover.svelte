@@ -26,6 +26,15 @@
   const { compName = "HomeCover", className, customTitle, description, blurb, nextId }: HomeCoverProps = $props();
 
   let title = $derived(parseCoverTitle(customTitle));
+
+  /** Glide to the next spread instead of jumping; respects reduced motion. */
+  const turnPage = (event: MouseEvent) => {
+    const target = document.getElementById(nextId);
+    if (!target) return;
+    event.preventDefault();
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  };
 </script>
 
 <section
@@ -74,7 +83,7 @@
   <div class="cover-imprint">
     <Hanko text={jp.monogram} size="sm" className="cover-hanko" />
     {#if blurb}<p class="cover-blurb">{blurb}</p>{/if}
-    <a class="cover-next" href={`#${nextId}`}>
+    <a class="cover-next" href={`#${nextId}`} onclick={turnPage}>
       <HandNote tag="span" size="lg" arrow="down">Turn the page</HandNote>
     </a>
   </div>
