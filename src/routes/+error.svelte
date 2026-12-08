@@ -46,6 +46,7 @@
       <ol class="ways">
         {#each ways as way, i (way.href)}
           <TocEntry
+            headingTag="h2"
             href={way.href}
             title={way.title}
             folio={String(i + 1).padStart(2, "0")}

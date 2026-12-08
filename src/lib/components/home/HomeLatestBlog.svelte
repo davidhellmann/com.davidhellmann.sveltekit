@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
@@ -25,6 +26,11 @@
     if (clean.length <= max) return clean;
     return `${clean.slice(0, clean.lastIndexOf(" ", max)).replace(/[,;:.]$/, "")}…`;
   };
+
+  const shortDate = (value: unknown) => {
+    const date = toFolioDate(value);
+    return date ? `${date.day} ${date.monthName} ${date.year}` : undefined;
+  };
 </script>
 
 {#if entries.length}
@@ -49,8 +55,8 @@
           className="blog-entry"
           href={entry.url}
           title={entry.title ?? ""}
-          folio={entry.postDate}
-          folioLabel={entry.postDate ? `Published ${entry.postDate}` : undefined}
+          folio={shortDate(entry.postDate)}
+          folioLabel={toFolioDate(entry.postDate) ? `Published ${toFolioDate(entry.postDate)?.long}` : undefined}
           description={excerpt(entry.descriptionPlain)}
         >
           {#if entry.category?.[0]?.title}

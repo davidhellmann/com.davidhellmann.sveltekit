@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
@@ -34,7 +35,7 @@
           { label: "Client", value: firstTitle(featured.client) },
           { label: "Type", value: firstTitle(featured.workType) },
           { label: "Agency", value: firstTitle(featured.agency) },
-          { label: "Served", value: featured.postDate }
+          { label: "Served", value: toFolioDate(featured.postDate)?.year }
         ].filter((row): row is { label: string; value: string } => Boolean(row.value))
       : []
   );
@@ -102,7 +103,7 @@
               className="menu-entry"
               href={entry.url}
               title={entry.title ?? ""}
-              folio={entry.postDate}
+              folio={toFolioDate(entry.postDate)?.year}
               description={firstTitle(entry.client) ?? firstTitle(entry.workType)}
               headingTag="span"
             />

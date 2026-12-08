@@ -179,7 +179,10 @@
       display: block;
       block-size: auto;
       aspect-ratio: 3 / 4;
-      filter: grayscale(1) contrast(1.05);
+      /* Not a link: touch devices would never see colour, so grey only where hover exists. */
+      @media (hover: hover) {
+        filter: grayscale(1) contrast(1.05);
+      }
     }
 
     .about-chapter :global(.plate[data-orientation="landscape"] .plate-image) {

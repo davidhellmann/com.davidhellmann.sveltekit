@@ -178,7 +178,7 @@
   </div>
 
   {#if clientWords}
-    <figure class="recipe-quote span-content">
+    <figure class="recipe-quote">
       <blockquote>
         <p>“{clientWords}”</p>
       </blockquote>
@@ -218,7 +218,7 @@
       }
 
       & dt {
-        font-size: var(--text-2xs, 0.6875rem);
+        font-size: var(--text-xs);
         font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -453,6 +453,7 @@
       margin: 0;
       padding-block-start: clamp(1.5rem, 3vw, 2.5rem);
       border-block-start: var(--rule-hair) solid var(--color-ink);
+      grid-column: content;
 
       @media (width >= 64rem) {
         grid-column: col-3 / span 8;

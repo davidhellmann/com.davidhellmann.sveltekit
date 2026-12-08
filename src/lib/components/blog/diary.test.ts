@@ -26,6 +26,15 @@ describe("toFolioDate", () => {
     expect(toFolioDate("2025-12-31T23:30:00Z")?.iso).toBe("2026-01-01");
   });
 
+  it("reads Craft's short format as Vienna wall time, independent of the runtime zone", () => {
+    // 11:56 PM on 30 Dec in Vienna must stay 30 Dec (UTC would already be 22:56, a UTC parse of the
+    // wall time would roll it over to 31 Dec in Vienna).
+    expect(toFolioDate("12/30/2021, 11:56 PM")?.iso).toBe("2021-12-30");
+    expect(toFolioDate("7/7/2017, 10:08 AM")).toMatchObject({ iso: "2017-07-07", long: "7 July 2017" });
+    expect(toFolioDate("1/1/2026, 12:05 AM")?.iso).toBe("2026-01-01");
+    expect(toFolioDate("6/30/2026, 12:00 PM")?.iso).toBe("2026-06-30");
+  });
+
   it("returns undefined for missing or invalid dates", () => {
     expect(toFolioDate(undefined)).toBeUndefined();
     expect(toFolioDate("")).toBeUndefined();

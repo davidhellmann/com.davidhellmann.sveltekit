@@ -59,7 +59,6 @@ no gradients, no glassmorphism, no drop shadows, no rounded "SaaS cards".
 | `RunningHead`      | `section · jp · folio`, `verso` mirrors it. Decorative (aria-hidden).                                   |
 | `TocEntry`         | `<li>`: Title ——— folio + description. `href`, `title`, `folio`, `folioLabel`, `description`, `headingTag` |
 | `NumberDot`        | ❶ filled ink circle number. `n`, `size`, `tone` ink/paper/outline                                      |
-| `Difficulty`       | ●●○ rating with SR label                                                                               |
 | `HandNote`         | Kalam handwritten note with optional hand-drawn arrow (`left/right/up/down`)                          |
 | `InkRule`          | `hair` / `thin` / `thick` (brushed bar under cover titles)                                             |
 | `Hanko`            | vermilion seal stamp (1–4 glyphs)                                                                      |

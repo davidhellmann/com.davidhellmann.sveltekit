@@ -108,6 +108,13 @@
       &:nth-child(n + 5) {
         content-visibility: auto;
         contain-intrinsic-block-size: auto 36rem;
+        /* content-visibility clips paint at the box: leave room for the plate's
+           keyline, which sits outside the image (outline-offset). */
+        padding: 0.75rem;
+      }
+
+      &:nth-child(n + 5)[data-role="bleed"] {
+        padding-inline: 0;
       }
     }
 

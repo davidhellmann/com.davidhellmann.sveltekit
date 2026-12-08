@@ -49,8 +49,7 @@
     @media (width >= 48rem) {
       .header[data-scrolled] {
         padding-block: 0.65rem;
-        background-color: color-mix(in oklch, var(--color-paper) 94%, transparent);
-        backdrop-filter: blur(var(--blur-sm));
+        background-color: var(--color-paper);
         box-shadow: 0 1px 0 var(--color-ink);
       }
     }

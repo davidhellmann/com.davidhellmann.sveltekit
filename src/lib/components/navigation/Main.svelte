@@ -84,6 +84,8 @@
         z-index: 60;
         background-color: var(--color-ink);
         color: var(--color-paper);
+        --focus-outline-color: var(--color-paper);
+        --focus-outline-offset: -4px;
         padding-block-end: env(safe-area-inset-bottom, 0);
         box-shadow: 0 -1px 0 color-mix(in oklch, var(--color-paper) 12%, transparent);
       }
@@ -123,7 +125,7 @@
           inset-block-start: 0;
           inset-inline: 28%;
           block-size: 3px;
-          background-color: var(--color-butter);
+          background-color: var(--color-paper);
         }
       }
     }

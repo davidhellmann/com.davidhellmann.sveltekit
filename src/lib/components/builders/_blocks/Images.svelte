@@ -7,7 +7,7 @@
   import type { ComponentProps } from "svelte";
 
   /**
-   * Image sets as book plates: grayscale until hovered, optional numbered
+   * Image sets as book plates: grayscale until hovered (hover devices only), optional numbered
    * handwritten captions ("Fig. 03").
    */
   type BlockImage = {
@@ -70,7 +70,10 @@
 
     .plate-frame :global(img) {
       display: block;
-      filter: grayscale(1) contrast(1.05);
+      /* Not a link: touch devices would never see colour, so grey only where hover exists. */
+      @media (hover: hover) {
+        filter: grayscale(1) contrast(1.05);
+      }
       transition: filter 450ms var(--ease-out);
     }
 

@@ -1,11 +1,10 @@
 <script lang="ts">
-  import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
 </script>
 
-<main id="content" class="work-main fluid-grid" use:useWaypoint={{ staggeringDelay: 80 }} data-waypoint>
+<main id="content" class="work-main fluid-grid">
   {@render children?.()}
 </main>
 

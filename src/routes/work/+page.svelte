@@ -61,7 +61,7 @@
         <span aria-hidden="true">01 — {formatPlateNumber(platesCount)}</span>
       </p>
     </header>
-    <WorkPlates entries={workEntries} prioritizeFirst={true} />
+    <WorkPlates entries={workEntries} />
   </section>
 {/if}
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import type { WorkEntry } from "#lib/types/content.js";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import Image from "#lib/components/media/Image.svelte";
   import NumberDot from "#lib/components/diary/NumberDot.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
@@ -41,7 +42,7 @@
 </script>
 
 {#if plates.length > 0}
-  <ol class={cx("work-plates", className)} data-comp={compName}>
+  <ol class={cx("work-plates", className)} data-comp={compName} use:useWaypoint={{ staggeringDelay: 80 }} data-waypoint>
     {#each plates as entry, i (entry.id)}
       {@const image = entry.image?.[0]}
       {@const number = i + 1}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toFolioDate } from "#lib/components/blog/diary.js";
   import { cx } from "#lib/utils/classNames.js";
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
@@ -72,9 +73,9 @@
                 <NumberDot n={i + 1} size="sm" decorative />
                 <span class="caption-text">
                   <span class="caption-title">{plate.entry.title}</span>
-                  {#if plate.entry.postDate || plate.camera}
+                  {#if toFolioDate(plate.entry.postDate) || plate.camera}
                     <span class="caption-meta">
-                      {[plate.entry.postDate, plate.camera].filter(Boolean).join(" · ")}
+                      {[toFolioDate(plate.entry.postDate)?.long, plate.camera].filter(Boolean).join(" · ")}
                     </span>
                   {/if}
                 </span>

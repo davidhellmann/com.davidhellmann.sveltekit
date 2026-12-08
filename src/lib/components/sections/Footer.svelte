@@ -156,21 +156,6 @@
       line-height: 0.84;
     }
 
-    .opener :global(.footer-note) {
-      color: var(--color-butter);
-    }
-
-    .opener :global(.footer-hanko) {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-start: 0;
-      rotate: 8deg;
-
-      @media (width < 40rem) {
-        display: none;
-      }
-    }
-
     .columns {
       display: grid;
       gap: 2.5rem 3rem;
@@ -278,6 +263,23 @@
       font-family: var(--font-jp);
       font-weight: 400;
       letter-spacing: 0.3em;
+    }
+  }
+  /* Child-component overrides must beat the child's own @layer components rules. */
+  @layer utilities {
+    .opener :global(.footer-hanko) {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-start: 0;
+      rotate: 8deg;
+
+      @media (width < 40rem) {
+        display: none;
+      }
+    }
+
+    .opener :global(.footer-note) {
+      color: var(--color-paper);
     }
   }
 </style>

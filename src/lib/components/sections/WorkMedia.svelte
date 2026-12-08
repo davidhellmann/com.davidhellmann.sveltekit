@@ -2,6 +2,7 @@
   import type { ComponentProps } from "svelte";
   import type { WorkEntry } from "#lib/types/content.js";
   import { cx } from "#lib/utils/classNames.js";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import LightboxWork from "#lib/components/modals/LightboxWork.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import { jp } from "#lib/data/japanese.js";
@@ -33,21 +34,24 @@
       </p>
     </header>
 
-    <div class="media-groups">
-      {#each mediaGroups as group (group.images
-        .map((image) => image?.id)
-        .filter(Boolean)
-        .join("-"))}
-        <div class="is-fadeIn" data-waypoint-target>
-          <LightboxWork
-            images={getImages(group)}
-            ratio={group.ratio}
-            firstPlate={group.firstPlate}
-            showCaption={group.showCaption ?? true}
-          />
-        </div>
-      {/each}
-    </div>
+    <!-- Keyed per project: the waypoint holder must re-arm on prev/next navigation. -->
+    {#key entry?.id}
+      <div class="media-groups" use:useWaypoint={{ staggeringDelay: 80 }} data-waypoint>
+        {#each mediaGroups as group (group.images
+          .map((image) => image?.id)
+          .filter(Boolean)
+          .join("-"))}
+          <div class="is-fadeIn" data-waypoint-target>
+            <LightboxWork
+              images={getImages(group)}
+              ratio={group.ratio}
+              firstPlate={group.firstPlate}
+              showCaption={group.showCaption ?? true}
+            />
+          </div>
+        {/each}
+      </div>
+    {/key}
   </section>
 {/if}
 

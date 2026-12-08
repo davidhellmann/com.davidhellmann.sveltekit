@@ -133,7 +133,7 @@
     }
 
     dt {
-      font-size: var(--text-2xs);
+      font-size: var(--text-xs);
       font-weight: 700;
       letter-spacing: var(--tracking-widest);
       text-transform: uppercase;

@@ -24,9 +24,42 @@ const longFormatter = new Intl.DateTimeFormat("en-GB", {
 
 export const UNDATED = "Undated";
 
+/** Craft's `@formatDateTime(format: "short")`: site-local wall time, e.g. `12/30/2021, 11:56 PM`. */
+const CRAFT_SHORT_DATE = /^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})\s*([AP]M)$/i;
+
+const offsetFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: DIARY_TIME_ZONE,
+  hourCycle: "h23",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric"
+});
+
+/** Milliseconds the diary time zone is ahead of UTC at `instant`. */
+const zoneOffset = (instant: number) => {
+  const p = Object.fromEntries(offsetFormatter.formatToParts(instant).map((part) => [part.type, Number(part.value)]));
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(instant / 60_000) * 60_000;
+};
+
+/**
+ * Wall time in the diary time zone → instant. Parsed by hand so it is the same in
+ * every JS engine and never depends on the server's or visitor's own time zone.
+ */
+const fromDiaryWallTime = (match: RegExpMatchArray) => {
+  const [, month, day, year, hour, minute, meridiem] = match;
+  const hour24 = (Number(hour) % 12) + (meridiem.toUpperCase() === "PM" ? 12 : 0);
+  const asUtc = Date.UTC(Number(year), Number(month) - 1, Number(day), hour24, Number(minute));
+  const guess = asUtc - zoneOffset(asUtc);
+  return new Date(asUtc - zoneOffset(guess));
+};
+
 export const parsePostDate = (value: unknown): Date | undefined => {
   if (value == null || value === "") return undefined;
-  const date = value instanceof Date ? value : new Date(value as string | number);
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? undefined : value;
+  const craftShort = typeof value === "string" ? value.trim().match(CRAFT_SHORT_DATE) : null;
+  const date = craftShort ? fromDiaryWallTime(craftShort) : new Date(value as string | number);
   return Number.isNaN(date.getTime()) ? undefined : date;
 };
 

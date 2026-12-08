@@ -11,6 +11,12 @@
     scrollbar-gutter: stable;
     hyphens: auto;
     font-size-adjust: from-font;
+    /* Anchors and focused elements must clear the fixed mobile obi / sticky header. */
+    scroll-padding-block: 1rem var(--obi-offset, 0px);
+
+    @media (width >= 48rem) {
+      scroll-padding-block-start: 5.5rem;
+    }
     font-kerning: normal;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;

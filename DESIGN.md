@@ -8,7 +8,7 @@ The site is designed as a printed travel diary ("制作の旅日記 — a design
 
 - Black & white first. Tints (`--color-butter`, `--color-cream`, `--color-paper-warm`) are backgrounds for whole spreads, never text or small chips. `--color-shu` (vermilion) is reserved for the Hanko seal.
 - No gradients, glass, drop shadows or rounded cards. Square images; thumbnails are grayscale and return to colour on hover/focus. Photo pages stay in colour.
-- Reuse the book primitives in `src/lib/components/diary/` (`KanjiTag`, `SectionTitle`, `RunningHead`, `TocEntry`, `NumberDot`, `Difficulty`, `HandNote`, `InkRule`, `Hanko`) before creating new variants.
+- Reuse the book primitives in `src/lib/components/diary/` (`KanjiTag`, `SectionTitle`, `RunningHead`, `TocEntry`, `NumberDot`, `HandNote`, `InkRule`, `Hanko`, `InkIllustration`) before creating new variants.
 - `data-theme="dark"` marks an ink page (black paper, white ink), used sparingly (footer, code plates).
 
 ## Typography and tokens
