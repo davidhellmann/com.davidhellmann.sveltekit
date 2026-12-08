@@ -15,9 +15,9 @@ pages with `mix-blend-mode: multiply`, so **a pure white background is essential
 
 ## Status
 
-Done: `cover-desk.png` and `tool-coffee.png` (generated); `tool-laptop`, `tool-keyboard`, `tool-camera` and
-`tool-notebook` were cut out of `cover-desk.png`, so they match it exactly. **Still needed: items 7–10**
-(`chapter-work`, `chapter-blog`, `chapter-photos`, `lost-traveller`); item 11 is optional.
+Done and wired in: items 1–10 (`tool-laptop` is now its own drawing, no longer a crop of `cover-desk`).
+**Still needed: item 12** (`chapter-about`, About opener) — or item 11 instead, if a portrait drawing is preferred
+over the photo. Item 13 is optional.
 
 ## Deliverables
 
@@ -36,7 +36,9 @@ Save every image as PNG (≥ 2400 px on the long edge) into
 | 8  | `chapter-blog.png`      | Blog index opener                     | A cosy corner-shop front at night like a tiny standing bar / reading kiosk: awning, hanging paper lantern (blank, no lettering), stacks of notebooks and magazines in the window, a stool outside. Landscape 3:2.                                                                                                                  |
 | 9  | `chapter-photos.png`    | Photos index opener                   | An open camera bag seen from above with two lenses, film canisters, a lens cloth, SD cards, a small notebook. Landscape 3:2.                                                                                                                                                                                                       |
 | 10 | `lost-traveller.png`    | 404 page                              | A traveller seen from behind with a backpack, holding a large unfolded paper map, standing at a fork in a narrow street with signposts (signs blank). Portrait 4:5.                                                                                                                                                               |
-| 11 | `portrait-david.png`    | About cover (optional)                | **Only with a reference photo of David** (attach one): a loose ink portrait, head and shoulders, three-quarter view, friendly expression. Portrait 4:5. Skip this item if no reference photo is attached.                                                                                                                         |
+| 11 | `portrait-david.png`    | About opener (alternative to the photo) | **Attach the About portrait photo** (man seen from behind, black T-shirt, open-face motorcycle helmet with a bubble visor). Redraw exactly that pose as an ink drawing: head and shoulders from behind, helmet with visor, the T-shirt as solid black. Portrait 4:5.                                                          |
+| 12 | `chapter-about.png`     | About opener (next to the text)       | A small still life on the floor against a white wall: an open-face motorcycle helmet with a bubble visor resting on a wooden stool, a road bike leaning on the wall behind it, a camera hanging from the handlebar by its strap, a coffee cup on the floor next to the stool. Landscape 3:2.                                     |
+| 13 | `about-career.png`      | About · career list (optional)        | A tidy stack of old ID badges, lanyards and business cards next to a small potted plant, seen slightly from above. Landscape 3:2.                                                                                                                                                                                                  |
 
 ## Notes
 
