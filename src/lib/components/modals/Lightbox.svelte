@@ -35,7 +35,7 @@
   <div data-comp={compName} class={cx("lightbox", className)} use:useLightbox={{ items }}>
     <Grid columns="image-gallery" gap={4}>
       {#each images.slice(0, 3) as image, i (image?.id ?? i)}
-        <Image index={i} {image} className={ratio} noscript={false} />
+        <div class="ink-sheet"><Image index={i} {image} className={ratio} noscript={false} /></div>
       {/each}
     </Grid>
     <button type="button" class="open" data-index="0">

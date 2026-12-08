@@ -56,7 +56,7 @@
       {#each plates as image, plateIndex (image.id ?? plateIndex)}
         {@const landscape = (image.width ?? 0) > (image.height ?? 0)}
         <li class="plate is-fadeInUp" data-orientation={landscape ? "landscape" : "portrait"} data-waypoint-target>
-          <figure class="plate-figure">
+          <figure class="plate-figure ink-sheet">
             <Image
               className="plate-image"
               {image}

@@ -13,12 +13,13 @@
   type BlockImage = {
     compName?: string;
     images: ComponentProps<typeof Image>["image"][];
+    /** CMS crop ratio; ignored in grids so images keep their full proportions. */
     ratio?: string;
     showCaption?: boolean;
     imagesViewMode?: string;
   };
 
-  const { compName = "BlockImages", images, ratio, showCaption, imagesViewMode }: BlockImage = $props();
+  const { compName = "BlockImages", images, showCaption, imagesViewMode }: BlockImage = $props();
 
   type Columns = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -38,8 +39,8 @@
         {#each images as image, index (image?.id ?? index)}
           {@const caption = getCaption(image)}
           <figure class="plate">
-            <div class="plate-frame">
-              <Image {image} className={ratio} />
+            <div class="plate-frame ink-sheet">
+              <Image {image} />
             </div>
             {#if caption}
               <Caption text={caption} source={image?.source} size="sm" className="plate-caption" />
@@ -60,12 +61,13 @@
     .plate {
       display: grid;
       align-content: start;
-      gap: 0.6rem;
+      gap: 1.25rem;
       margin: 0;
     }
 
-    .plate-frame {
-      overflow: hidden;
+    .plate-frame :global(img) {
+      inline-size: 100%;
+      block-size: auto;
     }
 
     .plate-frame :global(img) {

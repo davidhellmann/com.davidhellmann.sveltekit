@@ -56,7 +56,7 @@
       </a>
     </div>
 
-    <div class="plate is-fadeInUp" data-waypoint-target>
+    <div class="plate ink-sheet is-fadeInUp" data-waypoint-target>
       {#if featured.image?.[0]}
         <a class="plate-link" href={featured.url} tabindex="-1" aria-hidden="true">
           <Image className="plate-image" image={featured.image[0]} decorative sizes="(min-width: 64rem) 55vw, 100vw" />
@@ -103,6 +103,8 @@
     .home-latest-work {
       position: relative;
       isolation: isolate;
+      /* The isolated group needs its own paper, or marker hovers blend against nothing. */
+      background-color: var(--color-paper);
       row-gap: clamp(2rem, 4.5vw, 4rem);
       padding-block: clamp(3.5rem, 8vw, 8rem);
       color: var(--color-ink);

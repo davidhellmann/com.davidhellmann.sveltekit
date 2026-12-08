@@ -68,6 +68,8 @@
     .home-latest-blog {
       position: relative;
       isolation: isolate;
+      /* The isolated group needs its own paper, or marker hovers blend against nothing. */
+      background-color: var(--color-paper);
       row-gap: clamp(2rem, 4vw, 3.5rem);
       padding-block: clamp(3rem, 7vw, 7rem);
       color: var(--color-ink);

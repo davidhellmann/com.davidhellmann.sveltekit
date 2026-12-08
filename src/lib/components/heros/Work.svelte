@@ -70,7 +70,7 @@
     {/if}
 
     <div class="project-spread span-content">
-      <figure class="project-plate">
+      <figure class="project-plate ink-sheet">
         <div class="plate-frame">
           {#if heroImage}
             <Image

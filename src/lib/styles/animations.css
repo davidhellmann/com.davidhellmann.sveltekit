@@ -52,7 +52,7 @@
 
     [data-waypoint-target][data-waypoint-animated].is-fadeInUp {
       opacity: 1;
-      translate: 0 0;
+      translate: none;
     }
 
     html.js [data-waypoint-target]:not([data-waypoint-animated]).is-zoomInUp {
@@ -64,8 +64,8 @@
 
     [data-waypoint-target][data-waypoint-animated].is-zoomInUp {
       opacity: 1;
-      translate: 0 0;
-      scale: 1;
+      translate: none;
+      scale: none;
       transition-duration: 500ms;
       transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
@@ -79,8 +79,8 @@
 
     [data-waypoint-target][data-waypoint-animated].is-zoomInDown {
       opacity: 1;
-      translate: 0 0;
-      scale: 1;
+      translate: none;
+      scale: none;
       transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
@@ -92,7 +92,7 @@
 
     [data-waypoint-target][data-waypoint-animated].is-fadeInDown {
       opacity: 1;
-      translate: 0 0;
+      translate: none;
     }
 
     html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInLeft {
@@ -103,7 +103,7 @@
 
     [data-waypoint-target][data-waypoint-animated].is-fadeInLeft {
       opacity: 1;
-      translate: 0 0;
+      translate: none;
     }
 
     html.js [data-waypoint-target]:not([data-waypoint-animated]).is-fadeInLeftDown {
@@ -115,8 +115,8 @@
 
     [data-waypoint-target][data-waypoint-animated].is-fadeInLeftDown {
       opacity: 1;
-      translate: 0 0;
-      scale: 1;
+      translate: none;
+      scale: none;
     }
 
     html.js [data-waypoint-target]:not([data-waypoint-animated]).is-blurInLeftDown {
@@ -129,8 +129,8 @@
     @media (width < 40rem) {
       html.js main [data-waypoint-target]:not([data-waypoint-animated]).is-blurInLeftDown {
         opacity: 1;
-        translate: 0 0;
-        scale: 1;
+        translate: none;
+        scale: none;
         filter: none;
         transition: none;
         will-change: auto;
@@ -139,8 +139,8 @@
 
     [data-waypoint-target][data-waypoint-animated].is-blurInLeftDown {
       opacity: 1;
-      translate: 0 0;
-      scale: 1;
+      translate: none;
+      scale: none;
     }
 
     /* Desktop-only blur for better mobile performance */
@@ -163,7 +163,7 @@
 
     [data-waypoint-target][data-waypoint-animated].is-fadeInRight {
       opacity: 1;
-      translate: 0 0;
+      translate: none;
     }
   }
 }

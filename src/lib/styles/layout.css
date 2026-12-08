@@ -436,12 +436,31 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      translate: var(--sheet-x, 0.85rem) var(--sheet-y, 0.85rem);
-      rotate: var(--sheet-tilt, -1.6deg);
+      translate: var(--sheet-x, var(--auto-sheet-x, 0.85rem)) var(--sheet-y, var(--auto-sheet-y, 0.85rem));
+      rotate: var(--sheet-tilt, var(--auto-sheet-tilt, -1.6deg));
       background-color: var(--color-ink);
       clip-path: polygon(0 1.5%, 38% 0, 100% 1%, 99.2% 52%, 100% 98.5%, 61% 100%, 0.6% 99%, 0 47%);
       pointer-events: none;
     }
+  }
+
+  /* Neighbours in a grid get different sheets without per-component tuning:
+     the sheet or its (grand)parent's position picks a variant. Explicit
+     --sheet-* values always win over these fallbacks. */
+  .ink-sheet:where(:nth-child(3n + 2)),
+  :where(:nth-child(3n + 2)) > .ink-sheet,
+  :where(:nth-child(3n + 2)) > * > .ink-sheet {
+    --auto-sheet-x: -0.7rem;
+    --auto-sheet-y: 0.75rem;
+    --auto-sheet-tilt: 1.3deg;
+  }
+
+  .ink-sheet:where(:nth-child(3n)),
+  :where(:nth-child(3n)) > .ink-sheet,
+  :where(:nth-child(3n)) > * > .ink-sheet {
+    --auto-sheet-x: 0.6rem;
+    --auto-sheet-y: 0.6rem;
+    --auto-sheet-tilt: -0.8deg;
   }
 
   /* Page opener inside an ink band: full width, its own grid and spacing. */

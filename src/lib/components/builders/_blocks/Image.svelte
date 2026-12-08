@@ -26,7 +26,7 @@
 
 {#if image}
   <figure class="block-image" data-comp={compName} data-width={dataWidth}>
-    <Image {image} {className} />
+    <div class="ink-sheet"><Image {image} {className} /></div>
     {#if showCaption && captionText}
       <Caption text={captionText} source={image.source} className="plate-caption block-image-caption" />
     {/if}

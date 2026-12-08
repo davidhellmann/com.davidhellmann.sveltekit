@@ -63,7 +63,7 @@
 
   {#if image?.url}
     <figure class="cover-portrait">
-      <div class="cover-frame">
+      <div class="cover-frame ink-sheet">
         <Image
           className="cover-image"
           {image}
@@ -150,10 +150,8 @@
       }
     }
 
-    .cover-frame {
-      padding: clamp(0.5rem, 1.2vw, 1rem);
-      border: var(--rule-thin) solid var(--color-ink);
-      background-color: var(--color-paper);
+    .cover-frame :global(.cover-image) {
+      display: block;
     }
 
     .cover-caption {

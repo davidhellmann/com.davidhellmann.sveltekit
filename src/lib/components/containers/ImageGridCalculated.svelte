@@ -20,7 +20,7 @@
   <div data-comp={compName} class={cx("calculated-grid", className)}>
     {#each images as image, index (image?.id ?? index)}
       {#if image && image?.width && image?.height}
-        <div class="cell" style={`--ratio: ${image.width} / ${image.height};`}>
+        <div class="cell ink-sheet" style={`--ratio: ${image.width} / ${image.height};`}>
           <Image {image} className="calc-image" noscript={false} />
         </div>
       {/if}
@@ -49,7 +49,6 @@
       flex-basis: 0;
       flex-grow: calc(var(--ratio) * 2);
       aspect-ratio: var(--ratio);
-      overflow: hidden;
     }
 
     .calculated-grid :global(.calc-image) {

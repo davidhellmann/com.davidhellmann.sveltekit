@@ -68,7 +68,7 @@
       <figure class="plate" data-portrait={isPortrait(image) ? "" : undefined}>
         <button
           type="button"
-          class="plate-trigger"
+          class="plate-trigger ink-sheet"
           aria-label={`Enlarge image ${firstPlate + i}${alt ? `: ${alt}` : ""}`}
           onclick={forwardToImage}
         >
@@ -150,11 +150,10 @@
       display: block;
       inline-size: 100%;
       padding: 0;
-      border: var(--rule-hair) solid var(--color-ink);
-      background-color: var(--color-paper);
+      border: 0;
+      background: none;
       color: inherit;
       cursor: zoom-in;
-      overflow: clip;
     }
 
     .plate-trigger :global(.plate-image) {
