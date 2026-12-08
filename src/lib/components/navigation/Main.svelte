@@ -5,7 +5,8 @@
 
   /**
    * One nav landmark, two presentations (CSS only):
-   * - ≥ 48rem: inline links in the header, Japanese label set small above.
+   * - ≥ 48rem: inline links in the header, English only; on hover/focus the
+   *   Japanese label is swiped over it like a black marker (absolute, no shift).
    * - < 48rem: fixed black "obi" (book belly band) along the bottom edge.
    */
   type NavigationMainProps = {
@@ -145,8 +146,30 @@
         padding-block: 0.25rem 0.55rem;
       }
 
+      /* Marker: covers the label, so the layout never moves. */
       .nav-jp {
-        color: var(--color-graphite);
+        position: absolute;
+        inset-block: 0 0.3rem;
+        inset-inline-start: 50%;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        min-inline-size: calc(100% + 0.8em);
+        margin: 0;
+        padding-inline: 0.4em;
+        translate: -50% 0;
+        rotate: -1.5deg;
+        font-size: var(--text-sm);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        background-color: var(--color-ink);
+        color: var(--color-paper);
+        clip-path: polygon(0 8%, 0 8%, 1% 94%, 1% 94%);
+        pointer-events: none;
+      }
+
+      .nav-link:is(:hover, :focus-visible) .nav-jp {
+        clip-path: polygon(0 8%, 100% 0, 99% 100%, 1% 94%);
       }
 
       .nav-label {
@@ -165,7 +188,6 @@
         transform-origin: left;
       }
 
-      .nav-link:hover::after,
       .nav-link[aria-current="page"]::after {
         scale: 1 1;
       }
@@ -173,6 +195,10 @@
       @media (prefers-reduced-motion: no-preference) {
         .nav-link::after {
           transition: scale 260ms var(--ease-out);
+        }
+
+        .nav-jp {
+          transition: clip-path 220ms var(--ease-out);
         }
       }
     }
