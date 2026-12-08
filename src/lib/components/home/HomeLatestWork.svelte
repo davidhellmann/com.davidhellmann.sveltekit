@@ -4,13 +4,17 @@
   import Image from "#lib/components/media/Image.svelte";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
-  import { jp } from "#lib/data/japanese.js";
   import { pluralize } from "#lib/components/home/home-content.js";
   import type { WorkCardEntry } from "#lib/types/content.js";
 
-  /** Latest project as a feature (image + text), the next three in a quiet row below. */
+  /**
+   * Selected work as a typographic index: one large title per project.
+   * With a mouse, hovering a title shows the project image on an ink sheet
+   * behind the list, trailing the pointer; the other titles step back.
+   * Touch devices get a small thumbnail in every row instead.
+   */
   type HomeLatestWorkProps = {
-    /** Section id, the target of the previous section's jump link. */
+    /** Section id. */
     id?: string;
     compName?: string;
     className?: string;
@@ -20,84 +24,134 @@
 
   const { compName = "HomeLatestWork", className, id, entries, total }: HomeLatestWorkProps = $props();
 
-  let featured = $derived(entries[0]);
-  let more = $derived(entries.slice(1, 4));
-
   const firstTitle = (items?: ({ title?: string } | undefined)[]) =>
     items?.map((item) => item?.title).find((title): title is string => Boolean(title));
 
-  /** One quiet line instead of a meta grid: client · type · year. */
-  let meta = $derived(
-    featured
-      ? [firstTitle(featured.client), firstTitle(featured.workType), toFolioDate(featured.postDate)?.year]
-          .filter(Boolean)
-          .join(" · ")
-      : ""
-  );
+  const metaFor = (entry: WorkCardEntry) =>
+    [firstTitle(entry.client) ?? firstTitle(entry.workType), toFolioDate(entry.postDate)?.year]
+      .filter(Boolean)
+      .join(" · ");
+
+  /** A small, stable tilt per project so the sheets never repeat the same angle. */
+  const tiltFor = (index: number) => `${[-2.2, 1.6, -1.1, 2.4, -1.8, 1][index % 6]}deg`;
+
+  // ── Pointer-trailing preview ──────────────────────────────────────────
+  let list: HTMLDivElement | undefined = $state();
+  let preview: HTMLDivElement | undefined = $state();
+  /** Index of the project under the mouse, -1 when none. */
+  let active = $state(-1);
+  /** Preview images are only rendered after the first mouse hover, so they never load on touch. */
+  let armed = $state(false);
+
+  const target = { x: 0, y: 0 };
+  const position = { x: 0, y: 0 };
+  let frame = 0;
+
+  const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const paint = () => {
+    preview?.style.setProperty("translate", `${position.x}px ${position.y}px`);
+  };
+
+  const follow = () => {
+    const ease = prefersReducedMotion() ? 1 : 0.14;
+    position.x += (target.x - position.x) * ease;
+    position.y += (target.y - position.y) * ease;
+    paint();
+    const settled = Math.abs(target.x - position.x) < 0.3 && Math.abs(target.y - position.y) < 0.3;
+    frame = settled ? 0 : requestAnimationFrame(follow);
+  };
+
+  const track = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse" || !list) return;
+    const rect = list.getBoundingClientRect();
+    target.x = event.clientX - rect.left;
+    target.y = event.clientY - rect.top;
+    if (!frame) frame = requestAnimationFrame(follow);
+  };
+
+  const show = (index: number, event: PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    armed = true;
+    if (active === -1) {
+      // Appear where the pointer is instead of gliding in from the last spot.
+      track(event);
+      position.x = target.x;
+      position.y = target.y;
+      paint();
+    }
+    active = index;
+  };
+
+  const hide = () => {
+    active = -1;
+  };
+
+  $effect(() => () => cancelAnimationFrame(frame));
 </script>
 
-{#if featured}
+{#if entries.length}
   <section
     class={cx("home-latest-work fluid-grid", className)}
     data-comp={compName}
     {id}
     aria-labelledby="home-latest-work-title"
-    use:useWaypoint
+    use:useWaypoint={{ staggeringDelay: 80 }}
     data-waypoint
   >
     <div class="heading">
-      <SectionTitle
-        watermark="section"
-        id="home-latest-work-title"
-        title="Latest project"
-        jp={jp.work}
-        kicker="Work"
-        size="lg"
-      />
+      <SectionTitle id="home-latest-work-title" title="Selected work" kicker="Work" size="lg" />
       <a class="chapter-link" href="/work">
         <span class="marker">All {pluralize(total, "project")} <span aria-hidden="true">→</span></span>
       </a>
     </div>
 
-    <div class="plate ink-sheet is-fadeInUp" data-waypoint-target>
-      {#if featured.image?.[0]}
-        <a class="plate-link" href={featured.url} tabindex="-1" aria-hidden="true">
-          <Image className="plate-image" image={featured.image[0]} decorative sizes="(min-width: 64rem) 55vw, 100vw" />
-        </a>
-      {/if}
-    </div>
+    <div
+      class="index-wrap"
+      bind:this={list}
+      onpointermove={track}
+      onpointerleave={hide}
+      data-active={active > -1 ? "" : undefined}
+      role="presentation"
+    >
+      <ol class="index">
+        {#each entries as entry, index (entry.id)}
+          {@const meta = metaFor(entry)}
+          <li class="row is-fadeInUp" data-waypoint-target>
+            <a class="row-link" href={entry.url} onpointerenter={(event) => show(index, event)}>
+              {#if entry.image?.[0]}
+                <span class="row-thumb ink-sheet" style:--sheet-tilt={tiltFor(index)} aria-hidden="true">
+                  <Image image={entry.image[0]} decorative className="thumb-image" sizes="6rem" />
+                </span>
+              {/if}
+              <span class="row-title"><span class="marker" data-solid>{entry.title}</span></span>
+              {#if meta}<span class="row-meta">{meta}</span>{/if}
+            </a>
+          </li>
+        {/each}
+      </ol>
 
-    <div class="feature">
-      <h3 class="feature-title">
-        <a class="feature-title-link" href={featured.url}><span class="marker">{featured.title}</span></a>
-      </h3>
-      {#if meta}<p class="feature-meta">{meta}</p>{/if}
-      {#if featured.descriptionPlain}
-        <p class="feature-description">{featured.descriptionPlain}</p>
-      {/if}
-      <a class="feature-cta" href={featured.url}>
-        <span class="marker">View the project <span aria-hidden="true">→</span></span>
-        <span class="sr-only">: {featured.title}</span>
-      </a>
-    </div>
-
-    {#if more.length}
-      <div class="more">
-        <h3 class="more-title">More projects</h3>
-        <ul class="more-list">
-          {#each more as entry (entry.id)}
-            <li class="more-item">
-              <a class="more-link" href={entry.url}><span class="marker">{entry.title}</span></a>
-              <p class="more-meta">
-                {[firstTitle(entry.client) ?? firstTitle(entry.workType), toFolioDate(entry.postDate)?.year]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            </li>
+      <div class="preview" bind:this={preview} aria-hidden="true">
+        {#if armed}
+          {#each entries as entry, index (entry.id)}
+            {#if entry.image?.[0]}
+              <div
+                class="preview-sheet ink-sheet"
+                data-shown={index === active ? "" : undefined}
+                style:--sheet-tilt={tiltFor(index)}
+              >
+                <Image
+                  image={entry.image[0]}
+                  decorative
+                  className="preview-image"
+                  sizes="(min-width: 80rem) 30rem, 36vw"
+                />
+              </div>
+            {/if}
           {/each}
-        </ul>
+        {/if}
       </div>
-    {/if}
+    </div>
   </section>
 {/if}
 
@@ -108,15 +162,13 @@
       isolation: isolate;
       /* The isolated group needs its own paper, or marker hovers blend against nothing. */
       background-color: var(--color-paper);
-      row-gap: clamp(2rem, 4.5vw, 4rem);
+      row-gap: clamp(2.5rem, 5vw, 4.5rem);
       padding-block: clamp(3.5rem, 8vw, 8rem);
       color: var(--color-ink);
     }
 
     .heading,
-    .plate,
-    .feature,
-    .more {
+    .index-wrap {
       grid-column: content;
       min-inline-size: 0;
     }
@@ -129,55 +181,8 @@
       gap: 1.5rem 2rem;
     }
 
-    .plate-link {
-      display: block;
-      overflow: hidden;
-    }
-
-    .feature {
-      display: grid;
-      gap: clamp(1rem, 2vw, 1.5rem);
-      align-content: center;
-      justify-items: start;
-    }
-
-    .feature-title {
-      font-family: var(--font-body);
-      font-size: var(--text-3xl);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
-    }
-
-    .feature-title-link,
-    .more-link {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .feature-meta,
-    .more-meta {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--color-ink-soft);
-    }
-
-    .feature-description {
-      max-inline-size: var(--measure);
-      font-size: var(--text-base);
-      line-height: var(--leading-relaxed);
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 5;
-      line-clamp: 5;
-      overflow: hidden;
-    }
-
-    .feature-cta,
     .chapter-link {
       display: inline-flex;
-      gap: 0.5em;
       font-size: var(--text-sm);
       font-weight: 800;
       letter-spacing: var(--tracking-wider);
@@ -186,73 +191,129 @@
       text-decoration: none;
     }
 
-    .more {
-      display: grid;
-      gap: 1.25rem;
-      padding-block-start: clamp(1rem, 3vw, 2.5rem);
+    /* ── Index ─────────────────────────────────────────────────────────── */
+    .index-wrap {
+      position: relative;
     }
 
-    .more-title {
-      font-size: var(--text-xs);
-      font-weight: 800;
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
-    }
-
-    .more-list {
+    .index {
       display: grid;
-      gap: 1.5rem var(--col-gap);
+      gap: clamp(0.75rem, 2vw, 1.5rem);
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+
+    .row-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.35rem 2rem;
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 250ms var(--ease-out);
 
       @media (width >= 48rem) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr) auto;
       }
     }
 
-    .more-item {
-      display: grid;
-      gap: 0.35rem;
-      align-content: start;
-    }
-
-    .more-link {
-      justify-self: start;
-      font-size: var(--text-xl);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.015em;
+    .row-title {
+      min-inline-size: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-5xl);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.035em;
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
-    @media (width >= 64rem) {
-      .plate {
-        grid-column: col-1 / span 7;
+    .row-meta {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+    }
+
+    /* While one project is under the mouse, the others step back. */
+    .index-wrap[data-active] .row-link:not(:hover) {
+      opacity: 0.28;
+    }
+
+    /* ── Touch: a small thumbnail in each row ──────────────────────────── */
+    .row-thumb {
+      display: none;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .row-link {
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        align-items: center;
+        column-gap: 1.25rem;
       }
 
-      .feature {
-        grid-column: col-9 / span 4;
+      .row-thumb {
+        --sheet-x: 0.4rem;
+        --sheet-y: 0.4rem;
+
+        display: block;
+        grid-row: 1 / span 2;
+      }
+
+      .row-thumb :global(.thumb-image) {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      .row-title {
+        font-size: var(--text-3xl);
+      }
+
+      .preview {
+        display: none;
       }
     }
-  }
 
-  @layer utilities {
-    .home-latest-work :global(.plate-image) {
+    /* ── Mouse: the trailing preview behind the titles ────────────────── */
+    .preview {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      z-index: -1;
+      display: grid;
+      inline-size: clamp(16rem, 30vw, 30rem);
+      pointer-events: none;
+    }
+
+    .preview-sheet {
+      grid-area: 1 / 1;
+      translate: -50% -50%;
+      scale: 0.94;
+      opacity: 0;
+      transition:
+        opacity 220ms var(--ease-out),
+        scale 320ms var(--ease-out);
+
+      &[data-shown] {
+        scale: 1;
+        opacity: 1;
+      }
+    }
+
+    .preview :global(.preview-image) {
       display: block;
-      aspect-ratio: 4 / 3;
+      inline-size: 100%;
       block-size: auto;
       filter: grayscale(1) contrast(1.05);
-      transition: filter 400ms var(--ease-out);
-    }
-
-    .home-latest-work:has(:is(.plate-link, .feature-title-link, .feature-cta):is(:hover, :focus-visible))
-      :global(.plate-image) {
-      filter: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .home-latest-work :global(.plate-image) {
+      .row-link,
+      .preview-sheet {
         transition: none;
       }
     }
