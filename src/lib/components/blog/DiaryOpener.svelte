@@ -1,15 +1,14 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
-  import HandNote from "#lib/components/diary/HandNote.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import InkIllustration from "#lib/components/diary/InkIllustration.svelte";
   import type { IllustrationName } from "#lib/illustrations/manifest.js";
 
   /**
-   * Chapter opener for the diary index, category and tag pages:
-   * running head, kanji banner + brush title (h1) on the left, lede and a
-   * handwritten aside on the right. Sits inside a black PageBand.
+   * Opener for the blog index, category and tag pages inside a black PageBand:
+   * eyebrow, large title, lede and the entry count stacked on the left; an
+   * optional ink drawing on the right (first page only).
    */
   type DiaryOpenerProps = {
     compName?: string;
@@ -19,8 +18,6 @@
     jp?: string;
     /** Rich-text lede from the CMS. */
     html?: string;
-    /** Handwritten aside (Kalam). */
-    note?: string;
     totalItems?: number;
     page?: number;
     totalPages?: number;
@@ -36,7 +33,6 @@
     kicker,
     jp,
     html,
-    note,
     totalItems,
     page = 1,
     totalPages = 1,
@@ -48,18 +44,11 @@
 </script>
 
 <header class={cx("diary-opener", className)} data-comp={compName}>
-  <div class="spread">
-    <SectionTitle tag="h1" {title} {jp} {kicker} size="xl" className="opener-title" />
-
+  <div class="spread" data-art={illustration && page === 1 ? "" : undefined}>
     <div class="text">
+      <SectionTitle tag="h1" {title} {jp} {kicker} size="xl" className="opener-title" />
       {#if html && page === 1}
         <RichText {html} className="opener-lede" />
-      {/if}
-      {#if illustration && page === 1}
-        <InkIllustration name={illustration} className="opener-drawing" sizes="(min-width: 64rem) 34vw, 90vw" />
-      {/if}
-      {#if note && page === 1}
-        <HandNote size="lg" arrow="down" className="opener-note">{note}</HandNote>
       {/if}
       {#if totalItems !== undefined || pageLabel || backLink}
         <p class="meta">
@@ -71,6 +60,10 @@
         </p>
       {/if}
     </div>
+
+    {#if illustration && page === 1}
+      <InkIllustration name={illustration} className="opener-drawing" sizes="(min-width: 64rem) 36vw, 90vw" />
+    {/if}
   </div>
 </header>
 
@@ -83,19 +76,21 @@
 
     .spread {
       display: grid;
-      gap: clamp(1.75rem, 4vw, 3rem) var(--col-gap);
-      align-items: end;
+      gap: clamp(2.5rem, 5vw, 4rem) var(--col-gap);
 
       @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        &[data-art] {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: center;
+        }
       }
     }
 
     .text {
       display: grid;
-      gap: 1.25rem;
+      gap: clamp(1.25rem, 2.5vw, 2rem);
       justify-items: start;
-      max-inline-size: var(--measure);
+      min-inline-size: 0;
     }
 
     .meta {
@@ -116,18 +111,15 @@
 
   @layer utilities {
     .diary-opener :global(.opener-lede) {
-      font-size: var(--text-lg);
+      max-inline-size: var(--measure);
+      font-size: var(--text-xl);
       line-height: var(--leading-snug);
     }
 
     .diary-opener :global(.opener-drawing) {
+      justify-self: end;
       inline-size: 100%;
-      max-inline-size: 32rem;
-    }
-
-    .diary-opener :global(.opener-note) {
-      rotate: -2deg;
-      transform-origin: left center;
+      max-inline-size: 34rem;
     }
   }
 </style>

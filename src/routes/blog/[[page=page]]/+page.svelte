@@ -14,7 +14,8 @@
   const page = $derived(data.page);
   const entryCount = $derived(data.entryCount ?? 0);
   const totalPages = $derived(data.totalPages ?? 1);
-  const note = $derived(cleanTitle(blogEntry?.customTitle) || undefined);
+  /** The CMS title ("Writing about …") is the headline; "Blog" only as a fallback. */
+  const title = $derived(cleanTitle(blogEntry?.customTitle) || "Blog");
 </script>
 
 {#if blogEntry?.seomatic}
@@ -24,11 +25,10 @@
 <PageBand>
   <DiaryOpener
     className="span-content"
-    title="Blog"
+    {title}
     jp={jp.blog}
     kicker="Blog · notes on design & code"
     html={blogEntry?.description}
-    {note}
     illustration="chapter-blog"
     totalItems={entryCount}
     {page}
