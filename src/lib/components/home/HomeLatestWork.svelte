@@ -11,7 +11,7 @@
   import { pluralize } from "#lib/components/home/home-content.js";
   import type { WorkCardEntry } from "#lib/types/content.js";
 
-  /** Latest project as a "recipe of the day", the next few as a short menu. */
+  /** Latest project as a feature, the next few as a short list. */
   type HomeLatestWorkProps = {
     compName?: string;
     className?: string;
@@ -22,7 +22,7 @@
   const { compName = "HomeLatestWork", className, entries, total }: HomeLatestWorkProps = $props();
 
   let featured = $derived(entries[0]);
-  let menu = $derived(entries.slice(1, 4));
+  let more = $derived(entries.slice(1, 4));
 
   const firstTitle = (items?: ({ title?: string } | undefined)[]) =>
     items?.map((item) => item?.title).find((title): title is string => Boolean(title));
@@ -33,7 +33,7 @@
           { label: "Client", value: firstTitle(featured.client) },
           { label: "Type", value: firstTitle(featured.workType) },
           { label: "Agency", value: firstTitle(featured.agency) },
-          { label: "Served", value: toFolioDate(featured.postDate)?.year }
+          { label: "Year", value: toFolioDate(featured.postDate)?.year }
         ].filter((row): row is { label: string; value: string } => Boolean(row.value))
       : []
   );
@@ -57,21 +57,21 @@
       {/if}
     </div>
 
-    <div class="recipe">
+    <div class="feature">
       <SectionTitle
         id="home-latest-work-title"
-        title="Recipe of the day"
+        title="Latest project"
         jp={jp.latest}
         kicker="Fresh from the workshop"
         size="md"
       />
 
-      <h3 class="recipe-title">
-        <a class="recipe-title-link" href={featured.url}>{featured.title}</a>
+      <h3 class="feature-title">
+        <a class="feature-title-link" href={featured.url}>{featured.title}</a>
       </h3>
 
       {#if meta.length}
-        <dl class="recipe-meta">
+        <dl class="feature-meta">
           {#each meta as row (row.label)}
             <div class="meta-row">
               <dt>{row.label}</dt>
@@ -82,22 +82,22 @@
       {/if}
 
       {#if featured.descriptionPlain}
-        <p class="recipe-description">{featured.descriptionPlain}</p>
+        <p class="feature-description">{featured.descriptionPlain}</p>
       {/if}
 
-      <a class="recipe-cta" href={featured.url}>
-        Read the recipe<span class="sr-only">: {featured.title}</span>
+      <a class="feature-cta" href={featured.url}>
+        View the project<span class="sr-only">: {featured.title}</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
 
-    <div class="menu">
-      {#if menu.length}
-        <h3 class="menu-title">Also on the menu</h3>
-        <ul class="menu-list">
-          {#each menu as entry (entry.id)}
+    <div class="more">
+      {#if more.length}
+        <h3 class="more-title">More projects</h3>
+        <ul class="more-list">
+          {#each more as entry (entry.id)}
             <TocEntry
-              className="menu-entry"
+              className="more-entry"
               href={entry.url}
               title={entry.title ?? ""}
               folio={toFolioDate(entry.postDate)?.year}
@@ -107,11 +107,11 @@
           {/each}
         </ul>
       {/if}
-      <p class="menu-more">
+      <p class="more-more">
         <a class="chapter-link" href="/work">
           All {pluralize(total, "project")} <span aria-hidden="true">→</span>
         </a>
-        <HandNote tag="span" size="sm">pick a dish</HandNote>
+        <HandNote tag="span" size="sm">the whole archive</HandNote>
       </p>
     </div>
   </section>
@@ -126,8 +126,8 @@
     }
 
     .plate,
-    .recipe,
-    .menu {
+    .feature,
+    .more {
       grid-column: content;
       min-inline-size: 0;
     }
@@ -143,13 +143,13 @@
       overflow: hidden;
     }
 
-    .recipe {
+    .feature {
       display: grid;
       gap: clamp(1.25rem, 2vw, 1.75rem);
       align-content: start;
     }
 
-    .recipe-title {
+    .feature-title {
       font-family: var(--font-body);
       font-size: var(--text-2xl);
       font-weight: 800;
@@ -158,7 +158,7 @@
       text-wrap: balance;
     }
 
-    .recipe-title-link {
+    .feature-title-link {
       color: inherit;
       text-decoration: none;
 
@@ -169,7 +169,7 @@
       }
     }
 
-    .recipe-meta {
+    .feature-meta {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
       gap: 1rem clamp(1rem, 2vw, 1.75rem);
@@ -198,7 +198,7 @@
       line-height: var(--leading-snug);
     }
 
-    .recipe-description {
+    .feature-description {
       max-inline-size: var(--measure);
       font-size: var(--text-base);
       line-height: var(--leading-relaxed);
@@ -209,7 +209,7 @@
       overflow: hidden;
     }
 
-    .recipe-cta,
+    .feature-cta,
     .chapter-link {
       justify-self: start;
       display: inline-flex;
@@ -229,28 +229,28 @@
       }
     }
 
-    .menu {
+    .more {
       display: grid;
       gap: 1.25rem;
       align-content: start;
       padding-block-start: clamp(0.5rem, 2vw, 1.5rem);
     }
 
-    .menu-title {
+    .more-title {
       font-size: var(--text-xs);
       font-weight: 800;
       letter-spacing: var(--tracking-widest);
       text-transform: uppercase;
     }
 
-    .menu-list {
+    .more-list {
       display: grid;
       gap: 1.1rem;
       margin: 0;
       padding: 0;
     }
 
-    .menu-more {
+    .more-more {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -263,13 +263,13 @@
         grid-row: 2 / span 2;
       }
 
-      .recipe {
+      .feature {
         grid-column: col-8 / span 5;
         grid-row: 2;
         padding-inline-start: clamp(0rem, 1.5vw, 1.5rem);
       }
 
-      .menu {
+      .more {
         grid-column: col-8 / span 5;
         grid-row: 3;
         padding-inline-start: clamp(0rem, 1.5vw, 1.5rem);
@@ -291,16 +291,16 @@
       transition: filter 400ms var(--ease-out);
     }
 
-    .home-latest-work:has(:is(.plate-link, .recipe-title-link, .recipe-cta):is(:hover, :focus-visible))
+    .home-latest-work:has(:is(.plate-link, .feature-title-link, .feature-cta):is(:hover, :focus-visible))
       :global(.plate-image) {
       filter: none;
     }
 
-    .home-latest-work :global(.menu-entry .title) {
+    .home-latest-work :global(.more-entry .title) {
       font-size: var(--text-base);
     }
 
-    .home-latest-work :global(.menu-entry .description) {
+    .home-latest-work :global(.more-entry .description) {
       margin-block-start: 0.25em;
     }
 

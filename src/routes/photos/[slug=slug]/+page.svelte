@@ -3,7 +3,7 @@
   import Seo from "#lib/components/seo/Seo.svelte";
   import HeroPhotos from "#lib/components/heros/Photos.svelte";
   import LightboxPhotos from "#lib/components/modals/LightboxPhotos.svelte";
-  import PhotosIngredients from "#lib/components/photos/PhotosIngredients.svelte";
+  import PhotosExif from "#lib/components/photos/PhotosExif.svelte";
   import PrevNext from "#lib/components/navigation/PrevNext.svelte";
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
@@ -35,7 +35,7 @@
 
 {#if images.length > 0}
   <LightboxPhotos {images} className="span-content" galleryId={entry.id || entry.slug} />
-  <PhotosIngredients {images} className="span-content" />
+  <PhotosExif {images} className="span-content" />
 {/if}
 
 <PrevNext prev={entry?.prev} next={entry?.next} className="span-content" />

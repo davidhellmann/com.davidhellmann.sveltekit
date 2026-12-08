@@ -34,7 +34,14 @@
 
 <section class="opener span-content" aria-labelledby="work-title">
   <div class="opener-text">
-    <SectionTitle tag="h1" id="work-title" title="Work" jp={jp.work} kicker="Chapter one · Recipes" size="xl" />
+    <SectionTitle
+      tag="h1"
+      id="work-title"
+      title="Work"
+      jp={jp.work}
+      kicker="Chapter one · Selected projects"
+      size="xl"
+    />
     <InkRule weight="thick" className="opener-rule" />
     {#if lede}
       <p class="opener-lede">{lede}</p>
@@ -44,7 +51,7 @@
     {/if}
     <div class="opener-art">
       <WorkSketchbook className="ink-art" />
-      <HandNote size="md" arrow="left" className="opener-note">every project, a recipe</HandNote>
+      <HandNote size="md" arrow="left" className="opener-note">sketches first, pixels later</HandNote>
     </div>
   </div>
 
@@ -54,7 +61,7 @@
 {#if platesCount > 0}
   <section class="plates span-content" aria-labelledby="work-plates-title">
     <header class="plates-head">
-      <h2 class="plates-title" id="work-plates-title">The plates</h2>
+      <h2 class="plates-title" id="work-plates-title">Projects</h2>
       <p class="plates-count">{platesCount} projects, newest first</p>
     </header>
     <WorkPlates entries={workEntries} />

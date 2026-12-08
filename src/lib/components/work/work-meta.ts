@@ -16,7 +16,7 @@ const firstTitle = (list: TitledList) => list?.find((item) => item?.title)?.titl
 const allTitles = (list: TitledList) =>
   (list ?? []).map((item) => item?.title?.trim()).filter((title): title is string => Boolean(title));
 
-/** The recipe-card meta row: client, agency, category, year (only what the CMS actually has). */
+/** The project meta row: client, agency, category, year (only what the CMS actually has). */
 export const getWorkMeta = (
   entry: Pick<WorkEntry, "client" | "agency" | "workType" | "postDate"> | undefined
 ): WorkMetaItem[] => {
@@ -34,7 +34,7 @@ export const getWorkMeta = (
   return items;
 };
 
-/** Work areas ("ingredients") as plain titles. */
+/** Work areas (the role on a project) as plain titles. */
 export const getWorkAreas = (entry: Pick<WorkEntry, "workAreas"> | undefined): string[] => allTitles(entry?.workAreas);
 
 /** Valid CSS hex colours from the project's palette table, de-duplicated. */

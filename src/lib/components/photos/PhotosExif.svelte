@@ -9,16 +9,16 @@
   import { jp } from "#lib/data/japanese.js";
 
   /**
-   * "Ingredients" of a photo series: the EXIF of every plate, keyed by the
-   * same plate numbers as the captions — like a cookbook's ingredient list. Plates without EXIF are skipped.
+   * Camera data of a photo series: the EXIF of every photo, keyed by the
+   * same numbers as the captions. Photos without EXIF are skipped.
    */
-  type PhotosIngredientsProps = {
+  type PhotosExifProps = {
     compName?: string;
     className?: string;
     images: ComponentProps<typeof Image>["image"][];
   };
 
-  const { compName = "PhotosIngredients", className, images }: PhotosIngredientsProps = $props();
+  const { compName = "PhotosExif", className, images }: PhotosExifProps = $props();
 
   const rows = $derived(
     images.flatMap((image, index) => {
@@ -38,13 +38,13 @@
 </script>
 
 {#if rows.length > 0}
-  <section class={cx("photos-ingredients", className)} data-comp={compName} aria-labelledby={`${titleId}-title`}>
+  <section class={cx("photos-exif", className)} data-comp={compName} aria-labelledby={`${titleId}-title`}>
     <SectionTitle
       tag="h2"
       id={`${titleId}-title`}
-      jp={jp.ingredients}
-      title="Ingredients"
-      kicker="Key to the plates"
+      jp={jp.archive}
+      title="Camera data"
+      kicker="Settings per photo"
       size="md"
     />
 
@@ -62,7 +62,7 @@
 
 <style>
   @layer components {
-    .photos-ingredients {
+    .photos-exif {
       display: grid;
       gap: clamp(1.5rem, 3vw, 2.5rem);
       padding-block-start: clamp(1.5rem, 3vw, 2.5rem);

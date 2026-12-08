@@ -10,7 +10,7 @@
 
   const ways = [
     { href: "/", title: "Index", description: "Back to the cover and the contents." },
-    { href: "/work", title: "Work", description: "Projects, written up like recipes." },
+    { href: "/work", title: "Work", description: "Client and side projects." },
     { href: "/blog", title: "Blog", description: "Notes on design and code." },
     { href: "/photos", title: "Photos", description: "Photographs, printed as plates." }
   ];

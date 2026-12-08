@@ -48,7 +48,7 @@ export const buildChapters = (counts: HomeCounts): HomeChapter[] => [
     title: "Work",
     href: "/work",
     jp: jp.work,
-    description: "Client and side projects, written up like recipes: the ingredients, the process, the result.",
+    description: "Client and side projects, from the first sketch to the shipped site.",
     count: pluralize(counts.work, "project")
   },
   {

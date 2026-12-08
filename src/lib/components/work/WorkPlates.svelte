@@ -4,7 +4,7 @@
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import Image from "#lib/components/media/Image.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
-  import { formatPlateNumber, getWorkYear } from "#lib/components/work/work-recipe.js";
+  import { formatPlateNumber, getWorkYear } from "#lib/components/work/work-meta.js";
 
   /**
    * Work index as book plates in an asymmetric print grid.

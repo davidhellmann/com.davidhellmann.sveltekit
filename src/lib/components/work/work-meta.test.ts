@@ -7,9 +7,9 @@ import {
   getWorkPalette,
   getWorkYear,
   toPlainText
-} from "./work-recipe";
+} from "./work-meta";
 
-describe("work recipe helpers", () => {
+describe("work meta helpers", () => {
   it("pads plate numbers like book folios", () => {
     expect(formatPlateNumber(7)).toBe("07");
     expect(formatPlateNumber(12)).toBe("12");

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
 
-  /** Filled ink circle with a white numeral (❶), as used for ingredient keys. */
+  /** Filled ink circle with a white numeral (❶), as used for numbered lists. */
   type NumberDotProps = {
     compName?: string;
     className?: string;

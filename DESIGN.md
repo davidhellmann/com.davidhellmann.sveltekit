@@ -4,7 +4,7 @@ A guide to the existing UI, not a redesign brief. The components and CSS are the
 
 ## Preserve the existing visual language
 
-The site is designed as a printed design & code notebook ("制作ノート — notes on making"); no travel motifs (no itineraries, maps, routes or "lost" metaphors): black ink on white paper, brush display caps, vertical black kanji banners, table-of-contents leader lines, running heads, handwritten asides. Each section is a chapter; each project is a recipe. The full rationale lives in `.scratch/jpn-redesign/BRIEF.md`.
+The site is designed as a printed design & code notebook ("制作ノート — notes on making"); no travel motifs (no itineraries, maps, routes or "lost" metaphors): black ink on white paper, brush display caps, vertical black kanji banners, table-of-contents leader lines, running heads, handwritten asides. Each section is a chapter. No cookbook metaphors either (no recipes, ingredients, menus, dishes or "served"). The full rationale lives in `.scratch/jpn-redesign/BRIEF.md`.
 
 - Black & white first. Tints (`--color-butter`, `--color-cream`, `--color-paper-warm`) are backgrounds for whole spreads, never text or small chips. `--color-shu` (vermilion) is reserved for the Hanko seal.
 - No gradients, glass, drop shadows or rounded cards. Square images; thumbnails are grayscale and return to colour on hover/focus. Photo pages stay in colour.

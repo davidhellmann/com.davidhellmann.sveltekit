@@ -3,9 +3,9 @@
   import type { WorkEntry } from "#lib/types/content.js";
   import TocEntry from "#lib/components/diary/TocEntry.svelte";
   import { jp } from "#lib/data/japanese.js";
-  import { getWorkYear } from "#lib/components/work/work-recipe.js";
+  import { getWorkYear } from "#lib/components/work/work-meta.js";
 
-  /** Recipe index: every project with a leader line to its year — one line per row, no numbers, no rules. */
+  /** Project index: every project with a leader line to its year — one line per row, no numbers, no rules. */
   type WorkIndexProps = {
     compName?: string;
     className?: string;
@@ -13,7 +13,7 @@
     title?: string;
   };
 
-  const { compName = "WorkIndex", className, entries, title = "Recipe index" }: WorkIndexProps = $props();
+  const { compName = "WorkIndex", className, entries, title = "Index" }: WorkIndexProps = $props();
 
   const items = $derived(entries.filter((entry) => entry?.title && entry?.url));
   const headingId = $derived(`${compName.toLowerCase()}-title`);

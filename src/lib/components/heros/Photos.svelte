@@ -10,7 +10,7 @@
 
   /**
    * Opener spread of a photo series: brush caps title with the 写真集 banner,
-   * a recipe-style meta row (date · plates · camera · lens) and the intro text.
+   * a meta row (date · plates · camera · lens) and the intro text.
    */
   type HeroPhotosProps = {
     compName?: string;

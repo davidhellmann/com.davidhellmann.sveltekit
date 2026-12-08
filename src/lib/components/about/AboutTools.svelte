@@ -9,7 +9,7 @@
   import HandNote from "#lib/components/diary/HandNote.svelte";
 
   /**
-   * "Basic tools" spread, after the cookbook's "Basic ingredients" page: a numbered
+   * "Basic tools" spread: a numbered
    * key on the left page, matching ink drawings on the right. The objects are generic;
    * each entry points to the chapter of this site it belongs to.
    */

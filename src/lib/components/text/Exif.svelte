@@ -3,7 +3,7 @@
   import { getCameraLabel, getExifSettings, parseExif } from "#lib/components/photos/exif.js";
 
   /**
-   * Camera "ingredients" set in small print: body · lens, then
+   * Camera data set in small print: body · lens, then
    * focal length · aperture · shutter · ISO. Invalid EXIF renders nothing.
    */
   type ExifProps = {

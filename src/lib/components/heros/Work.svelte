@@ -6,7 +6,6 @@
   import RunningHead from "#lib/components/diary/RunningHead.svelte";
   import InkRule from "#lib/components/diary/InkRule.svelte";
   import WorkSketchbook from "#lib/components/illustrations/WorkSketchbook.svelte";
-  import { resolveWorkMediaGroups } from "#lib/components/sections/work-media.js";
   import {
     getLinkHost,
     getWorkAreas,
@@ -14,12 +13,12 @@
     getWorkPalette,
     toPlainText,
     type WorkMetaItem
-  } from "#lib/components/work/work-recipe.js";
+  } from "#lib/components/work/work-meta.js";
   import { jp } from "#lib/data/japanese.js";
 
   /**
-   * Work single as a cookbook recipe spread: running head, meta row, the hero
-   * image as the plate, title, Ingredients (材料) and Preparation (工程).
+   * Work single spread: running head, meta row, the hero image, title,
+   * Role (役割: work areas, palette, live link) and Process (工程).
    */
   type HeroWorkProps = {
     compName?: string;
@@ -37,35 +36,30 @@
   );
   const heroImage = $derived(entry.image?.[0]);
 
-  /** "Makes 12 plates": an honest recipe yield, counted from the project media. */
-  const mediaCount = $derived(resolveWorkMediaGroups(entry).reduce((count, group) => count + group.images.length, 0));
-  const meta = $derived<WorkMetaItem[]>([
-    ...getWorkMeta(entry),
-    ...(mediaCount > 0 ? [{ label: "Makes", value: `${mediaCount} ${mediaCount === 1 ? "plate" : "plates"}` }] : [])
-  ]);
+  const meta = $derived<WorkMetaItem[]>(getWorkMeta(entry));
 
   const areas = $derived(getWorkAreas(entry));
   const palette = $derived(getWorkPalette(entry));
   const link = $derived(entry.projectLink?.find((item) => item?.url && !item.isEmpty));
   const linkHost = $derived(getLinkHost(link?.url));
-  const hasIngredients = $derived(areas.length > 0 || palette.length > 0 || Boolean(link?.url));
+  const hasDetails = $derived(areas.length > 0 || palette.length > 0 || Boolean(link?.url));
 
-  /** projectDescription is the long method; description is then the short intro. */
-  const preparation = $derived(entry.projectDescription || entry.description || undefined);
+  /** projectDescription is the long write-up; description is then the short intro. */
+  const process = $derived(entry.projectDescription || entry.description || undefined);
   const lede = $derived(entry.projectDescription ? entry.descriptionPlain?.trim() || undefined : undefined);
   const clientWords = $derived(toPlainText(entry.clientWords));
   const client = $derived(entry.client?.[0]?.title);
 </script>
 
 <article
-  class={cx("recipe span-full page-warm fluid-grid", className)}
+  class={cx("project span-full page-warm fluid-grid", className)}
   data-comp={compName}
-  aria-labelledby="recipe-title"
+  aria-labelledby="project-title"
 >
-  <RunningHead className="recipe-running-head span-content" section="Work" jp={jp.titleShort} />
+  <RunningHead className="project-running-head span-content" section="Work" jp={jp.titleShort} />
 
   {#if meta.length > 0}
-    <dl class="recipe-meta span-content">
+    <dl class="project-meta span-content">
       {#each meta as item (item.label)}
         <div class="meta-item">
           <dt>{item.label}</dt>
@@ -77,8 +71,8 @@
     </dl>
   {/if}
 
-  <div class="recipe-spread span-content">
-    <figure class="recipe-plate">
+  <div class="project-spread span-content">
+    <figure class="project-plate">
       <div class="plate-frame">
         {#if heroImage}
           <Image
@@ -96,27 +90,27 @@
       </div>
     </figure>
 
-    <div class="recipe-body">
-      <h1 class="recipe-title" id="recipe-title">
+    <div class="project-body">
+      <h1 class="project-title" id="project-title">
         {#each titleLines as line, index (`${line}-${index}`)}
           {#if index > 0}<br />{/if}{line}
         {/each}
       </h1>
-      <InkRule weight="thick" className="recipe-rule" />
+      <InkRule weight="thick" className="project-rule" />
       {#if lede}
-        <p class="recipe-lede">{lede}</p>
+        <p class="project-lede">{lede}</p>
       {/if}
 
-      <div class="recipe-columns" data-has-ingredients={hasIngredients ? "" : undefined}>
-        {#if hasIngredients}
-          <section class="ingredients" aria-labelledby="ingredients-title">
-            <h2 class="column-title" id="ingredients-title">
-              <span>Ingredients</span>
-              <span class="column-jp" lang="ja" aria-hidden="true">{jp.ingredients}</span>
+      <div class="project-columns" data-has-details={hasDetails ? "" : undefined}>
+        {#if hasDetails}
+          <section class="details" aria-labelledby="details-title">
+            <h2 class="column-title" id="details-title">
+              <span>Role</span>
+              <span class="column-jp" lang="ja" aria-hidden="true">{jp.role}</span>
             </h2>
 
             {#if areas.length > 0}
-              <ul class="ingredient-list">
+              <ul class="area-list">
                 {#each areas as area (area)}
                   <li>{area}</li>
                 {/each}
@@ -124,7 +118,7 @@
             {/if}
 
             {#if palette.length > 0}
-              <h3 class="ingredient-subtitle">Palette</h3>
+              <h3 class="detail-subtitle">Palette</h3>
               <ul class="palette">
                 {#each palette as colour (colour)}
                   <li>
@@ -136,8 +130,8 @@
             {/if}
 
             {#if link?.url}
-              <p class="served">
-                <span class="served-label">Served at</span>
+              <p class="live-link">
+                <span class="live-label">Live at</span>
                 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
                 <a href={link.url} target="_blank" rel="noopener noreferrer">
                   {link.linkText || link.text || linkHost}<span class="sr-only"> (opens in a new tab)</span>
@@ -147,13 +141,13 @@
           </section>
         {/if}
 
-        {#if preparation}
-          <section class="preparation" aria-labelledby="preparation-title">
-            <h2 class="column-title" id="preparation-title">
-              <span>Preparation</span>
+        {#if process}
+          <section class="process" aria-labelledby="process-title">
+            <h2 class="column-title" id="process-title">
+              <span>Process</span>
               <span class="column-jp" lang="ja" aria-hidden="true">{jp.process}</span>
             </h2>
-            <RichText className="preparation-text" html={preparation} />
+            <RichText className="process-text" html={process} />
           </section>
         {/if}
       </div>
@@ -161,7 +155,7 @@
   </div>
 
   {#if clientWords}
-    <figure class="recipe-quote">
+    <figure class="project-quote">
       <blockquote>
         <p>“{clientWords}”</p>
       </blockquote>
@@ -172,14 +166,14 @@
 
 <style>
   @layer components {
-    .recipe {
+    .project {
       row-gap: clamp(1.75rem, 3.5vw, 3rem);
       padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3.5rem, 7vw, 6.5rem);
       color: var(--color-ink);
     }
 
-    /* Meta row — "Difficulty ●○○ · Makes 2 · Preparation 5 min". */
-    .recipe-meta {
+    /* Meta row: client · agency · category · year. */
+    .project-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 0.25rem clamp(1.5rem, 3vw, 2.75rem);
@@ -209,7 +203,7 @@
       }
     }
 
-    .recipe-spread {
+    .project-spread {
       display: grid;
       gap: clamp(2rem, 4vw, 3.5rem);
 
@@ -220,7 +214,7 @@
       }
     }
 
-    .recipe-plate {
+    .project-plate {
       display: grid;
       gap: 0.75rem;
       margin: 0;
@@ -255,7 +249,7 @@
       padding: 14%;
     }
 
-    .recipe-body {
+    .project-body {
       display: grid;
       gap: clamp(1.25rem, 2.5vw, 2rem);
       align-content: start;
@@ -266,7 +260,7 @@
       }
     }
 
-    .recipe-title {
+    .project-title {
       margin: 0;
       font-family: var(--font-body);
       font-size: var(--text-6xl);
@@ -279,27 +273,27 @@
       text-wrap: balance;
     }
 
-    .recipe-lede {
+    .project-lede {
       max-inline-size: var(--measure);
       font-size: var(--text-lg);
       font-weight: 600;
       line-height: 1.45;
     }
 
-    .recipe-columns {
+    .project-columns {
       display: grid;
       gap: clamp(2rem, 4vw, 3rem);
       padding-block-start: 0.5rem;
 
-      /* Ingredients beside preparation when the body column is wide enough. */
+      /* Role beside process when the body column is wide enough. */
       @media (width >= 40rem) and (width < 64rem) {
-        &[data-has-ingredients] {
+        &[data-has-details] {
           grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr);
         }
       }
 
       @media (width >= 90rem) {
-        &[data-has-ingredients] {
+        &[data-has-details] {
           grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.8fr);
         }
       }
@@ -327,7 +321,7 @@
       margin-inline-end: -0.25em;
     }
 
-    .ingredient-list {
+    .area-list {
       display: grid;
       gap: 0.6rem;
       margin: 0;
@@ -343,7 +337,7 @@
       }
     }
 
-    .ingredient-subtitle {
+    .detail-subtitle {
       margin: 1.5rem 0 0.75rem;
       font-family: var(--font-body);
       font-size: var(--text-xs);
@@ -381,7 +375,7 @@
       font-weight: 500;
     }
 
-    .served {
+    .live-link {
       display: grid;
       gap: 0.2rem;
       margin-block-start: 1.5rem;
@@ -401,13 +395,13 @@
       }
     }
 
-    .served-label {
+    .live-label {
       font-family: var(--font-hand);
       font-size: var(--text-base);
     }
 
     /* Handwritten client quote, like the book's pull quotes. */
-    .recipe-quote {
+    .project-quote {
       display: grid;
       gap: 0.75rem;
       margin: 0;
@@ -440,11 +434,11 @@
   }
 
   @layer utilities {
-    .recipe :global(.recipe-rule) {
+    .project :global(.project-rule) {
       max-inline-size: 10rem;
     }
 
-    .recipe :global(.preparation-text) {
+    .project :global(.process-text) {
       max-inline-size: var(--measure);
     }
   }

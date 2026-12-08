@@ -26,7 +26,7 @@
 
 <style>
   @layer components {
-    /* Small-caps kicker, like the chapter label above a recipe title. */
+    /* Small-caps kicker, like the chapter label above a title. */
     .category {
       display: inline-flex;
       align-items: center;

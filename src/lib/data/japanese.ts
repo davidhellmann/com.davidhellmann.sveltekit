@@ -29,10 +29,8 @@ export const jp = {
   photos: "写真",
   /** jiko shōkai — self-introduction (about) */
   about: "自己紹介",
-  /** dōgu — tools ("basic ingredients") */
+  /** dōgu — tools */
   tools: "道具",
-  /** zairyō — ingredients / materials (tech stack on a project) */
-  ingredients: "材料",
   /** kōtei — process / steps */
   process: "工程",
   /** keireki — career / CV */

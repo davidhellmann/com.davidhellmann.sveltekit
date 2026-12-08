@@ -3,7 +3,7 @@
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
-  import { toPlainText } from "#lib/components/work/work-recipe.js";
+  import { toPlainText } from "#lib/components/work/work-meta.js";
 
   type LightboxImage = ComponentProps<typeof Image>["image"];
 
