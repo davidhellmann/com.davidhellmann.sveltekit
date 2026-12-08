@@ -389,7 +389,7 @@
     &::after {
       content: "";
       position: absolute;
-      inset: -0.06em -0.22em;
+      inset: -0.18em -0.38em -0.14em;
       background-color: #fff;
       mix-blend-mode: difference;
       rotate: -0.6deg;
