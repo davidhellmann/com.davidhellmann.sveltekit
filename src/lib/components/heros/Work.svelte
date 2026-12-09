@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { cx } from "#lib/utils/classNames.js";
+  import { isShortTitle } from "#lib/components/blog/diary.js";
   import type { WorkEntry } from "#lib/types/content.js";
   import Image from "#lib/components/media/Image.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
@@ -16,8 +18,9 @@
   import { jp } from "#lib/data/japanese.js";
 
   /**
-   * Work single spread: running head, meta row, the hero image, title,
-   * Role (役割: work areas, palette, live link) and Process (工程).
+   * Work single spread, set like a blog post: back link, title, intro and a quiet meta
+   * row on the left, the project image on the right; below, Role (役割: work areas,
+   * palette, live link) and Process (工程). Short titles in brush caps, long ones heavy.
    */
   type HeroWorkProps = {
     compName?: string;
@@ -33,6 +36,7 @@
       .map((line) => line.trim())
       .filter(Boolean)
   );
+  const isShort = $derived(isShortTitle(titleLines.join(" ")));
   const heroImage = $derived(entry.image?.[0]);
 
   const meta = $derived<WorkMetaItem[]>(getWorkMeta(entry));
@@ -56,20 +60,31 @@
   aria-labelledby="project-title"
 >
   <PageBand className="project-band">
-    {#if meta.length > 0}
-      <dl class="project-meta span-content">
-        {#each meta as item (item.label)}
-          <div class="meta-item">
-            <dt>{item.label}</dt>
-            <dd>
-              {#if item.datetime}<time datetime={item.datetime}>{item.value}</time>{:else}{item.value}{/if}
-            </dd>
-          </div>
-        {/each}
-      </dl>
-    {/if}
-
     <div class="project-spread span-content">
+      <div class="project-head">
+        <a class="back marker" href={resolve("/work")}><span aria-hidden="true">←</span> All work</a>
+        <h1 class="project-title" id="project-title" data-style={isShort ? "brush" : "heavy"}>
+          {#each titleLines as line, index (`${line}-${index}`)}
+            {#if index > 0}<br />{/if}{line}
+          {/each}
+        </h1>
+        {#if lede}
+          <p class="project-lede">{lede}</p>
+        {/if}
+        {#if meta.length > 0}
+          <dl class="project-meta">
+            {#each meta as item (item.label)}
+              <div class="meta-item">
+                <dt>{item.label}</dt>
+                <dd>
+                  {#if item.datetime}<time datetime={item.datetime}>{item.value}</time>{:else}{item.value}{/if}
+                </dd>
+              </div>
+            {/each}
+          </dl>
+        {/if}
+      </div>
+
       <figure class="project-plate ink-sheet">
         <div class="plate-frame">
           {#if heroImage}
@@ -80,24 +95,13 @@
               lazy={false}
               preload={true}
               fetchPriority="high"
-              sizes="(min-width: 64rem) 40vw, 100vw"
+              sizes="(min-width: 64rem) 36vw, 100vw"
             />
           {:else}
             <div class="plate-empty"><WorkSketchbook className="ink-art" /></div>
           {/if}
         </div>
       </figure>
-
-      <div class="project-head">
-        <h1 class="project-title" id="project-title">
-          {#each titleLines as line, index (`${line}-${index}`)}
-            {#if index > 0}<br />{/if}{line}
-          {/each}
-        </h1>
-        {#if lede}
-          <p class="project-lede">{lede}</p>
-        {/if}
-      </div>
     </div>
   </PageBand>
 
@@ -172,40 +176,47 @@
       color: var(--color-ink);
     }
 
-    /* Meta row: client · agency · category · year. */
+    /* Meta as one quiet row under the title: label over value, no rules (as on blog posts). */
     .project-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.25rem clamp(1.5rem, 3vw, 2.75rem);
+      gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
       margin: 0;
-      padding-block-end: 0.7rem;
-      border-block-end: var(--rule-hair) solid var(--color-ink);
+      font-size: var(--text-sm);
+      line-height: 1.35;
     }
 
     .meta-item {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
+      display: grid;
+      gap: 0.2rem;
 
       & dt {
         font-size: var(--text-xs);
-        font-weight: 600;
-        letter-spacing: 0.12em;
+        font-weight: 700;
+        letter-spacing: var(--tracking-widest);
         text-transform: uppercase;
         color: var(--color-ink-soft);
       }
 
       & dd {
         margin: 0;
-        font-size: var(--text-sm);
-        font-weight: 800;
+        font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
     }
 
+    .back {
+      margin-block-end: clamp(0.25rem, 1.5vw, 1rem);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: inherit;
+    }
+
     .project-spread {
       display: grid;
-      gap: clamp(2rem, 4vw, 3.5rem);
+      gap: clamp(2.5rem, 5vw, 4rem);
 
       @media (width >= 64rem) {
         grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -220,7 +231,8 @@
       margin: 0;
 
       @media (width >= 64rem) {
-        grid-column: 1 / span 5;
+        grid-column: 8 / span 5;
+        margin-block-start: clamp(1rem, 3vw, 2.5rem);
       }
     }
 
@@ -249,28 +261,40 @@
 
     .project-head {
       display: grid;
-      gap: clamp(1.25rem, 2.5vw, 2rem);
-      align-content: end;
-      align-self: stretch;
-      container-type: inline-size;
+      justify-items: start;
+      gap: clamp(1rem, 2vw, 1.5rem);
+      align-content: start;
       min-inline-size: 0;
 
       @media (width >= 64rem) {
-        grid-column: 7 / span 6;
+        grid-column: 1 / span 7;
       }
     }
 
     .project-title {
       margin: 0;
-      font-family: var(--font-body);
-      font-size: min(var(--text-6xl), 14cqi);
-      font-weight: 900;
-      line-height: 0.92;
-      letter-spacing: -0.045em;
-      text-transform: lowercase;
+      max-inline-size: 22ch;
       overflow-wrap: break-word;
       hyphens: manual;
       text-wrap: balance;
+
+      &[data-style="brush"] {
+        max-inline-size: 14ch;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: var(--text-6xl);
+        line-height: 0.86;
+        letter-spacing: 0.005em;
+        text-transform: uppercase;
+      }
+
+      &[data-style="heavy"] {
+        font-family: var(--font-body);
+        font-weight: 900;
+        font-size: var(--text-4xl);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
     }
 
     .project-lede {
