@@ -254,10 +254,9 @@
     --stack-item-space: 0;
   }
 
-  /* CMS aspect ratios & helpers */
-  .aspect-auto {
-    aspect-ratio: auto;
-  }
+  /* CMS aspect ratios & helpers. "aspect-auto" deliberately has no rule: the image keeps
+     the ratio of its width/height attributes. `aspect-ratio: auto` would drop that ratio
+     and leave lazy images squashed. */
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
@@ -464,6 +463,8 @@
   /* Ink sheet: a tilted black sheet behind an image, its edges slightly uneven
      like the nav marker. Tune per item with --sheet-x/--sheet-y/--sheet-tilt. */
   .ink-sheet {
+    --sheet-shape: polygon(0 1.5%, 38% 0, 100% 1%, 99.2% 52%, 100% 98.5%, 61% 100%, 0.6% 99%, 0 47%);
+
     position: relative;
     isolation: isolate;
 
@@ -475,7 +476,8 @@
       translate: var(--sheet-x, var(--auto-sheet-x, 0.85rem)) var(--sheet-y, var(--auto-sheet-y, 0.85rem));
       rotate: var(--sheet-tilt, var(--auto-sheet-tilt, -1.6deg));
       background-color: var(--color-ink);
-      clip-path: polygon(0 1.5%, 38% 0, 100% 1%, 99.2% 52%, 100% 98.5%, 61% 100%, 0.6% 99%, 0 47%);
+      /* The uneven edge; animations.css draws the sheet towards this same shape. */
+      clip-path: var(--sheet-shape);
       pointer-events: none;
     }
   }
