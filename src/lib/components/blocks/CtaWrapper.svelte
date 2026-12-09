@@ -3,8 +3,8 @@
   import type { Snippet } from "svelte";
 
   /**
-   * A tinted "spread" for calls to action: a full-bleed butter page with the
-   * content set in the reading column and a brushed rule on top.
+   * A tinted "spread" for calls to action: a full-bleed butter page with wavy,
+   * brushed top and bottom edges, the content set in the reading column.
    */
   type CtaWrapperProps = {
     compName?: string;
@@ -25,10 +25,33 @@
 
 <style>
   @layer components {
+    /* Top and bottom edges are the same brushed wave as the ink bands (--ink-edge),
+       in the butter tint; the top one is flipped and shifted so the two never match. */
     .cta-wrapper {
       position: relative;
       padding-block: clamp(3rem, 8vw, 6.5rem);
       color: var(--color-ink);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        block-size: var(--ink-edge-size);
+        background-color: inherit;
+        mask: var(--ink-edge) repeat-x left top / var(--ink-edge-width) 100%;
+        pointer-events: none;
+      }
+
+      &::before {
+        inset-block-end: calc(100% - 1px);
+        scale: 1 -1;
+        mask-position: calc(var(--ink-edge-width) * -0.4) top;
+      }
+
+      &::after {
+        inset-block-start: calc(100% - 1px);
+      }
     }
 
     .inner {

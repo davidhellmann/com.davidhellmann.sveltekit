@@ -24,7 +24,7 @@
   <PageBand>
     <HeroBlog
       headline={entry?.customTitle ?? entry?.title}
-      backButton={{ title: "All entries", url: "/blog" }}
+      backButton={{ title: "Blog overview", url: "/blog" }}
       category={entry?.category}
       topics={entry?.topics}
       postDate={entry?.postDate}

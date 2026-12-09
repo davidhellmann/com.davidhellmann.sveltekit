@@ -6,9 +6,9 @@
   type LinkItem = { title?: string; url?: string } | undefined;
 
   /**
-   * Article opener ("the konbini spread"): running head, kanji banner and the
-   * meta column in the left margin, title + brushed rule + standfirst on the right.
-   * Short titles are set in brush caps, long ones in heavy Figtree.
+   * Article opener: back link, category and title start at the left edge of the
+   * content, off-centre from the reading column below; the meta sits under it as a
+   * quiet row without rules. Short titles are set in brush caps, long ones in heavy Figtree.
    */
   type HeroBlogProps = {
     compName?: string;
@@ -68,6 +68,9 @@
   <header data-comp={compName} class={cx("hero-blog", className)}>
     <div class="spread">
       <div class="title-col">
+        {#if backButton?.url && backButton?.title}
+          <a class="back marker" href={backButton.url}><span aria-hidden="true">←</span> {backButton.title}</a>
+        {/if}
         {#if primaryCategory}
           <p class="kicker">
             {#if categories[0]?.url}<a class="marker" href={categories[0].url}>
@@ -120,9 +123,6 @@
             </div>
           {/if}
         </dl>
-        {#if backButton?.url && backButton?.title}
-          <a class="back marker" href={backButton.url}><span aria-hidden="true">←</span> {backButton.title}</a>
-        {/if}
       </div>
     </div>
   </header>
@@ -159,28 +159,11 @@
       display: grid;
       justify-items: start;
       gap: 1rem;
-
-      @media (width >= 64rem) {
-        grid-column: col-4 / content-end;
-        grid-row: 1;
-      }
     }
 
-    /* Meta as one horizontal strip under the title: items side by side,
-       hairlines above, below and between them; the back link closes the row. */
+    /* Meta as one quiet row under the title: label over value, no rules. */
     .margin-col {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      padding-block: 1rem;
-      border-block: var(--rule-hair) solid currentColor;
-
-      @media (width >= 64rem) {
-        grid-column: col-4 / content-end;
-        grid-row: 2;
-      }
     }
 
     .kicker {
@@ -222,7 +205,7 @@
     .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 0;
+      gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
       margin: 0;
       font-size: var(--text-sm);
       line-height: 1.35;
@@ -231,13 +214,6 @@
     .meta-row {
       display: grid;
       gap: 0.2rem;
-      padding-inline: 1.25rem;
-      border-inline-start: var(--rule-hair) solid currentColor;
-
-      &:first-child {
-        padding-inline-start: 0;
-        border-inline-start: 0;
-      }
     }
 
     dt {
@@ -274,6 +250,7 @@
       text-transform: uppercase;
       color: inherit;
       justify-self: start;
+      margin-block-end: clamp(0.5rem, 2vw, 1.5rem);
     }
 
     :global(:where([data-theme="dark"])) dt {
