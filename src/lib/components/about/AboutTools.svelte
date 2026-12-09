@@ -257,8 +257,10 @@
       &[data-tool="camera"] {
         grid-column: 10 / span 8;
         grid-row: 2;
-        /* Dropped a little below the row's base line, so the table looks used rather than set. */
-        translate: 0 clamp(0.75rem, 2.5vw, 2rem);
+        /* Dropped a little below the row's base line, so the table looks used rather than set.
+           An offset, not translate: a transform would start a stacking context and the
+           drawing's multiply blend would show its white paper instead of the page tint. */
+        inset-block-start: clamp(0.75rem, 2.5vw, 2rem);
       }
 
       &[data-tool="notebook"] {
