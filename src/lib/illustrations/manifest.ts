@@ -15,6 +15,14 @@ import coverDesk800Avif from "./cover-desk-800.avif";
 import coverDesk800Webp from "./cover-desk-800.webp";
 import coverDesk1600Avif from "./cover-desk-1600.avif";
 import coverDesk1600Webp from "./cover-desk-1600.webp";
+import logoDavidGlasses128Avif from "./logo-david-glasses-128.avif";
+import logoDavidGlasses128Webp from "./logo-david-glasses-128.webp";
+import logoDavidGlasses256Avif from "./logo-david-glasses-256.avif";
+import logoDavidGlasses256Webp from "./logo-david-glasses-256.webp";
+import logoDavid128Avif from "./logo-david-128.avif";
+import logoDavid128Webp from "./logo-david-128.webp";
+import logoDavid256Avif from "./logo-david-256.avif";
+import logoDavid256Webp from "./logo-david-256.webp";
 import lostTraveller800Avif from "./lost-traveller-800.avif";
 import lostTraveller800Webp from "./lost-traveller-800.webp";
 import lostTraveller1600Avif from "./lost-traveller-1600.avif";
@@ -69,11 +77,27 @@ export const illustrations = {
     ]
   },
   "cover-desk": {
-    width: 1943,
-    height: 2236,
+    width: 1949,
+    height: 2235,
     sources: [
       { width: 800, avif: coverDesk800Avif, webp: coverDesk800Webp },
       { width: 1600, avif: coverDesk1600Avif, webp: coverDesk1600Webp }
+    ]
+  },
+  "logo-david-glasses": {
+    width: 1881,
+    height: 1882,
+    sources: [
+      { width: 128, avif: logoDavidGlasses128Avif, webp: logoDavidGlasses128Webp },
+      { width: 256, avif: logoDavidGlasses256Avif, webp: logoDavidGlasses256Webp }
+    ]
+  },
+  "logo-david": {
+    width: 1881,
+    height: 1882,
+    sources: [
+      { width: 128, avif: logoDavid128Avif, webp: logoDavid128Webp },
+      { width: 256, avif: logoDavid256Avif, webp: logoDavid256Webp }
     ]
   },
   "lost-traveller": {

@@ -2,7 +2,7 @@
 //
 // For every PNG in the source folder: trim the white margin, add a small even
 // margin back, convert to grayscale, and write AVIF + WebP at up to two widths into
-// src/lib/illustrations/. Then regenerate src/lib/illustrations/manifest.ts, which
+// src/lib/illustrations/ (small widths for `logo-*`). Then regenerate src/lib/illustrations/manifest.ts, which
 // InkIllustration.svelte reads.
 //
 // Usage: node scripts/build-illustrations.mjs [sourceDir]
@@ -16,6 +16,9 @@ const ROOT = process.cwd();
 const SOURCE_DIR = resolve(ROOT, process.argv[2] ?? ".scratch/jpn-redesign/illustrations");
 const OUT_DIR = resolve(ROOT, "src/lib/illustrations");
 const WIDTHS = [800, 1600];
+// Logos are shown at avatar size (about 3–4rem), so they get small files instead.
+const LOGO_WIDTHS = [128, 256];
+const widthsFor = (name) => (name.startsWith("logo-") ? LOGO_WIDTHS : WIDTHS);
 const TMP = join(tmpdir(), "build-illustrations");
 
 const run = (cmd, args) => execFileSync(cmd, args, { encoding: "utf8" }).trim();
@@ -60,7 +63,7 @@ for (const file of sources) {
   ]);
 
   const [width, height] = run("magick", ["identify", "-format", "%w %h", prepared]).split(" ").map(Number);
-  const widths = [...new Set(WIDTHS.map((w) => Math.min(w, width)))];
+  const widths = [...new Set(widthsFor(name).map((w) => Math.min(w, width)))];
   const variants = [];
 
   for (const w of widths) {
