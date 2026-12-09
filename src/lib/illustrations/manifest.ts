@@ -73,8 +73,8 @@ export const illustrations = {
     ]
   },
   "chapter-work": {
-    width: 2298,
-    height: 1627,
+    width: 2109,
+    height: 1640,
     sources: [
       { width: 800, avif: chapterWork800Avif, webp: chapterWork800Webp },
       { width: 1600, avif: chapterWork1600Avif, webp: chapterWork1600Webp }
