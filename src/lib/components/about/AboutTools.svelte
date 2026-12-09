@@ -257,6 +257,8 @@
       &[data-tool="camera"] {
         grid-column: 10 / span 8;
         grid-row: 2;
+        /* Dropped a little below the row's base line, so the table looks used rather than set. */
+        translate: 0 clamp(0.75rem, 2.5vw, 2rem);
       }
 
       &[data-tool="notebook"] {
