@@ -226,41 +226,41 @@
     /*
      * Drawings laid out like objects on a table, roughly at their real size relative
      * to each other (loosely; the note says "not to scale"): laptop, coffee machine,
-     * keyboard and notebook about the same width, the camera clearly smaller, the
+     * keyboard and notebook about the same width, the camera somewhat smaller, the
      * bike leaning across the whole bottom.
      */
     .drawings {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(24, minmax(0, 1fr));
       align-items: end;
-      gap: clamp(1.5rem, 4vw, 3rem) clamp(0.5rem, 1.5vw, 1.5rem);
+      gap: clamp(1.5rem, 4vw, 3rem) clamp(0.25rem, 0.75vw, 0.75rem);
     }
 
     .drawing {
       position: relative;
 
       &[data-tool="laptop"] {
-        grid-column: 1 / span 6;
+        grid-column: 1 / span 12;
         grid-row: 1;
       }
 
       &[data-tool="coffee"] {
-        grid-column: 8 / span 4;
+        grid-column: 14 / span 10;
         grid-row: 1;
       }
 
       &[data-tool="keyboard"] {
-        grid-column: 1 / span 5;
+        grid-column: 1 / span 9;
         grid-row: 2;
       }
 
       &[data-tool="camera"] {
-        grid-column: 6 / span 3;
+        grid-column: 10 / span 8;
         grid-row: 2;
       }
 
       &[data-tool="notebook"] {
-        grid-column: 9 / span 4;
+        grid-column: 18 / span 7;
         grid-row: 2;
       }
 
