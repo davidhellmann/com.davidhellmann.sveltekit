@@ -64,7 +64,7 @@
 
     <ol class="plates" data-count={plates.length}>
       {#each plates as plate, i (plate.entry.id)}
-        <li class="plate is-fadeInUp" data-waypoint-target data-plate={i + 1}>
+        <li class="plate is-inkDraw" data-waypoint-target data-plate={i + 1}>
           <a class="plate-link" href={plate.entry.url}>
             <figure class="plate-figure">
               <div class="plate-media ink-sheet">

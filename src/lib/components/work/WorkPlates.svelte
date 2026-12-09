@@ -50,7 +50,7 @@
       {@const category = entry.workType?.[0]?.title}
       {@const isLcp = prioritizeFirst && i === 0}
       <li
-        class={cx("plate marker-host", !isLcp && "is-fadeInUp")}
+        class={cx("plate marker-host", !isLcp && "is-inkDraw")}
         id={`plate-${formatPlateNumber(number)}`}
         data-slot={i % SLOT_COUNT}
         data-waypoint-target={isLcp ? undefined : ""}

@@ -3,6 +3,7 @@
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { isUpright } from "#lib/components/photos/plates.js";
   import { getCameraLabel, getExifSettings, parseExif } from "#lib/components/photos/exif.js";
 
@@ -66,7 +67,15 @@
       {@const shape = isUpright(image) ? "upright" : "wide"}
       {@const caption = getCaption(image)}
       {@const settings = getSettings(index)}
-      <figure class="plate" data-shape={shape}>
+      <!-- The first photo is the LCP image: it is shown at once, the rest are drawn in on scroll. -->
+      <figure
+        class={cx("plate", index > 0 && "is-inkDraw")}
+        data-shape={shape}
+        style:--ink-i={index % 2}
+        use:useWaypoint
+        data-waypoint
+        data-waypoint-target={index > 0 ? "" : undefined}
+      >
         <button type="button" class="plate-open ink-sheet" data-index={index}>
           <Image
             className="plate-image"

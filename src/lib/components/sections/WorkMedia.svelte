@@ -40,7 +40,7 @@
           .map((image) => image?.id)
           .filter(Boolean)
           .join("-"))}
-          <div class="is-fadeIn" data-waypoint-target>
+          <div class="is-inkDraw" data-waypoint-target>
             <LightboxWork
               images={getImages(group)}
               ratio={group.ratio}

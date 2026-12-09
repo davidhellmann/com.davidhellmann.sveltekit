@@ -4,6 +4,7 @@
   import Lightbox from "#lib/components/modals/Lightbox.svelte";
   import ImageGridCalculated from "#lib/components/containers/ImageGridCalculated.svelte";
   import Caption from "#lib/components/text/Caption.svelte";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import type { ComponentProps } from "svelte";
 
   /**
@@ -38,7 +39,13 @@
       <Grid {columns} gap={8}>
         {#each images as image, index (image?.id ?? index)}
           {@const caption = getCaption(image)}
-          <figure class="plate">
+          <figure
+            class="plate is-inkDraw"
+            style:--ink-i={index % columns}
+            use:useWaypoint
+            data-waypoint
+            data-waypoint-target
+          >
             <div class="plate-frame ink-sheet">
               <Image {image} />
             </div>

@@ -4,6 +4,7 @@
   import { cx } from "#lib/utils/classNames.js";
   import Grid from "#lib/components/containers/Grid.svelte";
   import { useLightbox } from "#lib/actions/action.lightbox.js";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
   import { jp } from "#lib/data/japanese.js";
 
   /**
@@ -32,10 +33,17 @@
 </script>
 
 {#if images}
-  <div data-comp={compName} class={cx("lightbox", className)} use:useLightbox={{ items }}>
+  <div
+    data-comp={compName}
+    class={cx("lightbox is-inkDraw", className)}
+    use:useLightbox={{ items }}
+    use:useWaypoint
+    data-waypoint
+    data-waypoint-target
+  >
     <Grid columns="image-gallery" gap={4}>
       {#each images.slice(0, 3) as image, i (image?.id ?? i)}
-        <div class="ink-sheet"><Image index={i} {image} className={ratio} noscript={false} /></div>
+        <div class="ink-sheet" style:--ink-i={i}><Image index={i} {image} className={ratio} noscript={false} /></div>
       {/each}
     </Grid>
     <button type="button" class="open" data-index="0">

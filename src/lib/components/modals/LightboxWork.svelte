@@ -69,6 +69,7 @@
         <button
           type="button"
           class="plate-trigger ink-sheet"
+          style:--ink-i={i % 3}
           aria-label={`Enlarge image ${firstPlate + i}${alt ? `: ${alt}` : ""}`}
           onclick={forwardToImage}
         >

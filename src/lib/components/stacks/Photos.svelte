@@ -69,7 +69,7 @@
               fetchPriority={isFirst ? "high" : "auto"}
               waypoint={!isFirst}
               {headingTag}
-              className={isFirst ? undefined : "is-fadeInUp"}
+              className={isFirst ? undefined : "is-inkDraw"}
             />
           </li>
         {/each}

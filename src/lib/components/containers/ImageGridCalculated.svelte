@@ -2,6 +2,7 @@
   import Image from "#lib/components/media/Image.svelte";
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
+  import { useWaypoint } from "#lib/actions/action.waypoint.js";
 
   /**
    * A row of plates whose widths follow each image's aspect ratio, so mixed
@@ -20,7 +21,14 @@
   <div data-comp={compName} class={cx("calculated-grid", className)}>
     {#each images as image, index (image?.id ?? index)}
       {#if image && image?.width && image?.height}
-        <div class="cell ink-sheet" style={`--ratio: ${image.width} / ${image.height};`}>
+        <div
+          class="cell ink-sheet is-inkDraw"
+          style={`--ratio: ${image.width} / ${image.height};`}
+          style:--ink-i={index % 3}
+          use:useWaypoint
+          data-waypoint
+          data-waypoint-target
+        >
           <Image {image} className="calc-image" noscript={false} />
         </div>
       {/if}
