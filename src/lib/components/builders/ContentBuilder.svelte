@@ -14,7 +14,7 @@
    * Article body laid out like a book spread. Each block marks its measure with
    * `data-width` and this grid places it:
    *   text    → the reading column (col 4 → 10/11 on wide screens, left margin kept free)
-   *   code    → reading column, running to the content edge
+   *   code    → all twelve columns, so long lines need less scrolling
    *   pull    → pull quotes, hanging into the left margin
    *   content → images aligned with the text column
    *   wide    → all twelve columns
@@ -109,7 +109,7 @@
       }
     }
 
-    .content-builder > :global(:is([data-width="text"], [data-width="code"], [data-width="content"])) {
+    .content-builder > :global(:is([data-width="text"], [data-width="content"])) {
       @media (width >= 48rem) {
         grid-column: col-2 / content-end;
       }
