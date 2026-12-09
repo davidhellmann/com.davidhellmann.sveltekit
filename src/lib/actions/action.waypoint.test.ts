@@ -3,16 +3,20 @@ import { useWaypoint } from "./action.waypoint";
 
 type TargetStub = {
   attributes: Record<string, string>;
+  classList: { contains: (name: string) => boolean };
+  querySelectorAll: (selector: string) => unknown[];
   closest: (selector: string) => unknown;
   hasAttribute: (name: string) => boolean;
   removeAttribute: (name: string) => void;
   setAttribute: (name: string, value: string) => void;
 };
 
-function createTarget(holder: unknown): TargetStub {
+function createTarget(holder: unknown, classes: string[] = [], images: unknown[] = []): TargetStub {
   const attributes: Record<string, string> = {};
   return {
     attributes,
+    classList: { contains: (name: string) => classes.includes(name) },
+    querySelectorAll: (selector: string) => (selector === "img" ? images : []),
     closest: (selector: string) => (selector === "[data-waypoint]" ? holder : null),
     hasAttribute: (name: string) => name in attributes,
     removeAttribute: (name: string) => {
@@ -163,5 +167,34 @@ describe("useWaypoint", () => {
     vi.advanceTimersByTime(200);
     expect(targetB.attributes["data-waypoint-animated"]).toBeUndefined();
     expect(io.disconnect).toHaveBeenCalledOnce();
+  });
+  it("marks an ink draw ready only after its images are decoded", async () => {
+    const node: Record<string, unknown> = {
+      hasAttribute: () => false,
+      removeAttribute: vi.fn(),
+      setAttribute: vi.fn()
+    };
+    let finishDecode: () => void = () => {};
+    const image = { decode: () => new Promise<void>((resolve) => (finishDecode = resolve)) };
+    const target = createTarget(node, ["is-inkDraw"], [image]);
+    node.querySelectorAll = () => [target];
+
+    useWaypoint(node as unknown as HTMLElement, { delay: 0, staggeringDelay: 0 });
+    await Promise.resolve();
+    rafQueue.forEach((cb) => cb(0));
+
+    const io = intersectionInstances[0];
+    io.callback(
+      [{ isIntersecting: true, target: node as unknown as Element } as IntersectionObserverEntry],
+      io as unknown as IntersectionObserver
+    );
+
+    expect(target.attributes["data-waypoint-animated"]).toBe("true");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(target.attributes["data-ink-ready"]).toBeUndefined();
+
+    finishDecode();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(target.attributes["data-ink-ready"]).toBe("");
   });
 });

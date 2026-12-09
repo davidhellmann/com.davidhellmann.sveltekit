@@ -4,12 +4,12 @@
   import Pagination from "#lib/components/navigation/Pagination.svelte";
   import CardPhotos from "#lib/components/cards/Photos.svelte";
   import { getExifData } from "#lib/utils/getExifData.js";
-  import { getArchivePlate } from "#lib/components/photos/plates.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
 
   /**
-   * Photo collections as photo-book plates on the 12 content columns, in an
-   * asymmetric rhythm (see `getArchivePlate`). Nothing bleeds edge to edge.
+   * Photo collections in three columns (two on tablets, one on phones). Every photo
+   * keeps its own format, and the plates in a row start at different heights, so
+   * three landscapes side by side never line up like a contact sheet.
    */
   type StackPhotosProps = {
     compName?: string;
@@ -39,21 +39,23 @@
         entry?.__typename === "page_photosSingle_Entry" && Boolean(entry.title && entry.url)
     )
   );
+
+  const SIZES = "(min-width: 1700px) 520px, (min-width: 64rem) 31vw, (min-width: 48rem) 46vw, 92vw";
 </script>
 
 {#if plates.length > 0}
   <div class={cx("stack-photos fluid-grid", className)} data-comp={compName}>
     {#key page}
-      <ul class="plates fluid-grid" use:useWaypoint data-waypoint>
+      <ul class="plates">
         {#each plates as entry, i (entry.id)}
           {@const archiveImages = entry?.archiveImages ?? []}
           {@const previewImages = (entry?.previewImages ?? []).filter((img): img is NonNullable<typeof img> =>
             Boolean(img)
           )}
           {@const exifDataParsed = getExifData(archiveImages)}
-          {@const plate = getArchivePlate(i)}
           {@const isFirst = i === 0}
-          <li class="plate" data-role={plate.role}>
+          <!-- Each plate is its own waypoint, so it is drawn in when it scrolls into view. -->
+          <li class="plate" use:useWaypoint data-waypoint>
             <CardPhotos
               headline={entry.title}
               url={entry.url}
@@ -61,9 +63,8 @@
               count={archiveImages.length}
               date={entry?.postDate}
               gear={exifDataParsed.cameras?.slice(0, 2).join(" · ")}
-              aspect={plate.aspect}
-              layout={plate.role === "feature" ? "feature" : "plate"}
-              sizes={plate.sizes}
+              aspect="natural"
+              sizes={SIZES}
               lazy={!isFirst}
               preload={isFirst}
               fetchPriority={isFirst ? "high" : "auto"}
@@ -89,16 +90,31 @@
     }
 
     .plates {
-      grid-column: full;
-      row-gap: clamp(3.5rem, 9vw, 9rem);
+      --offset-step: clamp(2rem, 4vw, 4.5rem);
+
+      grid-column: content;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 3vw, 3rem);
       margin: 0;
       padding: 0;
       list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .plate {
-      grid-column: content;
+      --offset: 0;
+
       min-inline-size: 0;
+      margin-block-start: calc(var(--offset) * var(--offset-step));
 
       /* Alternate the angle of the black sheet behind each photo. */
       &:nth-child(3n + 2) {
@@ -111,66 +127,41 @@
         --sheet-y: 0.7rem;
         --sheet-tilt: -0.9deg;
       }
+    }
 
-      &:nth-child(n + 5) {
-        content-visibility: auto;
-        contain-intrinsic-block-size: auto 36rem;
-        /* content-visibility clips paint at the box: leave room for the black
-           sheet, which sits offset and tilted behind the image. */
-        padding: 1.5rem;
-        margin: -1.5rem;
+    /* Two columns: the right one starts lower. */
+    @media (width >= 48rem) and (width < 64rem) {
+      .plate:nth-child(2n) {
+        --offset: 1.5;
+        --ink-i: 1;
       }
     }
 
-    /* Mobile: one plate per row, indented left/right for rhythm. */
-    [data-role="feature"] {
-      grid-column: content;
-    }
-
-    [data-role="half-start"] {
-      grid-column: col-1 / span 10;
-    }
-
-    [data-role="half-end"] {
-      grid-column: col-3 / span 10;
-    }
-
-    [data-role="small"] {
-      grid-column: col-5 / span 8;
-    }
-
-    [data-role="inset"] {
-      grid-column: col-2 / span 10;
-    }
-
+    /* Three columns: a different start height for every place in a row, and the
+       pattern turns over every second row so it never reads as a repeat. */
     @media (width >= 64rem) {
-      [data-role="feature"] {
-        grid-column: col-2 / span 10;
-      }
-    }
-
-    @media (width >= 48rem) {
-      [data-role="half-start"] {
-        grid-column: col-1 / span 6;
+      .plate:nth-child(6n + 2) {
+        --offset: 2;
       }
 
-      /* Second half-page drops lower, like a facing page set on a different line. */
-      [data-role="half-end"] {
-        grid-column: col-8 / span 5;
-        margin-block-start: clamp(4rem, 12vw, 12rem);
+      .plate:nth-child(6n + 3) {
+        --offset: 0.75;
       }
 
-      [data-role="wide"] {
-        grid-column: col-1 / span 8;
+      .plate:nth-child(6n + 4) {
+        --offset: 1.25;
       }
 
-      [data-role="small"] {
-        grid-column: col-10 / span 3;
-        align-self: end;
+      .plate:nth-child(6n + 6) {
+        --offset: 2.25;
       }
 
-      [data-role="inset"] {
-        grid-column: col-4 / span 6;
+      .plate:nth-child(3n + 2) {
+        --ink-i: 1;
+      }
+
+      .plate:nth-child(3n) {
+        --ink-i: 2;
       }
     }
   }

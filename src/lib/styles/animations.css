@@ -37,8 +37,9 @@
     }
 
     /* Ink draw, for waypoint targets that hold an .ink-sheet (or are one): the black sheet
-       is drawn from left to right, then the picture is wiped in over it with a slanted
-       edge, then the caption follows. Keyframes rather than transitions, so once they end
+       is drawn from left to right as soon as the target is in view; the picture is wiped
+       in over it with a slanted edge, and the caption follows, once its images are
+       decoded (data-ink-ready). Keyframes rather than transitions, so once they end
        every clip-path falls back to its own value and hover effects stay untouched.
        --ink-i staggers several sheets inside one target. */
     html.js .is-inkDraw[data-waypoint-target]:not([data-waypoint-animated]) {
@@ -46,7 +47,11 @@
       &.ink-sheet::before {
         clip-path: polygon(0 1.5%, 0 0, 0 1%, 0 52%, 0 98.5%, 0 100%, 0 99%, 0 47%);
       }
+    }
 
+    /* Picture and caption stay hidden until the target is in view and its images are
+       decoded (data-ink-ready, set by the waypoint action). */
+    html.js .is-inkDraw[data-waypoint-target]:is(:not([data-waypoint-animated]), :not([data-ink-ready])) {
       & .ink-sheet > :not(figcaption),
       &.ink-sheet > :not(figcaption) {
         clip-path: polygon(-10% -10%, -10% -10%, -16% 110%, -10% 110%);
@@ -70,13 +75,13 @@
         animation: ink-sheet-draw 480ms var(--ink-ease) var(--ink-delay) backwards;
       }
 
-      & .ink-sheet > :not(figcaption),
-      &.ink-sheet > :not(figcaption) {
+      &[data-ink-ready] .ink-sheet > :not(figcaption),
+      &[data-ink-ready].ink-sheet > :not(figcaption) {
         animation: ink-picture-wipe 640ms var(--ink-ease) calc(var(--ink-delay) + 240ms) backwards;
       }
 
-      & :is(figcaption, .caption, .plate-caption) {
-        animation: ink-caption-in 400ms var(--ease-out) 640ms backwards;
+      &[data-ink-ready] :is(figcaption, .caption, .plate-caption) {
+        animation: ink-caption-in 400ms var(--ease-out) calc(var(--ink-delay, 0ms) + 640ms) backwards;
       }
     }
 

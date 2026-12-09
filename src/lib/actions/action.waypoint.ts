@@ -16,6 +16,24 @@ const defaultOptions: WaypointOptions = {
   rootMargin: "0px 0px -50px 0px"
 };
 
+/** Longest wait for the pictures of an ink draw; a slow image must never stay hidden for good. */
+const INK_READY_TIMEOUT = 2500;
+
+/**
+ * Ink draw (`.is-inkDraw`, see animations.css): the black sheet is drawn as soon as the
+ * target is in view, but the picture wipe waits for `data-ink-ready`, set once every
+ * image inside has loaded and decoded. Otherwise a slow image would pop in after its wipe.
+ */
+const markInkReady = (target: HTMLElement): void => {
+  if (!target.classList.contains("is-inkDraw") || target.hasAttribute("data-ink-ready")) return;
+
+  const images = Array.from(target.querySelectorAll("img"));
+  const decoded = Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+  const timeout = new Promise((resolve) => setTimeout(resolve, INK_READY_TIMEOUT));
+
+  void Promise.race([decoded, timeout]).then(() => target.setAttribute("data-ink-ready", ""));
+};
+
 // Wait for any active view transition to finish
 const waitForViewTransition = (): Promise<void> => {
   return new Promise((resolve) => {
@@ -66,6 +84,7 @@ export function useWaypoint(node: HTMLElement, options: WaypointOptions = {}) {
 
     targets.forEach((target, index) => {
       if (target.hasAttribute("data-waypoint-animated")) return;
+      markInkReady(target);
 
       const totalDelay = baseDelay + stepDelay * index;
       if (totalDelay > 0) {

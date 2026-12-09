@@ -125,6 +125,11 @@
       display: block;
       inline-size: 100%;
       block-size: auto;
+    }
+
+    /* "natural" sets no ratio at all: the browser takes it from the image's width/height
+       attributes, so the photo is never cropped (and lazy images are never squashed). */
+    .card-photos:not([data-aspect="natural"]) :global(.plate-image) {
       aspect-ratio: var(--aspect-instagram);
     }
 

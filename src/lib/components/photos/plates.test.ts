@@ -1,26 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getArchivePlate, isUpright, toFolio } from "./plates.js";
+import { isUpright, toFolio } from "./plates.js";
 import { splitPhotoTitle } from "./photoTitle.js";
 import { getCameraLabel, getExifSettings, parseExif } from "./exif.js";
 
 const landscape = { width: 3000, height: 2000 };
 const portrait = { width: 2000, height: 3000 };
 const square = { width: 2000, height: 2000 };
-
-describe("archive plate rhythm", () => {
-  it("opens with a feature plate and repeats every six collections", () => {
-    expect(getArchivePlate(0).role).toBe("feature");
-    expect(getArchivePlate(1).role).toBe("half-start");
-    expect(getArchivePlate(2).role).toBe("half-end");
-    expect(getArchivePlate(6).role).toBe("feature");
-    expect(getArchivePlate(11).role).toBe("inset");
-  });
-
-  it("keeps the feature plate inside the content columns", () => {
-    expect(getArchivePlate(0).sizes).not.toBe("100vw");
-    expect(getArchivePlate(0).aspect).toBe("landscape");
-  });
-});
 
 describe("gallery shapes", () => {
   it("treats portraits and squares as upright and unknown sizes as landscape", () => {
