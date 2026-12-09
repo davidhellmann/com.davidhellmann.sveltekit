@@ -21,24 +21,24 @@ import lostTraveller1600Avif from "./lost-traveller-1600.avif";
 import lostTraveller1600Webp from "./lost-traveller-1600.webp";
 import toolCamera800Avif from "./tool-camera-800.avif";
 import toolCamera800Webp from "./tool-camera-800.webp";
-import toolCamera806Avif from "./tool-camera-806.avif";
-import toolCamera806Webp from "./tool-camera-806.webp";
+import toolCamera1600Avif from "./tool-camera-1600.avif";
+import toolCamera1600Webp from "./tool-camera-1600.webp";
 import toolCoffee800Avif from "./tool-coffee-800.avif";
 import toolCoffee800Webp from "./tool-coffee-800.webp";
 import toolCoffee1600Avif from "./tool-coffee-1600.avif";
 import toolCoffee1600Webp from "./tool-coffee-1600.webp";
 import toolKeyboard800Avif from "./tool-keyboard-800.avif";
 import toolKeyboard800Webp from "./tool-keyboard-800.webp";
-import toolKeyboard981Avif from "./tool-keyboard-981.avif";
-import toolKeyboard981Webp from "./tool-keyboard-981.webp";
+import toolKeyboard1600Avif from "./tool-keyboard-1600.avif";
+import toolKeyboard1600Webp from "./tool-keyboard-1600.webp";
 import toolLaptop800Avif from "./tool-laptop-800.avif";
 import toolLaptop800Webp from "./tool-laptop-800.webp";
 import toolLaptop1600Avif from "./tool-laptop-1600.avif";
 import toolLaptop1600Webp from "./tool-laptop-1600.webp";
 import toolNotebook800Avif from "./tool-notebook-800.avif";
 import toolNotebook800Webp from "./tool-notebook-800.webp";
-import toolNotebook1029Avif from "./tool-notebook-1029.avif";
-import toolNotebook1029Webp from "./tool-notebook-1029.webp";
+import toolNotebook1600Avif from "./tool-notebook-1600.avif";
+import toolNotebook1600Webp from "./tool-notebook-1600.webp";
 
 export type IllustrationSource = { width: number; avif: string; webp: string };
 export type Illustration = { width: number; height: number; sources: IllustrationSource[] };
@@ -85,11 +85,11 @@ export const illustrations = {
     ]
   },
   "tool-camera": {
-    width: 806,
-    height: 561,
+    width: 1954,
+    height: 1345,
     sources: [
       { width: 800, avif: toolCamera800Avif, webp: toolCamera800Webp },
-      { width: 806, avif: toolCamera806Avif, webp: toolCamera806Webp }
+      { width: 1600, avif: toolCamera1600Avif, webp: toolCamera1600Webp }
     ]
   },
   "tool-coffee": {
@@ -101,11 +101,11 @@ export const illustrations = {
     ]
   },
   "tool-keyboard": {
-    width: 981,
-    height: 620,
+    width: 2135,
+    height: 1345,
     sources: [
       { width: 800, avif: toolKeyboard800Avif, webp: toolKeyboard800Webp },
-      { width: 981, avif: toolKeyboard981Avif, webp: toolKeyboard981Webp }
+      { width: 1600, avif: toolKeyboard1600Avif, webp: toolKeyboard1600Webp }
     ]
   },
   "tool-laptop": {
@@ -117,11 +117,11 @@ export const illustrations = {
     ]
   },
   "tool-notebook": {
-    width: 1029,
-    height: 713,
+    width: 2060,
+    height: 1512,
     sources: [
       { width: 800, avif: toolNotebook800Avif, webp: toolNotebook800Webp },
-      { width: 1029, avif: toolNotebook1029Avif, webp: toolNotebook1029Webp }
+      { width: 1600, avif: toolNotebook1600Avif, webp: toolNotebook1600Webp }
     ]
   }
 } as const satisfies Record<string, Illustration>;
