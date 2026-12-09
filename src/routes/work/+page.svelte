@@ -22,6 +22,8 @@
       .filter(Boolean)
       .join(" ")
   );
+  /** Until the CMS entry has a description, a short line keeps the opener from being only a title. */
+  let intro = $derived(workEntry?.description || "<p>Projects I designed, built, or both.</p>");
 </script>
 
 {#if workEntry?.seomatic}
@@ -39,9 +41,7 @@
         kicker="Work · Selected projects"
         size="xl"
       />
-      {#if workEntry?.description}
-        <RichText className="opener-description" html={workEntry.description} />
-      {/if}
+      <RichText className="opener-description" html={intro} />
     </div>
     <div class="opener-art">
       <InkIllustration name="chapter-work" className="opener-drawing" sizes="(min-width: 64rem) 34vw, 90vw" />
@@ -129,7 +129,8 @@
   @layer utilities {
     .opener :global(.opener-description) {
       max-inline-size: var(--measure);
-      color: var(--color-ink-soft);
+      font-size: var(--text-xl);
+      line-height: var(--leading-snug);
     }
 
     .opener-art :global(.opener-drawing) {
