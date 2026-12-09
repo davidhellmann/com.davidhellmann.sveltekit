@@ -115,7 +115,11 @@
       >
         {#each tools as tool (tool.id)}
           <div class="drawing" data-tool={tool.id}>
-            <InkIllustration name={tool.drawing} className="drawing-art" sizes="(min-width: 64rem) 24vw, 46vw" />
+            <InkIllustration
+              name={tool.drawing}
+              className="drawing-art"
+              sizes={tool.id === "bike" ? "(min-width: 64rem) 45vw, 92vw" : "(min-width: 64rem) 24vw, 46vw"}
+            />
           </div>
         {/each}
       </div>
@@ -219,44 +223,49 @@
       }
     }
 
-    /* Drawings laid out like objects on a page: a loose 6-column plate. */
+    /*
+     * Drawings laid out like objects on a table, roughly at their real size relative
+     * to each other (loosely; the note says "not to scale"): laptop, coffee machine,
+     * keyboard and notebook about the same width, the camera clearly smaller, the
+     * bike leaning across the whole bottom.
+     */
     .drawings {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       align-items: end;
-      gap: clamp(1.5rem, 4vw, 3rem) clamp(0.75rem, 2vw, 2rem);
+      gap: clamp(1.5rem, 4vw, 3rem) clamp(0.5rem, 1.5vw, 1.5rem);
     }
 
     .drawing {
       position: relative;
 
       &[data-tool="laptop"] {
-        grid-column: 1 / span 4;
+        grid-column: 1 / span 6;
         grid-row: 1;
       }
 
       &[data-tool="coffee"] {
-        grid-column: 5 / span 2;
+        grid-column: 8 / span 4;
         grid-row: 1;
       }
 
+      &[data-tool="keyboard"] {
+        grid-column: 1 / span 5;
+        grid-row: 2;
+      }
+
       &[data-tool="camera"] {
-        grid-column: 1 / span 3;
+        grid-column: 6 / span 3;
         grid-row: 2;
       }
 
       &[data-tool="notebook"] {
-        grid-column: 4 / span 3;
+        grid-column: 9 / span 4;
         grid-row: 2;
       }
 
-      &[data-tool="keyboard"] {
-        grid-column: 1 / span 3;
-        grid-row: 3;
-      }
-
       &[data-tool="bike"] {
-        grid-column: 4 / span 3;
+        grid-column: 1 / -1;
         grid-row: 3;
       }
     }
