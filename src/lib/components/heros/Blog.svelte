@@ -6,9 +6,9 @@
   type LinkItem = { title?: string; url?: string } | undefined;
 
   /**
-   * Article opener: back link, category and title start at the left edge of the
+   * Article opener: back link and title start at the left edge of the
    * content, off-centre from the reading column below; the meta sits under it as a
-   * quiet row without rules. Short titles are set in brush caps, long ones in heavy Figtree.
+   * quiet row without rules, the category included. Short titles are set in brush caps, long ones in heavy Figtree.
    */
   type HeroBlogProps = {
     compName?: string;
@@ -51,7 +51,6 @@
   });
   const categories = $derived((category ?? []).filter((item) => item?.title));
   const topicList = $derived((topics ?? []).filter((item) => item?.title));
-  const primaryCategory = $derived(categories[0]?.title);
 </script>
 
 {#snippet linkList(items: LinkItem[], prefix: string)}
@@ -70,13 +69,6 @@
       <div class="title-col">
         {#if backButton?.url && backButton?.title}
           <a class="back marker" href={backButton.url}><span aria-hidden="true">←</span> {backButton.title}</a>
-        {/if}
-        {#if primaryCategory}
-          <p class="kicker">
-            {#if categories[0]?.url}<a class="marker" href={categories[0].url}>
-                {primaryCategory}
-              </a>{:else}{primaryCategory}{/if}
-          </p>
         {/if}
         <h1 class="title" data-style={isShort ? "brush" : "heavy"}>{title}</h1>
         {#if lede}
@@ -110,9 +102,9 @@
               <dd>{readingMinutes} min</dd>
             </div>
           {/if}
-          {#if categories.length > 1}
+          {#if categories.length > 0}
             <div class="meta-row">
-              <dt>Filed under</dt>
+              <dt>{categories.length > 1 ? "Categories" : "Category"}</dt>
               <dd>{@render linkList(categories, "")}</dd>
             </div>
           {/if}
@@ -164,17 +156,6 @@
     /* Meta as one quiet row under the title: label over value, no rules. */
     .margin-col {
       display: flex;
-    }
-
-    .kicker {
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: var(--tracking-widest);
-      text-transform: uppercase;
-
-      & a {
-        color: inherit;
-      }
     }
 
     .title {
