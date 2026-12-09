@@ -2,15 +2,14 @@
   import { cx } from "#lib/utils/classNames.js";
   import SectionTitle from "#lib/components/diary/SectionTitle.svelte";
   import HandNote from "#lib/components/diary/HandNote.svelte";
-  import InkRule from "#lib/components/diary/InkRule.svelte";
   import Time from "#lib/components/text/Time.svelte";
   import RichText from "#lib/components/text/RichText.svelte";
   import { splitPhotoTitle } from "#lib/components/photos/photoTitle.js";
   import { jp } from "#lib/data/japanese.js";
 
   /**
-   * Opener spread of a photo series: brush caps title with the 写真集 banner,
-   * a meta row (date · plates · camera · lens) and the intro text.
+   * Opener of a photo series: back link on top, brush caps title with the 写真集 watermark, then a quiet
+   * meta row without rules (date · photos · camera · lens) and the intro text.
    */
   type HeroPhotosProps = {
     compName?: string;
@@ -20,6 +19,8 @@
     imageCount?: number;
     date?: unknown;
     description?: string | null;
+    /** Link back to the overview, set above the title like on blog posts. */
+    backLink?: { title: string; url: string };
   };
 
   const {
@@ -29,10 +30,13 @@
     exif,
     imageCount,
     date,
-    description
+    description,
+    backLink
   }: HeroPhotosProps = $props();
 
   const parts = $derived(splitPhotoTitle(headline));
+  /** A bare ISO date in the title repeats the Date row below, so it is not shown again. */
+  const note = $derived(parts.note && !/^\d{4}-\d{2}-\d{2}$/.test(parts.note) ? parts.note : undefined);
   const cameras = $derived(exif?.cameras?.filter(Boolean) ?? []);
   const lenses = $derived(exif?.lenses?.filter(Boolean) ?? []);
 </script>
@@ -40,16 +44,12 @@
 {#if parts.title}
   <header data-comp={compName} class={cx("hero-photos", className)}>
     <div class="opener">
-      <SectionTitle
-        tag="h1"
-        jp={jp.photoSet}
-        title={parts.title}
-        kicker="Photo series"
-        size="xl"
-        className="hero-title"
-      >
-        {#if parts.note}
-          <HandNote size="lg" className="hero-note">{parts.note}</HandNote>
+      {#if backLink}
+        <a class="back marker" href={backLink.url}><span aria-hidden="true">←</span> {backLink.title}</a>
+      {/if}
+      <SectionTitle tag="h1" jp={jp.photoSet} title={parts.title} size="xl" className="hero-title">
+        {#if note}
+          <HandNote size="lg" className="hero-note">{note}</HandNote>
         {/if}
       </SectionTitle>
 
@@ -86,28 +86,28 @@
         {/if}
       </div>
     </div>
-
-    <InkRule weight="thick" />
   </header>
 {/if}
 
 <style>
   @layer components {
     .hero-photos {
-      display: grid;
-      gap: clamp(1.5rem, 3vw, 2.5rem);
       color: var(--color-ink);
     }
 
     .opener {
       display: grid;
-      gap: clamp(2rem, 4vw, 3rem);
+      justify-items: start;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
 
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        column-gap: var(--col-gap);
-        align-items: end;
-      }
+    .back {
+      margin-block-end: clamp(-1rem, -1vw, -0.25rem);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: inherit;
     }
 
     .aside {
@@ -116,19 +116,20 @@
       min-inline-size: 0;
     }
 
+    /* One quiet row: label over value, no rules. */
     .meta {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
       margin: 0;
-      border-block-start: var(--rule-thin) solid currentColor;
+      font-size: var(--text-sm);
+      line-height: 1.35;
     }
 
     .meta-item {
       display: grid;
-      gap: 0.3rem;
+      gap: 0.2rem;
       align-content: start;
-      padding-block: 0.75rem;
-      padding-inline-end: 1rem;
     }
 
     dt {
@@ -136,13 +137,12 @@
       font-weight: 700;
       letter-spacing: var(--tracking-widest);
       text-transform: uppercase;
+      color: var(--color-ink-soft);
     }
 
     dd {
       margin: 0;
-      font-size: var(--text-sm);
-      font-weight: 800;
-      line-height: var(--leading-snug);
+      font-weight: 600;
       overflow-wrap: break-word;
     }
 

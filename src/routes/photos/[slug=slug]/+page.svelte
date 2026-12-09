@@ -27,6 +27,7 @@
     exif={exifDataParsed}
     date={entry?.postDate}
     description={entry?.description}
+    backLink={{ title: "All photos", url: "/photos" }}
   />
 </PageBand>
 

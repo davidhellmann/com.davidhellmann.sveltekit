@@ -8,9 +8,9 @@
   import { getCameraLabel, getExifSettings, parseExif } from "#lib/components/photos/exif.js";
 
   /**
-   * A photo series as a dense, slightly unruly grid: two or three photos per
-   * row, uprights narrower than landscapes, rows offset and every photo on a
-   * tilted black sheet. Each photo is a button that opens the lightbox, where
+   * A photo series in three columns (two on tablets), every photo in its own format
+   * and each place in a row starting at a different height, on a tilted black sheet.
+   * On phones, uprights pair up and landscapes take the full width. Each photo is a button that opens the lightbox, where
    * the full-size viewing happens. The caption under each photo carries its
    * camera settings and, if set, its title.
    */
@@ -32,8 +32,8 @@
   );
 
   const SIZES = {
-    upright: "(min-width: 1700px) 480px, (min-width: 48rem) 30vw, 46vw",
-    wide: "(min-width: 1700px) 720px, (min-width: 48rem) 46vw, 94vw"
+    upright: "(min-width: 1700px) 520px, (min-width: 64rem) 31vw, (min-width: 48rem) 46vw, 46vw",
+    wide: "(min-width: 1700px) 520px, (min-width: 64rem) 31vw, (min-width: 48rem) 46vw, 94vw"
   } as const;
 
   type GalleryImage = LightboxPhotosProps["images"][number];
@@ -71,7 +71,6 @@
       <figure
         class={cx("plate", index > 0 && "is-inkDraw")}
         data-shape={shape}
-        style:--ink-i={index % 2}
         use:useWaypoint
         data-waypoint
         data-waypoint-target={index > 0 ? "" : undefined}
@@ -103,61 +102,97 @@
 <style>
   @layer components {
     .lightbox-photos {
+      --offset-step: clamp(2rem, 4vw, 4.5rem);
+
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-flow: row dense;
       gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 2.75rem);
       align-items: start;
       /* Only the photos open the lightbox; clicks on captions and gaps fall through. */
       pointer-events: none;
+
+      @media (width >= 48rem) {
+        grid-auto-flow: row;
+      }
+
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .plate {
-      grid-column: span 6;
+      --offset: 0;
+
       display: grid;
       gap: 0.75rem;
       margin: 0;
+      margin-block-start: calc(var(--offset) * var(--offset-step));
       min-inline-size: 0;
 
+      /* Phones: landscapes take the full width, uprights pair up. */
       &[data-shape="wide"] {
-        grid-column: span 12;
-      }
+        grid-column: 1 / -1;
 
-      @media (width >= 48rem) {
-        grid-column: span 4;
-
-        &[data-shape="wide"] {
-          grid-column: span 6;
+        @media (width >= 48rem) {
+          grid-column: auto;
         }
       }
 
-      /* Unruly rhythm: offsets and sheet angles cycle through five variants. */
+      /* Sheet angles cycle through five variants. */
       &:nth-child(5n + 2) {
         --sheet-x: -0.75rem;
         --sheet-tilt: 1.4deg;
-
-        margin-block-start: clamp(1.5rem, 4vw, 3.5rem);
       }
 
       &:nth-child(5n + 3) {
         --sheet-tilt: -0.8deg;
-
-        margin-block-start: clamp(0.5rem, 1.5vw, 1.25rem);
-        padding-inline: clamp(0rem, 1.5vw, 1.5rem);
       }
 
       &:nth-child(5n + 4) {
         --sheet-x: -0.6rem;
         --sheet-y: 0.9rem;
         --sheet-tilt: 2deg;
-
-        margin-block-start: clamp(2rem, 6vw, 5rem);
       }
 
       &:nth-child(5n) {
         --sheet-tilt: -2.2deg;
+      }
+    }
 
-        padding-inline-start: clamp(0rem, 2vw, 2rem);
+    /* Two columns: the right one starts lower. */
+    @media (width >= 48rem) and (width < 64rem) {
+      .plate:nth-child(2n) {
+        --offset: 1.5;
+        --ink-i: 1;
+      }
+    }
+
+    /* Three columns: a different start height for every place in a row; the pattern
+       turns over every second row. */
+    @media (width >= 64rem) {
+      .plate:nth-child(6n + 2) {
+        --offset: 2;
+      }
+
+      .plate:nth-child(6n + 3) {
+        --offset: 0.75;
+      }
+
+      .plate:nth-child(6n + 4) {
+        --offset: 1.25;
+      }
+
+      .plate:nth-child(6n + 6) {
+        --offset: 2.25;
+      }
+
+      .plate:nth-child(3n + 2) {
+        --ink-i: 1;
+      }
+
+      .plate:nth-child(3n) {
+        --ink-i: 2;
       }
     }
 
