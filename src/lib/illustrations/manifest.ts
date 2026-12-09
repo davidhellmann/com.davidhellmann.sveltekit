@@ -27,6 +27,10 @@ import lostTraveller800Avif from "./lost-traveller-800.avif";
 import lostTraveller800Webp from "./lost-traveller-800.webp";
 import lostTraveller1600Avif from "./lost-traveller-1600.avif";
 import lostTraveller1600Webp from "./lost-traveller-1600.webp";
+import toolBike800Avif from "./tool-bike-800.avif";
+import toolBike800Webp from "./tool-bike-800.webp";
+import toolBike1600Avif from "./tool-bike-1600.avif";
+import toolBike1600Webp from "./tool-bike-1600.webp";
 import toolCamera800Avif from "./tool-camera-800.avif";
 import toolCamera800Webp from "./tool-camera-800.webp";
 import toolCamera1600Avif from "./tool-camera-1600.avif";
@@ -69,16 +73,16 @@ export const illustrations = {
     ]
   },
   "chapter-work": {
-    width: 1977,
-    height: 1486,
+    width: 2298,
+    height: 1627,
     sources: [
       { width: 800, avif: chapterWork800Avif, webp: chapterWork800Webp },
       { width: 1600, avif: chapterWork1600Avif, webp: chapterWork1600Webp }
     ]
   },
   "cover-desk": {
-    width: 1949,
-    height: 2235,
+    width: 2038,
+    height: 2234,
     sources: [
       { width: 800, avif: coverDesk800Avif, webp: coverDesk800Webp },
       { width: 1600, avif: coverDesk1600Avif, webp: coverDesk1600Webp }
@@ -108,6 +112,14 @@ export const illustrations = {
       { width: 1600, avif: lostTraveller1600Avif, webp: lostTraveller1600Webp }
     ]
   },
+  "tool-bike": {
+    width: 2513,
+    height: 1537,
+    sources: [
+      { width: 800, avif: toolBike800Avif, webp: toolBike800Webp },
+      { width: 1600, avif: toolBike1600Avif, webp: toolBike1600Webp }
+    ]
+  },
   "tool-camera": {
     width: 1954,
     height: 1345,
@@ -117,16 +129,16 @@ export const illustrations = {
     ]
   },
   "tool-coffee": {
-    width: 1753,
-    height: 1987,
+    width: 1745,
+    height: 1797,
     sources: [
       { width: 800, avif: toolCoffee800Avif, webp: toolCoffee800Webp },
       { width: 1600, avif: toolCoffee1600Avif, webp: toolCoffee1600Webp }
     ]
   },
   "tool-keyboard": {
-    width: 2135,
-    height: 1345,
+    width: 2258,
+    height: 1393,
     sources: [
       { width: 800, avif: toolKeyboard800Avif, webp: toolKeyboard800Webp },
       { width: 1600, avif: toolKeyboard1600Avif, webp: toolKeyboard1600Webp }

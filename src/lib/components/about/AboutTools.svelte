@@ -62,8 +62,14 @@
     {
       id: "coffee",
       name: "Coffee",
-      before: "Keeps the other four running.",
+      before: "Keeps the rest running.",
       drawing: "tool-coffee"
+    },
+    {
+      id: "bike",
+      name: "Bike",
+      before: "For the hours away from the desk.",
+      drawing: "tool-bike"
     }
   ];
 </script>
@@ -105,7 +111,7 @@
       <div
         class="drawings"
         role="img"
-        aria-label="Ink drawings of a laptop, a keyboard, a camera, a notebook with a pen, and a cup of coffee"
+        aria-label="Ink drawings of a laptop, a keyboard, a camera, a notebook with a pen, a coffee machine, and a bike"
       >
         {#each tools as tool (tool.id)}
           <div class="drawing" data-tool={tool.id}>
@@ -245,7 +251,12 @@
       }
 
       &[data-tool="keyboard"] {
-        grid-column: 2 / span 4;
+        grid-column: 1 / span 3;
+        grid-row: 3;
+      }
+
+      &[data-tool="bike"] {
+        grid-column: 4 / span 3;
         grid-row: 3;
       }
     }
