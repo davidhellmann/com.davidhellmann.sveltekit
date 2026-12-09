@@ -307,13 +307,12 @@
     }
 
     /* Most project images are full-page screenshots: show a fixed 4:3 window
-       onto the top of the page, never the whole tower. */
+       onto the top of the page, never the whole tower. In colour: it only shows on hover. */
     .preview :global(.preview-image) {
       display: block;
       inline-size: 100%;
       block-size: auto;
       aspect-ratio: 4 / 3;
-      filter: grayscale(1) contrast(1.05);
     }
 
     @media (prefers-reduced-motion: reduce) {
