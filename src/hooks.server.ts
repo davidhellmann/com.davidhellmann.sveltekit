@@ -1,5 +1,6 @@
 import { sequence, type Handle } from "@sveltejs/kit/hooks";
 import { formatServerTimingHeader, runWithRequestTiming } from "#lib/graphql/timing.server.js";
+import { getPreviewTokens, PREVIEW_CACHE_CONTROL } from "#lib/server/preview.js";
 
 const criticalFontPaths = ["hinted-Geomanist-Ultra", "bitter-latin-wght-normal"] as const;
 
@@ -47,4 +48,22 @@ const redirectSitemap: Handle = async ({ event, resolve }) => {
   return resolve(event);
 };
 
-export const handle = sequence(serverTiming, preloadFonts, redirectSitemap);
+export const preview: Handle = async ({ event, resolve }) => {
+  event.locals.preview = getPreviewTokens(event.url);
+  const response = await resolve(event);
+
+  if (!event.locals.preview) return response;
+
+  // Draft content must never land in a shared cache or a search index.
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", PREVIEW_CACHE_CONTROL);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+};
+
+export const handle = sequence(serverTiming, preview, preloadFonts, redirectSitemap);

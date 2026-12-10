@@ -11,16 +11,19 @@ import { setPublicCache } from "#lib/server/cache-headers.js";
 
 const limit = 48;
 
-export const load: PageServerLoad = async ({ params, setHeaders }) => {
+export const load: PageServerLoad = async ({ locals, params, setHeaders }) => {
   setPublicCache(setHeaders);
   const page = parseArchivePage(params.page);
   const offset = (page - 1) * limit || 0;
 
-  const { categoryEntry, entries, entryCount } = await getBlogCategoryPage({
-    slug: params.slug,
-    limit,
-    offset
-  });
+  const { categoryEntry, entries, entryCount } = await getBlogCategoryPage(
+    {
+      slug: params.slug,
+      limit,
+      offset
+    },
+    locals.preview
+  );
 
   if (!categoryEntry) error(404, "Blog category not found");
 

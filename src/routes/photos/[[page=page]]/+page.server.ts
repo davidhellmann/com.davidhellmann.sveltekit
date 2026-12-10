@@ -11,7 +11,7 @@ import { setPublicCache } from "#lib/server/cache-headers.js";
 
 const limit = 24;
 
-export const load: PageServerLoad = async ({ params, setHeaders }) => {
+export const load: PageServerLoad = async ({ locals, params, setHeaders }) => {
   setPublicCache(setHeaders);
   const page = parseArchivePage(params.page);
   const canonicalRedirect = getCanonicalFirstPageRedirect(page, params.page, "/photos");
@@ -21,7 +21,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
   }
 
   const offset = (page - 1) * limit;
-  const { photosEntry, entries, entryCount } = await getPhotosArchivePage({ limit, offset });
+  const { photosEntry, entries, entryCount } = await getPhotosArchivePage({ limit, offset }, locals.preview);
   const totalPages = getTotalPages(entryCount, limit);
   const outOfRangeRedirect = getOutOfRangeRedirect(page, totalPages, "/photos");
 
