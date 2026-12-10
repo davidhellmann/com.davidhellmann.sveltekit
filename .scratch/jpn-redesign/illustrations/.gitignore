@@ -1,2 +1,4 @@
 # Generated originals (large); the optimized assets live in src/lib/illustrations/
 *.png
+*.jpeg
+*.jpg
