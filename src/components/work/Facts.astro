@@ -1,0 +1,38 @@
+---
+import Icon, { type IconName } from "../Icon.astro";
+import styles from "./Facts.module.css";
+
+export interface Fact {
+  icon: IconName;
+  label: string;
+  value?: string;
+  href?: string;
+}
+
+interface Props {
+  facts: readonly Fact[];
+}
+
+const facts = Astro.props.facts.filter(({ value }) => value);
+---
+
+<dl class={styles.facts} data-count={facts.length}>
+  {
+    facts.map(({ icon, label, value, href }) => (
+      <div>
+        <Icon name={icon} size={22} />
+        <dt>{label}</dt>
+        <dd>
+          {href ? (
+            <a href={href} target="_blank" rel="noopener">
+              {value}
+              <Icon name="arrow-out" size={14} />
+            </a>
+          ) : (
+            value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

@@ -1,0 +1,138 @@
+.section {
+  margin-top: var(--gap-section);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+  margin-bottom: var(--gap-heading);
+  color: var(--color-muted);
+}
+
+.head h2 {
+  color: var(--color-ink);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.wall {
+  position: relative;
+}
+
+.cut {
+  max-height: 1080px;
+  overflow: clip;
+  padding: var(--pad-stage);
+  border-radius: var(--radius-stage);
+  corner-shape: var(--corner);
+  background: var(--color-mist);
+}
+
+.wall[data-open] .cut {
+  max-height: none;
+}
+
+.wall .more {
+  position: absolute;
+  bottom: var(--space-32);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+}
+
+.wall[data-open] .more {
+  display: none;
+}
+
+.columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-32);
+}
+
+.columns > div {
+  display: grid;
+  flex: 1 1 0;
+  gap: var(--space-32);
+  max-width: 640px;
+}
+
+.columns > div:nth-child(1):not(:only-child) {
+  margin-top: 40px;
+}
+
+.columns > div:nth-child(2) {
+  margin-top: 120px;
+}
+
+.sheet {
+  border-radius: var(--radius-window);
+  corner-shape: var(--corner);
+  box-shadow: var(--shadow-window);
+  transition: translate var(--time-medium) var(--ease);
+}
+
+.sheet:focus-visible {
+  border-radius: var(--radius-window);
+}
+
+@media (hover: hover) {
+  .sheet:hover {
+    translate: var(--lift);
+  }
+}
+
+@media (width <= 790px) {
+  .head h2 {
+    font-size: var(--text-xl);
+  }
+
+  .cut {
+    max-height: 640px;
+    padding: var(--space-16);
+    border-radius: var(--radius-card);
+  }
+
+  .wall .more {
+    bottom: 20px;
+  }
+
+  .columns {
+    flex-wrap: wrap;
+  }
+
+  .columns,
+  .columns > div {
+    gap: var(--space-12);
+  }
+
+  .columns > div:nth-child(1):not(:only-child) {
+    margin-top: 0;
+  }
+
+  .columns > div:nth-child(2) {
+    margin-top: var(--space-32);
+  }
+
+  /* The third column continues below the other two. */
+  .columns > div:nth-child(3) {
+    display: block;
+    flex: 1 0 100%;
+    columns: 2;
+    column-gap: var(--space-12);
+  }
+
+  .columns > div:nth-child(3) .sheet {
+    margin-bottom: var(--space-12);
+    break-inside: avoid;
+  }
+
+  .sheet {
+    border-radius: 8px;
+    corner-shape: round;
+  }
+}

@@ -10,21 +10,27 @@ interface Props extends Pick<ComponentProps<typeof Asset>, "sizes" | "priority">
   class?: string;
   /** Shown below the large image. */
   caption?: string;
+  label?: string;
+  /** Whole websites are much taller than the window. They fill its width and scroll. */
+  isTall?: boolean;
+  /** Place in the large view, when the page shows the images in another order. */
+  order?: number;
 }
 
-const { image, class: className, caption, ...rest } = Astro.props;
-const label = image.alt ? `Enlarge: ${image.alt}` : "Enlarge the picture";
+const { image, class: className, caption, isTall = false, order, ...rest } = Astro.props;
+const { label = image.alt ? `Enlarge: ${image.alt}` : "Enlarge the picture", ...asset } = rest;
 ---
 
 <a
   class:list={[styles.zoom, className]}
   href={image.url}
   aria-label={label}
-  data-zoom
+  data-zoom={isTall ? "width" : ""}
+  data-order={order}
   data-width={image.width}
   data-height={image.height}
   data-caption={caption}
 >
-  <Asset image={image} {...rest} />
+  <Asset image={image} {...asset} />
   <slot />
 </a>

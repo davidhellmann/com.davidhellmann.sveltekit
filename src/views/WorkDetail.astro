@@ -1,0 +1,104 @@
+---
+import { detectLanguage } from "#lib/content/article.js";
+import { getClientName, getFileKey, getScreens, getYear, splitStory } from "#lib/content/work.js";
+import { workNotes } from "#lib/data/work.js";
+import type { ImageAsset, WorkSingleEntry } from "#lib/types/content.js";
+import BackLink from "../components/BackLink.astro";
+import EntryNav from "../components/EntryNav.astro";
+import Lightbox from "../components/Lightbox.astro";
+import Sentence from "../components/Sentence.astro";
+import Colours from "../components/work/Colours.astro";
+import Facts from "../components/work/Facts.astro";
+import PhoneScreens from "../components/work/PhoneScreens.astro";
+import ScreenWall from "../components/work/ScreenWall.astro";
+import ScreenWindow from "../components/work/ScreenWindow.astro";
+import styles from "./WorkDetail.module.css";
+
+interface Props {
+  entry: WorkSingleEntry;
+}
+
+const { entry } = Astro.props;
+const note = workNotes[entry.slug ?? ""] ?? {};
+const title = entry.customTitle || entry.title || "";
+const year = getYear(entry);
+const client = entry.client?.[0]?.title;
+
+const screens = getScreens(entry);
+const pages = screens.pages.filter((image) => !note.hidden?.includes(getFileKey(image)));
+const hero = pages.find((image) => getFileKey(image) === note.hero) ?? pages[0];
+const others = pages.filter((image) => image !== hero);
+const getName = (image: ImageAsset) => note.screens?.[getFileKey(image)];
+
+const { intro, rest } = splitStory(entry.projectDescription);
+const language = detectLanguage([{ type: "text", html: `${intro} ${rest}` }]);
+const colours = (entry.colors ?? []).flatMap((item) => (item?.color ? [String(item.color)] : []));
+const link = entry.projectLink?.[0]?.linkUrl;
+const host = link && URL.canParse(link) ? new URL(link).host.replace(/^www\./, "") : undefined;
+
+const facts = [
+  { icon: "building", label: "Client", value: client },
+  { icon: "people", label: "Made at", value: entry.agency?.[0]?.title },
+  { icon: "smile", label: "With", value: note.team },
+  {
+    icon: "pencil",
+    label: "My part",
+    value: entry.workAreas
+      ?.map((area) => area?.title)
+      .filter(Boolean)
+      .join(", ")
+  },
+  { icon: "calendar", label: "Year", value: year },
+  { icon: "globe", label: "Website", value: host, href: link }
+] as const;
+
+const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
+  neighbour?.uri && "postDate" in neighbour
+    ? {
+        href: `/${neighbour.uri}`,
+        title: neighbour.title ?? "",
+        meta: [getYear(neighbour), getClientName(neighbour)].filter(Boolean).join(" · ")
+      }
+    : undefined;
+---
+
+<div class="wrap">
+  <BackLink href="/work">All work</BackLink>
+  <Sentence class={styles.sentence}>
+    <b>{note.lead ?? title}</b>
+    {note.text ?? `${client && client !== title ? `for ${client}, ` : ""}${year}.`}
+  </Sentence>
+  {
+    hero && (
+      <div class={styles.hero}>
+        <ScreenWindow image={hero} host={host} name={getName(hero) ?? title} caption={getName(hero)} />
+      </div>
+    )
+  }
+  {colours.length > 0 && <Colours colours={colours} />}
+  <Facts facts={facts} />
+  {
+    intro && (
+      <section class={styles.story} lang={language} data-reveal>
+        <Fragment set:html={intro} />
+        {rest && <div class={styles.columns} set:html={rest} />}
+      </section>
+    )
+  }
+  {
+    entry.clientWords && (
+      <figure class:list={[styles.story, styles.words]} data-reveal>
+        <blockquote lang={language} set:html={entry.clientWords} />
+        <figcaption>{client ?? title}</figcaption>
+      </figure>
+    )
+  }
+  {others.length > 0 && <ScreenWall pages={others} getName={getName} />}
+</div>
+{
+  screens.phones.length > 0 && (
+    <PhoneScreens screens={screens.phones} host={host} bar={note.phoneBar} order={pages.length} />
+  )
+}
+<EntryNav label="More projects" prev={toNeighbour(entry.prev)} next={toNeighbour(entry.next)} />
+<Lightbox />

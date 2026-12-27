@@ -4,9 +4,21 @@ import "../styles/lightbox.css";
 import { calm, EASE, find, findAll } from "./env.js";
 
 const isNarrow = () => innerWidth <= 790;
+const isTall = ({ element }: SlideData) => element?.closest<HTMLElement>("[data-zoom]")?.dataset.zoom === "width";
+
+/** The button of a browser window belongs to the picture inside of that window. */
+const getImage = (link: Element) => find<HTMLImageElement>("img", link.closest("[data-zoom-area]") ?? link);
+
+/** All pictures of the page, each one once, although a moving row shows copies. */
+function getLinks(clicked: HTMLAnchorElement) {
+  const links = new Map<string, HTMLAnchorElement>();
+  for (const link of findAll<HTMLAnchorElement>("[data-zoom]")) if (!links.has(link.href)) links.set(link.href, link);
+  links.set(clicked.href, clicked);
+  return [...links.values()].sort((a, b) => Number(a.dataset.order ?? 0) - Number(b.dataset.order ?? 0));
+}
 
 const toSlide = (link: HTMLAnchorElement): SlideData => {
-  const image = find<HTMLImageElement>("img", link);
+  const image = getImage(link);
   return {
     src: link.href,
     srcset: image?.srcset,
@@ -19,11 +31,22 @@ const toSlide = (link: HTMLAnchorElement): SlideData => {
   };
 };
 
+/** The picture on the page that the large one returns to, if it can be seen. */
+const getVisibleImage = ({ element }: SlideData) => {
+  const { href } = (element ?? {}) as HTMLAnchorElement;
+  return findAll<HTMLAnchorElement>("[data-zoom]")
+    .filter((link) => link.href === href && !link.closest("[inert]"))
+    .map(getImage)
+    .find((image) => {
+      const { top, bottom, left, right } = image?.getBoundingClientRect() ?? new DOMRect();
+      return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
+    });
+};
+
 /** Opens an image large, together with all others of the page. */
 export function openLightbox(link: HTMLAnchorElement) {
-  const links = findAll<HTMLAnchorElement>("[data-zoom]");
+  const links = getLinks(link);
   const panel = find<HTMLTemplateElement>("template[data-lightbox-panel]");
-  const isTall = link.dataset.zoom === "width";
 
   const lightbox = new PhotoSwipe({
     dataSource: links.map(toSlide),
@@ -40,14 +63,18 @@ export function openLightbox(link: HTMLAnchorElement) {
     zoom: false,
     counter: false,
     // Tall screenshots of websites fill the width and scroll, everything else fits into the window.
-    initialZoomLevel: isTall ? ({ panAreaSize, elementSize }) => Math.min(1, (panAreaSize?.x ?? 0) / (elementSize?.x ?? 1)) : "fit",
-    secondaryZoomLevel: isTall ? 1 : 2,
+    initialZoomLevel: ({ panAreaSize, elementSize, itemData, fit }) =>
+      isTall(itemData) ? Math.min(1, (panAreaSize?.x ?? 0) / (elementSize?.x ?? 1)) : fit,
+    secondaryZoomLevel: ({ itemData, fit }) => (isTall(itemData) ? 1 : Math.max(1, fit * 2)),
     maxZoomLevel: 3,
-    paddingFn: () =>
-      isNarrow()
-        ? { top: 76, bottom: 84, left: 12, right: 12 }
-        : { top: isTall ? 0 : 64, bottom: isTall ? 0 : 64, left: 168, right: 168 }
+    paddingFn: (_, slide) => {
+      if (isNarrow()) return { top: 76, bottom: 84, left: 12, right: 12 };
+      const edge = isTall(slide) ? 0 : 64;
+      return { top: edge, bottom: edge, left: 168, right: 168 };
+    }
   });
+
+  lightbox.addFilter("thumbEl", (_, slide) => getVisibleImage(slide) as HTMLElement);
 
   lightbox.on("uiRegister", () => {
     lightbox.ui?.registerElement({

@@ -1,0 +1,46 @@
+.belt {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+.track > li {
+  flex: none;
+}
+
+@media (scripting: enabled) {
+  .belt {
+    overflow-x: clip;
+    overflow-y: visible;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+
+  .track {
+    translate: var(--from) 0;
+  }
+
+  .belt[data-running] .track {
+    translate: none;
+    cursor: grab;
+  }
+
+  .belt[data-dragging] .track {
+    cursor: grabbing;
+  }
+
+  .track img {
+    pointer-events: none;
+  }
+
+  @media (width <= 790px) {
+    .track {
+      translate: var(--from-phone) 0;
+    }
+  }
+}

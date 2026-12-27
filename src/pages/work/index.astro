@@ -1,2 +1,74 @@
 ---
+import { getClientName, getYear, getYearRange, groupWork } from "#lib/content/work.js";
+import { getImages } from "#lib/content/images.js";
+import { getWorkThumb } from "#lib/data/work.js";
+import { getWorkArchivePage } from "#lib/graphql/cms-content.js";
+import Asset from "../../components/Asset.astro";
+import Sentence from "../../components/Sentence.astro";
+import Page from "../../layouts/Page.astro";
+import styles from "../../views/WorkPage.module.css";
+
+const { workEntry, workEntries } = await getWorkArchivePage(undefined, Astro.locals.preview);
+if (!workEntry) return new Response(null, { status: 404 });
+
+const groups = groupWork(workEntries);
+const years = getYearRange(workEntries, " to ");
+
+const toThumbStyle = (slug: string | null | undefined) => {
+  const { width, x, y, scale, phone } = getWorkThumb(slug);
+  return `--w:${width};--x:${x};--y:${y};--s:${scale};--X:${phone[0]};--Y:${phone[1]};--S:${phone[2]}`;
+};
 ---
+
+<Page title="Work" seo={workEntry.seomatic}>
+  <div class="wrap">
+    <Sentence class={styles.sentence}>
+      <b>Work hard. Play hard.</b>
+      {workEntries.length} projects from {years}.
+    </Sentence>
+    <div class={styles.list} data-work-list>
+      {
+        groups.map(({ name, years, entries }) => (
+          <section>
+            <h2>
+              {name} <span>{years}</span>
+            </h2>
+            <ul>
+              {entries.map((entry) => {
+                const [image] = getImages(entry.image);
+                const client = getClientName(entry);
+                const year = getYear(entry);
+                return (
+                  <li data-reveal>
+                    <a href={`/${entry.uri}`} data-work>
+                      <b>{entry.customTitle || entry.title}</b>
+                      <span class={styles.notes}>
+                        <em>{year}</em>
+                        <span>{client}</span>
+                      </span>
+                      <span class={styles.meta}>
+                        {client && client !== entry.title && !client.startsWith("at ") ? `${year}, ${client}` : year}
+                      </span>
+                      {image && (
+                        <i class={styles.pic} data-work-pic style={toThumbStyle(entry.slug)}>
+                          <i class={styles.view}>
+                            <Asset image={image} sizes="340px" alt="" />
+                          </i>
+                        </i>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Page>
+<script>
+  import { initWorkPreview } from "../../scripts/work-preview.js";
+
+  initWorkPreview();
+</script>

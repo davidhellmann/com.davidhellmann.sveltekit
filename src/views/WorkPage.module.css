@@ -1,0 +1,190 @@
+.sentence {
+  padding-bottom: var(--gap-entry);
+}
+
+.sentence b {
+  display: block;
+}
+
+.list section + section {
+  margin-top: var(--gap-entry);
+}
+
+.list h2 {
+  margin-bottom: var(--space-12);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  transition: opacity 0.3s;
+}
+
+.list h2 span {
+  margin-left: 6px;
+  color: var(--color-muted);
+}
+
+.list li + li {
+  margin-top: var(--space-12);
+}
+
+.list a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  width: max-content;
+  max-width: 100%;
+  transition: opacity 0.3s;
+}
+
+.list a:focus-visible {
+  border-radius: var(--radius-small);
+  outline-offset: 6px;
+}
+
+.list b {
+  font-size: min(78px, 6vw);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+  white-space: nowrap;
+}
+
+.notes {
+  flex: none;
+  font-size: var(--text-xs);
+}
+
+.notes em {
+  display: block;
+  font-weight: var(--weight-medium);
+}
+
+.notes span,
+.meta {
+  color: var(--color-muted);
+}
+
+.meta {
+  display: none;
+}
+
+/* The place of the picture. The picture itself detaches on hover, src/scripts/work-preview.ts moves it. */
+.pic {
+  position: relative;
+  flex: none;
+  display: block;
+  width: calc(var(--w) * 1px);
+  height: 72px;
+}
+
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  corner-shape: var(--corner);
+  background: var(--color-mist);
+  box-shadow: 0 0 0 1px oklch(var(--shade) / 0.05);
+  pointer-events: none;
+  transition:
+    border-radius var(--time-medium) var(--ease),
+    box-shadow var(--time-medium) var(--ease);
+}
+
+.view img {
+  width: 620px;
+  max-width: none;
+  height: auto;
+  transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)) scale(var(--s));
+  transform-origin: 0 0;
+}
+
+.list [data-preview="off"],
+.list [data-preview="off"] .pic {
+  z-index: 4;
+}
+
+.list [data-preview="on"],
+.list [data-preview="on"] .pic {
+  z-index: 5;
+}
+
+.list [data-preview="on"] .view {
+  border-radius: var(--radius-photo);
+  box-shadow:
+    0 0 0 1px oklch(var(--shade) / 0.05),
+    0 3px 6px -1.5px oklch(var(--shade) / 0.08),
+    0 12px 24px -6px oklch(var(--shade) / 0.1),
+    0 32px 64px -12px oklch(var(--shade) / 0.22);
+}
+
+.list[data-active] h2,
+.list[data-active] a:not([data-preview="on"]) {
+  opacity: 0.18;
+}
+
+@media (width <= 790px) {
+  .list h2 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding-bottom: var(--space-12);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .list h2 span {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+  }
+
+  .list li,
+  .list li + li {
+    margin: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 0 var(--space-16);
+    width: auto;
+    padding: var(--space-12) 0;
+  }
+
+  .list b {
+    align-self: end;
+    font-size: var(--text-xl);
+    line-height: var(--leading-text);
+    letter-spacing: var(--tracking-snug);
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .notes {
+    display: none;
+  }
+
+  .meta {
+    display: block;
+    align-self: start;
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .pic {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 88px;
+    height: 66px;
+  }
+
+  .view img {
+    transform: translate(calc(var(--X) * 1px), calc(var(--Y) * 1px)) scale(var(--S));
+  }
+}
