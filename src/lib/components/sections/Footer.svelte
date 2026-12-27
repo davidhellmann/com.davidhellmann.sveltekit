@@ -19,6 +19,11 @@
     { label: "RSS", href: "/rss.xml", icon: "rss" }
   ];
 
+  const legalLinks = [
+    { label: "Legal notice", href: "/legal-notice" },
+    { label: "Privacy policy", href: "/privacy-policy" }
+  ];
+
   type FooterProps = {
     compName?: string;
     className?: string;
@@ -89,6 +94,14 @@
               <span>{item.label}</span>
             </svelte:element>
           </li>
+        {/each}
+      </ul>
+    </nav>
+
+    <nav aria-label="Legal">
+      <ul class="links">
+        {#each legalLinks as item (item.href)}
+          <li><a href={item.href} class="legal-link">{item.label}</a></li>
         {/each}
       </ul>
     </nav>
@@ -210,6 +223,36 @@
       }
     }
 
+    .legal-link {
+      display: inline-block;
+      padding: calc(var(--spacing) * 1);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+      color: var(--color-neutral-700);
+      text-decoration: underline transparent;
+      text-underline-offset: 0.3em;
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+      &:hover {
+        color: var(--color-neutral-950);
+        text-decoration-color: currentColor;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-accent-purple-700);
+        outline-offset: 4px;
+      }
+
+      :global(:where([data-theme="dark"], [data-theme="dark"] *)) & {
+        color: var(--color-neutral-300);
+
+        &:hover {
+          color: var(--color-white);
+        }
+      }
+    }
+
     .service-icon {
       inline-size: calc(var(--spacing) * 4);
       block-size: calc(var(--spacing) * 4);
@@ -221,6 +264,8 @@
       inset-inline: 0;
       inset-block-end: 0;
       z-index: 0;
+      /* Room for the umlaut dots, which rise above the 1cap line box. Percent tracks the fitted text width. */
+      padding-block-start: 6%;
       overflow: clip;
     }
 
