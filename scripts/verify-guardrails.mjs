@@ -1,10 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { extname, join, relative, resolve } from "node:path";
+import { basename, extname, join, relative, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const ROOT = process.cwd();
 const SRC_DIR = resolve(ROOT, "src");
 const IMMUTABLE_DIR = resolve(ROOT, "build/client/_app/immutable");
+const NODES_DIR = resolve(ROOT, ".svelte-kit/generated/build/client-optimized/nodes");
 const MANIFEST_PATH = resolve(ROOT, ".svelte-kit/output/client/.vite/manifest.json");
 
 const CODE_EXTENSIONS = new Set([".ts", ".js", ".svelte", ".css", ".html"]);
@@ -141,7 +142,14 @@ function runBundleGuardrails() {
 
   const totalJsGzip = jsFiles.reduce((sum, f) => sum + f.gzipBytes, 0);
   const homeCriticalGzip = homeCriticalJs.reduce((sum, f) => sum + f.gzipBytes, 0);
-  const blogSingleGzip = jsFiles.filter((f) => /^nodes\/10\./.test(f.path)).reduce((sum, f) => sum + f.gzipBytes, 0);
+  // Node numbers shift whenever a route is added, so look the page up by its source file.
+  const blogSingleNode = walkFiles(NODES_DIR).find((file) =>
+    readFileSync(file, "utf8").includes("src/routes/blog/[slug=slug]/+page.svelte")
+  );
+  const blogSinglePrefix = blogSingleNode && `nodes/${basename(blogSingleNode, ".js")}.`;
+  const blogSingleGzip = jsFiles
+    .filter((f) => blogSinglePrefix && f.path.startsWith(blogSinglePrefix))
+    .reduce((sum, f) => sum + f.gzipBytes, 0);
   const rootCssGzip = cssFiles.filter((f) => /^assets\/0\./.test(f.path)).reduce((sum, f) => sum + f.gzipBytes, 0);
 
   const gsapFiles = findManifestJsBySrc("/node_modules/gsap/");
@@ -150,7 +158,7 @@ function runBundleGuardrails() {
   const budgets = [
     { name: "Total Client JS (gzip)", actual: totalJsGzip, limit: 180 * 1024 },
     { name: "Home Initial Critical JS (gzip)", actual: homeCriticalGzip, limit: 60 * 1024 },
-    { name: "Blog Single JS nodes/10 (gzip)", actual: blogSingleGzip, limit: 12 * 1024 },
+    { name: "Blog Single JS (gzip)", actual: blogSingleGzip, limit: 12 * 1024 },
     { name: "Root CSS assets/0 (gzip)", actual: rootCssGzip, limit: 12 * 1024 }
   ];
 

@@ -99,28 +99,6 @@ directive @transform(
 """Converts SVG to HTML"""
 directive @svgToHtml on FIELD
 
-"""Take an asset or blurhash string and return its average color."""
-directive @averageColor on FIELD
-
-"""Take a blurhash string and return it as a data URI string."""
-directive @blurhashToUri on FIELD
-
-"""Take a Craft CMS asset and return it as a data URI or blurhash string."""
-directive @assetToBlurHash(
-  """Whether to encode the blurhash string as a data URI."""
-  asUri: Boolean = true
-) on FIELD
-
-"""
-Take a Craft CMS asset and return the estimated memory required to load it in to memory.
-"""
-directive @memoryInfo(
-  """
-  The information you would like to return (supports either 'required' or 'usage').
-  """
-  infoType: String = "required"
-) on FIELD
-
 """This directive is used to return a URL for an using Imager X."""
 directive @imagerTransform(
   """Handle of named transform"""
@@ -980,6 +958,8 @@ type Query {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -1345,6 +1325,8 @@ type Query {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -1710,6 +1692,8 @@ type Query {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -3998,6 +3982,9 @@ type Query {
     customTitle: [QueryArgument]
     description: [QueryArgument]
     image: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
     seo: [QueryArgument]
   ): [projectsSectionEntryUnion]
 
@@ -6984,8 +6971,8 @@ type Query {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -7176,8 +7163,8 @@ type Query {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -7368,8 +7355,8 @@ type Query {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -8133,8 +8120,8 @@ input AssetRelationCriteriaInput {
   caption: [QueryArgument]
   source: [QueryArgument]
   hyperLink: [QueryArgument]
-  exif: [QueryArgument]
   captio: [QueryArgument]
+  exif: [QueryArgument]
 
   """
   Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -8516,6 +8503,8 @@ input EntryRelationCriteriaInput {
   imageSliderIII: [QueryArgument]
   awardsRichText: [QueryArgument]
   images: [QueryArgument]
+  label: [QueryArgument]
+  device: [QueryArgument]
   projectDescription: [QueryArgument]
   clientWords: [QueryArgument]
   projectLink: [QueryArgument]
@@ -9655,6 +9644,8 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -9992,6 +9983,8 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -11638,6 +11631,8 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -12005,6 +12000,8 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -12372,6 +12369,8 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -13267,8 +13266,8 @@ interface AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -13461,8 +13460,8 @@ interface AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -14087,6 +14086,8 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -14424,6 +14425,8 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -16070,6 +16073,8 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -16437,6 +16442,8 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -16804,6 +16811,8 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -17004,8 +17013,8 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -18478,6 +18487,8 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -18815,6 +18826,8 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -20461,6 +20474,8 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -20828,6 +20843,8 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -21195,6 +21212,8 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -21708,6 +21727,8 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -22045,6 +22066,8 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -23691,6 +23714,8 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -24058,6 +24083,8 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -24425,6 +24452,8 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -24926,6 +24955,8 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -25263,6 +25294,8 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -26909,6 +26942,8 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -27276,6 +27311,8 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -27643,6 +27680,8 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -27802,10 +27841,10 @@ interface HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
-scalar Array
+scalar HyperArrayType
 
 type block_links_Entry implements ElementInterface & EntryInterface {
   """The ID of the entity"""
@@ -28239,6 +28278,8 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -28576,6 +28617,8 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -30222,6 +30265,8 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -30589,6 +30634,8 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -30956,6 +31003,8 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -31460,6 +31509,8 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -31797,6 +31848,8 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -33443,6 +33496,8 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -33810,6 +33865,8 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -34177,6 +34234,8 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -34683,6 +34742,8 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -35020,6 +35081,8 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -36666,6 +36729,8 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -37033,6 +37098,8 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -37400,6 +37467,8 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -37899,6 +37968,8 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -38236,6 +38307,8 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -39882,6 +39955,8 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -40249,6 +40324,8 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -40616,6 +40693,8 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -40815,8 +40894,8 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -41314,6 +41393,8 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -41651,6 +41732,8 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -43297,6 +43380,8 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -43664,6 +43749,8 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -44031,6 +44118,8 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -44229,8 +44318,8 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -44728,6 +44817,8 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -45065,6 +45156,8 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -46711,6 +46804,8 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -47078,6 +47173,8 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -47445,6 +47542,8 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -47647,8 +47746,8 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -48142,6 +48241,8 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -48479,6 +48580,8 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -50125,6 +50228,8 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -50492,6 +50597,8 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -50859,6 +50966,8 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -51364,6 +51473,8 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -51701,6 +51812,8 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -53347,6 +53460,8 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -53714,6 +53829,8 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -54081,6 +54198,8 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -54585,6 +54704,8 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -54922,6 +55043,8 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -56568,6 +56691,8 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -56935,6 +57060,8 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -57302,6 +57429,8 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -57803,6 +57932,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -58140,6 +58271,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -59786,6 +59919,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -60153,6 +60288,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -60520,6 +60657,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -60718,8 +60857,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -60908,8 +61047,8 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -61406,6 +61545,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -61743,6 +61884,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -63389,6 +63532,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -63756,6 +63901,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -64123,6 +64270,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -64323,8 +64472,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -64513,8 +64662,8 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -65429,6 +65578,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -65766,6 +65917,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -67412,6 +67565,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -67779,6 +67934,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -68146,6 +68303,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -68346,8 +68505,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -68536,8 +68695,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -68729,8 +68888,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -68921,8 +69080,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -69113,8 +69272,8 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -70214,6 +70373,8 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -70551,6 +70712,8 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -72197,6 +72360,8 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -72564,6 +72729,8 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -72931,6 +73098,8 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -73430,8 +73599,8 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -73930,6 +74099,8 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -74267,6 +74438,8 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -75913,6 +76086,8 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -76280,6 +76455,8 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -76647,6 +76824,8 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -77451,6 +77630,8 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -77788,6 +77969,8 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -79434,6 +79617,8 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -79801,6 +79986,8 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -80168,6 +80355,8 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -80368,8 +80557,8 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -81163,6 +81352,8 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -81500,6 +81691,8 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -83146,6 +83339,8 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -83513,6 +83708,8 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -83880,6 +84077,8 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -84715,6 +84914,8 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -85052,6 +85253,8 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -86698,6 +86901,8 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -87065,6 +87270,8 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -87432,6 +87639,8 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -87632,8 +87841,8 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -88123,6 +88332,8 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -88460,6 +88671,8 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -90106,6 +90319,8 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -90473,6 +90688,8 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -90840,6 +91057,8 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -91040,8 +91259,8 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -91531,6 +91750,8 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -91868,6 +92089,8 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -93514,6 +93737,8 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -93881,6 +94106,8 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -94248,6 +94475,8 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -94448,8 +94677,8 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -94939,6 +95168,8 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -95276,6 +95507,8 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -96922,6 +97155,8 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -97289,6 +97524,8 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -97656,6 +97893,8 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -97856,8 +98095,8 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -98349,6 +98588,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -98686,6 +98927,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -100332,6 +100575,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -100699,6 +100944,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -101066,6 +101313,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -101266,8 +101515,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -101456,8 +101705,8 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -101949,6 +102198,8 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -102286,6 +102537,8 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -103932,6 +104185,8 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -104299,6 +104554,8 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -104666,6 +104923,8 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -104866,8 +105125,8 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -104922,6 +105181,17 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     """
     uploader: QueryArgument
   ): [AssetInterface]!
+  label: String
+  device(
+    """If set to true, will return label instead of the value"""
+    label: Boolean
+  ): String
+  hyperLink(
+    """
+    Select links without a destination (true), with a destination (false), or either (null).
+    """
+    empty: Boolean = false
+  ): [HyperLinkInterface]!
   seo: String
 }
 
@@ -105359,6 +105629,8 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -105696,6 +105968,8 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -107342,6 +107616,8 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -107709,6 +107985,8 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -108076,6 +108354,8 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -108577,6 +108857,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -108914,6 +109196,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -110560,6 +110844,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -110927,6 +111213,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -111294,6 +111582,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -111494,8 +111784,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -111684,8 +111974,8 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -113695,6 +113985,8 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -114032,6 +114324,8 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -115678,6 +115972,8 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -116045,6 +116341,8 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -116412,6 +116710,8 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -116912,6 +117212,8 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -117249,6 +117551,8 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -118895,6 +119199,8 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -119262,6 +119568,8 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -119629,6 +119937,8 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     images: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -119742,7 +120052,6 @@ type Mutation {
     caption: String
     source: String
     hyperLink: String
-    exif: String
   ): images_Asset
 
   """Save an asset."""
@@ -120432,8 +120741,8 @@ type images_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -120626,8 +120935,8 @@ type images_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -121267,8 +121576,8 @@ type imagesBwg_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -121461,8 +121770,8 @@ type imagesBwg_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -122101,8 +122410,8 @@ type files_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -122295,8 +122604,8 @@ type files_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -122935,8 +123244,8 @@ type users_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -123129,8 +123438,8 @@ type users_Asset implements ElementInterface & AssetInterface {
     caption: [QueryArgument]
     source: [QueryArgument]
     hyperLink: [QueryArgument]
-    exif: [QueryArgument]
     captio: [QueryArgument]
+    exif: [QueryArgument]
 
     """
     Narrows the query results based on the volumes the assets belong to, per the volumes’ IDs.
@@ -123709,7 +124018,7 @@ type HyperMissingLink implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLink_Asset_LinkType implements HyperLinkInterface {
@@ -123796,7 +124105,7 @@ type hyperLink_Asset_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -123887,7 +124196,7 @@ type hyperLink_Category_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLink_Custom_LinkType implements HyperLinkInterface {
@@ -123974,7 +124283,7 @@ type hyperLink_Custom_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLink_Email_LinkType implements HyperLinkInterface {
@@ -124061,7 +124370,7 @@ type hyperLink_Email_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -124152,7 +124461,7 @@ type hyperLink_Embed_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLink_Entry_LinkType implements HyperLinkInterface {
@@ -124239,7 +124548,7 @@ type hyperLink_Entry_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -124330,7 +124639,7 @@ type hyperLink_Phone_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -124421,7 +124730,7 @@ type hyperLink_Site_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -124512,7 +124821,7 @@ type hyperLink_Url_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -124603,7 +124912,7 @@ type hyperLink_User_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLinks_Asset_LinkType implements HyperLinkInterface {
@@ -124690,7 +124999,7 @@ type hyperLinks_Asset_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -124781,7 +125090,7 @@ type hyperLinks_Category_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLinks_Custom_LinkType implements HyperLinkInterface {
@@ -124868,7 +125177,7 @@ type hyperLinks_Custom_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 type hyperLinks_Email_LinkType implements HyperLinkInterface {
@@ -124955,7 +125264,7 @@ type hyperLinks_Email_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -125046,7 +125355,7 @@ type hyperLinks_Embed_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -125137,7 +125446,7 @@ type hyperLinks_Entry_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -125228,7 +125537,7 @@ type hyperLinks_Phone_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -125319,7 +125628,7 @@ type hyperLinks_Site_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -125410,7 +125719,7 @@ type hyperLinks_Url_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
   linkStyle(
     """If set to true, will return label instead of the value"""
     label: Boolean
@@ -125501,7 +125810,7 @@ type hyperLinks_User_LinkType implements HyperLinkInterface {
   linkUri: String
 
   """The custom attributes for the link."""
-  customAttributes: Array
+  customAttributes: HyperArrayType
 }
 
 """This entity has all the Imager X transform image interface fields."""

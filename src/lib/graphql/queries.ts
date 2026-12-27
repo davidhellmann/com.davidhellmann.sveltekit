@@ -13,6 +13,8 @@ import {
   PhotoListItemFragment,
   PhotoSingleFragment,
   PhotosListEntryFragment,
+  ProjectCardFragment,
+  ProjectListEntryFragment,
   TopicEntryFragment,
   WorkCardFragment,
   WorkListEntryFragment,
@@ -191,6 +193,23 @@ export const GetWorkArchivePageQuery = graphql(
     }
   `,
   [WorkListEntryFragment, WorkCardFragment]
+);
+
+// No orderBy: Craft then uses the section's own order, which editors set by dragging.
+export const GetProjectsPageQuery = graphql(
+  `
+    query GetProjectsPage($site: [String] = ["davidhellmann_en"], $limit: Int = 100) {
+      projectListEntries: entries(site: $site, section: ["pages"], type: ["page_projectList"], limit: 1) {
+        __typename
+        ...page_projectList
+      }
+      entries(site: $site, section: ["projects"], limit: $limit) {
+        __typename
+        ...project_card
+      }
+    }
+  `,
+  [ProjectListEntryFragment, ProjectCardFragment]
 );
 
 export const GetWorkSingleQuery = graphql(

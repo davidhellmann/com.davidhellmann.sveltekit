@@ -16,6 +16,7 @@
   const navigationItems = [
     { href: "/", label: "home.", icon: "home-modern-outline" },
     { href: "/work", label: "work.", icon: "rectangle-group-outline" },
+    { href: "/projects", label: "projects.", icon: "folder-open-outline" },
     { href: "/blog", label: "blog.", icon: "document-text-outline" },
     { href: "/photos", label: "photos.", icon: "photo-outline" },
     { href: "/about", label: "about.", icon: "identification-outline" }

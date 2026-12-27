@@ -19,6 +19,8 @@ import type {
   PhotoListItemFragment,
   PhotoSingleFragment,
   PhotosListEntryFragment,
+  ProjectCardFragment,
+  ProjectListEntryFragment,
   TopicEntryFragment,
   WorkCardFragment,
   WorkListEntryFragment,
@@ -54,6 +56,9 @@ export type PhotosEntry = Omit<PhotoCardEntry, "image"> &
   Partial<Omit<PhotoSingleEntry, "image">> & {
     image?: (ImageAsset | undefined)[];
   };
+
+export type ProjectListEntry = Unmasked<typeof ProjectListEntryFragment>;
+export type ProjectCardEntry = Unmasked<typeof ProjectCardFragment>;
 
 export type WorkListEntry = Unmasked<typeof WorkListEntryFragment>;
 export type WorkCardEntry = Unmasked<typeof WorkCardFragment>;
