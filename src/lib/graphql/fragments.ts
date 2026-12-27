@@ -456,9 +456,18 @@ export const ContentPageFragment = graphql(
       description
       descriptionPlain: description @stripTags
       customTitle
+      pageBuilder {
+        ... on block_section_Entry {
+          __typename
+          id
+          contentBuilder {
+            ...matrix_contentBuilder
+          }
+        }
+      }
     }
   `,
-  [EntryDataFragment, EntrySeoFragment]
+  [EntryDataFragment, EntrySeoFragment, ContentBuilderFragment]
 );
 
 export const BlogCardFragment = graphql(
