@@ -1,0 +1,9 @@
+---
+import BlogPage from "../../views/BlogPage.astro";
+import { loadBlogPage } from "#lib/routes/load-blog.js";
+
+const blog = await loadBlogPage(undefined, Astro.locals.preview);
+if (!blog || "redirect" in blog) return new Response(null, { status: 404 });
+---
+
+<BlogPage {...blog} />

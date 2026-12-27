@@ -5,6 +5,7 @@ import type {
   AssetImageFragment,
   BlogCardFragment,
   BlogFeedEntryFragment,
+  BlogIndexEntryFragment,
   BlogListEntryFragment,
   BlogSingleFragment,
   CategoryEntryFragment,
@@ -39,6 +40,7 @@ export type CurriculumVitaeEntry = Extract<Unmasked<typeof CurriculumVitaeFragme
 export type AboutEntry = Unmasked<typeof AboutEntryFragment>;
 export type BlogListEntry = Unmasked<typeof BlogListEntryFragment>;
 export type BlogCardEntry = Unmasked<typeof BlogCardFragment>;
+export type BlogIndexEntry = Unmasked<typeof BlogIndexEntryFragment>;
 export type BlogFeedEntry = Unmasked<typeof BlogFeedEntryFragment>;
 export type BlogSingleEntry = Unmasked<typeof BlogSingleFragment>;
 export type BlogEntry = BlogCardEntry & Partial<BlogSingleEntry> & Partial<BlogFeedEntry>;

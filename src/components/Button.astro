@@ -1,0 +1,25 @@
+---
+/* The pill with text. A link when it gets a `href`, otherwise a button. */
+import type { HTMLAttributes } from "astro/types";
+import Icon, { type IconName } from "./Icon.astro";
+import styles from "./Button.module.css";
+
+interface Props extends Omit<HTMLAttributes<"button">, "name"> {
+  href?: string;
+  size?: "small" | "medium" | "large";
+  icon?: IconName;
+  /** On which side of the text the icon stands. */
+  iconSide?: "start" | "end";
+  disabled?: boolean;
+}
+
+const { href, size = "medium", icon, iconSide = "end", disabled = false, class: className, ...rest } = Astro.props;
+const Tag = disabled ? "span" : href ? "a" : "button";
+const attributes = disabled ? { "aria-disabled": "true" as const } : href ? { href } : { type: "button" as const };
+---
+
+<Tag class:list={[styles.button, "raised", className]} data-size={size} {...attributes} {...rest}>
+  {icon && iconSide === "start" && <Icon name={icon} size={18} />}
+  <slot />
+  {icon && iconSide === "end" && <Icon name={icon} size={size === "small" ? 18 : 20} />}
+</Tag>

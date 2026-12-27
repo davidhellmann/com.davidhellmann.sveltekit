@@ -1,6 +1,6 @@
 import { print } from "@0no-co/graphql.web";
 import type { TadaDocumentNode } from "gql.tada";
-import { GQL_API_TOKEN, GQL_API_URL } from "$app/env/private";
+
 import { recordGqlTiming } from "./timing.server.js";
 
 export type PreviewTokens = {
@@ -107,10 +107,11 @@ async function fetchFromCms<Result>(
   variables: Record<string, unknown> | undefined,
   tokens?: PreviewTokens
 ): Promise<NullToUndefined<Result>> {
-  const baseUrl = GQL_API_URL ?? "";
+  // Read per request: the build runs without the CMS variables.
+  const { GQL_API_URL: baseUrl = "", GQL_API_TOKEN = "" } = process.env;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${GQL_API_TOKEN ?? ""}`
+    Authorization: `Bearer ${GQL_API_TOKEN}`
   };
 
   let apiUrl = baseUrl;

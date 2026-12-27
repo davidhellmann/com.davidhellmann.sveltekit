@@ -1,0 +1,42 @@
+---
+import type { ArticleBlock } from "#lib/content/article.js";
+import Icon from "../Icon.astro";
+import styles from "./CodeBlock.module.css";
+
+type Props = Omit<Extract<ArticleBlock, { type: "code" }>, "type">;
+
+const { id, title, language, html, description } = Astro.props;
+---
+
+<figure class={styles.code} id={id} tabindex="-1" data-code>
+  <figcaption class={styles.head}>
+    <b>{title}</b>
+    {language && <small>{language}</small>}
+    <button type="button" aria-label={`Copy ${title}`} data-copy>
+      <Icon name="copy" /><Icon name="check" /><span>Copy</span>
+    </button>
+  </figcaption>
+  <Fragment set:html={html} />
+  {description && <div class={styles.description} set:html={description} />}
+</figure>
+<script>
+  import { find, findAll } from "../../scripts/env.js";
+
+  for (const block of findAll("[data-code]")) {
+    const button = find<HTMLButtonElement>("[data-copy]", block);
+    const name = button?.ariaLabel ?? "";
+    let timer: number;
+
+    button?.addEventListener("click", async () => {
+      const code = findAll("[data-line]", block).map((line) => line.textContent);
+      await navigator.clipboard.writeText(code.join("\n"));
+      button.dataset.copy = "done";
+      button.ariaLabel = "Copied";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.dataset.copy = "";
+        button.ariaLabel = name;
+      }, 1600);
+    });
+  }
+</script>

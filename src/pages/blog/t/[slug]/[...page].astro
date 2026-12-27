@@ -1,0 +1,23 @@
+---
+import { loadTopicPage } from "#lib/routes/load-blog.js";
+import Page from "../../../../layouts/Page.astro";
+import BlogArchive from "../../../../views/BlogArchive.astro";
+
+const { slug = "", page } = Astro.params;
+const topic = await loadTopicPage(slug, page, Astro.locals.preview);
+if (!topic) return new Response(null, { status: 404 });
+if ("redirect" in topic) return Astro.redirect(...topic.redirect);
+
+const { data, position, menu } = topic;
+const title = data.entry.title ?? "";
+---
+
+<Page title={title} seo={data.entry.seomatic}>
+  <BlogArchive
+    word={title}
+    lead={`${position.total} ${position.total === 1 ? "post" : "posts"}`}
+    posts={data.entries}
+    position={position}
+    {...menu}
+  />
+</Page>

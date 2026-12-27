@@ -1,0 +1,18 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-control);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.link svg {
+  flex: none;
+  transition: translate var(--time-medium) var(--ease);
+}
+
+@media (hover: hover) {
+  .link:hover svg {
+    translate: 3px 0;
+  }
+}

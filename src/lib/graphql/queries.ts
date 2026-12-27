@@ -3,6 +3,7 @@ import {
   AboutEntryFragment,
   BlogCardFragment,
   BlogFeedEntryFragment,
+  BlogIndexEntryFragment,
   BlogListEntryFragment,
   BlogSingleFragment,
   CategoryEntryFragment,
@@ -32,11 +33,11 @@ export const GetHomePageQuery = graphql(
         __typename
         ...blog_card
       }
-      workEntries: entries(site: $site, section: ["work"], limit: 4, orderBy: "postDate DESC") {
+      workEntries: entries(site: $site, section: ["work"], limit: 6, orderBy: "postDate DESC") {
         __typename
         ...work_card
       }
-      photoEntries: entries(site: $site, section: ["photos"], limit: 4, orderBy: "postDate DESC") {
+      photoEntries: entries(site: $site, section: ["photos"], limit: 12, orderBy: "postDate DESC") {
         __typename
         ...photo_card
       }
@@ -91,12 +92,24 @@ export const GetBlogArchivePageQuery = graphql(
   [BlogListEntryFragment, BlogCardFragment]
 );
 
+export const GetBlogIndexQuery = graphql(
+  `
+    query GetBlogIndex($site: [String] = ["davidhellmann_en"]) {
+      entries(site: $site, section: ["blog"], limit: 1000, orderBy: "postDate DESC") {
+        __typename
+        ...blog_index_entry
+      }
+    }
+  `,
+  [BlogIndexEntryFragment]
+);
+
 export const GetBlogCategoryPageQuery = graphql(
   `
     query GetBlogCategoryPage(
       $site: [String] = ["davidhellmann_en"]
       $slug: [String]!
-      $limit: Int = 48
+      $limit: Int = 24
       $offset: Int = 0
       $orderBy: String = "postDate DESC"
     ) {
@@ -126,7 +139,7 @@ export const GetBlogTopicPageQuery = graphql(
     query GetBlogTopicPage(
       $site: [String] = ["davidhellmann_en"]
       $slug: [String]!
-      $limit: Int = 48
+      $limit: Int = 24
       $offset: Int = 0
       $orderBy: String = "postDate DESC"
     ) {

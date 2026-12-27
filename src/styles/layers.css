@@ -1,0 +1,2 @@
+/* Order of the global styles. CSS Modules stay outside of the layers, so a component always wins over the globals. */
+@layer tokens, reset, base, motion;

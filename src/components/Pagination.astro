@@ -1,0 +1,70 @@
+---
+/* `auto` shows the page numbers on large screens and only Newer / Older on phones. */
+import { getPageNumbers } from "#lib/routes/pagination.js";
+import Button from "./Button.astro";
+import RoundButton from "./RoundButton.astro";
+import styles from "./Pagination.module.css";
+
+interface Props {
+  page: number;
+  totalPages: number;
+  total: number;
+  pageSize: number;
+  /** Address of the first page, without a slash at the end. */
+  path: string;
+  /** Plural of what is counted, for example "posts". */
+  unit: string;
+  variant?: "auto" | "full" | "simple";
+}
+
+const { page, totalPages, total, pageSize, path, unit, variant = "auto" } = Astro.props;
+const url = (n: number) => (n === 1 ? path : `${path}/${n}`);
+const isFirst = page <= 1;
+const isLast = page >= totalPages;
+const from = (page - 1) * pageSize + 1;
+const to = Math.min(total, page * pageSize);
+---
+
+{
+  totalPages > 1 && (
+    <nav class={styles.pagination} aria-label="Pagination" data-variant={variant} data-reveal>
+      {variant !== "simple" && (
+        <div class={styles.full}>
+          <div class={styles.controls}>
+            <RoundButton icon="chevrons-left" label="First page" href={url(1)} disabled={isFirst} />
+            <RoundButton icon="chevron-left" label={`Newer ${unit}`} href={url(page - 1)} disabled={isFirst} />
+            <div class={styles.numbers}>
+              {getPageNumbers(page, totalPages).map((n) =>
+                n === 0 ? (
+                  <span>…</span>
+                ) : (
+                  <a href={url(n)} aria-label={`Page ${n}`} aria-current={n === page ? "page" : undefined}>
+                    {n}
+                  </a>
+                )
+              )}
+            </div>
+            <RoundButton icon="chevron-right" label={`Older ${unit}`} href={url(page + 1)} disabled={isLast} />
+            <RoundButton icon="chevrons-right" label="Last page" href={url(totalPages)} disabled={isLast} />
+          </div>
+          <span class={styles.position}>
+            {from}–{to} of {total} {unit}
+          </span>
+        </div>
+      )}
+      {variant !== "full" && (
+        <div class={styles.simple}>
+          <Button size="small" icon="chevron-left" iconSide="start" href={url(page - 1)} disabled={isFirst}>
+            Newer
+          </Button>
+          <span class={styles.position}>
+            Page {page} of {totalPages}
+          </span>
+          <Button size="small" icon="chevron-right" href={url(page + 1)} disabled={isLast}>
+            Older
+          </Button>
+        </div>
+      )}
+    </nav>
+  )
+}

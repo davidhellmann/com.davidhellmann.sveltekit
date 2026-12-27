@@ -1,0 +1,98 @@
+---
+/*
+ * The categories of the blog behind one button. The menu stays open when it leads to another category,
+ * so the dark mark can glide to the new cell while the page changes.
+ */
+import type { BlogCategory } from "#lib/content/blog.js";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import styles from "./CategoryMenu.module.css";
+
+interface Props {
+  categories: readonly BlogCategory[];
+  total: number;
+}
+
+const { categories, total } = Astro.props;
+const { pathname } = Astro.url;
+const cells = [{ title: "All", href: "/blog", count: total }, ...categories];
+const isCurrent = (href: string) =>
+  href === "/blog" ? /^\/blog(\/\d+)?$/.test(pathname) : pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<div class={styles.line}>
+  <Button size="large" class={styles.toggle} aria-expanded="false" aria-controls="categories" data-categories-toggle>
+    Categories <Icon name="plus" size={18} />
+  </Button>
+  <slot />
+</div>
+<div class={styles.fold} id="categories" data-categories>
+  <div class={styles.clip}>
+    <div class={styles.card}>
+      <i class={styles.surface}></i>
+      <nav class={styles.cells} aria-label="Categories" data-cells>
+        <i class={styles.glide} data-glide></i>
+        {
+          cells.map(({ title, href, count }) => (
+            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+              {isCurrent(href) && <i class={styles.mark} />}
+              <b>{title}</b>
+              <small>
+                {count} {count === 1 ? "post" : "posts"}
+              </small>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  // Runs before the first paint, so the menu is already open when it was open on the page before.
+  if (sessionStorage.getItem("categories")) {
+    sessionStorage.removeItem("categories");
+    document.querySelector("[data-categories]").dataset.categories = "kept";
+    document.querySelector("[data-categories-toggle]").setAttribute("aria-expanded", "true");
+  }
+</script>
+<script>
+  import { find } from "../scripts/env.js";
+
+  const toggle = find("[data-categories-toggle]");
+  const menu = find("[data-categories]");
+  const cells = find("[data-cells]");
+  const glide = find("[data-glide]");
+
+  if (toggle && menu && cells && glide) {
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      menu.dataset.categories = isOpen ? "open" : "";
+    });
+
+    /* One light surface for all cells. It follows the pointer and stays where it is in the gaps. */
+    cells.addEventListener("pointerover", ({ target, pointerType }) => {
+      const cell = (target as Element).closest("a");
+      if (!cell || pointerType !== "mouse") return;
+
+      const isHidden = Number(getComputedStyle(glide).opacity) < 0.05;
+      if (isHidden) glide.style.transition = "none";
+      glide.style.width = `${cell.offsetWidth}px`;
+      glide.style.height = `${cell.offsetHeight}px`;
+      glide.style.translate = `${cell.offsetLeft}px ${cell.offsetTop}px`;
+      if (isHidden) {
+        void glide.offsetWidth;
+        glide.style.transition = "";
+      }
+      glide.dataset.glide = "on";
+    });
+    cells.addEventListener("pointerleave", () => (glide.dataset.glide = ""));
+
+    cells.addEventListener("click", ({ target, metaKey, ctrlKey, shiftKey }) => {
+      const isNewTab = metaKey || ctrlKey || shiftKey;
+      if (!isNewTab && (target as Element).closest("a")) sessionStorage.setItem("categories", "open");
+    });
+    // The page may come back from the browser cache with the note still there.
+    addEventListener("pageshow", ({ persisted }) => persisted && sessionStorage.removeItem("categories"));
+  }
+</script>

@@ -1,0 +1,27 @@
+---
+/* The round icon button of the site. A link when it gets a `href`, otherwise a button. */
+import type { HTMLAttributes } from "astro/types";
+import Icon, { type IconName } from "./Icon.astro";
+import styles from "./RoundButton.module.css";
+
+interface Props extends Omit<HTMLAttributes<"button">, "name"> {
+  icon: IconName;
+  label: string;
+  href?: string;
+  disabled?: boolean;
+}
+
+const { icon, label, href, disabled = false, class: className, ...rest } = Astro.props;
+const Tag = disabled ? "span" : href ? "a" : "button";
+const attributes = disabled ? { "aria-hidden": "true" as const } : href ? { href } : { type: "button" as const };
+---
+
+<Tag
+  class:list={[styles.button, "raised", className]}
+  aria-label={disabled ? undefined : label}
+  data-disabled={disabled ? "" : undefined}
+  {...attributes}
+  {...rest}
+>
+  <Icon name={icon} /><slot />
+</Tag>

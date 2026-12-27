@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import figtree from "../assets/fonts/figtree-latin.woff2?url";
+import BrandSprite from "../components/BrandSprite.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Seo from "../components/Seo.astro";
+import type { ComponentProps } from "astro/types";
+import styles from "./Page.module.css";
+
+type Props = ComponentProps<typeof Seo>;
+
+const { title, seo } = Astro.props;
+
+/* Pages load as soon as someone points at a link, and are built completely on mouse down. */
+const speculation = {
+  prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+  prerender: [{ where: { href_matches: "/*" }, eagerness: "conservative" }]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://static.davidhellmann.com" />
+    <slot name="head" />
+    <Seo title={title} seo={seo} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f3f4f5" />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+  </head>
+  <body>
+    <BrandSprite />
+    <a class:list={["visually-hidden", styles.skip]} href="#content">Skip to content</a>
+    <div class={styles.paper} data-paper>
+      <Header />
+      <main id="content" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+    <Footer />
+    <script>
+      import { initLogoLinks } from "../scripts/glitch.js";
+      import { initReveal } from "../scripts/reveal.js";
+
+      initReveal();
+      initLogoLinks();
+    </script>
+    <script is:inline defer fetchpriority="low" src="https://helge.davidhellmann.com/hello.js"></script>
+  </body>
+</html>

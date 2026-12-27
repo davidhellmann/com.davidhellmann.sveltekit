@@ -480,10 +480,39 @@ export const BlogCardFragment = graphql(
       category {
         ...entry_data
       }
+      image {
+        ...asset_image
+      }
+      previewBlocks: contentBuilder {
+        ... on block_image_Entry {
+          __typename
+          image {
+            ...asset_image
+          }
+        }
+        ... on block_images_Entry {
+          __typename
+          images(limit: 3) {
+            ...asset_image
+          }
+        }
+      }
     }
   `,
-  [EntryDataFragment]
+  [EntryDataFragment, AssetImageFragment]
 );
+
+/** Just enough of every post to count the categories. */
+export const BlogIndexEntryFragment = graphql(`
+  fragment blog_index_entry on page_blogSingle_Entry {
+    id
+    postDate: postDate @formatDateTime(format: "short")
+    category {
+      title
+      slug
+    }
+  }
+`);
 
 export const BlogFeedEntryFragment = graphql(
   `
@@ -522,9 +551,21 @@ export const BlogSingleFragment = graphql(
       ...entry_seo
       prev(section: ["blog"], orderBy: "postDate desc") {
         ...entry_data
+        ... on page_blogSingle_Entry {
+          postDate: postDate @formatDateTime(format: "short")
+          category {
+            title
+          }
+        }
       }
       next(section: ["blog"], orderBy: "postDate desc") {
         ...entry_data
+        ... on page_blogSingle_Entry {
+          postDate: postDate @formatDateTime(format: "short")
+          category {
+            title
+          }
+        }
       }
       postDate: postDate @formatDateTime(format: "short")
       postUpdateDate: dateUpdated @formatDateTime(format: "short")
@@ -562,6 +603,9 @@ export const WorkCardFragment = graphql(
       image {
         ...asset_image
       }
+      workAreas {
+        ...work_area_title
+      }
       workType {
         ...work_type_title
       }
@@ -573,7 +617,7 @@ export const WorkCardFragment = graphql(
       }
     }
   `,
-  [EntryDataFragment, AssetImageFragment, WorkTypeTitleFragment, CompanyTitleFragment]
+  [EntryDataFragment, AssetImageFragment, WorkAreaTitleFragment, WorkTypeTitleFragment, CompanyTitleFragment]
 );
 
 export const WorkSingleFragment = graphql(
@@ -583,9 +627,27 @@ export const WorkSingleFragment = graphql(
       ...entry_seo
       prev(section: ["work"], orderBy: "postDate desc") {
         ...entry_data
+        ... on page_workSingle_Entry {
+          postDate: postDate @formatDateTime(format: "short")
+          client {
+            title
+          }
+          agency {
+            title
+          }
+        }
       }
       next(section: ["work"], orderBy: "postDate desc") {
         ...entry_data
+        ... on page_workSingle_Entry {
+          postDate: postDate @formatDateTime(format: "short")
+          client {
+            title
+          }
+          agency {
+            title
+          }
+        }
       }
       postDate: postDate @formatDateTime(format: "short")
       description
@@ -648,6 +710,12 @@ export const PhotoCardFragment = graphql(
           exif
         }
       }
+      archiveImages: images {
+        id
+        ... on images_Asset {
+          exif
+        }
+      }
     }
   `,
   [EntryDataFragment, AssetImageFragment]
@@ -679,9 +747,21 @@ export const PhotoSingleFragment = graphql(
       ...entry_seo
       prev(section: ["photos"], orderBy: "postDate desc") {
         ...entry_data
+        ... on page_photosSingle_Entry {
+          postDate: postDate @formatDateTime(format: "short")
+          images {
+            id
+          }
+        }
       }
       next(section: ["photos"], orderBy: "postDate desc") {
         ...entry_data
+        ... on page_photosSingle_Entry {
+          postDate: postDate @formatDateTime(format: "short")
+          images {
+            id
+          }
+        }
       }
       postDate: postDate @formatDateTime(format: "short")
       customTitle

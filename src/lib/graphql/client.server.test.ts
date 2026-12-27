@@ -1,12 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { graphql } from "./tada.js";
 
-vi.mock("$app/env/private", () => ({
-  GQL_API_URL: "https://cms.example.test/api",
-  GQL_API_TOKEN: "secret-test-token"
-}));
-
 import { clearCmsCache, executeCmsQuery, FRESH_TTL_MS, stripNulls } from "./client.server.js";
+
+vi.stubEnv("GQL_API_URL", "https://cms.example.test/api");
+vi.stubEnv("GQL_API_TOKEN", "secret-test-token");
 
 const SampleFragment = graphql(`
   fragment SampleFields on Query {

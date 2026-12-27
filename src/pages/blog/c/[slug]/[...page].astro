@@ -1,0 +1,26 @@
+---
+import { loadCategoryPage } from "#lib/routes/load-blog.js";
+import Page from "../../../../layouts/Page.astro";
+import BlogArchive from "../../../../views/BlogArchive.astro";
+
+const { slug = "", page } = Astro.params;
+const category = await loadCategoryPage(slug, page, Astro.locals.preview);
+if (!category) return new Response(null, { status: 404 });
+if ("redirect" in category) return Astro.redirect(...category.redirect);
+
+const { data, position, menu } = category;
+const title = data.entry.title ?? "";
+const since = menu.categories.find(({ href }) => href === position.path)?.since;
+const count = `${position.total} ${position.total === 1 ? "post" : "posts"}`;
+---
+
+<Page title={title} seo={data.entry.seomatic}>
+  <BlogArchive
+    word={title}
+    lead={since ? `${count} since ${since}` : count}
+    posts={data.entries}
+    position={position}
+    showCategory={false}
+    {...menu}
+  />
+</Page>

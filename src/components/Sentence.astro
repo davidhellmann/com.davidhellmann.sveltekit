@@ -1,0 +1,10 @@
+---
+/* The large opening sentence of a page. Put the part that matters most in <b>. */
+import styles from "./Sentence.module.css";
+
+interface Props {
+  class?: string;
+}
+---
+
+<h1 class:list={[styles.sentence, Astro.props.class]}><slot /></h1>

@@ -1,0 +1,13 @@
+---
+/* Leads from an entry back to its list. */
+import Button from "./Button.astro";
+import styles from "./BackLink.module.css";
+
+interface Props {
+  href: string;
+}
+---
+
+<div class={styles.row}>
+  <Button href={Astro.props.href} size="small" icon="arrow-left" iconSide="start"><slot /></Button>
+</div>

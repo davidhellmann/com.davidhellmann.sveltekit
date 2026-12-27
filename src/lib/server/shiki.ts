@@ -1,4 +1,9 @@
-import { createHighlighterCoreSync, type HighlighterCore, type LanguageRegistration } from "shiki/core";
+import {
+  createHighlighterCoreSync,
+  type HighlighterCore,
+  type LanguageRegistration,
+  type ShikiTransformer
+} from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import css from "shiki/langs/css.mjs";
 import graphql from "shiki/langs/graphql.mjs";
@@ -12,7 +17,6 @@ import twig from "shiki/langs/twig.mjs";
 import typescript from "shiki/langs/typescript.mjs";
 import yaml from "shiki/langs/yaml.mjs";
 import theme from "shiki/themes/synthwave-84.mjs";
-import { isContentBlockType, type ContentBuilderBlock } from "#lib/components/builders/content-blocks.js";
 
 const languageMap: Record<string, LanguageRegistration[]> = {
   javascript: js,
@@ -42,41 +46,62 @@ const languageAliases: Record<string, string> = {
   md: "markdown"
 };
 
+/*
+ * Synthwave '84 for a light page: the colours of the theme become tokens, their light values are in styles/tokens.css.
+ */
+const colors: Record<string, string> = {
+  "#848bbd": "var(--code-comment)",
+  "#fede5d": "var(--code-keyword)",
+  "#36f9f6": "var(--code-function)",
+  "#ff7edb": "var(--code-text)",
+  "#ff7edbff": "var(--code-text)",
+  "#72f1b8": "var(--code-text)",
+  "#ff8b39": "var(--code-string)",
+  "#dd5500": "var(--code-string)",
+  "#d50": "var(--code-string)",
+  "#f97e72": "var(--code-number)",
+  "#2ee2fa": "var(--code-number)",
+  "#fe4450": "var(--code-type)",
+  "#b6b1b1": "var(--code-punctuation)",
+  "#b6b1b1cc": "var(--code-punctuation)",
+  "#ffffffee": "var(--code-punctuation)",
+  "#bbbbbb": "var(--code-punctuation)"
+};
+
+/** Drops the styles of the theme and tells every line how far it is indented, so long lines wrap below their start. */
+const cleanUp: ShikiTransformer = {
+  pre: (node) => {
+    node.properties = {};
+  },
+  line(node, line) {
+    const text = this.source.split("\n")[line - 1] ?? "";
+    const indent = text.match(/^\s*/)?.[0].replaceAll("\t", "  ").length ?? 0;
+    node.properties = { "data-line": "", style: `--indent:${indent}` };
+  }
+};
+
 let highlighter: HighlighterCore | undefined;
 
 function getHighlighter(): HighlighterCore {
-  if (!highlighter) {
-    highlighter = createHighlighterCoreSync({
-      themes: [theme],
-      langs: Object.values(languageMap),
-      engine: createJavaScriptRegexEngine()
-    });
-  }
+  highlighter ??= createHighlighterCoreSync({
+    themes: [theme],
+    langs: Object.values(languageMap),
+    engine: createJavaScriptRegexEngine()
+  });
   return highlighter;
 }
 
 function resolveLanguage(language?: string): string {
   const normalized = language?.trim().toLowerCase() ?? "";
   const canonical = languageAliases[normalized] ?? normalized;
-  return canonical in languageMap ? canonical : "javascript";
+  return canonical in languageMap ? canonical : "text";
 }
 
 export function highlightCode(code: string, language?: string): string {
-  const lang = resolveLanguage(language);
-  return getHighlighter().codeToHtml(code, { lang, theme });
-}
-
-export function highlightContentBlocks<T extends ContentBuilderBlock>(blocks: readonly T[] | null | undefined): T[] {
-  if (!blocks) return [];
-
-  return blocks.map((block) => {
-    if (isContentBlockType(block, "block_code_Entry") && block.codeSnippet?.value) {
-      return {
-        ...block,
-        highlightedHtml: highlightCode(block.codeSnippet.value, block.codeSnippet.language)
-      };
-    }
-
-    return block;
+  return getHighlighter().codeToHtml(code, {
+    lang: resolveLanguage(language),
+    theme,
+    colorReplacements: colors,
+    transformers: [cleanUp]
   });
 }

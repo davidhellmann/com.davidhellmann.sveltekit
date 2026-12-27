@@ -1,0 +1,38 @@
+---
+import { getPostImages } from "#lib/content/blog.js";
+import type { BlogCardEntry } from "#lib/types/content.js";
+import { formatDate, toIsoDate } from "#lib/utils/date.js";
+import Asset from "./Asset.astro";
+import styles from "./PostRow.module.css";
+
+interface Props {
+  post: BlogCardEntry;
+  /** The category is left out where every post has the same one. */
+  showCategory?: boolean;
+}
+
+const { post, showCategory = true } = Astro.props;
+const images = getPostImages(post);
+const category = showCategory && post.category?.[0]?.title;
+---
+
+<li class={styles.row} data-reveal>
+  <a href={`/${post.uri}`}>
+    <span>
+      <b class={styles.title}>{post.title}</b>
+      <span class={styles.meta}>
+        <time datetime={toIsoDate(post.postDate)}>{formatDate(post.postDate, "dayMonth")}</time>
+        {category && <span>{category}</span>}
+      </span>
+    </span>
+    {
+      images.length > 0 && (
+        <span class={styles.images}>
+          {images.map((image) => (
+            <Asset image={image} sizes="105px" alt="" />
+          ))}
+        </span>
+      )
+    }
+  </a>
+</li>

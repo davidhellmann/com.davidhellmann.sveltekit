@@ -1,0 +1,31 @@
+---
+/* An image from Craft. It brings its own sizes as AVIF, the browser picks the right one through `sizes`. */
+import type { ImageAsset } from "#lib/types/content.js";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" | "height"> {
+  image: ImageAsset;
+  /** How wide the image is shown, as in the `sizes` attribute. */
+  sizes: string;
+  /** For the one image that is seen first: loads at once and with priority. */
+  priority?: boolean;
+}
+
+const { image, sizes, alt = image.alt ?? "", priority = false, style, ...rest } = Astro.props;
+const [x = 0.5, y = 0.5] = (image.focalPoint ?? []) as number[];
+const position = x === 0.5 && y === 0.5 ? undefined : `object-position:${x * 100}% ${y * 100}%`;
+---
+
+<img
+  src={image.url}
+  srcset={image.srcset}
+  sizes={priority ? sizes : `auto, ${sizes}`}
+  width={image.width}
+  height={image.height}
+  alt={alt}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+  decoding="async"
+  style={[position, style].filter(Boolean).join(";") || undefined}
+  {...rest}
+/>

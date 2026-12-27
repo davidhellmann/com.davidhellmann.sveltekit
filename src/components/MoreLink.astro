@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+import styles from "./MoreLink.module.css";
+
+type Props = HTMLAttributes<"a">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<a class:list={[styles.link, className]} {...rest}><slot /><Icon name="arrow-right" /></a>

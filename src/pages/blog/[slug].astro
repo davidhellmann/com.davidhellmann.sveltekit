@@ -1,0 +1,27 @@
+---
+/* `/blog/2` is a page of the list, everything else is a post. */
+import { getBlogPost } from "#lib/graphql/cms-content.js";
+import { isPageParam } from "#lib/routes/archive.js";
+import { loadBlogPage } from "#lib/routes/load-blog.js";
+import Page from "../../layouts/Page.astro";
+import BlogPage from "../../views/BlogPage.astro";
+import BlogPost from "../../views/BlogPost.astro";
+
+const { slug = "" } = Astro.params;
+const { preview } = Astro.locals;
+
+const list = isPageParam(slug) ? await loadBlogPage(slug, preview) : undefined;
+if (list && "redirect" in list) return Astro.redirect(...list.redirect);
+
+const post = isPageParam(slug) ? undefined : await getBlogPost(slug, preview);
+if (!list && !post) return new Response(null, { status: 404 });
+---
+
+{list && <BlogPage {...list} />}
+{
+  post && (
+    <Page title={post.title ?? ""} seo={post.seomatic}>
+      <BlogPost post={post} />
+    </Page>
+  )
+}

@@ -5,6 +5,7 @@ import {
   GetBlogArchivePageQuery,
   GetBlogCategoryPageQuery,
   GetBlogFeedQuery,
+  GetBlogIndexQuery,
   GetBlogSingleQuery,
   GetBlogTopicPageQuery,
   GetHomePageQuery,
@@ -51,6 +52,11 @@ export const getBlogArchivePage = async (
     entries: getEntriesOfType(data.entries, "page_blogSingle_Entry"),
     entryCount: data.entryCount ?? 0
   };
+};
+
+export const getBlogIndex = async (tokens?: PreviewTokens) => {
+  const data = await executeCmsQuery(GetBlogIndexQuery, {}, tokens);
+  return getEntriesOfType(data.entries, "page_blogSingle_Entry");
 };
 
 export const getBlogCategoryPage = async (

@@ -1,0 +1,181 @@
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  font-weight: var(--weight-medium);
+}
+
+.logo {
+  display: block;
+}
+
+.full,
+.mark {
+  display: block;
+  height: 34px;
+  overflow: visible;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-32);
+}
+
+.nav a,
+.pages a {
+  color: var(--color-muted);
+  transition: color var(--time-quick);
+}
+
+.nav a[aria-current],
+.pages a[aria-current] {
+  color: var(--color-ink);
+}
+
+.toggle {
+  display: none;
+  align-items: center;
+  gap: var(--gap-control);
+  height: var(--control-size);
+}
+
+/* Two lines that become a cross */
+.lines {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.lines::before,
+.lines::after {
+  content: "";
+  position: absolute;
+  top: 9.25px;
+  left: 0;
+  width: 20px;
+  height: 1.5px;
+  background: currentColor;
+  translate: 0 var(--y);
+}
+
+.lines::before {
+  --y: -3px;
+}
+
+.lines::after {
+  --y: 3px;
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu::backdrop {
+  background: none;
+}
+
+.menu .lines::before {
+  rotate: 45deg;
+  translate: none;
+}
+
+.menu .lines::after {
+  rotate: -45deg;
+  translate: none;
+}
+
+.pages {
+  display: grid;
+  gap: var(--space-12);
+  justify-items: start;
+  padding-top: var(--space-48);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+  margin-top: auto;
+  padding: var(--space-48) 0 var(--space-24);
+  font-size: var(--text-sm);
+}
+
+@media (hover: hover) {
+  .nav a:hover,
+  .pages a:hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (width <= 790px) {
+  .nav,
+  .bar .full {
+    display: none;
+  }
+
+  .toggle {
+    display: flex;
+  }
+}
+
+@media (width > 790px) {
+  .menu[open],
+  .bar .mark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] .pages a,
+  .menu[open] .social {
+    animation: rise var(--time-slow) calc(sibling-index() * 30ms) both var(--ease);
+  }
+
+  .menu[open] .lines::before {
+    animation: cross-top 0.4s both var(--ease);
+  }
+
+  .menu[open] .lines::after {
+    animation: cross-bottom 0.4s both var(--ease);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes cross-top {
+  from {
+    rotate: 0deg;
+    translate: 0 -3px;
+  }
+}
+
+@keyframes cross-bottom {
+  from {
+    rotate: 0deg;
+    translate: 0 3px;
+  }
+}

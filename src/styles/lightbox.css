@@ -1,0 +1,16 @@
+/* PhotoSwipe in the colours of the site. */
+.pswp {
+  --pswp-bg: var(--color-dark);
+}
+
+.pswp__img {
+  border-radius: var(--radius-photo);
+}
+
+.pswp__panel {
+  transition: opacity var(--pswp-transition-duration) var(--ease);
+}
+
+.pswp :focus-visible {
+  outline-color: var(--color-white);
+}

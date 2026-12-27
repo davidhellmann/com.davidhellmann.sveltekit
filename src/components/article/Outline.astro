@@ -1,0 +1,110 @@
+---
+/* What is in the post, as a tree: headings and the code files below them. */
+import type { OutlineItem } from "#lib/content/article.js";
+import Icon from "../Icon.astro";
+import styles from "./Outline.module.css";
+
+interface Props {
+  items: readonly OutlineItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class={styles.outline} aria-label="In this post" data-outline>
+  <b class={styles.title}>In this post</b>
+  <button class={styles.toggle} type="button" aria-expanded="false" aria-controls="outline" data-outline-toggle>
+    <span data-outline-current>In this post</span><Icon name="chevron-down" />
+  </button>
+  <ul class={styles.list} id="outline">
+    {
+      items.map(({ id, label, type, children }) => (
+        <li>
+          <a href={`#${id}`} class:list={[type === "heading" && children.length > 0 && styles.parent]}>
+            {type === "code" && <Icon name="code" size={16} />}
+            {label}
+          </a>
+          {children.length > 0 && (
+            <ul class={styles.branch}>
+              {children.map((child) => (
+                <li>
+                  <a href={`#${child.id}`}>
+                    <Icon name="code" size={16} />
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+<script>
+  import { calm, find, findAll } from "../../scripts/env.js";
+
+  const outline = find("[data-outline]");
+  const toggle = find("[data-outline-toggle]");
+  const label = find("[data-outline-current]");
+
+  if (outline && toggle && label) {
+    const links = findAll<HTMLAnchorElement>("a", outline);
+    const targets = links.map(({ hash }) => document.getElementById(decodeURIComponent(hash.slice(1))));
+    const narrow = matchMedia("(width <= 1180px)");
+    const title = label.textContent;
+    let current = -1;
+    let quietUntil = 0;
+    let frame = 0;
+
+    const mark = (index: number) => {
+      if (index === current) return;
+      current = index;
+      links.forEach((link, i) => {
+        if (i === index) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      label.textContent = links[index]?.textContent?.trim() ?? title;
+    };
+
+    const update = () => {
+      frame = 0;
+      if (performance.now() < quietUntil) return;
+      const line = narrow.matches ? 110 : innerHeight * 0.3;
+      mark(targets.findLastIndex((target) => target && target.getBoundingClientRect().top <= line));
+    };
+    const request = () => (frame ||= requestAnimationFrame(update));
+
+    const fold = (isOpen: boolean) => toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.addEventListener("click", () => fold(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("pointerdown", ({ target }) => {
+      if (!outline.contains(target as Node)) fold(false);
+    });
+    outline.addEventListener("keydown", ({ key }) => {
+      if (key !== "Escape") return;
+      fold(false);
+      toggle.focus();
+    });
+
+    outline.addEventListener("click", (event) => {
+      const index = links.indexOf((event.target as Element).closest("a") as HTMLAnchorElement);
+      const target = targets[index];
+      if (!target) return;
+
+      event.preventDefault();
+      fold(false);
+      mark(index);
+      quietUntil = performance.now() + 900;
+      history.replaceState(null, "", links[index]?.hash);
+      target.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+      target.focus({ preventScroll: true });
+      if (!target.matches("figure")) return;
+      target.dataset.hit = "";
+      setTimeout(() => delete target.dataset.hit, 700);
+    });
+
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request);
+    request();
+  }
+</script>

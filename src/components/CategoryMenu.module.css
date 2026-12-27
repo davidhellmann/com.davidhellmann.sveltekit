@@ -1,0 +1,201 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding-top: var(--space-48);
+}
+
+.toggle {
+  view-transition-name: categories-toggle;
+}
+
+.toggle [data-upright] {
+  transform-origin: center;
+  transition: transform var(--time-medium) var(--ease);
+}
+
+.toggle[aria-expanded="true"] [data-upright] {
+  transform: rotate(90deg) scaleY(0);
+}
+
+/* The menu stands in the page and pushes the list down. The inner edge leaves room for the shadow. */
+.fold {
+  --edge: var(--space-48);
+
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: calc(var(--edge) * -1);
+  transition: grid-template-rows var(--time-slow) var(--ease);
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: var(--edge);
+  visibility: hidden;
+  transition: visibility 0s var(--time-slow);
+}
+
+.card {
+  position: relative;
+  margin: var(--space-24) 0 var(--space-64);
+  opacity: 0;
+  translate: 0 -16px;
+  transition:
+    opacity 0.3s,
+    translate var(--time-slow) var(--ease);
+}
+
+.fold[data-categories="open"],
+.fold[data-categories="kept"] {
+  grid-template-rows: 1fr;
+}
+
+.fold[data-categories="open"] .clip,
+.fold[data-categories="kept"] .clip {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.fold[data-categories="open"] .card,
+.fold[data-categories="kept"] .card {
+  opacity: 1;
+  translate: none;
+}
+
+.fold[data-categories="kept"],
+.fold[data-categories="kept"] * {
+  transition-duration: 0s;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner);
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card);
+}
+
+.cells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap-control);
+  padding: var(--pad-card);
+}
+
+/* Three layers that travel on their own from page to page: card, dark mark, words. */
+.fold[data-categories="open"] .surface,
+.fold[data-categories="kept"] .surface {
+  view-transition-name: categories-surface;
+}
+
+.fold[data-categories="open"] .mark,
+.fold[data-categories="kept"] .mark {
+  view-transition-name: categories-mark;
+}
+
+.fold[data-categories="open"] .cells,
+.fold[data-categories="kept"] .cells {
+  view-transition-name: categories-cells;
+}
+
+.cells a,
+.glide,
+.mark {
+  border-radius: var(--radius-round);
+  corner-shape: var(--corner);
+}
+
+.cells a {
+  position: relative;
+  padding: var(--space-16);
+}
+
+.cells b,
+.cells small {
+  position: relative;
+  display: block;
+}
+
+.cells b {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.cells small {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.cells [aria-current] {
+  color: var(--color-white);
+}
+
+.cells [aria-current] small {
+  color: var(--color-dim);
+}
+
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-mist);
+  opacity: 0;
+  transition:
+    translate 450ms var(--ease),
+    width 450ms var(--ease),
+    opacity 250ms;
+}
+
+.fold .glide[data-glide="on"] {
+  opacity: 1;
+}
+
+.fold[data-categories="kept"] .glide {
+  transition-duration: 450ms, 450ms, 250ms;
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+  background: var(--fill-pill);
+  box-shadow: var(--shadow-pill);
+}
+
+@media (width <= 1000px) {
+  .cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 790px) {
+  .line {
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+  }
+
+  .fold {
+    --edge: var(--space-24);
+  }
+
+  .card {
+    margin-bottom: var(--space-48);
+  }
+
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cells a {
+    padding: var(--space-16) var(--space-12);
+  }
+
+  .cells b {
+    font-size: min(20px, 5.1vw);
+  }
+}

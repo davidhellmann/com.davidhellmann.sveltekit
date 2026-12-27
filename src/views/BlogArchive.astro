@@ -1,0 +1,63 @@
+---
+/* One page of posts: all of them, a category or a topic. */
+import { groupByDate, type BlogCategory } from "#lib/content/blog.js";
+import { PAGE_SIZE } from "#lib/routes/archive.js";
+import type { ArchivePosition } from "#lib/routes/load-archive.js";
+import type { BlogCardEntry } from "#lib/types/content.js";
+import CategoryMenu from "../components/CategoryMenu.astro";
+import Pagination from "../components/Pagination.astro";
+import PostRow from "../components/PostRow.astro";
+import Sentence from "../components/Sentence.astro";
+import styles from "./BlogArchive.module.css";
+
+interface Props {
+  posts: readonly BlogCardEntry[];
+  position: ArchivePosition;
+  categories: readonly BlogCategory[];
+  /** Number of all posts in the blog. */
+  postCount: number;
+  /** The word that names a category or topic. Without it the page opens with the sentence in the slot. */
+  word?: string;
+  lead?: string;
+  showCategory?: boolean;
+}
+
+const { posts, position, categories, postCount, word, lead, showCategory } = Astro.props;
+const years = groupByDate(posts, "year");
+const longest = Math.max(...(word ?? "").split(" ").map(({ length }) => length));
+// These letters start with a straight stem and look indented at this size.
+const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
+---
+
+<div class="wrap">
+  {
+    word ? (
+      <h1 class:list={[styles.word, isNudged && styles.nudged]} style={`--letters:${longest}`}>
+        {word}
+      </h1>
+    ) : (
+      <Sentence class={styles.sentence}>
+        <slot />
+      </Sentence>
+    )
+  }
+  <CategoryMenu categories={categories} total={postCount}>
+    {lead && <p class={styles.lead}>{lead}</p>}
+  </CategoryMenu>
+
+  <div class={styles.list}>
+    {
+      years.map(({ name, entries }) => (
+        <section class={styles.year}>
+          <h2>{name}</h2>
+          <ul>
+            {entries.map((post) => (
+              <PostRow post={post} showCategory={showCategory} />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <Pagination {...position} pageSize={PAGE_SIZE} unit="posts" />
+  </div>
+</div>

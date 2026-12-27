@@ -1,0 +1,74 @@
+@layer base {
+  html {
+    /* The footer colour, so overscrolling never shows a light edge below the page. */
+    background: var(--color-dark);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-ink);
+    font: var(--weight-regular) var(--text-base) / var(--leading-text) var(--font-sans);
+    letter-spacing: var(--tracking-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  [tabindex="-1"]:focus {
+    outline: 0;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .wrap {
+    width: var(--page-width);
+    margin-inline: auto;
+  }
+
+  .visually-hidden:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer base {
+  /* Everything you can press: a light, raised surface. Hover lifts it, pressing lays it flat. Its shape never changes. */
+  .raised {
+    background: var(--fill-button);
+    box-shadow: var(--shadow-raise);
+    color: var(--color-ink);
+    transition:
+      translate var(--time-medium) var(--ease),
+      box-shadow var(--time-medium) var(--ease);
+  }
+
+  @media (hover: hover) {
+    :is(a, button).raised:hover,
+    :is(a, button):hover > .raised {
+      translate: var(--lift);
+      box-shadow: var(--shadow-raise-hover);
+    }
+  }
+
+  :is(a, button).raised:active,
+  :is(a, button):active > .raised {
+    translate: none;
+    box-shadow: var(--shadow-pressed);
+    transition-duration: var(--time-press);
+  }
+}
