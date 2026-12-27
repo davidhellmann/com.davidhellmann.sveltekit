@@ -1,0 +1,9 @@
+import type { APIRoute } from "astro";
+import { mdResponse, notFound } from "#lib/ai/helpers.js";
+import { renderWork } from "#lib/ai/work.js";
+import { getWorkProject } from "#lib/graphql/cms-content.js";
+
+export const GET: APIRoute = async ({ params }) => {
+  const entry = await getWorkProject(params.slug ?? "");
+  return entry ? mdResponse(renderWork(entry)) : notFound();
+};

@@ -30,7 +30,7 @@ const getSizes = (columns: number) =>
           return (
             <div class={styles.images} style={`--columns:${block.columns}`} data-count={block.images.length} data-reveal>
               {block.images.map((image) => (
-                <ZoomImage image={image} sizes={getSizes(block.columns)} caption={image.caption} />
+                <ZoomImage class={styles.image} image={image} sizes={getSizes(block.columns)} caption={image.caption} />
               ))}
             </div>
           );

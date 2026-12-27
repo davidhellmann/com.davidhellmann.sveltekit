@@ -1,0 +1,100 @@
+.sentence {
+  max-width: 14em;
+  padding-top: 40px;
+  text-wrap: balance;
+}
+
+.lenses {
+  margin-top: var(--space-24);
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+
+.frame {
+  container-type: inline-size;
+  margin-top: var(--space-64);
+}
+
+/*
+ * Masonry without a script: the page brings the proportions (src/lib/content/photos.ts), the width of a column turns
+ * them into pixels.
+ */
+.photos {
+  --columns: 3;
+  --gap: var(--space-24);
+  --height: var(--h3);
+  --rows: var(--r3);
+  --column: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  --total: calc(var(--column) * var(--height) + var(--rows) * var(--gap));
+
+  position: relative;
+  height: calc(var(--total) - var(--gap));
+}
+
+.photo {
+  --c: var(--c3);
+  --i: var(--i3);
+  --n: var(--n3);
+  --s: var(--s3);
+  --o: var(--o3);
+  --content: calc(var(--total) - var(--n) * var(--gap));
+
+  position: absolute;
+  top: calc(var(--o) * var(--content) + var(--i) * var(--gap));
+  left: calc(var(--c) * (var(--column) + var(--gap)));
+  width: var(--column);
+  height: calc(var(--s) * var(--content));
+}
+
+.zoom {
+  height: 100%;
+}
+
+.zoom img {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width <= 1000px) {
+  .photos {
+    --columns: 2;
+    --gap: var(--space-12);
+    --height: var(--h2);
+    --rows: var(--r2);
+  }
+
+  .photo {
+    --c: var(--c2);
+    --i: var(--i2);
+    --n: var(--n2);
+    --s: var(--s2);
+    --o: var(--o2);
+  }
+}
+
+@media (width <= 790px) {
+  .sentence {
+    padding-top: var(--space-32);
+  }
+
+  .lenses {
+    margin-top: var(--space-16);
+    font-size: var(--text-base);
+  }
+
+  .frame {
+    margin-top: var(--space-32);
+  }
+
+  .photos {
+    display: grid;
+    gap: var(--space-12);
+    height: auto;
+  }
+
+  .photo {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+}

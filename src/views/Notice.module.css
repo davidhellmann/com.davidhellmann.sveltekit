@@ -1,0 +1,10 @@
+.notice {
+  min-height: 60svh;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-card);
+  margin-top: var(--space-48);
+}

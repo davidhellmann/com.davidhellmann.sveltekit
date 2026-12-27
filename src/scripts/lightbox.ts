@@ -76,5 +76,10 @@ export function openLightbox(link: HTMLAnchorElement) {
     });
   });
 
+  // The page behind stands still. PhotoSwipe itself leaves it scrollable.
+  const root = document.documentElement;
+  root.style.overflow = "hidden";
+  lightbox.on("destroy", () => (root.style.overflow = ""));
+
   lightbox.init();
 }

@@ -31,6 +31,8 @@ export default defineConfig({
   outDir: "./build",
   publicDir: "./static",
   trailingSlash: "never",
+  // Keeps every space that shows. The default of Astro 7 drops the ones at line breaks.
+  compressHTML: true,
   adapter: node({ mode: "standalone" }),
   integrations: [startFile()],
   build: {

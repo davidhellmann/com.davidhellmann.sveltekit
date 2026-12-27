@@ -26,6 +26,11 @@ describe("toArticle", () => {
     expect(blocks[4]).toMatchObject({ type: "code", title: "CSS", language: undefined });
   });
 
+  it("keeps the text of links that lead nowhere", () => {
+    const { blocks } = toArticle([undefined, text('<p>See <a href="{entry:12:url||}">this</a></p>')]);
+    expect(blocks).toEqual([{ type: "text", html: "<p>See this</p>" }]);
+  });
+
   it("leaves out empty blocks", () => {
     expect(toArticle([undefined, text(""), code("empty.css", "")]).blocks).toEqual([]);
     expect(toArticle(null).blocks).toEqual([]);

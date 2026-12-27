@@ -74,6 +74,10 @@ export const toArticle = (source: readonly (ContentBlock | undefined)[] | null |
         heading.setAttribute("tabindex", "-1");
         addToOutline({ id, label, type: "heading", children: [] });
       }
+      // Links to deleted entries still carry the reference tag of Craft.
+      for (const link of html.querySelectorAll("a")) {
+        if (/^(\{|%7B)/i.test(link.getAttribute("href") ?? "")) link.replaceWith(link.innerHTML);
+      }
       if (index === 0 && html.firstElementChild?.tagName === "P") {
         html.firstElementChild.setAttribute("data-opening", "");
       }

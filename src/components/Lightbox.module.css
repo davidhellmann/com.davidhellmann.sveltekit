@@ -19,12 +19,12 @@
   display: grid;
   gap: var(--space-4);
   justify-items: end;
-  width: 0;
+  width: 120px;
   margin: auto 0 var(--space-24);
   color: var(--color-dim);
   font-size: var(--text-sm);
   text-align: right;
-  white-space: nowrap;
+  white-space: pre-line;
 }
 
 @media (width <= 790px) {
@@ -43,11 +43,12 @@
 
   .caption {
     position: absolute;
-    top: 10px;
+    top: 0;
     left: 0;
     justify-items: start;
     width: auto;
     margin: 0;
     text-align: left;
+    white-space: normal;
   }
 }

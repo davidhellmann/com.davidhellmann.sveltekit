@@ -43,7 +43,7 @@ export type BlogCardEntry = Unmasked<typeof BlogCardFragment>;
 export type BlogIndexEntry = Unmasked<typeof BlogIndexEntryFragment>;
 export type BlogFeedEntry = Unmasked<typeof BlogFeedEntryFragment>;
 export type BlogSingleEntry = Unmasked<typeof BlogSingleFragment>;
-export type BlogEntry = BlogCardEntry & Partial<BlogSingleEntry> & Partial<BlogFeedEntry>;
+export type BlogEntry = Omit<BlogCardEntry, "previewBlocks"> & Partial<BlogSingleEntry> & Partial<BlogFeedEntry>;
 
 export type BlogCategoryEntry = Unmasked<typeof CategoryEntryFragment>;
 export type BlogTopicEntry = Unmasked<typeof TopicEntryFragment>;

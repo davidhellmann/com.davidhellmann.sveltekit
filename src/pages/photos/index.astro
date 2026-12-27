@@ -1,0 +1,9 @@
+---
+import { loadPhotosPage } from "#lib/routes/load-photos.js";
+import PhotosPage from "../../views/PhotosPage.astro";
+
+const photos = await loadPhotosPage(undefined, Astro.locals.preview);
+if (!photos || "redirect" in photos) return new Response(null, { status: 404 });
+---
+
+<PhotosPage {...photos} />

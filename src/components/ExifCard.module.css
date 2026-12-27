@@ -1,0 +1,77 @@
+/* Four fields, divided by engraved lines: a dark one and a light one side by side. */
+.card {
+  --radius: 14px;
+
+  position: absolute;
+  bottom: var(--space-12);
+  left: var(--space-12);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(280px, calc(100% - 24px));
+  overflow: clip;
+  border-radius: var(--radius);
+  corner-shape: var(--corner);
+  background: linear-gradient(oklch(98.6% 0.002 264), oklch(95% 0.0045 262));
+  box-shadow:
+    0 0 0 1px oklch(var(--shade) / 0.1),
+    0 1px 2px oklch(var(--shade) / 0.14),
+    0 4px 8px -2px oklch(var(--shade) / 0.12),
+    0 12px 24px -8px oklch(var(--shade) / 0.14),
+    inset 0 0 0 1px oklch(var(--shine)),
+    inset 0 5px 6px -4px oklch(var(--shine) / 0.9),
+    inset 0 -5px 6px -4px oklch(var(--shine) / 0.9);
+  color: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 4px;
+  transition:
+    opacity 0.25s,
+    translate var(--time-medium) var(--ease);
+}
+
+@supports (corner-shape: squircle) {
+  .card {
+    --radius: 20px;
+  }
+}
+
+.card > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 var(--space-12);
+  box-shadow:
+    -1px 0 oklch(var(--shine)),
+    -2px 0 oklch(var(--shade) / 0.11),
+    0 -1px oklch(var(--shine)),
+    0 -2px oklch(var(--shade) / 0.11);
+  font-size: var(--text-2xs);
+}
+
+.card small {
+  color: var(--color-muted);
+  font-size: inherit;
+}
+
+.card b {
+  font-weight: var(--weight-medium);
+}
+
+:focus-visible > .card {
+  opacity: 1;
+  translate: none;
+}
+
+@media (hover: hover) {
+  :hover > .card {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (width <= 790px) {
+  .card {
+    display: none;
+  }
+}
