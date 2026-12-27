@@ -382,6 +382,38 @@ export const WorkListEntryFragment = graphql(
   [EntryDataFragment, EntrySeoFragment]
 );
 
+export const ProjectListEntryFragment = graphql(
+  `
+    fragment page_projectList on page_projectList_Entry {
+      ...entry_data
+      ...entry_seo
+      customTitle
+    }
+  `,
+  [EntryDataFragment, EntrySeoFragment]
+);
+
+export const ProjectCardFragment = graphql(
+  `
+    fragment project_card on page_projectSingle_Entry {
+      __typename
+      id
+      slug
+      title
+      label
+      device
+      descriptionPlain: description @stripTags
+      image {
+        ...asset_image
+      }
+      hyperLink {
+        ...hyper_data
+      }
+    }
+  `,
+  [AssetImageFragment, HyperDataFragment]
+);
+
 export const PhotosListEntryFragment = graphql(
   `
     fragment page_photosList on page_photosList_Entry {

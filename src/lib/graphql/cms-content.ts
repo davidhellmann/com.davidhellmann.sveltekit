@@ -12,6 +12,7 @@ import {
   GetPageByUriQuery,
   GetPhotoSingleQuery,
   GetPhotosArchivePageQuery,
+  GetProjectsPageQuery,
   GetSeomaticQuery,
   GetWorkArchivePageQuery,
   GetWorkSingleQuery
@@ -99,6 +100,14 @@ export const getWorkArchivePage = async (limit = 100, tokens?: PreviewTokens) =>
   return {
     workEntry: getEntryOfType(data.workListEntries, "page_workList_Entry"),
     workEntries: getEntriesOfType(data.entries, "page_workSingle_Entry")
+  };
+};
+
+export const getProjectsPage = async (tokens?: PreviewTokens) => {
+  const data = await executeCmsQuery(GetProjectsPageQuery, {}, tokens);
+  return {
+    projectsEntry: getEntryOfType(data.projectListEntries, "page_projectList_Entry"),
+    projectEntries: getEntriesOfType(data.entries, "page_projectSingle_Entry")
   };
 };
 
