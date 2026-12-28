@@ -26,7 +26,7 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 - [ ] PageSpeed and Lighthouse.
 - [ ] Safari and Firefox. So far only Chromium has been checked.
 - [ ] Scroll windows with a real wheel and trackpad.
-- [ ] Push, pull request and deployment, see [forge-node-deployment.md](forge-node-deployment.md).
+- [ ] Merge the pull request of `feat/astro` and deploy, see [forge-node-deployment.md](forge-node-deployment.md). Not before the points above are done.
 
 ## Housekeeping
 
