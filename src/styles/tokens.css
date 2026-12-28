@@ -27,8 +27,8 @@
     --blur-milk: blur(28px) saturate(1.6);
     --color-frost: oklch(100% 0 0 / 0.64);
     --blur-frost: blur(16px) saturate(1.8);
-    --color-haze: color-mix(in oklch, var(--color-paper) 45%, transparent);
-    --blur-haze: blur(10px);
+    --color-haze: color-mix(in oklch, var(--color-paper) 35%, transparent);
+    --blur-haze: blur(6px);
     --color-dim: oklch(81.25% 0.0125 259.82);
 
     /* Colour: code, the light side of Synthwave '84 */

@@ -26,7 +26,9 @@
   @media (width <= 790px) and (height > 440px) {
     html:has([data-menu]:popover-open) {
       overflow-y: hidden;
+      /* The place of the scrollbar stays free, so nothing moves sideways. Without this it would show the dark colour. */
       scrollbar-gutter: stable;
+      background: var(--color-paper);
     }
   }
 
