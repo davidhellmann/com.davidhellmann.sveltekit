@@ -18,6 +18,12 @@
   letter-spacing: var(--tracking-tight);
 }
 
+.head small {
+  align-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+}
+
 .wall {
   position: relative;
 }

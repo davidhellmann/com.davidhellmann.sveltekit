@@ -41,7 +41,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 ## Type
 
-- Figtree is the voice of David, JetBrains Mono the voice of the machine. Mono is for code and for small values the site or a camera counts or measures itself: counts in the navigation, camera values, the label of a `Dock`, the note of the career bar. It is always small (14 px at most, code aside) and stands at the edge, once per section. Never for headings, sentences, names on their own, buttons or dates in a text.
+- Figtree is the voice of David, JetBrains Mono the voice of the machine. Mono is for code and for small values the site or a camera counts or measures itself: counts in the navigation, of tags, categories and pages, camera values, colour codes, the language of a code block, the label of a `Dock`, the note of the career bar. It is always small (14 px at most, code aside) and stands next to something larger, one kind of value per section. Never for headings, sentences, names on their own, buttons or dates in a text.
 - Both are subset files in `src/assets/fonts`. The digits of JetBrains Mono are a file of their own, so a page that only shows counts does not load the rest.
 - The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
 - Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
@@ -64,6 +64,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Pictures from Craft (`Asset`) are a light grey area (`--color-blank`) until they have loaded, then gain contrast out of it (`pictures.ts`). Pictures in the first window (`isFirst`) load at once and are just there, no script touches them.
 - Pages change the same way everywhere (`transitions.css`): the old page steps back to 97 % and fades, the new one comes forward from there, the header stands still. `--time-leave` stays short, because people wait for it. Only two things travel on their own: the picture of a project into its page (`hero.ts`, only the one that belongs to the next page), and the menu of blog categories.
 - A link to the page that is already open leads to its top and does not load it again (`same-page.ts`).
+- Pictures side by side in a post are equally high, their width follows their format (`toRows`). Nothing is cut off, and a single last one joins the row before it.
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window.
 - The career bar (`CareerBar`) fills up once from left to right while the months count along. Every part arrives in the colour of its company and cools down to grey. In the calm version it is just there.
 - The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.

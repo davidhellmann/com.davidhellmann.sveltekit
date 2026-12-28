@@ -37,7 +37,8 @@
 
 .head small {
   color: var(--code-label);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
 }
 
 .head button {

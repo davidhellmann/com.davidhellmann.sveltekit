@@ -128,9 +128,10 @@
 }
 
 .cells small {
-  margin-top: var(--space-4);
+  margin-top: var(--space-8);
   color: var(--color-muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
 }
 
 .cells [aria-current] {
@@ -168,7 +169,7 @@
   box-shadow: var(--shadow-pill);
 }
 
-/* Tags: small words in running lines, only the number beside each. Screen readers still hear "posts". */
+/* Tags: small words in running lines, only the number beside each, raised like the counts in the navigation. Screen readers still hear "posts". */
 .words {
   display: flex;
   flex-wrap: wrap;
@@ -186,8 +187,11 @@
 }
 
 .words small {
-  margin-top: -0.2em;
-  font-size: var(--text-xs);
+  align-self: start;
+  margin-top: 0;
+  font-size: var(--text-4xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
 }
 
 .words small span {
