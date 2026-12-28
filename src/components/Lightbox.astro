@@ -28,7 +28,7 @@ import styles from "./Lightbox.module.css";
   // The first touch or hover fetches the code, so the click opens at once.
   const warmUp = (event: Event) => {
     if (!getLink(event)) return;
-    load();
+    load().catch(() => {});
     document.removeEventListener("pointerover", warmUp);
     document.removeEventListener("focusin", warmUp);
   };
@@ -39,7 +39,12 @@ import styles from "./Lightbox.module.css";
     const link = getLink(event);
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    const { openLightbox } = await load();
-    openLightbox(link);
+    try {
+      const { openLightbox } = await load();
+      openLightbox(link);
+    } catch {
+      // The site was updated since this page was opened, and the code has another address now.
+      location.href = link.href;
+    }
   });
 </script>

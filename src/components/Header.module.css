@@ -265,3 +265,23 @@
     translate: 0 3px;
   }
 }
+
+/* The menu needs a script, so phones get the links in lines instead. */
+@media (scripting: none) and (width <= 790px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-24);
+    height: auto;
+    padding-block: var(--space-24);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-16);
+  }
+
+  .nav svg:not(.stroke) {
+    display: none;
+  }
+}

@@ -14,7 +14,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 export function initScrollWindow() {
   const port = find("[data-scroll-window]");
   const hint = find("[data-scroll-hint]");
-  const thumb = port?.nextElementSibling as HTMLElement | null;
+  const thumb = find("[data-scroll-thumb]");
   if (!port || !hint || !thumb) return;
 
   let isOver = false;

@@ -35,7 +35,13 @@ const projects = entries.map((entry) => {
   {projects.map(({ entry, name, href, image, facts }, i) => (
     <li data-project data-open={i === 0}>
       <h3>
-        <button type="button" class={styles.row} aria-expanded={i === 0} aria-controls={`work-${entry.slug}`}>
+        <button
+          type="button"
+          class={styles.row}
+          aria-expanded={i === 0}
+          aria-controls={`work-${entry.slug}`}
+          data-project-toggle
+        >
           <span class={styles.year}>{getYear(entry)}</span>
           <span class={styles.name}>{name}</span>
           {image && <Asset class={styles.thumb} image={image} sizes="90px" alt="" />}
@@ -44,11 +50,11 @@ const projects = entries.map((entry) => {
           </i>
         </button>
       </h3>
-      <div class={styles.fold} id={`work-${entry.slug}`} data-fold inert={i !== 0}>
+      <div class={styles.fold} id={`work-${entry.slug}`} data-fold>
         <div class={styles.clip}>
           <div class={styles.case}>
             {image && (
-              <a class={styles.window} href={href} tabindex="-1" aria-hidden="true" data-hero>
+              <a class={styles.window} href={href} tabindex="-1" aria-hidden="true" data-hero={href}>
                 <i class={styles.dots} />
                 <Asset image={image} sizes="(width <= 790px) 88vw, 792px" alt="" />
               </a>

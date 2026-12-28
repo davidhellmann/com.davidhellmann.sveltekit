@@ -160,6 +160,13 @@
   object-position: top;
 }
 
+/* The picture of a closed project only loads once someone reaches for its row. */
+@media (scripting: enabled) {
+  .list [data-open="false"]:not([data-near]) .window img {
+    display: none;
+  }
+}
+
 .facts {
   flex: 0 0 275px;
 }
@@ -283,5 +290,25 @@
 
   .facts dd {
     font-size: var(--text-base);
+  }
+}
+
+@media (scripting: none) {
+  .list .fold {
+    grid-template-rows: 1fr;
+  }
+
+  .list .clip {
+    visibility: visible;
+  }
+
+  .list .case {
+    opacity: 1;
+    transform: none;
+  }
+
+  .thumb,
+  .sign {
+    display: none;
   }
 }

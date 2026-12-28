@@ -19,8 +19,8 @@
   pointer-events: none;
   translate: 0 4px;
   transition:
-    background-color 0.25s,
-    backdrop-filter 0.25s,
+    background-color var(--time-quick),
+    backdrop-filter var(--time-quick),
     translate var(--time-medium) var(--ease);
 }
 
@@ -34,7 +34,7 @@
 .card > *,
 .card::before {
   opacity: 0;
-  transition: opacity 0.25s;
+  transition: opacity var(--time-quick);
 }
 
 .card::before {

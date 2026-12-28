@@ -1,4 +1,4 @@
-import { find, findAll, motion, wait } from "./env.js";
+import { find, findAll, motion, wait, wide } from "./env.js";
 
 /*
  * The logo jumps like a bad picture signal.
@@ -87,7 +87,6 @@ export function initLogo() {
   const [full, mark] = link ? findAll("[data-glitch]", link) : [];
   if (!link || !full || !mark) return;
 
-  const wide = matchMedia("(width > 790px)");
   let name: Name = "full";
   let isOver = false;
   let isBusy = false;

@@ -3,7 +3,7 @@
  * One tile of a project on /projects. The whole tile leads to the project, with controls on top of that where there is
  * something to leaf through. The link repeats the button of the project, so it stays out of the way of the keyboard.
  */
-import type { Tile } from "#lib/data/showcases.js";
+import { countFrames, type Tile } from "#lib/data/showcases.js";
 import RoundButton from "../RoundButton.astro";
 import Switch from "../Switch.astro";
 import ProjectLayer from "./ProjectLayer.astro";
@@ -16,9 +16,11 @@ interface Props extends Tile {
   isLarge?: boolean;
   /** A single tile over the full width. */
   isWide?: boolean;
+  /** For the one tile that is seen first. */
+  priority?: boolean;
 }
 
-const { href, isLarge, isWide, isDark, glow, drawing, views = [], switchLabel, arrows } = Astro.props;
+const { href, isLarge, isWide, priority, isDark, glow, drawing, views = [], switchLabel, arrows } = Astro.props;
 const hasControls = Boolean(switchLabel || arrows);
 const name = views[0]?.names?.[0];
 ---
@@ -36,11 +38,11 @@ const name = views[0]?.names?.[0];
       aria-label={view.alt || undefined}
       inert={i > 0}
       data-view
-      data-frames={view.frames}
+      data-frames={countFrames(view.layers)}
       data-names={view.names?.join("|")}
     >
       {view.layers?.map((layer) => (
-        <ProjectLayer {...layer} />
+        <ProjectLayer {...layer} priority={priority && i === 0} />
       ))}
     </div>
   ))}

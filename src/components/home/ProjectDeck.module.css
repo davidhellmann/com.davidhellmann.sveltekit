@@ -29,9 +29,3 @@
     grid-template-columns: 2fr 1fr 1fr;
   }
 }
-
-@media (width <= 790px) {
-  .box {
-    width: calc(100% - 40px);
-  }
-}

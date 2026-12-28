@@ -60,7 +60,6 @@
     --fill-button: linear-gradient(var(--color-white), oklch(96.32% 0.0035 247.86));
     --fill-pill: linear-gradient(oklch(42% 0.0145 261.73), oklch(29% 0.012 261) 55%, oklch(23% 0.0105 260.69));
     --fill-well: linear-gradient(oklch(87.57% 0.0152 251.17), oklch(90.37% 0.0133 251.57));
-    --fill-well-paper: linear-gradient(oklch(91.44% 0.0052 247.88), oklch(93.2% 0.0052 247.88));
     --fill-well-dark: oklch(22.77% 0.0057 285.93);
     --fill-fieldbook: linear-gradient(oklch(93.15% 0.0115 252.09), oklch(89.41% 0.0151 251.17));
     --fill-sunny: linear-gradient(oklch(97.87% 0.0095 93.57), oklch(94.87% 0.0137 92.98));
@@ -144,6 +143,7 @@
     --weight-regular: 400;
     --weight-medium: 500;
     --weight-semibold: 600;
+    --weight-bold: 700;
     --leading-sentence: 1.04;
     --leading-hero: 1.06;
     --leading-tight: 1.14;

@@ -89,3 +89,21 @@
     transition-duration: var(--time-press);
   }
 }
+
+/* Without JavaScript these do nothing, so they are not there. What they would open is open. */
+@layer base {
+  @media (scripting: none) {
+    [data-menu-open],
+    [data-blog-menu-toggle],
+    [data-outline-toggle],
+    [data-wall-more],
+    [data-switch],
+    [data-step],
+    [data-belt-prev],
+    [data-belt-next],
+    [data-copy],
+    [data-code-switch] {
+      display: none !important;
+    }
+  }
+}

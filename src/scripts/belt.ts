@@ -1,6 +1,6 @@
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import AutoScroll, { type AutoScrollType } from "embla-carousel-auto-scroll";
-import { clamp, findAll, motion } from "./env.js";
+import { clamp, findAll, motion, wide } from "./env.js";
 
 /* How lazily a row reaches its speed, in ms. */
 const INERTIA = 260;
@@ -158,13 +158,13 @@ class Belt {
 
   #placeAtStart() {
     const engine = this.#embla?.internalEngine();
-    const [wide = 0, phone = 0] = (this.#root.dataset.from ?? "").split(",").map(Number);
+    const [start = 0, phoneStart = 0] = (this.#root.dataset.from ?? "").split(",").map(Number);
     if (!engine) return;
-    const from = innerWidth > 790 ? wide : phone;
+    const from = wide.matches ? start : phoneStart;
     // Embla counts to the left, and wraps around once per round.
-    const start = from > engine.limit.max ? from - engine.contentSize : from;
-    for (const place of [engine.location, engine.previousLocation, engine.offsetLocation, engine.target]) {
-      place.set(start);
+    const place = from > engine.limit.max ? from - engine.contentSize : from;
+    for (const vector of [engine.location, engine.previousLocation, engine.offsetLocation, engine.target]) {
+      vector.set(place);
     }
     engine.slideLooper.loop();
     engine.translate.to(engine.location);

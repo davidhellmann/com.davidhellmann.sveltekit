@@ -43,12 +43,12 @@
   position: absolute;
   z-index: 1;
   top: 50%;
-  right: var(--space-4);
+  right: 0;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
+  width: var(--control-size);
+  height: var(--control-size);
+  margin-top: calc(var(--control-size) / -2);
   border-radius: 50%;
   transition: color var(--time-quick);
 }
@@ -141,7 +141,7 @@
 .hint > * > * {
   grid-area: 1 / 1;
   transition:
-    opacity 0.15s,
+    opacity var(--time-quick),
     translate var(--time-medium) var(--ease);
 }
 
@@ -217,5 +217,11 @@
 @media (hover: none) {
   .hint {
     display: none;
+  }
+}
+
+@media (scripting: none) {
+  .port {
+    overflow-y: auto;
   }
 }

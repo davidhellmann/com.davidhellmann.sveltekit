@@ -179,3 +179,21 @@
     font-size: var(--text-base);
   }
 }
+
+@media (scripting: none) and (width <= 1180px) {
+  .outline {
+    position: static;
+    max-height: none;
+    padding-top: var(--space-16);
+  }
+
+  .title {
+    display: block;
+    margin: 0;
+    padding: 0 var(--space-16) var(--space-8);
+  }
+
+  .list {
+    display: block;
+  }
+}

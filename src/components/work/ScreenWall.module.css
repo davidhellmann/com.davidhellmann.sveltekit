@@ -136,3 +136,9 @@
     corner-shape: round;
   }
 }
+
+@media (scripting: none) {
+  .cut {
+    max-height: none;
+  }
+}

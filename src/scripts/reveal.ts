@@ -13,12 +13,12 @@ export function initReveal() {
         const element = target as HTMLElement;
         const isWaiting = element.dataset.reveal === "waiting";
 
-        if (!isWaiting && !isIntersecting && boundingClientRect.top > 0) {
+        if (!isWaiting && boundingClientRect.top >= innerHeight) {
           element.dataset.reveal = "waiting";
           continue;
         }
 
-        if (!isIntersecting && boundingClientRect.top > 0) continue;
+        if (isWaiting && !isIntersecting && boundingClientRect.top > 0) continue;
 
         observer.unobserve(element);
         if (!isWaiting) continue;

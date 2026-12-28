@@ -13,6 +13,6 @@
 
 @media (hover: hover) {
   .link:hover svg {
-    translate: 3px 0;
+    translate: calc(3px * var(--travel)) 0;
   }
 }

@@ -19,7 +19,7 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
     <Logo class={styles.mark} variant="mark" />
   </a>
   <script is:inline>
-    /* Before the first paint: the logo of a first visit starts with the mark alone. */
+    /* Before the first paint: the logo of the first page of a visit starts with the mark alone. */
     try {
       if (!sessionStorage.logo && matchMedia("(width > 790px) and (prefers-reduced-motion: no-preference)").matches)
         document.documentElement.dataset.logoIntro = "";
@@ -73,7 +73,7 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
 </dialog>
 
 <script>
-  import { find } from "../scripts/env.js";
+  import { find, wide } from "../scripts/env.js";
 
   const menu = find<HTMLDialogElement>("[data-menu]");
   const root = document.documentElement;
@@ -88,7 +88,7 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
   });
   // Coming back with the browser button must not show an open menu, and the desktop has none.
   addEventListener("pagehide", () => menu?.close());
-  matchMedia("(width > 790px)").addEventListener("change", ({ matches }) => {
+  wide.addEventListener("change", ({ matches }) => {
     if (matches) menu?.close();
   });
 </script>

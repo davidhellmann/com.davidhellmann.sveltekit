@@ -11,13 +11,13 @@ import styles from "./Prints.module.css";
 interface Props {
   images: readonly ImageAsset[];
   label: string;
-  /** What the pause button stops. */
-  subject: string;
   speed: number;
   from: readonly [wide: number, phone: number];
+  /** The button that pauses all rows of the page. */
+  hasToggle?: boolean;
 }
 
-const { images, label, subject, speed, from } = Astro.props;
+const { images, label, speed, from, hasToggle } = Astro.props;
 
 const getRatio = ({ width, height }: ImageAsset) => (width && height ? width / height : 3 / 2);
 ---
@@ -37,4 +37,4 @@ const getRatio = ({ width, height }: ImageAsset) => (width && height ? width / h
     </li>
   ))}
 </Belt>
-<BeltToggle subject={subject} class={styles.toggle} />
+{hasToggle && <BeltToggle subject="all pictures" class={styles.toggle} />}

@@ -20,7 +20,7 @@ function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
     card,
     tab: find("[data-tab]", card),
     stage: find("[data-stage]", card),
-    title: find("h2", card)
+    title: find("[data-title]", card)
   }));
   const readSize = (name: string) => parseFloat(getComputedStyle(deck).getPropertyValue(name));
   let frame = 0;

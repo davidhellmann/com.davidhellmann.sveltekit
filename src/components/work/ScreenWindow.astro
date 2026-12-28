@@ -19,7 +19,7 @@ interface Props {
 const { image, host, name, caption } = Astro.props;
 ---
 
-<div class={styles.window} data-zoom-area>
+<div class={styles.window} data-zoom-area data-hero-window>
   <div class={styles.bar}>
     <i></i>
     <i></i>
@@ -41,7 +41,7 @@ const { image, host, name, caption } = Astro.props;
   <div class={styles.port} data-scroll-window tabindex="0" role="region" aria-label={`${name}, scrollable`}>
     <Asset image={image} sizes="(width <= 790px) 88vw, min(90vw, 1380px)" alt="" priority draggable="false" />
   </div>
-  <span class={styles.thumb}></span>
+  <span class={styles.thumb} data-scroll-thumb></span>
 </div>
 <div class={styles.hint} data-scroll-hint aria-hidden="true">
   <i>

@@ -10,7 +10,3 @@
 .button:focus-visible {
   border-radius: 50%;
 }
-
-.button[data-disabled] {
-  opacity: 0.45;
-}

@@ -78,7 +78,7 @@
 
 @media (hover: hover) {
   .print:hover {
-    translate: 0 calc(var(--drop) - 2px);
+    translate: 0 calc(var(--drop) - 2px * var(--travel));
     box-shadow: var(--shadow-card-hover);
   }
 }

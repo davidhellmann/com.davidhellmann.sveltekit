@@ -11,7 +11,9 @@ export function initSamePage() {
 
     const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
     if (!link || link.target || link.hash || "reload" in link.dataset) return;
-    if (link.href !== location.href.split("#")[0]) return;
+    // Whatever follows a "?" was added on the way here, like the marks of a newsletter.
+    if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+    if (link.search && link.search !== location.search) return;
 
     event.preventDefault();
     link.closest("dialog")?.close();

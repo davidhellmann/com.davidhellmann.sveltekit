@@ -1,10 +1,10 @@
 ---
 /* A picture that belongs to the site itself, from src/assets/images. */
-import { getPicture } from "#lib/content/pictures.js";
+import { getPicture, type PictureName } from "#lib/content/pictures.js";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" | "height"> {
-  name: string;
+  name: PictureName;
   sizes: string;
   alt?: string;
   priority?: boolean;

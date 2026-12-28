@@ -17,9 +17,9 @@ export function initClientWork() {
 
   const toggle = (row: HTMLElement, isOpen: boolean) => {
     row.dataset.open = String(isOpen);
-    const [button, fold] = [find("button", row), find("[data-fold]", row)];
+    row.toggleAttribute("data-near", true);
+    const button = find("[data-project-toggle]", row);
     if (button) button.ariaExpanded = String(isOpen);
-    if (fold) fold.inert = !isOpen;
   };
 
   /** Balances every pixel the closing fold loses. */
@@ -39,7 +39,12 @@ export function initClientWork() {
   };
 
   for (const [i, row] of rows.entries()) {
-    find("button", row)?.addEventListener("click", () => {
+    // The picture is on its way before the row opens.
+    for (const type of ["pointerenter", "focusin"]) {
+      row.addEventListener(type, () => row.toggleAttribute("data-near", true), { once: true });
+    }
+
+    find("[data-project-toggle]", row)?.addEventListener("click", () => {
       const willOpen = row.dataset.open !== "true";
       const before = rows.findIndex((other) => other !== row && other.dataset.open === "true");
       const fold = rows[before] && find("[data-fold]", rows[before]);
@@ -52,17 +57,4 @@ export function initClientWork() {
       toggle(row, willOpen);
     });
   }
-
-  // The window becomes the large one of the next page.
-  for (const row of rows) {
-    const hero = find("[data-hero]", row);
-    for (const link of findAll("a", row)) {
-      link.addEventListener("click", () => {
-        if (hero) hero.style.viewTransitionName = "hero";
-      });
-    }
-  }
-  addEventListener("pageshow", ({ persisted }) => {
-    if (persisted) for (const hero of findAll("[data-hero]", list)) hero.style.viewTransitionName = "";
-  });
 }

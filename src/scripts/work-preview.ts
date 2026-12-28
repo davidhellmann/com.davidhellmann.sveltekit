@@ -1,4 +1,4 @@
-import { clamp, find, findAll, motion } from "./env.js";
+import { clamp, find, findAll, motion, wide } from "./env.js";
 
 /*
  * Pointing at a project: the others fade, its picture detaches, grows and follows the mouse. Afterwards it returns to
@@ -28,7 +28,6 @@ export function initWorkPreview() {
   const list = find("[data-work-list]");
   if (!list) return;
 
-  const wide = matchMedia("(width > 790px)");
   const flights = new Map<HTMLAnchorElement, Flight>();
   const mouse = { x: 0, y: 0 };
   let current: HTMLAnchorElement | null = null;
@@ -97,8 +96,9 @@ export function initWorkPreview() {
     list.toggleAttribute("data-active", Boolean(link));
 
     const place = link && find("[data-work-pic]", link);
-    const image = place && find<HTMLImageElement>("img", place);
-    if (link && place && image) {
+    const view = place && find("[data-hero]", place);
+    const image = view && find<HTMLImageElement>("[data-picture]", view);
+    if (link && place && view && image) {
       link.dataset.preview = "on";
       image.sizes = `${WIDTH}px`;
 
@@ -109,7 +109,7 @@ export function initWorkPreview() {
         flights.set(link, {
           link,
           place,
-          view: place.firstElementChild as HTMLElement,
+          view,
           image,
           rest,
           progress: 0,
@@ -154,17 +154,8 @@ export function initWorkPreview() {
       show(link);
     });
     link.addEventListener("blur", () => byKeyboard && show(null));
-    // The picture becomes the large window of the next page.
-    link.addEventListener("click", () => {
-      const view = find("[data-work-pic]", link)?.firstElementChild as HTMLElement | undefined;
-      if (view) view.style.viewTransitionName = "hero";
-    });
   }
 
   wide.addEventListener("change", () => show(null));
-  addEventListener("pageshow", ({ persisted }) => {
-    if (!persisted) return;
-    for (const view of findAll("[data-work-pic] > *", list)) view.style.viewTransitionName = "";
-    show(null);
-  });
+  addEventListener("pageshow", ({ persisted }) => persisted && show(null));
 }
