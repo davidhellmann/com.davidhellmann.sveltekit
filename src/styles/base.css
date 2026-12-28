@@ -22,6 +22,14 @@
     scrollbar-color: oklch(var(--shade) / 0.28) var(--color-white);
   }
 
+  /* The page rests below the open menu of phones. In a flat window it still scrolls, or the last links would be cut off. */
+  @media (width <= 790px) and (height > 440px) {
+    html:has([data-menu]:popover-open) {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+    }
+  }
+
   /* On a short page the paper grows, so the footer always ends with the window. */
   body {
     display: flex;

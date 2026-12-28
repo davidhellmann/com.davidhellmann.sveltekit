@@ -1,4 +1,6 @@
 .bar {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex: none;
   align-items: center;
@@ -149,6 +151,29 @@
   rotate: none;
 }
 
+/*
+ * Milky glass over the whole page while the menu is open. Logo and button lie above it. It also catches the
+ * tap that closes. Not a part of the header: that has a name for the change of pages, and blur does not reach out of it.
+ */
+.glass {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  background: var(--color-haze);
+  backdrop-filter: var(--blur-haze);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--time-quick) ease-out,
+    visibility 0s var(--time-quick);
+}
+
+.menu:popover-open + .glass {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
 /* Hangs below the button and scrolls away with it. */
 .menu {
   position: absolute;
@@ -271,7 +296,8 @@
 }
 
 @media (width > 790px) {
-  .menu:popover-open {
+  .menu:popover-open,
+  .glass {
     display: none;
   }
 }

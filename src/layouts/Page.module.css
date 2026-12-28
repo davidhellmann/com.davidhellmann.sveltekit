@@ -18,9 +18,10 @@
   }
 }
 
+/* Above the header */
 .skip {
   position: absolute;
-  z-index: 2;
+  z-index: 6;
   top: var(--space-16);
   left: var(--page-margin);
   padding: var(--space-12) var(--space-24);
