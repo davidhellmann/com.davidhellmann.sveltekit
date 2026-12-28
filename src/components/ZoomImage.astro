@@ -5,7 +5,7 @@ import type { ComponentProps } from "astro/types";
 import Asset from "./Asset.astro";
 import styles from "./ZoomImage.module.css";
 
-interface Props extends Pick<ComponentProps<typeof Asset>, "sizes" | "priority"> {
+interface Props extends Pick<ComponentProps<typeof Asset>, "sizes" | "priority" | "isFirst"> {
   image: ImageAsset;
   class?: string;
   /** Shown below the large image. */

@@ -57,7 +57,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Movement is opt-in. By default the tokens for movement (`--time-slow`, `--time-medium`, `--travel`, `--lift`) are zero, `prefers-reduced-motion: no-preference` at the end of `tokens.css` switches them on. Scripts ask `motion` from `src/scripts/env.ts`. Build new movement on these, then the calm version comes for free.
 - The calm version is slow and little, not dead: things still fade, rows of pictures run at 30 % of their speed, nothing travels, and logo and stroke simply stand there.
 - `--ease` with 500 to 900 ms for movement, 200 ms for colour, 60 ms for pressing. Hover never moves the layout.
-- `data-reveal` lets an element rise when it scrolls into view. What stands in the first window is never hidden.
+- `data-reveal` lets an element fade in when it scrolls into view, its pictures settle from 105 to 100 %. Nothing rises. What stands in the first window is never hidden.
 - Pictures from Craft (`Asset`) are a light grey area (`--color-blank`) until they have loaded, then gain contrast out of it (`pictures.ts`). Pictures in the first window (`isFirst`) load at once and are just there, no script touches them.
 - Pages change with one short cross-fade, the same everywhere. Only two things travel on their own: the picture of a project into its page, and the menu of blog categories.
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` per page state. They pause under the pointer, with focus and outside the window.

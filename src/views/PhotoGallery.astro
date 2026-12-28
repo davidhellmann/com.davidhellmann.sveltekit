@@ -79,6 +79,7 @@ const toNeighbour = (entry: PhotoSingleEntry["prev"]) =>
               image={image}
               sizes="(width <= 790px) 92vw, (width <= 1000px) 45vw, min(30vw, 445px)"
               priority={i === 0}
+              isFirst={i < 3}
               caption={[data.focal, data.aperture, data.shutter, data.iso && `ISO ${data.iso}`]
                 .filter(Boolean)
                 .join("\n")}

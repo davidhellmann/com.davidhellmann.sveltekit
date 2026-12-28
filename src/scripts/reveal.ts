@@ -1,7 +1,7 @@
 import { findAll } from "./env.js";
 
 /*
- * Waypoints: elements with data-reveal rise softly, or only fade in, when they scroll into view.
+ * Waypoints: elements with data-reveal fade in when they scroll into view, and the pictures in them settle.
  * Only what starts below the window waits for its entrance. The first screen is never touched, so it paints at once.
  */
 export function initReveal() {
