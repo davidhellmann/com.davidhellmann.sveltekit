@@ -161,6 +161,9 @@
     --time-appear: 600ms;
     --time-quick: 200ms;
     --time-press: 60ms;
+    /* A page change: the old page goes, the new one comes. */
+    --time-leave: 300ms;
+    --time-enter: 600ms;
     --travel: 0;
     --lift: 0 0;
 

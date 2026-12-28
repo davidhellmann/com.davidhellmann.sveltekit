@@ -25,19 +25,8 @@
     }
   }
 
-  /* Page changes: a short, quiet cross-fade. Elements with a view-transition-name travel, if motion is welcome. */
+  /* Page changes, see transitions.css. */
   @view-transition {
     navigation: auto;
-  }
-
-  ::view-transition-group(*) {
-    animation-duration: calc(0.7s * var(--travel));
-    animation-timing-function: var(--ease);
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.28s;
-    animation-timing-function: ease-out;
   }
 }

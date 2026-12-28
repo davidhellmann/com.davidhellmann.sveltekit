@@ -5,7 +5,8 @@
   padding-top: var(--space-48);
 }
 
-.toggle {
+/* A closed menu is an ordinary part of its page. */
+.toggle[aria-expanded="true"] {
   view-transition-name: blog-menu-toggle;
 }
 

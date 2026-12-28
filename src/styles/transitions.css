@@ -1,5 +1,81 @@
-/* Named parts that move on their own while a page changes. */
+/* Page changes. The old page steps back and fades, the new one comes forward from there. Named parts move on their own. */
 @layer motion {
+  ::view-transition {
+    background: var(--color-paper);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: calc(0.7s * var(--travel));
+    animation-timing-function: var(--ease);
+  }
+
+  /* Browsers add up the colours of both pages. Half transparent they would turn lighter than the paper around them. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  /* A named part that only one of the pages has goes with its page. */
+  ::view-transition-old(root),
+  ::view-transition-old(*):only-child {
+    animation:
+      page-fade-out var(--time-leave) ease-in both,
+      page-back var(--time-leave) ease-in both;
+  }
+
+  /* The new page starts while the last of the old one is still going, so there is no empty moment. */
+  ::view-transition-new(root),
+  ::view-transition-new(*):only-child {
+    --wait: calc(var(--time-leave) * 0.62);
+
+    animation:
+      page-fade-in calc(var(--time-enter) * 0.47) ease-out var(--wait) both,
+      page-forward var(--time-enter) var(--ease) var(--wait) both;
+  }
+
+  @keyframes page-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-back {
+    to {
+      scale: calc(1 - 0.03 * var(--travel));
+    }
+  }
+
+  @keyframes page-forward {
+    from {
+      scale: calc(1 - 0.03 * var(--travel));
+    }
+  }
+
+  /* The header stands still and changes its active item at once. The open menu of phones covers it. */
+  html:not(:has([data-menu][open])) [data-paper] > header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header) {
+    z-index: 10;
+    animation: none;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
   /* A small picture grows into the large window of the next page. */
   ::view-transition-group(hero) {
     z-index: 5;
@@ -33,20 +109,19 @@
     z-index: 4;
   }
 
-  /* From one category to the next they stand still. Coming from another page they fade in with everything else. */
-  ::view-transition-old(blog-menu-cells):not(:only-child),
-  ::view-transition-old(blog-menu-toggle):not(:only-child) {
+  /* From one category to the next the words stand still. */
+  ::view-transition-old(blog-menu-cells),
+  ::view-transition-old(blog-menu-toggle) {
     display: none;
   }
 
-  ::view-transition-new(blog-menu-cells):not(:only-child),
-  ::view-transition-new(blog-menu-toggle):not(:only-child) {
+  ::view-transition-new(blog-menu-cells),
+  ::view-transition-new(blog-menu-toggle) {
     animation: none;
+    mix-blend-mode: normal;
   }
 
-  ::view-transition-old(blog-menu-toggle):only-child,
-  ::view-transition-new(blog-menu-toggle):only-child {
-    animation-duration: 0.28s;
-    animation-timing-function: ease-out;
+  ::view-transition-old(*):only-child {
+    display: block;
   }
 }
