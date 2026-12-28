@@ -1,4 +1,4 @@
-/* Frosted glass like the lightbox. Four fields, divided by engraved lines: a dark one and a light one side by side. */
+/* Frosted glass like the lightbox. One thin line between the rows, it ends before the edge. */
 .card {
   --distance: 6px;
 
@@ -6,15 +6,12 @@
   inset: auto var(--distance) var(--distance);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  overflow: clip;
+  column-gap: var(--space-48);
+  padding: 0 var(--space-12);
   border-radius: calc(var(--radius-image) - var(--distance) * var(--corner-inset));
   corner-shape: var(--corner);
   background: var(--color-milk);
   backdrop-filter: var(--blur-milk);
-  box-shadow:
-    0 1px 2px oklch(var(--shade) / 0.12),
-    0 8px 20px -8px oklch(var(--shade) / 0.16),
-    inset 0 0 0 1px oklch(var(--shine) / 0.5);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: var(--text-3xs);
@@ -31,12 +28,14 @@
   align-items: center;
   justify-content: space-between;
   height: 30px;
-  padding: 0 var(--space-12);
-  box-shadow:
-    -1px 0 oklch(var(--shine) / 0.6),
-    -2px 0 oklch(var(--shade) / 0.09),
-    0 -1px oklch(var(--shine) / 0.6),
-    0 -2px oklch(var(--shade) / 0.09);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 50% var(--space-12) auto;
+  height: 1px;
+  background: oklch(var(--shade) / 0.12);
 }
 
 .card small {
