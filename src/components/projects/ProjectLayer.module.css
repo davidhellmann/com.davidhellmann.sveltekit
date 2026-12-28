@@ -8,7 +8,6 @@
   max-width: none;
   height: calc(var(--h) * var(--u));
   border-radius: calc(var(--r) * var(--u));
-  transition: translate var(--time-slow) var(--ease);
 }
 
 .layer[hidden] {
@@ -119,12 +118,6 @@ img.layer {
   inset: 0;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px oklch(var(--shine) / 0.16);
-}
-
-@media (hover: hover) {
-  [data-tile-root]:hover .layer {
-    translate: calc(var(--dx, 0) * var(--u) * var(--travel)) calc(var(--dy, 0) * var(--u) * var(--travel));
-  }
 }
 
 @media (width <= 790px) {

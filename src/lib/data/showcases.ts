@@ -15,8 +15,6 @@ export interface Layer {
   /** What stands in the address bar of a browser. */
   address?: string;
   isDark?: boolean;
-  /** Where the layer glides to while someone points at the tile. */
-  shift?: readonly [x: number, y: number];
   picture?: string | readonly string[];
   inside?: readonly Layer[];
   /** Left out on small screens. */
@@ -71,12 +69,11 @@ const scale = ([x, y, width, height, radius = 0]: Box, factor: number): Box => [
 ];
 
 type Place = readonly [x: number, y: number, width: number];
-type Options = Pick<Layer, "shift" | "isWideOnly">;
 
 /** A device with one screenshot, or several to leaf through. Its place says where and how wide it is. */
 const device =
   (frame: "phone" | "tablet", outside: Box, screen: Box) =>
-  (picture: Layer["picture"], wide: Place, phone: Place, options: Options = {}): Layer => {
+  (picture: Layer["picture"], wide: Place, phone: Place): Layer => {
     const place = ([x, y, width]: Place): Box => {
       const [, , w, h, radius] = scale(outside, width / outside[2]);
       return [x, y, w, h, radius];
@@ -85,8 +82,7 @@ const device =
       frame,
       wide: place(wide),
       phone: place(phone),
-      inside: [{ picture, wide: scale(screen, wide[2] / outside[2]), phone: scale(screen, phone[2] / outside[2]) }],
-      ...options
+      inside: [{ picture, wide: scale(screen, wide[2] / outside[2]), phone: scale(screen, phone[2] / outside[2]) }]
     };
   };
 
@@ -123,26 +119,22 @@ export const showcases: readonly Showcase[] = [
               iPad(
                 ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
                 [176, 56, 960],
-                [72, 24, 460],
-                {
-                  shift: [14, 0]
-                }
+                [72, 24, 460]
               ),
               iPhone(
                 ["fieldbook-screenFilter", "fieldbook-screenPhoto", "fieldbook-screenShare", "fieldbook-screenStats"],
                 [56, 150, 268],
-                [20, 84, 132],
-                { shift: [-10, -12] }
+                [20, 84, 132]
               )
             ]
           }
         ]
       },
       still(
-        iPhone("fieldbook-screenGear", [216, 76, 232], [78, 52, 118], { shift: [12, 0] }),
-        iPhone("fieldbook-screenPhoto", [48, 32, 232], [14, 20, 118], { shift: [-6, -8] })
+        iPhone("fieldbook-screenGear", [216, 76, 232], [78, 52, 118]),
+        iPhone("fieldbook-screenPhoto", [48, 32, 232], [14, 20, 118])
       ),
-      still(iPhone("fieldbook-screenStats", [92, 36, 440], [30, 24, 210], { shift: [0, -14] }))
+      still(iPhone("fieldbook-screenStats", [92, 36, 440], [30, 24, 210]))
     ]
   },
   {
@@ -164,9 +156,9 @@ export const showcases: readonly Showcase[] = [
             frames: 4,
             names: ["Paper Sky", "Postcards", "Top Plate", "Iris"],
             layers: [
-              iPhone(from(2, looks), [640, 176, 320], [226, 92, 158], { shift: [22, 0] }),
-              iPhone(from(1, looks), [372, 116, 320], [118, 60, 158], { shift: [6, -6] }),
-              iPhone(looks, [104, 56, 320], [10, 28, 158], { shift: [-10, -12] })
+              iPhone(from(2, looks), [640, 176, 320], [226, 92, 158]),
+              iPhone(from(1, looks), [372, 116, 320], [118, 60, 158]),
+              iPhone(looks, [104, 56, 320], [10, 28, 158])
             ]
           }
         ]
@@ -189,28 +181,26 @@ export const showcases: readonly Showcase[] = [
         address: "bestwebsite.gallery",
         wide: [64, 64, 960, 700, 18],
         phone: [24, 28, 400, 340, 14],
-        inside: [{ picture: BWG, wide: [0, 0, 960, 900], phone: [0, 0, 400, 375], shift: [0, -270] }]
+        inside: [{ picture: BWG, wide: [0, 0, 960, 900], phone: [0, 0, 400, 375] }]
       }),
       still({
         frame: "browser",
         address: "bestwebsite.gallery",
         wide: [40, 44, 640, 400, 14],
         phone: [16, 24, 260, 260, 10],
-        inside: [{ picture: BWG, wide: [-224, -90, 860, 806.25], phone: [-77, -26, 303, 284.06], shift: [-16, 0] }]
+        inside: [{ picture: BWG, wide: [-224, -90, 860, 806.25], phone: [-77, -26, 303, 284.06] }]
       }),
       still(
         {
           frame: "window",
           wide: [96, 116, 620, 400, 14],
           phone: [40, 88, 310, 240, 12],
-          shift: [0, -8],
           inside: [{ picture: BWG, wide: [-27, -556, 1459, 1368], phone: [-14, -278, 730, 684] }]
         },
         {
           frame: "window",
           wide: [40, 60, 620, 88, 14],
           phone: [16, 52, 310, 56, 12],
-          shift: [-120, 0],
           inside: [{ picture: BWG, wide: [-849, -30, 1459, 1368], phone: [-424, -10, 730, 684] }]
         }
       )
@@ -240,7 +230,6 @@ export const showcases: readonly Showcase[] = [
                 address: "Orrery",
                 wide: [64, 64, 1000, 680, 18],
                 phone: [24, 28, 440, 360, 14],
-                shift: [-8, -8],
                 inside: [
                   { picture: "orrery-banner-16x10", wide: [-800, -210, 1760, 1100], phone: [-380, -110, 860, 537.5] }
                 ]
@@ -257,7 +246,6 @@ export const showcases: readonly Showcase[] = [
                 address: "Orrery",
                 wide: [64, 64, 1000, 680, 18],
                 phone: [24, 28, 440, 360, 14],
-                shift: [-8, -8],
                 inside: [{ picture: "orrery-screenshot-layout", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
               }
             ]
@@ -273,7 +261,6 @@ export const showcases: readonly Showcase[] = [
           address: "Orrery",
           wide: [48, 44, 560, 400, 14],
           phone: [16, 24, 260, 260, 10],
-          shift: [-6, -8],
           inside: [{ picture: "orrery-layout", wide: [0, -8, 1240, 839.6], phone: [0, -4, 600, 406.25] }]
         })
       },
@@ -285,7 +272,6 @@ export const showcases: readonly Showcase[] = [
           isDark: true,
           wide: [-60, -40, 440, 312, 16],
           phone: [-20, -20, 160, 200, 12],
-          shift: [8, 8],
           inside: [{ picture: "orrery-layout", wide: [-320, -80, 1084.8, 734.5], phone: [-150, -32, 542.4, 367.3] }]
         })
       }
@@ -313,14 +299,12 @@ export const showcases: readonly Showcase[] = [
                 address: "Primer",
                 wide: [64, 56, 1000, 700, 18],
                 phone: [24, 28, 440, 360, 14],
-                shift: [-8, 0],
                 inside: [{ picture: "primer-1-index", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
               },
               {
                 frame: "window",
                 wide: [400, 190, 640, 520, 18],
                 phone: [120, 104, 330, 300, 12],
-                shift: [-20, -14],
                 inside: [{ picture: "primer-preset", wide: [0, 0, 768, 520], phone: [0, 0, 443, 300] }]
               }
             ]
@@ -334,7 +318,6 @@ export const showcases: readonly Showcase[] = [
                 address: "Primer",
                 wide: [64, 56, 1240, 800, 18],
                 phone: [24, 28, 560, 372, 14],
-                shift: [-8, -8],
                 inside: [{ picture: "primer-2-new-entry-filled", wide: [0, 0, 1240, 775], phone: [0, 0, 560, 350] }]
               }
             ]
@@ -347,7 +330,6 @@ export const showcases: readonly Showcase[] = [
           frame: "window",
           wide: [-40, -40, 444, 316, 16],
           phone: [-12, -12, 168, 196, 12],
-          shift: [8, 8],
           inside: [{ picture: "primer-preset", wide: [-650, -60, 1100, 744.9], phone: [-242, -24, 412.4, 279.3] }]
         })
       },
@@ -357,7 +339,6 @@ export const showcases: readonly Showcase[] = [
           frame: "window",
           wide: [48, 48, 560, 360, 16],
           phone: [16, 24, 260, 260, 12],
-          shift: [-6, -8],
           inside: [{ picture: "primer-preset", wide: [0, -50, 1000, 677.1], phone: [0, -26, 600, 406.3] }]
         })
       }

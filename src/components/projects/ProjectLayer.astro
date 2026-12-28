@@ -19,7 +19,6 @@ const {
   isWideOnly,
   isDark,
   address,
-  shift,
   priority,
   tileScale
 } = Astro.props;
@@ -37,7 +36,7 @@ const attributes = {
   ]
     .filter(Boolean)
     .join(" "),
-  style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}${shift ? `;--dx:${shift[0]};--dy:${shift[1]}` : ""}`
+  style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`
 };
 
 const pictures = picture ? [picture].flat() : [];
