@@ -118,7 +118,7 @@ const drawing = name in drawn ? drawn[name as keyof typeof drawn] : undefined;
   ) : drawing ? (
     <>
       <path d={drawing.back} fill="var(--color-print)" stroke="none" />
-      <path d={drawing.line} />
+      <path d={drawing.line} stroke="var(--color-icon)" />
     </>
   ) : (
     <path d={isSolid ? solid[name as keyof typeof solid] : icons[name as keyof typeof icons]} />

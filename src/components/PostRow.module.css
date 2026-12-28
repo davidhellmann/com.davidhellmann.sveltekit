@@ -54,6 +54,13 @@
   }
 }
 
+/* Beside the years there is room for one picture only, the title needs the rest. */
+@media (790px < width <= 1000px) {
+  .images img + img {
+    display: none;
+  }
+}
+
 @media (width <= 790px) {
   .row a {
     display: block;

@@ -11,7 +11,7 @@
 
 /* Shows for a moment where a link of the outline has led. */
 .code[data-hit] {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   transition-duration: 0s;
 }
 

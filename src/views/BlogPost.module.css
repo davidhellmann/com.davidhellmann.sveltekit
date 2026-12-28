@@ -97,6 +97,13 @@
   }
 }
 
+/* In a low window both would not fit, so these wait at the end of the post. */
+@media (height <= 640px) {
+  .facts {
+    position: static;
+  }
+}
+
 @media (width <= 1180px) {
   .posted,
   .below {
