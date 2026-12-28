@@ -1,0 +1,196 @@
+/* Flat on purpose: no gradient, no edge, no shadow. */
+@property --counted {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.storage {
+  --fill: calc(var(--time-slow) * 2);
+  --glide: cubic-bezier(0.6, 0, 0.2, 1);
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  margin-top: var(--space-32);
+}
+
+.total {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Both notes lie in the same cell, so nothing moves when they change. */
+.notes {
+  display: grid;
+  justify-items: end;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--time-quick);
+}
+
+.notes > :last-child {
+  color: var(--color-ink);
+  opacity: 0;
+}
+
+[data-active] .notes > :first-child {
+  opacity: 0;
+}
+
+[data-active] .notes > :last-child {
+  opacity: 1;
+}
+
+.count {
+  --counted: var(--total);
+
+  counter-reset: months var(--counted);
+  animation: count var(--fill) var(--glide) backwards;
+}
+
+.count::before {
+  content: counter(months);
+}
+
+.bar,
+.names {
+  grid-column: 1 / -1;
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  margin-top: var(--space-8);
+  padding-block: var(--space-8);
+  animation: fill var(--fill) var(--glide) backwards;
+}
+
+.bar i,
+.names button::before {
+  background: color-mix(in oklab, var(--color-ink) var(--grey), var(--color-line));
+}
+
+.bar i {
+  position: relative;
+  flex: var(--months) 1 0;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 3px;
+  transition: opacity var(--time-quick);
+}
+
+.bar i:first-child {
+  border-radius: 9px 3px 3px 9px;
+}
+
+.bar i:last-child {
+  border-radius: 3px 9px 9px 3px;
+}
+
+/* The colour lies on top of the grey. A part arrives in it and cools down. */
+.bar i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tone, var(--color-accent));
+  opacity: 0;
+  transition: opacity var(--time-quick);
+  animation: cool calc(var(--fill) * 1.1) ease-in-out calc(var(--fill) * var(--start) * 0.7) backwards;
+}
+
+[data-active] .bar i:not([data-on]) {
+  opacity: 0.35;
+}
+
+.bar [data-on]::after {
+  opacity: 1;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  font-size: var(--text-xs);
+}
+
+.names button {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-control);
+  padding-block: var(--space-8);
+  color: var(--color-muted);
+  cursor: default;
+  transition: color var(--time-quick);
+}
+
+.names button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background-color var(--time-quick);
+}
+
+.names [data-on] {
+  color: var(--color-ink);
+}
+
+.names [data-on]::before {
+  background: var(--tone, var(--color-accent));
+}
+
+/* It waits below the window. Without this rule the animations start, so they start when it arrives. */
+[data-reveal="waiting"] :is(.bar, .count),
+[data-reveal="waiting"] .bar i::after {
+  animation: none;
+}
+
+@keyframes fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes count {
+  from {
+    --counted: 0;
+  }
+}
+
+@keyframes cool {
+  from,
+  45% {
+    opacity: 1;
+  }
+}
+
+@media (width <= 790px) {
+  .storage {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-16);
+  }
+
+  .total {
+    font-size: var(--text-lg);
+  }
+
+  .notes {
+    justify-items: start;
+    font-size: var(--text-sm);
+  }
+
+  .names {
+    column-gap: var(--space-16);
+    font-size: var(--text-2xs);
+  }
+}

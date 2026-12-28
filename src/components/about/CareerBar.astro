@@ -1,0 +1,65 @@
+---
+/*
+ * All working years as a bar, like the storage of a phone. The oldest company stands at the left.
+ * The bar itself is only for the eye, names and numbers are in the list below it.
+ */
+import { formatMonths } from "#lib/content/career.js";
+import { companyColors } from "#lib/data/career.js";
+import styles from "./CareerBar.module.css";
+
+interface Props {
+  /** The newest first, as in the list of the stops. */
+  stops: readonly { name?: string; months: number }[];
+}
+
+const { stops } = Astro.props;
+const total = stops.reduce((sum, { months }) => sum + months, 0);
+let before = 0;
+const parts = stops
+  .map((stop, id) => ({ ...stop, id }))
+  .filter(({ name, months }) => name && months > 0)
+  .toReversed()
+  .map(({ id, name = "", months }, index, { length }) => {
+    const start = before / total;
+    before += months;
+    return {
+      id,
+      name,
+      detail: `${formatMonths(months)}, ${Math.round((months / total) * 100)}%`,
+      style: {
+        "--months": months,
+        "--start": start.toFixed(3),
+        "--grey": `${Math.round(14 + (index / Math.max(1, length - 1)) * 62)}%`,
+        "--tone": companyColors[name]
+      }
+    };
+  });
+---
+
+{total > 0 && (
+  <div class={styles.storage} data-reveal>
+    <p class={styles.total}>{formatMonths(total)}</p>
+    <div class={styles.notes}>
+      <p>
+        <span class="visually-hidden">{total}</span>
+        <span class={styles.count} style={{ "--total": total }} aria-hidden="true" /> months used, 0 free
+      </p>
+      <p aria-hidden="true" data-career-detail />
+    </div>
+    <div class={styles.bar} aria-hidden="true">
+      {parts.map(({ id, style }) => (
+        <i style={style} data-job={id} />
+      ))}
+    </div>
+    <ul class={styles.names}>
+      {parts.map(({ id, name, detail, style }) => (
+        <li>
+          <button type="button" style={style} data-job={id} data-detail={`${name}: ${detail}`}>
+            {name}
+            <span class="visually-hidden">: {detail}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

@@ -31,7 +31,8 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 ## Colour
 
 - Ink and greys carry the site. `--color-accent` is the neon red orange of the old site, unchanged. It has 3.6 : 1 on paper, less than the 4.5 : 1 small text should have, so it never carries meaning alone: bolder text, a hidden text or `aria-current` says the same.
-- It appears in two places only: the icon of the active item in an outline and the count of a page with something new. Strokes, lines and everything else stay black.
+- The career bar on `/about` is the one place with other colours: every company has its own (`career.ts`), and it only shows while the bar fills up and under the pointer.
+- The accent appears in two places only: the icon of the active item in an outline and the count of a page with something new. Strokes, lines and everything else stay black.
 
 ## Icons
 
@@ -63,6 +64,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Pages change the same way everywhere (`transitions.css`): the old page steps back to 97 % and fades, the new one comes forward from there, the header stands still. `--time-leave` stays short, because people wait for it. Only two things travel on their own: the picture of a project into its page (`hero.ts`, only the one that belongs to the next page), and the menu of blog categories.
 - A link to the page that is already open leads to its top and does not load it again (`same-page.ts`).
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window.
+- The career bar (`CareerBar`) fills up once from left to right while the months count along. Every part arrives in the colour of its company and cools down to grey. In the calm version it is just there.
 - The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.
 - The stroke in the navigation is drawn, not scaled: its mask is the middle line, which runs along in 220 ms.
 - Pages stay usable without JavaScript. Controls that need it are hidden (`base.css`), and what they would open is open: `@media (scripting: none)` at the end of a module.

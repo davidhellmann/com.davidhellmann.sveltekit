@@ -1,12 +1,13 @@
 ---
 /* One stop per company, the newest first. Every move leaves the line in a curve and becomes the line between two stops. */
-import { groupJobs } from "#lib/content/career.js";
+import { countMonths, groupJobs } from "#lib/content/career.js";
 import { getImages } from "#lib/content/images.js";
 import { getWorkAt } from "#lib/content/work.js";
 import type { AboutEntry, WorkCardEntry } from "#lib/types/content.js";
 import { formatDate } from "#lib/utils/date.js";
 import Asset from "../Asset.astro";
 import Icon from "../Icon.astro";
+import CareerBar from "./CareerBar.astro";
 import styles from "./Career.module.css";
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
 const { jobs, work } = Astro.props;
 const stops = groupJobs(jobs).map((stop) => ({
   ...stop,
+  months: countMonths(stop.jobs),
   work: getWorkAt(work, stop.name)
     .slice(0, 3)
     .flatMap(({ uri, title, image }) =>
@@ -27,45 +29,53 @@ const stops = groupJobs(jobs).map((stop) => ({
 }));
 ---
 
-<div class={styles.career}>
-  <ol>
-    {stops.map(({ name, location, logo, logoColor, jobs, work }) => (
-      <li data-reveal>
-        <div class={styles.logo} data-color={logoColor && ""} aria-hidden="true">
-          <Fragment set:html={logo} />
-          {logoColor && <img src={logoColor} width="500" height="500" alt="" loading="lazy" decoding="async" />}
-        </div>
-        <ul class={styles.jobs}>
-          {jobs.map(({ position, dateStart, dateEnd, currentPosition }) => (
-            <li>
-              <h3>{position}</h3>
-              <p>
-                {formatDate(dateStart, "year")} – {currentPosition ? "present" : formatDate(dateEnd, "year")}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <div class={styles.company}>
-          <b>{name}</b>
-          {location && (
-            <p>
-              <Icon name="pin" />
-              {location}
-            </p>
-          )}
-        </div>
-        {work.length > 0 && (
-          <ul class={styles.work}>
-            {work.map(({ href, title, picture }) => (
+<div data-career>
+  <CareerBar stops={stops} />
+  <div class={styles.career}>
+    <ol>
+      {stops.map(({ name, location, logo, logoColor, jobs, work }, index) => (
+        <li data-reveal data-job={index}>
+          <div class={styles.logo} data-color={logoColor && ""} aria-hidden="true">
+            <Fragment set:html={logo} />
+            {logoColor && <img src={logoColor} width="500" height="500" alt="" loading="lazy" decoding="async" />}
+          </div>
+          <ul class={styles.jobs}>
+            {jobs.map(({ position, dateStart, dateEnd, currentPosition }) => (
               <li>
-                <a href={href} title={title}>
-                  <Asset image={picture} sizes="140px" isScaled alt={title} />
-                </a>
+                <h3>{position}</h3>
+                <p>
+                  {formatDate(dateStart, "year")} – {currentPosition ? "present" : formatDate(dateEnd, "year")}
+                </p>
               </li>
             ))}
           </ul>
-        )}
-      </li>
-    ))}
-  </ol>
+          <div class={styles.company}>
+            <b>{name}</b>
+            {location && (
+              <p>
+                <Icon name="pin" />
+                {location}
+              </p>
+            )}
+          </div>
+          {work.length > 0 && (
+            <ul class={styles.work}>
+              {work.map(({ href, title, picture }) => (
+                <li>
+                  <a href={href} title={title}>
+                    <Asset image={picture} sizes="140px" isScaled alt={title} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
 </div>
+<script>
+  import { initCareer } from "../../scripts/career.js";
+
+  initCareer();
+</script>
