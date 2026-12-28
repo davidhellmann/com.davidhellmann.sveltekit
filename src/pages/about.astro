@@ -6,6 +6,7 @@ import Career from "../components/about/Career.astro";
 import Prints from "../components/about/Prints.astro";
 import Picture from "../components/Picture.astro";
 import Sentence from "../components/Sentence.astro";
+import Sheet from "../components/Sheet.astro";
 import Page from "../layouts/Page.astro";
 import styles from "../views/AboutPage.module.css";
 
@@ -63,20 +64,22 @@ const sections = [
       <div class={styles.details} set:html={rest} />
     </div>
   </div>
-  {sections.map(
-    ({ id, title, text, images, ...row }) =>
-      title && (
-        <section class={styles.section} aria-labelledby={id}>
-          <div class:list={["wrap", styles.words]} data-reveal>
-            <h2 id={id}>{title}</h2>
-            <div set:html={text} />
-          </div>
-          {images.length > 0 && <Prints images={images} label={title} {...row} />}
-        </section>
-      )
-  )}
+  <Sheet class={styles.sheet}>
+    {sections.map(
+      ({ id, title, text, images, ...row }) =>
+        title && (
+          <section class={styles.chapter} aria-labelledby={id}>
+            <div class:list={["wrap", styles.words]} data-reveal>
+              <h2 id={id}>{title}</h2>
+              <div set:html={text} />
+            </div>
+            {images.length > 0 && <Prints images={images} label={title} {...row} />}
+          </section>
+        )
+    )}
+  </Sheet>
   {entry.curriculumVitae && (
-    <section class:list={["wrap", styles.section]} aria-labelledby="career">
+    <section class:list={["wrap", styles.career]} aria-labelledby="career">
       <h2 id="career">Working experience</h2>
       <Career jobs={entry.curriculumVitae} />
     </section>

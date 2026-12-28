@@ -1,0 +1,39 @@
+---
+/*
+ * The darker sheet that sets a part of a page apart, without lines. At most one per page, the page ends light.
+ * Its edges look cut by hand: one long flat line that changes its slope but never swings back.
+ */
+import styles from "./Sheet.module.css";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const edges = [
+  {
+    side: styles.top,
+    path: "M0 74C60 82 120 88 190 86C330 82 420 52 560 44C660 38 730 41 800 33C880 24 930 10 1000 4V100H0Z"
+  },
+  {
+    side: styles.bottom,
+    path: "M0 0H1000V92C940 94 890 90 820 82C715 70 650 72 540 62C430 52 330 22 210 16C130 12 70 10 0 4Z"
+  }
+];
+---
+
+<div class:list={[styles.sheet, className]}>
+  {edges.map(({ side, path }) => (
+    <svg
+      class:list={[styles.edge, side]}
+      viewBox="0 0 1000 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={path} />
+    </svg>
+  ))}
+  <slot />
+</div>

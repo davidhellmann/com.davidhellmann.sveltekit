@@ -4,25 +4,34 @@
 
 .career li {
   display: grid;
-  grid-template-columns: 48% 37% 15%;
-  align-items: center;
+  grid-template-columns: 46% 35% 19%;
+  align-items: baseline;
   padding: var(--space-24) 0;
   color: var(--color-muted);
 }
 
-.career li + li {
-  border-top: 1px solid var(--color-line);
-}
-
 .career b {
   color: var(--color-ink);
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-tight);
 }
 
 .career span:last-child {
   text-align: right;
+}
+
+/* Not enough room for three columns: the company moves below the position. */
+@media (790px < width <= 1280px) {
+  .career li {
+    grid-template-columns: 1fr max-content;
+    gap: var(--space-4) var(--space-24);
+    padding: var(--space-16) 0;
+  }
+
+  .career span:last-child {
+    grid-area: 1 / 2;
+  }
 }
 
 @media (width <= 790px) {

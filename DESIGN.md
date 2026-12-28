@@ -18,6 +18,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 ## Surfaces
 
+- `Sheet` sets a part of a page apart with a slightly darker grey and edges that look cut by hand, instead of lines. **At most one per page:** whoever scrolls through sees one dark part. It may hold several chapters, they are separated by space alone. The page starts and ends light. Used on `/about`.
 - Everything you can press uses the global class `.raised`: hover lifts it by 2 px, pressing lays it flat. Its colour and shape never change, and it never turns dark.
 - Photos in a gallery and in the lightbox have a small radius (`--radius-image`), so nothing of the picture is lost.
 - The lightbox is frosted glass: white at 84 % (`--color-milk`), the blurred page shimmers through. A strip of small pictures at the left leads to the others, camera values stand at the right in JetBrains Mono. The card with the camera values on a photo is made of thinner glass (`--color-frost`, `--blur-frost`), because a small surface needs less blur to look like glass, and set in the same font, smaller.
