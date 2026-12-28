@@ -17,12 +17,18 @@ const { id, title, language, html, description } = Astro.props;
       <Icon name="check" />
       <span>Copy</span>
     </button>
+    <button class={styles.theme} type="button" aria-label="Dark code" aria-pressed="false" data-code-switch>
+      <Icon name="contrast" />
+    </button>
   </figcaption>
   <Fragment set:html={html} />
   {description && <div class={styles.description} set:html={description} />}
 </figure>
 <script>
+  import { initCodeTheme } from "../../scripts/code-theme.js";
   import { find, findAll } from "../../scripts/env.js";
+
+  initCodeTheme();
 
   for (const block of findAll("[data-code]")) {
     const button = find<HTMLButtonElement>("[data-copy]", block);

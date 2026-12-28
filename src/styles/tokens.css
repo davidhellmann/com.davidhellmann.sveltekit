@@ -30,6 +30,15 @@
     --code-type: oklch(53% 0.2 23);
     --code-punctuation: oklch(50% 0.015 280);
 
+    /* Colour: the block around the code */
+    --code-fill: var(--fill-card);
+    --code-head: var(--color-white);
+    --code-line: var(--color-line);
+    --code-hover: var(--color-mist);
+    --code-title: var(--color-ink);
+    --code-label: var(--color-muted);
+    --code-shadow: var(--shadow-card);
+
     /* Channels only, for shadows and hairlines: oklch(var(--shade) / 0.06) */
     --shade: 19.1% 0.0175 264.03;
     --shine: 100% 0 0;
@@ -177,6 +186,25 @@
       inset 0 1px 2px oklch(var(--shade) / 0.12), inset 0 3px 6px oklch(var(--shade) / 0.05),
       0 1px oklch(var(--shine) / 0.8);
     --shadow-well-dark: inset 0 1px 2px oklch(0% 0 0 / 0.5), 0 1px oklch(var(--shine) / 0.12);
+  }
+
+  /* The visitor has switched code to dark, see src/scripts/code-theme.ts */
+  :root[data-code="dark"] {
+    --code-text: oklch(80% 0.15 345);
+    --code-comment: oklch(67% 0.06 280);
+    --code-keyword: oklch(89% 0.14 95);
+    --code-function: oklch(87% 0.11 195);
+    --code-string: oklch(79% 0.13 55);
+    --code-number: oklch(80% 0.1 235);
+    --code-type: oklch(74% 0.15 23);
+    --code-punctuation: oklch(78% 0.012 280);
+    --code-fill: linear-gradient(oklch(27.5% 0.0115 261), var(--color-dark));
+    --code-head: oklch(30% 0.012 261);
+    --code-line: oklch(var(--shine) / 0.08);
+    --code-hover: oklch(var(--shine) / 0.09);
+    --code-title: var(--color-white);
+    --code-label: var(--color-dim);
+    --code-shadow: var(--shadow-window), var(--light-dark);
   }
 
   @supports (corner-shape: squircle) {

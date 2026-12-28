@@ -14,7 +14,7 @@
 
 /* The text column sits in the middle of the page, the outline in the space on its left. */
 .article {
-  --pad-top: var(--space-64);
+  --pad-top: var(--space-96);
 
   position: relative;
   margin-top: var(--space-96);
@@ -104,7 +104,7 @@
   }
 
   .article {
-    --pad-top: var(--space-48);
+    --pad-top: var(--space-64);
 
     margin-top: var(--space-64);
     padding-left: 0;

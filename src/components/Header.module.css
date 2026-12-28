@@ -66,11 +66,11 @@
   color: var(--color-felt);
 }
 
-/* A quick pull of the pen. Where the stroke goes there and back, the second pull follows the first. */
+/* A quick pull of the pen */
 @media (prefers-reduced-motion: no-preference) {
   .stroke mask path {
     stroke-dasharray: 1 2;
-    animation: draw 220ms calc(120ms + var(--i) * 190ms) both cubic-bezier(0.45, 0.05, 0.4, 1);
+    animation: draw 220ms 120ms both cubic-bezier(0.45, 0.05, 0.4, 1);
   }
 }
 

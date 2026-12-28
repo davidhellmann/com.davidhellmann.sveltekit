@@ -11,11 +11,20 @@ interface Props {
 }
 
 const { blocks } = Astro.props;
+const hasCode = blocks.some(({ type }) => type === "code");
 const isExternal = (url = "") => /^https?:/.test(url) && !url.includes("//davidhellmann.com");
 const getSizes = (columns: number) =>
   `(width <= 790px) ${Math.round(100 / Math.min(columns, 2))}vw, (width <= 1180px) ${Math.round(90 / columns)}vw, ${Math.round(1050 / columns)}px`;
 ---
 
+{hasCode && <script is:inline>
+  /* Before anything is painted, so dark code never flashes. The rest is in src/scripts/code-theme.ts */
+  try {
+    if (localStorage.codeTheme === "dark") document.documentElement.dataset.code = "dark";
+  } catch {
+    /* Storage is blocked: code stays light. */
+  }
+</script>}
 <div class={styles.body}>
   {blocks.map((block) => {
     switch (block.type) {

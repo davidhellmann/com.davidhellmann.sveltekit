@@ -25,8 +25,12 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 ## Type
 
 - Figtree for everything, JetBrains Mono for code. Both are subset files in `src/assets/fonts`.
-- The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. Every page has its own, some go there and back.
+- The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
 - Meta information is never larger than the title it belongs to.
+
+## Code
+
+- The colours are the variables `--code-*`. Code is light by default, a button in every block switches all of them to dark and `localStorage` remembers it (`code-theme.ts`). Phones have no button.
 
 ## Motion
 
@@ -37,7 +41,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Pages change with one short cross-fade, the same everywhere. Only two things travel on their own: the picture of a project into its page, and the menu of blog categories.
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` per page state. They pause under the pointer, with focus and outside the window.
 - The logo jumps like a bad signal (`glitch.ts`): on the first visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.
-- The stroke in the navigation is drawn, not scaled: every pull of the pen has a mask whose middle line runs along, 220 ms each.
+- The stroke in the navigation is drawn, not scaled: its mask is the middle line, which runs along in 220 ms.
 - Pages stay usable without JavaScript.
 
 ## CSS
