@@ -20,9 +20,11 @@ const { items } = Astro.props;
   <ul class={styles.list} id="outline">
     {items.map(({ id, label, type, children }) => (
       <li>
-        <a href={`#${id}`} class:list={[type === "heading" && children.length > 0 && styles.parent]}>
-          {type === "code" && <Icon name="code" size={16} />}
-          {label}
+        <a href={`#${id}`}>
+          <Icon name={type} size={16} />
+          <span class={styles.label} data-label={label}>
+            <span>{label}</span>
+          </span>
         </a>
         {children.length > 0 && (
           <ul class={styles.branch}>
@@ -30,7 +32,9 @@ const { items } = Astro.props;
               <li>
                 <a href={`#${child.id}`}>
                   <Icon name="code" size={16} />
-                  {child.label}
+                  <span class={styles.label} data-label={child.label}>
+                    <span>{child.label}</span>
+                  </span>
                 </a>
               </li>
             ))}

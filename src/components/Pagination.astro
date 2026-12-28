@@ -21,8 +21,8 @@ const url = (n: number) => (n === 1 ? path : `${path}/${n}`);
 const from = (page - 1) * pageSize + 1;
 const to = Math.min(total, page * pageSize);
 const steps = {
-  newer: { icon: "chevron-left", href: page > 1 ? url(page - 1) : undefined },
-  older: { icon: "chevron-right", href: page < totalPages ? url(page + 1) : undefined }
+  newer: { icon: "previous", href: page > 1 ? url(page - 1) : undefined },
+  older: { icon: "next", href: page < totalPages ? url(page + 1) : undefined }
 } as const;
 ---
 
@@ -32,7 +32,7 @@ const steps = {
       <div class={styles.controls}>
         {/* Without an address it is no link, so nobody can reach it. */}
         <a href={steps.newer.href} rel="prev" aria-label={`Newer ${unit}`} aria-hidden={!steps.newer.href || undefined}>
-          <Icon name={steps.newer.icon} />
+          <Icon name={steps.newer.icon} size={24} />
         </a>
         <div class={styles.numbers}>
           {getPageNumbers(page, totalPages).map((n) =>
@@ -49,7 +49,7 @@ const steps = {
           Page {page} of {totalPages}
         </span>
         <a href={steps.older.href} rel="next" aria-label={`Older ${unit}`} aria-hidden={!steps.older.href || undefined}>
-          <Icon name={steps.older.icon} />
+          <Icon name={steps.older.icon} size={24} />
         </a>
       </div>
       <Fragment slot="label">{`${from}–${to} of ${total} ${unit}`}</Fragment>

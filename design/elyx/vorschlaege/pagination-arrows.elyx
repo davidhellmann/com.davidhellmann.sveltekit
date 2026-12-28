@@ -1,0 +1,696 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "resources/images/icon-sets/own/previous.svg" as arrowLeft
+import "resources/images/icon-sets/own/next.svg" as arrowRight
+import "resources/images/icon-sets/own/chevron-previous.svg" as chevronLeft
+import "resources/images/icon-sets/own/chevron-next.svg" as chevronRight
+
+export withArrow = frame {
+  doc: "A: Pfeil mit Strich, so ist es gerade gebaut",
+  left: 0px,
+  top: 0px,
+  width: 1000px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 64px}},
+  fill: c.t.paper,
+  padding: [64px, 24px],
+  children: [numbers, neighbours],
+
+  numbers = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: .auto,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: 4px,
+      overrides: [
+        insert(prev, after = .nil),
+        insert(numbers, after = prev),
+        insert(next, after = numbers)
+      ],
+
+      prev = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: sign,
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: arrowLeft
+        }
+      }
+
+      numbers = frame {
+        layout: {stack: {align-items: .center}},
+        children: [n0, n1, n2, n3, n4, n5, n6],
+
+        n0 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "1",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n1 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n2 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "3",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n3 = frame : surface.pill {
+          width: 44px,
+          height: 44px,
+          corner-radius: rad.r.round,
+          layout.stack.align-items: .center,
+          layout.stack.justify-content: .center,
+          overrides: [insert(label, after = .nil)],
+
+          label = text {
+            fill: c.t.white,
+            contents: "4",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n4 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "5",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n5 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n6 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "9",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+      }
+
+      next = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: sign,
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: arrowRight
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 13px, 13px],
+      corner-smoothing: 1,
+      padding: [17px, 16px, 5px],
+      children: words,
+
+      words = text {
+        fill: c.t.muted,
+        contents: "73–96 of 208 posts",
+        font-size: 11,
+        font-family: "JetBrains Mono",
+        font-style: "Regular",
+        line-height: font.leading.text
+      }
+    }
+  }
+
+  neighbours = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: 860px,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .space-between,
+      overrides: [insert(newer, after = .nil), insert(older, after = newer)],
+
+      newer = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {align-items: .center, item-gap: 20px}},
+        padding: 24px,
+        children: [sign, words],
+
+        sign = frame {
+          width: 24px,
+          height: 24px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: sign,
+
+          sign = asset {
+            width: 24px,
+            height: 24px,
+            contents: arrowLeft
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [title, meta],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "AWWWARDS — Honorable Mention",
+            font-size: font.size.xl,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight
+          }
+
+          meta = text {
+            fill: c.t.muted,
+            contents: "12 May 2014 · Design",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+      }
+
+      older = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {align-items: .center, item-gap: 20px}},
+        padding: 24px,
+        children: [words, sign],
+
+        sign = frame {
+          width: 24px,
+          height: 24px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: sign,
+
+          sign = asset {
+            width: 24px,
+            height: 24px,
+            contents: arrowRight
+          }
+        }
+
+        words = frame {
+          layout: {
+            stack: {direction: .column, align-items: .end, item-gap: 4px}
+          },
+          children: [title, meta],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Smarter Translation Files",
+            font-size: font.size.xl,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight
+          }
+
+          meta = text {
+            fill: c.t.muted,
+            contents: "20 Dec 2020 · Development",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 13px, 13px],
+      corner-smoothing: 1,
+      padding: [17px, 16px, 5px],
+      children: words,
+
+      words = text {
+        fill: c.t.muted,
+        contents: "All posts",
+        font-size: 11,
+        font-family: "JetBrains Mono",
+        font-style: "Regular",
+        line-height: font.leading.text
+      }
+    }
+  }
+}
+
+export withChevron = frame {
+  doc: "B: Chevron mit kleinerem Kreis dahinter",
+  left: 1360px,
+  top: 0px,
+  width: 1000px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 64px}},
+  fill: c.t.paper,
+  padding: [64px, 24px],
+  children: [numbers, neighbours],
+
+  numbers = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: .auto,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: 4px,
+      overrides: [
+        insert(prev, after = .nil),
+        insert(numbers, after = prev),
+        insert(next, after = numbers)
+      ],
+
+      prev = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: sign,
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: chevronLeft
+        }
+      }
+
+      numbers = frame {
+        layout: {stack: {align-items: .center}},
+        children: [n0, n1, n2, n3, n4, n5, n6],
+
+        n0 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "1",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n1 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n2 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "3",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n3 = frame : surface.pill {
+          width: 44px,
+          height: 44px,
+          corner-radius: rad.r.round,
+          layout.stack.align-items: .center,
+          layout.stack.justify-content: .center,
+          overrides: [insert(label, after = .nil)],
+
+          label = text {
+            fill: c.t.white,
+            contents: "4",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n4 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "5",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n5 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        n6 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "9",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+      }
+
+      next = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: sign,
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: chevronRight
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 13px, 13px],
+      corner-smoothing: 1,
+      padding: [17px, 16px, 5px],
+      children: words,
+
+      words = text {
+        fill: c.t.muted,
+        contents: "73–96 of 208 posts",
+        font-size: 11,
+        font-family: "JetBrains Mono",
+        font-style: "Regular",
+        line-height: font.leading.text
+      }
+    }
+  }
+
+  neighbours = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: 860px,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .space-between,
+      overrides: [insert(newer, after = .nil), insert(older, after = newer)],
+
+      newer = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {align-items: .center, item-gap: 20px}},
+        padding: 24px,
+        children: [sign, words],
+
+        sign = frame {
+          width: 24px,
+          height: 24px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: sign,
+
+          sign = asset {
+            width: 24px,
+            height: 24px,
+            contents: chevronLeft
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [title, meta],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "AWWWARDS — Honorable Mention",
+            font-size: font.size.xl,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight
+          }
+
+          meta = text {
+            fill: c.t.muted,
+            contents: "12 May 2014 · Design",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+      }
+
+      older = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {align-items: .center, item-gap: 20px}},
+        padding: 24px,
+        children: [words, sign],
+
+        sign = frame {
+          width: 24px,
+          height: 24px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          children: sign,
+
+          sign = asset {
+            width: 24px,
+            height: 24px,
+            contents: chevronRight
+          }
+        }
+
+        words = frame {
+          layout: {
+            stack: {direction: .column, align-items: .end, item-gap: 4px}
+          },
+          children: [title, meta],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Smarter Translation Files",
+            font-size: font.size.xl,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight
+          }
+
+          meta = text {
+            fill: c.t.muted,
+            contents: "20 Dec 2020 · Development",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 13px, 13px],
+      corner-smoothing: 1,
+      padding: [17px, 16px, 5px],
+      children: words,
+
+      words = text {
+        fill: c.t.muted,
+        contents: "All posts",
+        font-size: 11,
+        font-family: "JetBrains Mono",
+        font-style: "Regular",
+        line-height: font.leading.text
+      }
+    }
+  }
+}

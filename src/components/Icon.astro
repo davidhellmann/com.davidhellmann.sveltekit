@@ -1,15 +1,14 @@
 ---
 /*
  * Two families. Arrows and controls are outlines from Heroicons. Everything that stands for a thing is drawn for this
- * site: an open stroke, and behind it a grey shape that slipped a little, like a second print.
+ * site, and so are the two arrows that lead to another page: an open stroke, and behind it a grey shape that slipped a
+ * little, like a second print.
  */
 const icons = {
   "arrow-left": "M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18",
   "arrow-right": "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3",
   "chevron-left": "M15.75 19.5 8.25 12l7.5-7.5",
   "chevron-right": "m8.25 4.5 7.5 7.5-7.5 7.5",
-  "chevrons-left": "m18.75 4.5-7.5 7.5 7.5 7.5m-6-15L5.25 12l7.5 7.5",
-  "chevrons-right": "m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5",
   "chevron-down": "m19.5 8.25-7.5 7.5-7.5-7.5",
   "arrow-out": "m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25",
   expand: "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7",
@@ -19,6 +18,14 @@ const icons = {
 } as const;
 
 const drawn = {
+  previous: {
+    back: "M2 13.6a8.6 8.6 0 1 0 17.2 0 8.6 8.6 0 1 0-17.2 0Z",
+    line: "M20.8 12.2c-5.7-.5-11.3-.6-17-.2M9.4 6.5c-1.5 2.2-3.3 4-5.6 5.5 2.2 1.4 4 3.2 5.4 5.4"
+  },
+  next: {
+    back: "M4.8 13.6a8.6 8.6 0 1 0 17.2 0 8.6 8.6 0 1 0-17.2 0Z",
+    line: "M3.2 12.2c5.7-.5 11.3-.6 17-.2M14.6 6.5c1.5 2.2 3.3 4 5.6 5.5-2.2 1.4-4 3.2-5.4 5.4"
+  },
   work: {
     back: "M7.6 7h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z",
     line: "M5.6 4.6h12.7a2.6 2.6 0 0 1 2.6 2.7v9.4a2.7 2.7 0 0 1-2.7 2.7H5.7A2.7 2.7 0 0 1 3 16.7V7.2a2.6 2.6 0 0 1 1.5-2.4M3.2 9.2h17.6M6.3 6.95h.01M8.9 6.95h.01"
@@ -54,6 +61,10 @@ const drawn = {
   folder: {
     back: "M4.6 8.5h17.6v10a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3Z",
     line: "M3.2 10.2V6.6a2.2 2.2 0 0 1 2.2-2.2h3.7l2.4 2.7h7.1a2.2 2.2 0 0 1 2.2 2.2v8a2.3 2.3 0 0 1-2.3 2.3h-13a2.3 2.3 0 0 1-2.3-2.3v-3.7M6.8 10.9h10.6"
+  },
+  heading: {
+    back: "M7.6 6.4h11a3 3 0 0 1 3 3v9.4a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3V9.4a3 3 0 0 1 3-3Z",
+    line: "M6.2 4.6c-.2 4.9-.2 9.8 0 14.7M17.6 4.5c.2 5 .2 9.9 0 14.9M6.2 12.2c3.8-.3 7.6-.3 11.5-.1"
   },
   code: {
     back: "M7.6 6.4h11.8a3 3 0 0 1 3 3v8.8a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3V9.4a3 3 0 0 1 3-3Z",
@@ -118,7 +129,7 @@ const drawing = name in drawn ? drawn[name as keyof typeof drawn] : undefined;
   ) : drawing ? (
     <>
       <path d={drawing.back} fill="var(--color-print)" stroke="none" />
-      <path d={drawing.line} stroke="var(--color-icon)" />
+      <path data-line d={drawing.line} stroke="var(--color-icon)" />
     </>
   ) : (
     <path d={isSolid ? solid[name as keyof typeof solid] : icons[name as keyof typeof icons]} />

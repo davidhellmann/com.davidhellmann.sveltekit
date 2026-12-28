@@ -30,12 +30,12 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 ## Colour
 
-- Ink and greys carry the site. `--color-accent` is the neon red orange of the old site, as text and unchanged. It has 3.6 : 1 on paper, less than the 4.5 : 1 small text should have, so it never carries meaning alone: a dot, a hidden text or `aria-current` says the same.
-- It appears in two places only: the active item of an outline (text and a small dot at the end of its branch) and the count of a page with something new. Strokes, lines and everything else stay black.
+- Ink and greys carry the site. `--color-accent` is the neon red orange of the old site, unchanged. It has 3.6 : 1 on paper, less than the 4.5 : 1 small text should have, so it never carries meaning alone: bolder text, a hidden text or `aria-current` says the same.
+- It appears in two places only: the icon of the active item in an outline and the count of a page with something new. Strokes, lines and everything else stay black.
 
 ## Icons
 
-- Things have our own icons (`drawn` in `Icon.astro`): a dark line of 1.5 px (`--color-icon`) and a very light grey shape behind it, a little out of place like a bad print. Arrows and controls are Heroicons.
+- Things have our own icons (`drawn` in `Icon.astro`): a dark line of 1.5 px (`--color-icon`) and a very light grey shape behind it, a little out of place like a bad print. The arrows in a `Dock` belong to them too. All other arrows and controls are Heroicons.
 - Icons are small and stand next to words, here and there, not everywhere.
 
 ## Type
@@ -44,6 +44,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
 - Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
 - The headline of a category always has the same size. A long word runs out of the window at the right, without a scrollbar.
+- An outline is one line from icon to icon, every item has one. The active item is bolder, its room is reserved, and only its icon takes the accent colour.
 - Meta information is never larger than the title it belongs to.
 
 ## Code

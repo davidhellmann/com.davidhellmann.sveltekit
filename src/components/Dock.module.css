@@ -24,3 +24,18 @@
   font-size: var(--text-label);
   white-space: nowrap;
 }
+
+/* The arrow slides a little over its grey shape, in the direction it leads. */
+.bar [data-line] {
+  transition: translate var(--time-quick) var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bar a[rel="prev"][href]:hover [data-line] {
+    translate: -2px;
+  }
+
+  .bar a[rel="next"][href]:hover [data-line] {
+    translate: 2px;
+  }
+}

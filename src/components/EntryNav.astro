@@ -28,7 +28,7 @@ const { label, overview, prev, next } = Astro.props;
       <div class={styles.links}>
         {prev && (
           <a href={prev.href} rel="prev">
-            <Icon name="chevron-left" />
+            <Icon name="previous" size={24} />
             <span>
               <b>{prev.title}</b>
               <small>{prev.meta}</small>
@@ -41,7 +41,7 @@ const { label, overview, prev, next } = Astro.props;
               <b>{next.title}</b>
               <small>{next.meta}</small>
             </span>
-            <Icon name="chevron-right" />
+            <Icon name="next" size={24} />
           </a>
         )}
       </div>
