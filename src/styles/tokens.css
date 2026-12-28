@@ -46,6 +46,7 @@
     --code-hover: var(--color-mist);
     --code-title: var(--color-ink);
     --code-label: var(--color-muted);
+    --code-print: oklch(93% 0.005 256);
     --code-shadow: var(--shadow-card);
 
     /* Channels only, for shadows and hairlines: oklch(var(--shade) / 0.06) */
@@ -163,6 +164,8 @@
     --time-leave: 340ms;
     --time-enter: 800ms;
     --travel: 0;
+    /* Everything that opens starts here: it fades in and slides up into its place. */
+    --closed: 0 calc(8px * var(--travel));
     --lift: 0 0;
 
     /* Light and shadow */
@@ -225,6 +228,7 @@
     --code-hover: oklch(var(--shine) / 0.09);
     --code-title: var(--color-white);
     --code-label: var(--color-dim);
+    --code-print: oklch(var(--shine) / 0.16);
     --code-shadow: var(--shadow-window), var(--light-dark);
   }
 

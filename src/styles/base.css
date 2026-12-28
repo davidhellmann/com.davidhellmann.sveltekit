@@ -16,11 +16,7 @@
     scrollbar-color: oklch(var(--shade) / 0.28) var(--color-paper);
   }
 
-  /* The open menu and the large pictures cover the page, so its surroundings and the scrollbar take their colour. */
-  html:has([data-menu][open]) {
-    background: var(--color-paper);
-  }
-
+  /* The large pictures cover the page, so its surroundings and the scrollbar take their colour. */
   html:has(.pswp--open) {
     background: var(--color-white);
     scrollbar-color: oklch(var(--shade) / 0.28) var(--color-white);
@@ -104,7 +100,6 @@
 /* Without JavaScript these do nothing, so they are not there. What they would open is open. */
 @layer base {
   @media (scripting: none) {
-    [data-menu-open],
     [data-blog-menu-toggle],
     [data-outline-toggle],
     [data-wall-more],

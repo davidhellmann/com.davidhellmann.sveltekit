@@ -16,7 +16,7 @@ export function initSamePage() {
     if (link.search && link.search !== location.search) return;
 
     event.preventDefault();
-    link.closest("dialog")?.close();
+    link.closest<HTMLElement>("[popover]")?.hidePopover();
     scrollTo({ top: 0, behavior: motion.matches ? "smooth" : "instant" });
   });
 }

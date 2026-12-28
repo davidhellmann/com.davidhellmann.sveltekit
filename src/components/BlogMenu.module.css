@@ -19,14 +19,14 @@
   transform: rotate(90deg) scaleY(0);
 }
 
-/* The menu stands in the page and pushes the list down. The inner edge leaves room for the shadow. */
+/* The menu stands in the page and pushes the list down, with a soft start because the list travels far. The inner edge leaves room for the shadow. */
 .fold {
   --edge: var(--space-48);
 
   display: grid;
   grid-template-rows: 0fr;
   margin-inline: calc(var(--edge) * -1);
-  transition: grid-template-rows var(--time-slow) var(--ease);
+  transition: grid-template-rows var(--time-medium) cubic-bezier(0.4, 0, 0.1, 1);
 }
 
 .clip {
@@ -34,17 +34,18 @@
   overflow: hidden;
   padding-inline: var(--edge);
   visibility: hidden;
-  transition: visibility 0s var(--time-slow);
+  transition: visibility 0s var(--time-medium);
 }
 
+/* When it closes it only fades, because the list below already moves up. */
 .card {
   position: relative;
   margin: var(--space-24) 0 var(--space-64);
   opacity: 0;
-  translate: 0 -16px;
+  translate: var(--closed);
   transition:
-    opacity var(--time-quick),
-    translate var(--time-slow) var(--ease);
+    opacity var(--time-quick) ease-out,
+    translate 0s var(--time-quick);
 }
 
 .fold[data-blog-menu="open"],
@@ -62,6 +63,11 @@
 .fold[data-blog-menu="kept"] .card {
   opacity: 1;
   translate: none;
+}
+
+.fold[data-blog-menu="open"] .card {
+  transition-duration: var(--time-quick);
+  transition-delay: 0s;
 }
 
 .fold[data-blog-menu="kept"],
@@ -148,18 +154,19 @@
   left: 0;
   background: var(--color-mist);
   opacity: 0;
-  transition:
-    translate var(--time-medium) var(--ease),
-    width var(--time-medium) var(--ease),
-    opacity var(--time-quick);
+  transition: opacity var(--time-quick);
 }
 
 .fold .glide[data-glide="on"] {
   opacity: 1;
+  transition:
+    opacity var(--time-quick),
+    translate var(--time-medium) var(--ease),
+    width var(--time-medium) var(--ease);
 }
 
 .fold[data-blog-menu="kept"] .glide {
-  transition-duration: var(--time-medium), var(--time-medium), var(--time-quick);
+  transition-duration: var(--time-quick), var(--time-medium), var(--time-medium);
 }
 
 .mark {

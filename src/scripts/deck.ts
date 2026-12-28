@@ -3,6 +3,8 @@ import { initViews } from "./views.js";
 
 /* From here on a card counts as covered: its tab takes over and its content rests. */
 const COVERED = 0.78;
+/** The cards follow the scrolling softly: after this many milliseconds a third of the way is left. */
+const LAG = 110;
 
 /** The project cards of the home page: how far they cover each other, their tabs, switches and arrows. */
 export function initDeck() {
@@ -20,16 +22,21 @@ function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
     card,
     tab: find("[data-tab]", card),
     stage: find("[data-stage]", card),
-    title: find("[data-title]", card)
+    title: find("[data-title]", card),
+    covered: -1
   }));
   const readSize = (name: string) => parseFloat(getComputedStyle(deck).getPropertyValue(name));
   let frame = 0;
+  let last = 0;
   /** The card someone chose by its tab. It gets the focus as soon as it lies open. */
   let wanted: HTMLElement | null = null;
 
-  const setCovered = ({ card, tab, stage, title }: (typeof parts)[number], value: number) => {
+  const setCovered = (part: (typeof parts)[number], value: number) => {
+    if (part.covered === value) return;
+    const { card, tab, stage, title } = part;
     const isCovered = value >= COVERED;
-    card.style.setProperty("--covered", value.toFixed(3));
+    part.covered = value;
+    card.style.setProperty("--covered", value.toFixed(4));
     card.toggleAttribute("data-covered", isCovered);
     if (tab) tab.inert = !isCovered;
     if (stage) stage.inert = isCovered;
@@ -39,21 +46,33 @@ function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
     }
   };
 
-  /** Measures all cards first and writes afterwards, so the browser lays out the page only once. */
-  const update = () => {
-    frame = 0;
+  /**
+   * Measures all cards first and writes afterwards, so the browser lays out the page only once. Runs on after the
+   * scrolling has stopped, until every card has arrived.
+   */
+  const update = (now: number) => {
     const height = cards[0]?.offsetHeight ?? 0;
     const tab = readSize("--tab-height");
     const tops = cards.map((card) => card.getBoundingClientRect().top);
+    const step = 1 - Math.exp(-Math.min(now - last, 50) / LAG);
+    let isMoving = false;
 
     for (const [i, part] of parts.entries()) {
       const [top = 0, next] = [tops[i], tops[i + 1]];
       const share = !wide.matches || next === undefined ? 0 : clamp((top + height - next) / (height - tab), 0, 1);
-      setCovered(part, motion.matches ? share : Number(share > 0.8));
+      const goal = motion.matches ? share : Number(share > 0.8);
+      const rest = goal - part.covered;
+      const isThere = !motion.matches || part.covered < 0 || Math.abs(rest) < 0.001;
+      setCovered(part, isThere ? goal : part.covered + rest * step);
+      isMoving ||= !isThere;
     }
+    last = now;
+    frame = isMoving ? requestAnimationFrame(update) : 0;
   };
   const schedule = () => {
-    frame ||= requestAnimationFrame(update);
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(update);
   };
 
   /** Scrolls to the place where this card lies open. */

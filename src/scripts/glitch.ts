@@ -1,9 +1,9 @@
-import { find, findAll, motion, wait, wide } from "./env.js";
+import { find, findAll, motion, wait } from "./env.js";
 
 /*
  * The logo jumps like a bad picture signal.
  * Header, wide: on the first visit from the mark to "hellmann" to "david hellmann". Under the pointer it jumps between
- * the three, and stays on the one it shows when the pointer leaves. Header, small: only the mark flickers.
+ * the three, and stays on the one it shows when the pointer leaves. Header, phones: only the mark flickers.
  * Footer: the whole logo flickers once when it comes into view.
  */
 type Name = "none" | "short" | "full";
@@ -98,7 +98,7 @@ export function initLogo() {
 
   const play = async () => {
     if (isBusy || !motion.matches) return;
-    if (!wide.matches) return flicker(mark);
+    if (!full.getClientRects().length) return flicker(mark);
     isBusy = true;
     while (isOver) {
       await jumpTo(pick((["none", "short", "full"] as const).filter((other) => other !== name)));

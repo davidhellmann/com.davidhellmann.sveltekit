@@ -1,26 +1,9 @@
 ---
 /*
- * Two families. Arrows and controls are outlines from Heroicons. Everything that stands for a thing is drawn for this
- * site, and so are the two arrows that lead to another page: an open stroke, and behind it a grey shape that slipped a
- * little, like a second print.
+ * All icons are drawn for this site: an open stroke, a little uneven, and behind it a grey shape that slipped a little,
+ * like a second print. Controls take the colour of the text around them, things have a colour of their own.
  */
-const icons = {
-  "arrow-left": "M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18",
-  "arrow-right": "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3",
-  "chevron-left": "M15.75 19.5 8.25 12l7.5-7.5",
-  "chevron-right": "m8.25 4.5 7.5 7.5-7.5 7.5",
-  "chevron-down": "m19.5 8.25-7.5 7.5-7.5-7.5",
-  "arrow-out": "m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25",
-  expand: "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7",
-  check: "m4.5 12.75 6 6 9-13.5",
-  sun: "M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z",
-  moon: "M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z",
-  clock: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
-  close: "m6 6 12 12M18 6 6 18",
-  copy: "M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"
-} as const;
-
-const drawn = {
+const controls = {
   previous: {
     back: "M2.4 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
     line: "M18.6 12.2c-4.4-.4-8.8-.5-13.2-.2M10.7 6.7c-1.4 2.1-3.1 3.8-5.3 5.3 2.1 1.3 3.8 3 5.1 5.1"
@@ -28,6 +11,53 @@ const drawn = {
   next: {
     back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
     line: "M5.4 12.2c4.4-.4 8.8-.5 13.2-.2M13.3 6.7c1.4 2.1 3.1 3.8 5.3 5.3-2.1 1.3-3.8 3-5.1 5.1"
+  },
+  down: {
+    back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
+    line: "M5.6 9.1c2.1 2.3 4.2 4.4 6.5 6.4 2.2-2 4.3-4.1 6.3-6.5"
+  },
+  out: {
+    back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
+    line: "M5.6 18.5c4-4.3 8.1-8.5 12.6-12.5M8.9 5.9c3.1-.2 6.2-.2 9.4 0 .1 3.1.1 6.2-.1 9.3"
+  },
+  menu: {
+    back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
+    line: "M3.9 9.3c5.4-.35 10.8-.35 16.2-.1M3.9 15.2c3.9-.3 7.7-.3 11.5-.1"
+  },
+  close: {
+    back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
+    line: "M6.3 6.5c4 3.6 7.8 7.3 11.4 11.2M17.5 6.3c-4 3.6-7.7 7.4-11.1 11.4"
+  },
+  expand: {
+    back: "M7.6 6.6h11a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3V9.6a3 3 0 0 1 3-3Z",
+    line: "M14 4.1c2-.2 4-.2 6-.1.1 2 .1 4-.1 6M19.8 4.2c-2.3 2-4.5 4.2-6.5 6.5M10 19.9c-2 .2-4 .2-6 .1-.1-2-.1-4 .1-6M4.2 19.8c2.3-2 4.5-4.2 6.5-6.5"
+  },
+  check: {
+    back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
+    line: "M4.7 13.1c1.9 1.7 3.6 3.5 5.2 5.4 2.7-4.5 5.7-8.7 9.3-12.6"
+  },
+  sun: {
+    back: "M9.2 14a4.6 4.6 0 1 0 9.2 0 4.6 4.6 0 1 0-9.2 0Z",
+    line: "M15.3 10.2a3.8 3.8 0 1 0 .5 2M12 3v1.9M12 19.2V21M5.7 5.6 7 6.9M17.1 17l1.3 1.4M3 12.1h1.9M19.2 12H21M5.6 18.4 6.9 17M17 6.9l1.4-1.3"
+  },
+  moon: {
+    back: "M22 16.2a8.6 8.6 0 1 1-10.3-10.8 7.4 7.4 0 0 0 10.3 10.8Z",
+    line: "M10 3.6a8.7 8.7 0 1 0 10.6 11A7.6 7.6 0 0 1 9.2 6.4"
+  },
+  clock: {
+    back: "M4.8 13.6a8.6 8.6 0 1 0 17.2 0 8.6 8.6 0 1 0-17.2 0Z",
+    line: "M18.9 6.2A9 9 0 1 0 21 12c0-1-.15-1.9-.45-2.75M12.1 7.2c-.1 1.7-.1 3.3-.1 5 1.2.7 2.4 1.3 3.6 2"
+  },
+  copy: {
+    back: "M10.6 9.4h8.6a2.4 2.4 0 0 1 2.4 2.4v7.6a2.4 2.4 0 0 1-2.4 2.4h-8.6a2.4 2.4 0 0 1-2.4-2.4v-7.6a2.4 2.4 0 0 1 2.4-2.4Z",
+    line: "M10.3 8.2h7.3a2.3 2.3 0 0 1 2.3 2.3v7.2a2.3 2.3 0 0 1-2.3 2.3h-7.3A2.3 2.3 0 0 1 8 17.7v-7.2a2.3 2.3 0 0 1 1.3-2.1M5 15.7a2 2 0 0 1-1.2-1.9V6.2A2.3 2.3 0 0 1 6.1 3.9h7.5a2 2 0 0 1 1.9 1.2"
+  }
+} as const;
+
+const drawn = {
+  home: {
+    back: "M5.6 12.2 13.6 5.6l8 6.6v7a2.4 2.4 0 0 1-2.4 2.4H8a2.4 2.4 0 0 1-2.4-2.4Z",
+    line: "M3.1 11.2 12 3.7l8.9 7.4M5.3 9.6v7.9a2.5 2.5 0 0 0 2.5 2.5h8.5a2.5 2.5 0 0 0 2.5-2.5v-5.1M9.9 19.8v-3.6a1.6 1.6 0 0 1 1.6-1.6h1.1a1.6 1.6 0 0 1 1.6 1.6v3.6"
   },
   work: {
     back: "M7.6 7h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z",
@@ -91,13 +121,19 @@ const drawn = {
   }
 } as const;
 
+const PLUS = {
+  back: "M8 14.6a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0Z",
+  across: "M5.3 12.2c4.5-.3 9-.3 13.5-.1",
+  upright: "M12.1 5.3c-.3 4.5-.3 9-.1 13.5"
+} as const;
+
 const solid = {
   pause:
     "M7.2 4.8h1.2a1.2 1.2 0 0 1 1.2 1.2v12a1.2 1.2 0 0 1-1.2 1.2H7.2A1.2 1.2 0 0 1 6 18V6a1.2 1.2 0 0 1 1.2-1.2Zm8.4 0h1.2A1.2 1.2 0 0 1 18 6v12a1.2 1.2 0 0 1-1.2 1.2h-1.2a1.2 1.2 0 0 1-1.2-1.2V6a1.2 1.2 0 0 1 1.2-1.2Z",
   play: "M7.2 5.16v13.68a.96.96 0 0 0 1.44.84l11.16-6.84a.96.96 0 0 0 0-1.68L8.64 4.32a.96.96 0 0 0-1.44.84Z"
 } as const;
 
-export type IconName = keyof typeof icons | keyof typeof drawn | keyof typeof solid | "plus";
+export type IconName = keyof typeof controls | keyof typeof drawn | keyof typeof solid | "plus";
 
 interface Props {
   name: IconName;
@@ -107,7 +143,8 @@ interface Props {
 
 const { name, size = 20, class: className } = Astro.props;
 const isSolid = name in solid;
-const drawing = name in drawn ? drawn[name as keyof typeof drawn] : undefined;
+const isThing = name in drawn;
+const drawing = { ...controls, ...drawn }[name as keyof typeof controls | keyof typeof drawn];
 ---
 
 <svg
@@ -116,24 +153,20 @@ const drawing = name in drawn ? drawn[name as keyof typeof drawn] : undefined;
   height={size}
   viewBox="0 0 24 24"
   fill={isSolid ? "currentColor" : "none"}
-  stroke={isSolid ? "none" : "currentColor"}
+  stroke={isSolid ? "none" : isThing ? "var(--color-icon)" : "currentColor"}
   stroke-width="1.5"
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
 >
+  {!isSolid && <path d={drawing?.back ?? PLUS.back} fill="var(--color-print)" stroke="none" />}
   {/* The plus has two strokes, so the upright one can turn when something opens. */}
   {name === "plus" ? (
     <>
-      <path d="M6 12h12" />
-      <path data-upright d="M12 6v12" />
-    </>
-  ) : drawing ? (
-    <>
-      <path d={drawing.back} fill="var(--color-print)" stroke="none" />
-      <path data-line d={drawing.line} stroke="var(--color-icon)" />
+      <path d={PLUS.across} />
+      <path data-upright d={PLUS.upright} />
     </>
   ) : (
-    <path d={isSolid ? solid[name as keyof typeof solid] : icons[name as keyof typeof icons]} />
+    <path data-line={isThing ? "" : undefined} d={drawing?.line ?? solid[name as keyof typeof solid]} />
   )}
 </svg>

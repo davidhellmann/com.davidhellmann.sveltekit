@@ -67,7 +67,7 @@ const getSizes = (share: number) => `(width <= 1180px) ${Math.ceil(95 * share)}v
             {block.description && <Fragment set:html={block.description} />}
             <div class={styles.links}>
               {block.links.map(({ url, text }) => (
-                <Button href={url} size="large" icon={isExternal(url) ? "arrow-out" : "arrow-right"}>
+                <Button href={url} size="large" icon={isExternal(url) ? "out" : "next"}>
                   {text}
                 </Button>
               ))}

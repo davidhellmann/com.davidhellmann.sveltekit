@@ -173,6 +173,16 @@
 
   .toggle[aria-expanded="true"] + .list {
     display: block;
+    transition:
+      opacity var(--time-quick) ease-out,
+      translate var(--time-quick) ease-out;
+  }
+
+  @starting-style {
+    .toggle[aria-expanded="true"] + .list {
+      opacity: 0;
+      translate: var(--closed);
+    }
   }
 
   .list a {

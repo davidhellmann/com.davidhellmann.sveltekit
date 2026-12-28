@@ -66,6 +66,10 @@
   opacity: 0.7;
 }
 
+.head {
+  --color-print: var(--code-print);
+}
+
 .head svg {
   grid-area: 1 / 1;
   transition:

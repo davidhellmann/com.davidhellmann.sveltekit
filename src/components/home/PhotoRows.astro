@@ -33,9 +33,9 @@ const getCameras = (images: PhotoCardEntry["archiveImages"]) => {
 <section aria-label="Photos">
   <SectionHead title="Photos" href="/photos" link="All photos" class="wrap">
     <div class={styles.controls}>
-      <RoundButton icon="chevron-left" label="Previous photos" data-belt-prev />
+      <RoundButton icon="previous" label="Previous photos" data-belt-prev />
       <BeltToggle subject="photos" />
-      <RoundButton icon="chevron-right" label="Next photos" data-belt-next />
+      <RoundButton icon="next" label="Next photos" data-belt-next />
     </div>
   </SectionHead>
   {rows.map((row) => (
@@ -58,8 +58,8 @@ const getCameras = (images: PhotoCardEntry["archiveImages"]) => {
     </Belt>
   ))}
   <div class:list={[styles.controls, styles.below]}>
-    <RoundButton icon="chevron-left" label="Previous photos" data-belt-prev />
+    <RoundButton icon="previous" label="Previous photos" data-belt-prev />
     <BeltToggle subject="photos" />
-    <RoundButton icon="chevron-right" label="Next photos" data-belt-next />
+    <RoundButton icon="next" label="Next photos" data-belt-next />
   </div>
 </section>

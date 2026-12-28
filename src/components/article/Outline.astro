@@ -15,7 +15,7 @@ const { items } = Astro.props;
   <b class={styles.title}>In this post</b>
   <button class={styles.toggle} type="button" aria-expanded="false" aria-controls="outline" data-outline-toggle>
     <span data-outline-current>In this post</span>
-    <Icon name="chevron-down" />
+    <Icon name="down" />
   </button>
   <ul class={styles.list} id="outline">
     {items.map(({ id, label, type, children }) => (

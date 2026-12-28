@@ -1,45 +1,44 @@
-# Open points
+# Offene Punkte
 
-What the new site still needs. Remove a point when it is done, add new ones as they come up.
+Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
-## Content
+## Inhalte in Craft
 
-- [ ] Role in three projects is missing: Auto Raum Zeit Salzburg, Red Bull World, Hospitality — Die Roten Bullen.
-- [ ] Proofread the opening sentences and the alt texts. They were written from the pictures and the old texts.
-- [ ] Alt texts for the pictures in galleries.
-- [ ] "Informations Architecture" is a typo in Craft.
-- [ ] Some posts contain `{entry:…}` links that Craft does not resolve.
-- [ ] About twenty links between posts lead to old addresses like `/blog/gadgets/<slug>` and end in a 404, on the old site as well. One redirect to `/blog/<slug>` would repair them, or correct them in Craft.
-- [ ] Photos by Vortex have white borders in the file itself.
+- [ ] Bei drei Projekten fehlt deine Rolle: Auto Raum Zeit Salzburg, Red Bull World, Hospitality — Die Roten Bullen.
+- [ ] Einleitungssätze und Alt-Texte gegenlesen. Sie sind aus den Bildern und den alten Texten entstanden.
+- [ ] Alt-Texte für die Bilder in den Galerien.
+- [ ] Tippfehler „Informations Architecture“ korrigieren.
+- [ ] Einige Beiträge enthalten `{entry:…}`-Links, die Craft nicht auflöst.
+- [ ] Rund zwanzig Links zwischen Beiträgen zeigen auf alte Adressen wie `/blog/gadgets/<slug>` und enden im 404, auch auf der alten Seite. Eine Weiterleitung kommt nicht, also nur in Craft korrigieren, wenn du magst.
+- [ ] RB Leipzig: In der lokalen Testkopie fehlen zwei Bilder (`red-bull_die-roten-bullen-design-v1` und `-v2`). Prüfen, ob sie im Live-Craft da sind.
+- [ ] Die Fotos von Vortex haben weiße Ränder in der Datei selbst.
 
-## Content that should come from Craft
+## Neue Felder in Craft
 
-- [ ] Intro texts of Home and About. They are in the code now.
-- [ ] Fields for client work: opening sentence, team, names of the screens.
+- [ ] Einleitungstexte von Home und About. Sie stehen im Moment im Code.
+- [ ] Kundenprojekte: Einleitungssatz, Team, Namen der Screens.
 
-## Pictures
+## Bilder
 
-- [ ] Colour logos of Fredmansky, Fork and nexum, if there are any. Only Dynatrace and Red Bull Creative have one in Craft, the others stay black under the pointer.
-- [ ] More screenshots of Best Website Gallery. The project shows one page in several crops.
+- [ ] Farbige Logos von Fredmansky, Fork und nexum, falls es welche gibt. Nur Dynatrace und Red Bull Creative haben eins, die anderen bleiben unter dem Mauszeiger schwarz.
+- [ ] Mehr Screenshots von Best Website Gallery. Das Projekt zeigt eine Seite in mehreren Ausschnitten.
 
-## Design
+## Vor dem Livegang, in dieser Reihenfolge
 
-- [ ] Choose a menu for phones (`design/elyx/vorschlaege/mobile-menu.elyx`) and decide whether the controls get our own icons too (`control-icons.elyx`).
+- [ ] **Alle Bildgrößen einmal in Craft erzeugen (`imager-x/generate`).** Das ist der wichtigste Punkt: Craft rechnet fehlende Größen erst beim Aufruf, der erste Besuch einer Seite mit vielen Bildern kann sonst Minuten dauern.
+- [ ] Server: Node 22.23.4 oder neuer (22.x). `deploy.sh` bricht mit einer älteren Version ab.
+- [ ] nginx komprimiert `text/javascript` und `application/rss+xml`.
+- [ ] Zuerst auf `stage.davidhellmann.com` deployen.
+- [ ] Dort prüfen, mit den Inhalten aus dem Live-Craft:
+  - [ ] jede Art von Seite, auch `/legal-notice`, `/privacy-policy` und die Galerien
+  - [ ] die Fotoseiten 5 bis 8, das lokale Craft hat dort nach vielen Anfragen Fehler geliefert
+  - [ ] Safari, Firefox und ein echtes Handy, bisher wurde nur in Chromium geprüft
+  - [ ] Projektstapel und Scrollfenster mit echtem Mausrad und Trackpad
+  - [ ] PageSpeed mit der öffentlichen Adresse
+- [ ] Git-Tag auf den letzten SvelteKit-Stand von `main` setzen, damit du jederzeit zurück kannst.
+- [ ] Pull Request von `feat/astro` mergen und deployen, siehe [forge-node-deployment.md](forge-node-deployment.md).
 
-## Before going live
+## Aufräumen
 
-- [ ] Open the photo pages 5 to 8 with the live Craft. The local one answered with errors after many requests in a row.
-- [ ] Create all AVIF sizes in Craft once (`imager-x/generate`). Craft makes missing ones while it answers, so the first visit of a page with many pictures can take minutes.
-- [ ] Look at every kind of page with content from the live Craft, including `/legal-notice` and `/privacy-policy`.
-- [ ] PageSpeed with the public address. In the lab all pages reach 95 or more, `/work` was measured before its thumbnails became smaller.
-- [ ] nginx compresses `text/javascript` and `application/rss+xml`.
-- [ ] Safari and Firefox. So far only Chromium has been checked.
-- [ ] Scroll windows with a real wheel and trackpad.
-- [ ] Server: Node 22.23.4 or newer, Astro needs it. `deploy.sh` stops with an older one.
-- [ ] Deploy to `stage.davidhellmann.com` first, and set a Git tag on the last SvelteKit state of `main` before the merge.
-- [ ] Merge the pull request of `feat/astro` and deploy, see [forge-node-deployment.md](forge-node-deployment.md). Not before the points above are done.
-
-## Housekeeping
-
-- [ ] `pnpm dev:demo` and `pnpm preview:demo` read the content of the old site and stop working when it goes. They need a few stored contents, or have to go as well.
-- [ ] `.pi/alias-usage.txt` is left over from the old site. Keep or delete?
+- [ ] `pnpm dev:demo` und `pnpm preview:demo` lesen die Inhalte der alten Seite und gehen nicht mehr, sobald sie weg ist. Sie brauchen dann ein paar gespeicherte Inhalte oder kommen weg.
+- [ ] `.pi/alias-usage.txt` ist von der alten Seite übrig. Behalten oder löschen?

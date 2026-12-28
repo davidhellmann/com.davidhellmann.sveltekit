@@ -61,8 +61,8 @@ const href = card.isExternal ? url : `/projects#${slug}`;
         {!switchLabel && <output data-name>{views[0]?.names?.[0]}</output>}
         {arrows && (
           <div class={styles.arrows}>
-            <RoundButton icon="chevron-left" label={`Previous ${arrows}`} data-step="-1" />
-            <RoundButton icon="chevron-right" label={`Next ${arrows}`} data-step="1" />
+            <RoundButton icon="previous" label={`Previous ${arrows}`} data-step="-1" />
+            <RoundButton icon="next" label={`Next ${arrows}`} data-step="1" />
           </div>
         )}
       </div>
@@ -70,7 +70,7 @@ const href = card.isExternal ? url : `/projects#${slug}`;
     <div class={styles.media}>
       {views.map((view, i) => (
         <div
-          class:list={[styles.view, view.isFaded && styles.faded]}
+          class={styles.view}
           role="group"
           aria-label={view.alt}
           inert={i > 0}

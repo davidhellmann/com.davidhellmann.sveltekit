@@ -57,8 +57,8 @@
     }
   }
 
-  /* The header stands still and changes its active item at once. The open menu of phones covers it. */
-  html:not(:has([data-menu][open])) [data-paper] > header {
+  /* The header stands still and changes its active item at once. */
+  [data-paper] > header {
     view-transition-name: site-header;
   }
 

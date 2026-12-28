@@ -14,7 +14,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - The page is at most 1380 px wide with a margin of at least 5 %, on phones 24 px. Use `.wrap`.
 - Cards lie 12 px apart. Rows of photos run to the edge of the window, everything else keeps to the page.
 - Main pages open with one large sentence (`Sentence`), the important part in `<b>`. Blog posts open with a large headline.
-- Breakpoints: 790 px for phones, 1000 px for the project cards on the home page, 1180 px for the outline of a post, which becomes a bar when there is no room next to the text. The menu of the blog takes away a column at 1400 px and again at 1000 px. Design the largest window first.
+- Breakpoints: 600 px for the full logo in the header (narrower windows show the mark), 790 px for phones, 1000 px for the project cards on the home page, 1180 px for the outline of a post, which becomes a bar when there is no room next to the text. The menu of the blog takes away a column at 1400 px and again at 1000 px. Design the largest window first.
 
 ## Surfaces
 
@@ -23,6 +23,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Photos in a gallery and in the lightbox have a small radius (`--radius-image`), so nothing of the picture is lost.
 - The lightbox is frosted glass: white at 84 % (`--color-milk`), the blurred page shimmers through. A strip of small pictures at the left leads to the others, camera values stand at the right in JetBrains Mono. The card with the camera values on a photo is made of thinner glass (`--color-frost`, `--blur-frost`), because a small surface needs less blur to look like glass, and set in the same font, smaller.
 - The tiles on `/projects` show devices and windows that overlap and run out of the tile, never one device in the middle. Websites and plugins sit in a browser frame, zoomed in to one feature. Where the layers lie is data (`showcases.ts`). The devices stand still when someone points at a tile, only the tile itself lifts. The lens and the light meter of Sunny16 are drawn and belong together.
+- The project cards on the home page share one grid: every website and plugin is an equally wide window in the browser frame, cut off only a little at the right. The places are data (`deck.ts` in `src/lib/data`).
 - Corners are squircles (`corner-shape: var(--corner)`). Browsers without them get smaller round radii from the tokens, so always use the radius tokens together with `--corner`.
 - A shape close to the edge of another follows its corner: inner radius = outer radius − distance × `--corner-inset` (see `ExifCard`).
 - Everything that leads on at the end of a page is a `Dock`: a white bar, and what belongs to it hangs below as a small label in JetBrains Mono. Page numbers (`Pagination`) and the neighbours of an entry (`EntryNav`) both use it.
@@ -37,7 +38,8 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 ## Icons
 
-- Things have our own icons (`drawn` in `Icon.astro`): a dark line of 1.5 px (`--color-icon`) and a very light grey shape behind it, a little out of place like a bad print. The arrows in a `Dock` belong to them too. All other arrows and controls are Heroicons.
+- Things have our own icons (`drawn` in `Icon.astro`): a dark line of 1.5 px (`--color-icon`) and a very light grey shape behind it, a little out of place like a bad print.
+- Controls have our own icons too (`controls`): the same light shape behind a line that takes the colour of the text. There is no icon library.
 - Icons are small and stand next to words, here and there, not everywhere.
 
 ## Type
@@ -46,6 +48,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Both are subset files in `src/assets/fonts`. The digits of JetBrains Mono are a file of their own, so a page that only shows counts does not load the rest.
 - The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
 - Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
+- On phones the pages wait behind the button "Menu" in a small card that hangs below it (a native popover). The open page is a dark pill, a light surface follows the pointer (`glide.ts`), as in the menu of the blog. No felt-tip stroke in there.
 - The menu of the blog (`BlogMenu`) shows categories as large cells and stays open there. On the page of a tag it shows the tags with five posts or more as small running words, closed at first.
 - The headline of a category always has the same size. A long word runs out of the window at the right, without a scrollbar.
 - There is one line for the whole site: 1 px in `--color-line`. It separates posts and stops, and it is the line of an outline and of the career list, where every move leaves it in a curve.
@@ -66,9 +69,11 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Pages change the same way everywhere (`transitions.css`): the old page steps back to 97 % and fades, the new one comes forward from there, the header stands still. `--time-leave` stays short, because people wait for it. Only two things travel on their own: the picture of a project into its page (`hero.ts`, only the one that belongs to the next page), and the menu of blog categories.
 - A link to the page that is already open leads to its top and does not load it again (`same-page.ts`).
 - Pictures side by side in a post are equally high, their width follows their format (`toRows`). Nothing is cut off, and a single last one joins the row before it.
+- Everything that opens (menu on phones, menu of the blog, outline of a post) does it the same simple way: it fades in and slides up by 8 px in 200 ms (`--closed`).
+- The project cards on the home page follow the scrolling softly and run out after it stops (`deck.ts`). Icon and name of a card move up into its narrow edge and shrink, everything else fades.
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window.
 - The career bar (`CareerBar`) fills up once from left to right while the months count along. Every part arrives in the colour of its company and cools down to grey. In the calm version it is just there.
-- The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.
+- The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three.
 - The stroke in the navigation is drawn, not scaled: its mask is the middle line, which runs along in 220 ms.
 - Pages stay usable without JavaScript. Controls that need it are hidden (`base.css`), and what they would open is open: `@media (scripting: none)` at the end of a module.
 

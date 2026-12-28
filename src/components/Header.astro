@@ -1,5 +1,5 @@
 ---
-import { pages, social } from "#lib/data/site.js";
+import { pages } from "#lib/data/site.js";
 import { loadCounts } from "#lib/routes/load-counts.js";
 import styles from "./Header.module.css";
 import Icon from "./Icon.astro";
@@ -21,7 +21,7 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
   <script is:inline>
     /* Before the first paint: the logo of the first page of a visit starts with the mark alone. */
     try {
-      if (!sessionStorage.logo && matchMedia("(width > 790px) and (prefers-reduced-motion: no-preference)").matches)
+      if (!sessionStorage.logo && matchMedia("(width >= 600px) and (prefers-reduced-motion: no-preference)").matches)
         document.documentElement.dataset.logoIntro = "";
       sessionStorage.logo = "shown";
     } catch {
@@ -40,55 +40,32 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
       </a>
     ))}
   </nav>
-  <button class={styles.toggle} type="button" aria-haspopup="dialog" data-menu-open>
-    Menu<i class={styles.lines}></i>
+  <button class:list={[styles.toggle, "raised"]} type="button" popovertarget="menu" data-menu-toggle>
+    <span class={styles.word}>Menu</span>
+    <span class={styles.word}>Close</span>
+    <Icon name="menu" size={22} />
+    <Icon name="close" size={22} />
   </button>
 </header>
 
-<dialog class={styles.menu} aria-label="Menu" data-menu>
-  <div class:list={["wrap", styles.bar]}>
-    <a class={styles.logo} href="/">
-      <Logo variant="mark" class={styles.mark} />
+{/* Opens, closes with Escape and with a tap beside it without any script. */}
+<nav class={styles.menu} id="menu" aria-label="Menu" popover data-menu>
+  <i class={styles.glide} data-glide></i>
+  {pages.map(({ name, href, icon }) => (
+    <a href={href} aria-current={current(href)}>
+      {icon && <Icon name={icon} size={22} />}
+      {name}
+      <NavCount count={counts[href]} />
     </a>
-    <button class={styles.toggle} type="button" autofocus data-menu-close>
-      Close<i class={styles.lines}></i>
-    </button>
-  </div>
-  <nav class:list={["wrap", styles.pages]} aria-label="Main">
-    {pages.map(({ name, href }) => (
-      <a href={href} aria-current={current(href)}>
-        <span class={styles.name}>
-          {name}
-          {isCurrent(href) && <Stroke name={name} id="stroke-menu" class={styles.stroke} />}
-        </span>
-        <NavCount count={counts[href]} />
-      </a>
-    ))}
-  </nav>
-  <nav class:list={["wrap", styles.social]} aria-label="Social">
-    {social.map(({ name, href }) => (
-      <a href={href}>{name}</a>
-    ))}
-  </nav>
-</dialog>
+  ))}
+</nav>
 
 <script>
-  import { find, wide } from "../scripts/env.js";
+  import { find } from "../scripts/env.js";
+  import { initGlide } from "../scripts/glide.js";
 
-  const menu = find<HTMLDialogElement>("[data-menu]");
-  const root = document.documentElement;
-
-  find("[data-menu-open]")?.addEventListener("click", () => {
-    menu?.showModal();
-    root.style.overflow = "hidden";
-  });
-  find("[data-menu-close]")?.addEventListener("click", () => menu?.close());
-  menu?.addEventListener("close", () => {
-    root.style.overflow = "";
-  });
-  // Coming back with the browser button must not show an open menu, and the desktop has none.
-  addEventListener("pagehide", () => menu?.close());
-  wide.addEventListener("change", ({ matches }) => {
-    if (matches) menu?.close();
-  });
+  const menu = find("[data-menu]");
+  if (menu) initGlide(menu);
+  // Coming back with the browser button must not show an open menu.
+  addEventListener("pagehide", () => menu?.hidePopover?.());
 </script>

@@ -1,8 +1,9 @@
 /*
  * The project cards on the home page. Texts come from Craft, this is what the cards show and how they are operated.
  *
- * Sizes are pixels of the design. The stage for the pictures is 736 × 496 px, at the right and lower edge of a card
- * of 1296 × 560 px. Devices and windows are larger than that and run out of the card.
+ * Sizes are pixels of the design. The stage for the pictures is 796 × 496 px, at the right and lower edge of a card
+ * of 1296 × 560 px. All of them start at its left edge and are 836 px wide, so the cards share one grid and the right
+ * edge cuts off just a little. At the bottom they run out of the card.
  */
 import type { PictureName } from "#lib/content/pictures.js";
 import type { View } from "./showcases.js";
@@ -10,8 +11,6 @@ import type { View } from "./showcases.js";
 export interface DeckView extends View {
   /** Screens of an iPhone. They stand in a row that moves on by one phone per step, instead of any layers. */
   phones?: readonly PictureName[];
-  /** Fades out towards the text and fills the full height. */
-  isFaded?: boolean;
   /** The one view a small tile shows. */
   isTile?: boolean;
 }
@@ -34,13 +33,17 @@ export interface DeckCard {
   views: readonly DeckView[];
 }
 
+const WINDOW = [0, 0, 836, 640, 18] as const;
+/** A page of 16:10 that fills the window. */
+const PAGE = [0, 0, 836, 522.5] as const;
+
 const shots = <Name extends string>(...names: Name[]) => names.map((name) => `fieldbook-screen${name}` as const);
 
 export const deck: readonly DeckCard[] = [
   {
     slug: "fieldbook",
     action: "More about Fieldbook",
-    tileScale: 0.76,
+    tileScale: 0.84,
     switchLabel: "Device",
     arrows: "Fieldbook screenshot",
     views: [
@@ -56,11 +59,11 @@ export const deck: readonly DeckCard[] = [
         layers: [
           {
             frame: "tablet",
-            wide: [40, 0, 895, 636, 36],
+            wide: [0, 0, 836, 594, 33.5],
             inside: [
               {
                 picture: ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
-                wide: [17.5, 17.5, 860, 601, 18]
+                wide: [16.5, 16.5, 803, 561, 17]
               }
             ]
           }
@@ -72,7 +75,7 @@ export const deck: readonly DeckCard[] = [
     slug: "sunny16",
     action: "View project",
     glow: "--glow-sunny",
-    tileScale: 0.42,
+    tileScale: 0.466,
     arrows: "Sunny16 look",
     views: [
       {
@@ -97,18 +100,28 @@ export const deck: readonly DeckCard[] = [
       {
         name: "Graph",
         alt: "Orrery, the content model as a graph",
-        isFaded: true,
         isTile: true,
-        layers: [{ picture: "orrery-banner-16x10", wide: [-726, -200, 1613, 1008], phone: [-940, -300, 1613, 1008] }]
+        layers: [
+          {
+            frame: "browser",
+            isDark: true,
+            address: "Orrery",
+            wide: WINDOW,
+            phone: [0, 0, 440, 480, 18],
+            inside: [{ picture: "orrery-banner-16x10", wide: [-690, -190, 1560, 975], phone: [-560, -170, 1240, 775] }]
+          }
+        ]
       },
       {
         name: "Layout",
         alt: "Orrery, the fields of an entry",
         layers: [
           {
-            frame: "window",
-            wide: [40, 0, 1040, 650, 18],
-            inside: [{ picture: "orrery-screenshot-layout", wide: [0, 0, 1040, 650] }]
+            frame: "browser",
+            isDark: true,
+            address: "Orrery",
+            wide: WINDOW,
+            inside: [{ picture: "orrery-screenshot-layout", wide: PAGE }]
           }
         ]
       }
@@ -127,19 +140,20 @@ export const deck: readonly DeckCard[] = [
         isTile: true,
         layers: [
           {
-            frame: "window",
-            wide: [0, -8, 960, 600, 18],
+            frame: "browser",
+            address: "Primer",
+            wide: WINDOW,
             isWideOnly: true,
-            inside: [{ picture: "primer-1-index", wide: [0, 0, 960, 600] }]
+            inside: [{ picture: "primer-1-index", wide: PAGE }]
           },
           {
             frame: "window",
-            wide: [240, 88, 640, 520, 18],
+            wide: [340, 136, 496, 520, 18],
             phone: [0, 0, 419, 370, 16],
             inside: [
               {
                 picture: "primer-3-preset-slideout",
-                wide: [-677, 0, 1500, 937.5],
+                wide: [-631, 0, 1400, 875],
                 phone: [-573, 0, 1273, 795]
               }
             ]
@@ -151,9 +165,10 @@ export const deck: readonly DeckCard[] = [
         alt: "Primer, a new entry with its defaults",
         layers: [
           {
-            frame: "window",
-            wide: [40, 0, 960, 600, 18],
-            inside: [{ picture: "primer-2-new-entry-filled", wide: [0, 0, 960, 600] }]
+            frame: "browser",
+            address: "Primer",
+            wide: WINDOW,
+            inside: [{ picture: "primer-2-new-entry-filled", wide: PAGE }]
           }
         ]
       }
@@ -172,10 +187,11 @@ export const deck: readonly DeckCard[] = [
         isTile: true,
         layers: [
           {
-            frame: "window",
-            wide: [40, 0, 780, 732, 18],
+            frame: "browser",
+            address: "bestwebsite.gallery",
+            wide: WINDOW,
             phone: [0, 0, 428, 480, 17],
-            inside: [{ picture: "best-website-gallery-home", wide: [0, 0, 780, 731], phone: [0, 0, 428, 401] }]
+            inside: [{ picture: "best-website-gallery-home", wide: [0, 0, 836, 783.75], phone: [0, 0, 428, 401] }]
           }
         ]
       }
