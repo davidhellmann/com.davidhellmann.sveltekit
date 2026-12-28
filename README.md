@@ -4,7 +4,7 @@ The website of David Hellmann, built with [Astro](https://astro.build). The cont
 
 ## Start
 
-You need Node 22.18 or newer (22.x), pnpm 10 and a `.env` with `GQL_API_URL` and `GQL_API_TOKEN`.
+You need Node 22.23.4 or newer (22.x), pnpm 10 and a `.env` with `GQL_API_URL` and `GQL_API_TOKEN`.
 
 ```bash
 pnpm install

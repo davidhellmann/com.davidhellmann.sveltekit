@@ -4,7 +4,8 @@ set -Eeuo pipefail
 
 readonly EXPECTED_NODE_MAJOR="22"
 # The same range as `engines` in package.json.
-readonly MINIMUM_NODE_MINOR="18"
+readonly MINIMUM_NODE_MINOR="23"
+readonly MINIMUM_NODE_PATCH="4"
 readonly EXPECTED_PNPM_VERSION="10.28.2"
 readonly MAX_RELEASES=5
 readonly PRE_ACTIVATION_LIMIT_SECONDS=420
@@ -113,11 +114,13 @@ validate_toolchain() {
   local node_version
   local node_major
   local node_minor
+  local node_patch
 
   node_version="$(node --print 'process.versions.node')"
-  IFS=. read -r node_major node_minor _ <<< "$node_version"
-  [[ "$node_major" == "$EXPECTED_NODE_MAJOR" && "$node_minor" -ge "$MINIMUM_NODE_MINOR" ]] \
-    || fail "Expected Node >=$EXPECTED_NODE_MAJOR.$MINIMUM_NODE_MINOR.0 <$((EXPECTED_NODE_MAJOR + 1)), found v$node_version"
+  IFS=. read -r node_major node_minor node_patch _ <<< "$node_version"
+  [[ "$node_major" == "$EXPECTED_NODE_MAJOR" ]] \
+    && (( node_minor > MINIMUM_NODE_MINOR || (node_minor == MINIMUM_NODE_MINOR && node_patch >= MINIMUM_NODE_PATCH) )) \
+    || fail "Expected Node >=$EXPECTED_NODE_MAJOR.$MINIMUM_NODE_MINOR.$MINIMUM_NODE_PATCH <$((EXPECTED_NODE_MAJOR + 1)), found v$node_version"
   [[ "$(pnpm --version)" == "$EXPECTED_PNPM_VERSION" ]] \
     || fail "Expected pnpm $EXPECTED_PNPM_VERSION, found $(pnpm --version)"
 }

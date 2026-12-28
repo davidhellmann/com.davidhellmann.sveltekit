@@ -26,6 +26,7 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 - [ ] PageSpeed and Lighthouse.
 - [ ] Safari and Firefox. So far only Chromium has been checked.
 - [ ] Scroll windows with a real wheel and trackpad.
+- [ ] Server: Node 22.23.4 or newer, Astro needs it. `deploy.sh` stops with an older one.
 - [ ] Merge the pull request of `feat/astro` and deploy, see [forge-node-deployment.md](forge-node-deployment.md). Not before the points above are done.
 
 ## Housekeeping
