@@ -21,6 +21,8 @@
     --color-dark-mark: oklch(33.18% 0.0135 261.72);
     --color-milk: oklch(100% 0 0 / 0.84);
     --blur-milk: blur(28px) saturate(1.6);
+    --color-frost: oklch(100% 0 0 / 0.72);
+    --blur-frost: blur(16px) saturate(1.8);
     --color-dim: oklch(81.25% 0.0125 259.82);
 
     /* Colour: code, the light side of Synthwave '84 */

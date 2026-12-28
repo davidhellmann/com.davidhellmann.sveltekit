@@ -1,4 +1,7 @@
-/* Frosted glass like the lightbox. One thin line between the rows, it ends before the edge. */
+/*
+ * Frosted glass like the lightbox, thinner because the surface is small. The glass itself fades in: opacity on the card
+ * would let the sharp photo through on the way. One thin line between the rows, it ends before the edge.
+ */
 .card {
   --distance: 6px;
 
@@ -10,16 +13,14 @@
   padding: 0 var(--space-12);
   border-radius: calc(var(--radius-image) - var(--distance) * var(--corner-inset));
   corner-shape: var(--corner);
-  background: var(--color-milk);
-  backdrop-filter: var(--blur-milk);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: var(--text-3xs);
-  opacity: 0;
   pointer-events: none;
   translate: 0 4px;
   transition:
-    opacity 0.25s,
+    background-color 0.25s,
+    backdrop-filter 0.25s,
     translate var(--time-medium) var(--ease);
 }
 
@@ -28,6 +29,12 @@
   align-items: center;
   justify-content: space-between;
   height: 30px;
+}
+
+.card > *,
+.card::before {
+  opacity: 0;
+  transition: opacity 0.25s;
 }
 
 .card::before {
@@ -39,7 +46,7 @@
 }
 
 .card small {
-  color: var(--color-muted);
+  color: var(--color-felt);
   font-size: inherit;
 }
 
@@ -47,19 +54,19 @@
   font-weight: var(--weight-medium);
 }
 
-:focus-visible > .card {
-  opacity: 1;
+:is(:hover, :focus-visible) > .card {
+  background-color: var(--color-frost);
+  backdrop-filter: var(--blur-frost);
   translate: none;
-}
 
-@media (hover: hover) {
-  :hover > .card {
+  > *,
+  &::before {
     opacity: 1;
-    translate: none;
   }
 }
 
-@media (width <= 790px) {
+/* Fingers do not hover, the lightbox shows the values there. */
+@media (width <= 790px) or (hover: none) {
   .card {
     display: none;
   }
