@@ -46,7 +46,7 @@
 }
 
 .card small {
-  color: var(--color-felt);
+  color: color-mix(in oklch, var(--color-ink) 70%, var(--color-muted));
   font-size: inherit;
 }
 
