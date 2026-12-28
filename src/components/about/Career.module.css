@@ -1,57 +1,139 @@
+/* The logos stand in the free column at the left, below the portrait. */
 .career {
-  margin-top: var(--space-24);
+  --logo: 96px;
+
+  position: relative;
+  margin-top: var(--space-48);
+  margin-left: calc(-1 * var(--indent));
 }
 
-.career li {
+.line {
+  position: absolute;
+  left: calc(var(--logo) / 2 - 6px);
+  width: 12px;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--color-pencil);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+}
+
+.career ol {
+  position: relative;
   display: grid;
-  grid-template-columns: 46% 35% 19%;
-  align-items: baseline;
-  padding: var(--space-24) 0;
-  color: var(--color-muted);
+  gap: var(--space-48);
 }
 
-.career b {
-  color: var(--color-ink);
+.career ol > li {
+  display: grid;
+  grid-template-columns: calc(var(--indent) - var(--space-24)) minmax(0, 1fr) minmax(0, 0.95fr);
+  column-gap: var(--space-24);
+}
+
+.logo {
+  display: grid;
+  align-self: start;
+  width: var(--logo);
+  height: var(--logo);
+  padding: 13px;
+  border-radius: var(--radius-window);
+  corner-shape: var(--corner);
+  background: var(--color-white);
+}
+
+.logo > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--time-quick);
+}
+
+.logo img {
+  opacity: 0;
+}
+
+.jobs {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.jobs h3 {
   font-size: var(--text-xl);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-tight);
 }
 
-.career span:last-child {
-  text-align: right;
+.career p {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
 }
 
-/* Not enough room for three columns: the company moves below the position. */
-@media (790px < width <= 1280px) {
-  .career li {
-    grid-template-columns: 1fr max-content;
-    gap: var(--space-4) var(--space-24);
-    padding: var(--space-16) 0;
+.company b {
+  display: block;
+  padding-top: var(--space-4);
+  font-weight: var(--weight-medium);
+}
+
+.company p {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-control);
+}
+
+.company svg {
+  flex: none;
+  color: var(--color-ink);
+}
+
+/* The logo gets its colours back, where Craft has a coloured one. */
+@media (hover: hover) {
+  .career ol > li:hover [data-color] svg {
+    opacity: 0;
   }
 
-  .career span:last-child {
-    grid-area: 1 / 2;
+  .career ol > li:hover [data-color] img {
+    opacity: 1;
   }
 }
 
 @media (width <= 790px) {
   .career {
-    margin-top: var(--space-8);
+    --logo: 56px;
+
+    margin-top: var(--space-24);
   }
 
-  .career li {
-    grid-template-columns: none;
-    gap: var(--space-4);
-    padding: var(--space-16) 0;
+  .career ol {
+    gap: var(--space-32);
+  }
+
+  .career ol > li {
+    grid-template-columns: var(--logo) minmax(0, 1fr);
+    gap: var(--space-12) 20px;
     font-size: var(--text-sm);
   }
 
-  .career b {
-    font-size: var(--text-lg);
-    letter-spacing: var(--tracking-snug);
+  .logo {
+    grid-row: 1 / 3;
+    padding: var(--space-8);
+    border-radius: var(--radius-photo);
   }
 
-  .career span:last-child {
-    text-align: left;
+  .company {
+    grid-area: 1 / 2;
+  }
+
+  .company b {
+    padding-top: 0;
+  }
+
+  .jobs {
+    grid-column: 2;
+    gap: var(--space-16);
+  }
+
+  .jobs h3 {
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-snug);
   }
 }

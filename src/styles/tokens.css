@@ -16,6 +16,9 @@
     --color-black: oklch(14.48% 0 0);
     --color-line: oklch(91.74% 0.0053 247.88);
     --color-mist: oklch(95.07% 0.0052 247.88);
+    --color-print: oklch(90% 0.007 256);
+    --color-tab: oklch(92% 0.005 248);
+    --color-pencil: oklch(83% 0.012 252);
     --color-dot: oklch(82.83% 0.0095 258.34);
     --color-branch: oklch(80% 0.008 255);
     --color-dark: oklch(26.35% 0.0103 260.7);
@@ -117,10 +120,12 @@
     --radius-tab: 26px;
     --radius-stage: 34px;
     --radius-round: 22px;
+    --radius-dock: 28px;
 
     /* Type */
     --font-sans: "Figtree", "Figtree Fallback", sans-serif;
     --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+    --text-4xs: 10px;
     --text-3xs: 12px;
     --text-2xs: 14px;
     --text-xs: 15px;

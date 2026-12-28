@@ -167,6 +167,12 @@
   box-shadow: var(--shadow-pill);
 }
 
+@media (width <= 1400px) {
+  .cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (width <= 1000px) {
   .cells {
     grid-template-columns: repeat(3, minmax(0, 1fr));

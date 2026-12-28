@@ -91,5 +91,10 @@ const toNeighbour = (entry: PhotoSingleEntry["prev"]) =>
     </div>
   </div>
 </div>
-<EntryNav label="More galleries" prev={toNeighbour(gallery.prev)} next={toNeighbour(gallery.next)} />
+<EntryNav
+  label="More galleries"
+  overview={{ href: "/photos", name: "All photos" }}
+  prev={toNeighbour(gallery.prev)}
+  next={toNeighbour(gallery.next)}
+/>
 <Lightbox />

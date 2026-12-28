@@ -58,6 +58,19 @@ export const GetAboutEntryQuery = graphql(
   [AboutEntryFragment]
 );
 
+/** For the small numbers in the navigation: how much there is, and how much came in since a date. */
+export const GetSectionCountsQuery = graphql(`
+  query GetSectionCounts($site: [String] = ["davidhellmann_en"], $since: [String]!) {
+    work: entryCount(site: $site, section: ["work"])
+    workNew: entryCount(site: $site, section: ["work"], postDate: $since)
+    projectsNew: entryCount(site: $site, section: ["projects"], postDate: $since)
+    blog: entryCount(site: $site, section: ["blog"])
+    blogNew: entryCount(site: $site, section: ["blog"], postDate: $since)
+    photos: entryCount(site: $site, section: ["photos"])
+    photosNew: entryCount(site: $site, section: ["photos"], postDate: $since)
+  }
+`);
+
 export const GetPageByUriQuery = graphql(
   `
     query GetPageByUri($site: [String] = ["davidhellmann_en"], $uri: [String]!) {

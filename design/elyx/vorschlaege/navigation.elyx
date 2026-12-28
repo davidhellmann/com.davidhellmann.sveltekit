@@ -1,0 +1,425 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "resources/images/icon-sets/own/about.svg" as own_about
+import "resources/images/icon-sets/own/blog.svg" as own_blog
+import "resources/images/icon-sets/own/photos.svg" as own_photos
+import "resources/images/icon-sets/own/projects.svg" as own_projects
+import "resources/images/icon-sets/own/work.svg" as own_work
+import "design/system/logo.elyx" as id
+
+export iconsBeside = frame {
+  doc: "1: Kleines Icon neben jedem Punkt",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  height: 140px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: c.t.paper,
+  padding: [0px, 174px],
+  children: [home, nav],
+
+  home = frame : id.logoFull {}
+
+  nav = frame {
+    layout: {stack: {align-items: .center, item-gap: 28px}},
+    children: [work, projects, blog, photos, about],
+
+    work = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_work
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Work",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    projects = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_projects
+      }
+
+      label = text {
+        fill: c.t.ink,
+        contents: "Projects",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    blog = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_blog
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Blog",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    photos = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_photos
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Photos",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    about = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_about
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "About",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export iconsAndCount = frame {
+  doc: "2: Icon und kleine Zahl, immer sichtbar",
+  left: 0px,
+  top: 240px,
+  width: 1728px,
+  height: 140px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: c.t.paper,
+  padding: [0px, 174px],
+  children: [home, nav],
+
+  home = frame : id.logoFull {}
+
+  nav = frame {
+    layout: {stack: {align-items: .center, item-gap: 28px}},
+    children: [work, projects, blog, photos, about],
+
+    work = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [sign, label, count],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_work
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Work",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      count = frame {
+        width: 16px,
+        height: 24px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: -3px,
+          fill: c.t.muted,
+          contents: "13",
+          font-size: 12,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text
+        }
+      }
+    }
+
+    projects = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [sign, label, count],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_projects
+      }
+
+      label = text {
+        fill: c.t.ink,
+        contents: "Projects",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      count = frame {
+        width: 8px,
+        height: 24px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: -3px,
+          fill: c.t.muted,
+          contents: "5",
+          font-size: 12,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text
+        }
+      }
+    }
+
+    blog = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [sign, label, count],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_blog
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Blog",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      count = frame {
+        width: 24px,
+        height: 24px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: -3px,
+          fill: c.t.muted,
+          contents: "208",
+          font-size: 12,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text
+        }
+      }
+    }
+
+    photos = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [sign, label, count],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_photos
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Photos",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      count = frame {
+        width: 24px,
+        height: 24px,
+        children: number,
+
+        number = text {
+          left: 0px,
+          top: -3px,
+          fill: c.t.muted,
+          contents: "214",
+          font-size: 12,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text
+        }
+      }
+    }
+
+    about = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: own_about
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "About",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export onHover = frame {
+  doc: "3: Ruhig wie heute. Beim Zeigen (hier Photos) springt das Icon hoch, darunter steht die Zahl",
+  left: 0px,
+  top: 480px,
+  width: 1728px,
+  height: 140px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: c.t.paper,
+  padding: [0px, 174px],
+  children: [home, nav],
+
+  home = frame : id.logoFull {}
+
+  nav = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [work, projects, blog, photos, about],
+
+    work = text {
+      fill: c.t.muted,
+      contents: "Work",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    projects = text {
+      fill: c.t.ink,
+      contents: "Projects",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    blog = text {
+      fill: c.t.muted,
+      contents: "Blog",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    photos = frame {
+      width: 56px,
+      height: 24px,
+      children: [sign, label, count],
+
+      sign = asset {
+        left: 9px,
+        top: -34px,
+        width: 32px,
+        height: 32px,
+        transform: [0.99, 0.139, 0, -0.139, 0.99, 0],
+        contents: own_photos
+      }
+
+      label = text {
+        left: 0px,
+        top: 0px,
+        fill: c.t.ink,
+        contents: "Photos",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      count = text {
+        left: -14px,
+        top: 28px,
+        fill: c.t.muted,
+        contents: "214 galleries",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    about = text {
+      fill: c.t.muted,
+      contents: "About",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}

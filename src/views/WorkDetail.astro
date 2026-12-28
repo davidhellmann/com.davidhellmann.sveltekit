@@ -92,5 +92,10 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
 {screens.phones.length > 0 && (
   <PhoneScreens screens={screens.phones} host={host} bar={note.phoneBar} order={pages.length} />
 )}
-<EntryNav label="More projects" prev={toNeighbour(entry.prev)} next={toNeighbour(entry.next)} />
+<EntryNav
+  label="More projects"
+  overview={{ href: "/work", name: "All work" }}
+  prev={toNeighbour(entry.prev)}
+  next={toNeighbour(entry.next)}
+/>
 <Lightbox />

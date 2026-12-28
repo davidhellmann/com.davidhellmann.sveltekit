@@ -25,7 +25,7 @@
 
 .nav {
   display: flex;
-  gap: var(--space-32);
+  gap: var(--space-24);
 }
 
 .nav a,
@@ -34,14 +34,42 @@
   transition: color var(--time-quick);
 }
 
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav svg {
+  flex: none;
+}
+
+/* Close to the word, like a power */
+.nav small {
+  margin: -1px 0 0 -4px;
+}
+
+.pages a {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.pages small {
+  padding-top: var(--space-8);
+  font-size: var(--text-2xs);
+}
+
+.name {
+  position: relative;
+}
+
 .nav a[aria-current],
 .pages a[aria-current] {
-  position: relative;
   color: var(--color-ink);
 }
 
 /* The open page is bolder. Every name keeps the room for that, so nothing moves from page to page. */
-.nav a::after {
+.nav .name::after {
   content: attr(data-name) / "";
   display: block;
   height: 0;
@@ -50,7 +78,7 @@
   visibility: hidden;
 }
 
-.nav a[aria-current] {
+.nav a[aria-current] .name {
   font-weight: var(--weight-semibold);
 }
 
@@ -177,6 +205,12 @@
   .nav a:hover,
   .pages a:hover {
     color: var(--color-ink);
+  }
+}
+
+@media (790px < width <= 1000px) {
+  .nav {
+    gap: var(--space-16);
   }
 }
 

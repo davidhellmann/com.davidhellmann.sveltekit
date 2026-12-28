@@ -1,6 +1,6 @@
 ---
 /*
- * The categories of the blog behind one button. The menu stays open when it leads to another category,
+ * The categories of the blog behind one button. Closed on the blog page, open on every category,
  * so the dark mark can glide to the new cell while the page changes.
  */
 import type { BlogCategory } from "#lib/content/blog.js";
@@ -16,17 +16,24 @@ interface Props {
 const { categories, total } = Astro.props;
 const { pathname } = Astro.url;
 const cells = [{ title: "All", href: "/blog", count: total }, ...categories];
+const isOpen = pathname.startsWith("/blog/c/");
 const isCurrent = (href: string) =>
   href === "/blog" ? /^\/blog(\/\d+)?$/.test(pathname) : pathname === href || pathname.startsWith(`${href}/`);
 ---
 
 <div class={styles.line}>
-  <Button size="large" class={styles.toggle} aria-expanded="false" aria-controls="categories" data-categories-toggle>
+  <Button
+    size="large"
+    class={styles.toggle}
+    aria-expanded={isOpen ? "true" : "false"}
+    aria-controls="categories"
+    data-categories-toggle
+  >
     Categories <Icon name="plus" size={18} />
   </Button>
   <slot />
 </div>
-<div class={styles.fold} id="categories" data-categories>
+<div class={styles.fold} id="categories" data-categories={isOpen ? "kept" : ""}>
   <div class={styles.clip}>
     <div class={styles.card}>
       <i class={styles.surface}></i>
@@ -45,14 +52,6 @@ const isCurrent = (href: string) =>
     </div>
   </div>
 </div>
-<script is:inline>
-  // Runs before the first paint, so the menu is already open when it was open on the page before.
-  if (sessionStorage.getItem("categories")) {
-    sessionStorage.removeItem("categories");
-    document.querySelector("[data-categories]").dataset.categories = "kept";
-    document.querySelector("[data-categories-toggle]").setAttribute("aria-expanded", "true");
-  }
-</script>
 <script>
   import { find } from "../scripts/env.js";
 
@@ -85,12 +84,5 @@ const isCurrent = (href: string) =>
       glide.dataset.glide = "on";
     });
     cells.addEventListener("pointerleave", () => (glide.dataset.glide = ""));
-
-    cells.addEventListener("click", ({ target, metaKey, ctrlKey, shiftKey }) => {
-      const isNewTab = metaKey || ctrlKey || shiftKey;
-      if (!isNewTab && (target as Element).closest("a")) sessionStorage.setItem("categories", "open");
-    });
-    // The page may come back from the browser cache with the note still there.
-    addEventListener("pageshow", ({ persisted }) => persisted && sessionStorage.removeItem("categories"));
   }
 </script>

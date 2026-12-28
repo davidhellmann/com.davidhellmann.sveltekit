@@ -1,9 +1,9 @@
-/* As large as the page allows: 0.58em is the width of an average letter. */
+/* Always the same size. A long word runs out of the window at the right, `.paper` clips it without a scrollbar. */
 .word {
   width: max-content;
   max-width: 100%;
   margin-top: var(--space-48);
-  font-size: min(clamp(76px, 18.5vw, 320px), calc((100vw - 48px) / var(--letters) / 0.58));
+  font-size: clamp(76px, 18.5vw, 320px);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.055em;

@@ -14,6 +14,7 @@ import {
   GetPhotoSingleQuery,
   GetPhotosArchivePageQuery,
   GetProjectsPageQuery,
+  GetSectionCountsQuery,
   GetSeomaticQuery,
   GetWorkArchivePageQuery,
   GetWorkSingleQuery
@@ -36,6 +37,8 @@ export const getAbout = async (tokens?: PreviewTokens) => {
   const data = await executeCmsQuery(GetAboutEntryQuery, {}, tokens);
   return getEntryOfType(data.entries, "page_about_Entry");
 };
+
+export const getSectionCounts = (since: string) => executeCmsQuery(GetSectionCountsQuery, { since: [since] });
 
 export const getPageByUri = async (uri: string, tokens?: PreviewTokens) => {
   const data = await executeCmsQuery(GetPageByUriQuery, { uri: [uri] }, tokens);

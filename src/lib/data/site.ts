@@ -1,12 +1,12 @@
-export type SiteLink = { name: string; href: string };
+export type SiteLink = { name: string; href: string; icon?: "work" | "projects" | "pencil" | "camera" | "glasses" };
 
 export const pages: readonly SiteLink[] = [
   { name: "Home", href: "/" },
-  { name: "Work", href: "/work" },
-  { name: "Projects", href: "/projects" },
-  { name: "Blog", href: "/blog" },
-  { name: "Photos", href: "/photos" },
-  { name: "About", href: "/about" }
+  { name: "Work", href: "/work", icon: "work" },
+  { name: "Projects", href: "/projects", icon: "projects" },
+  { name: "Blog", href: "/blog", icon: "pencil" },
+  { name: "Photos", href: "/photos", icon: "camera" },
+  { name: "About", href: "/about", icon: "glasses" }
 ];
 
 export const social: readonly SiteLink[] = [

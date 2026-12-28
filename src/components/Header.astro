@@ -1,9 +1,13 @@
 ---
 import { pages, social } from "#lib/data/site.js";
+import { loadCounts } from "#lib/routes/load-counts.js";
 import styles from "./Header.module.css";
+import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
+import NavCount from "./NavCount.astro";
 import Stroke from "./Stroke.astro";
 
+const counts = await loadCounts();
 const { pathname } = Astro.url;
 const isCurrent = (href: string) => (href === "/" ? pathname === "/" : `${pathname}/`.startsWith(`${href}/`));
 const current = (href: string) => (isCurrent(href) ? "page" : undefined);
@@ -25,10 +29,14 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
     }
   </script>
   <nav class={styles.nav} aria-label="Main">
-    {pages.slice(1).map(({ name, href }) => (
-      <a href={href} aria-current={current(href)} data-name={name}>
-        {name}
-        {isCurrent(href) && <Stroke name={name} id="stroke-nav" class={styles.stroke} />}
+    {pages.slice(1).map(({ name, href, icon }) => (
+      <a href={href} aria-current={current(href)}>
+        {icon && <Icon name={icon} />}
+        <span class={styles.name} data-name={name}>
+          {name}
+          {isCurrent(href) && <Stroke name={name} id="stroke-nav" class={styles.stroke} />}
+        </span>
+        <NavCount count={counts[href]} />
       </a>
     ))}
   </nav>
@@ -49,8 +57,11 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
   <nav class:list={["wrap", styles.pages]} aria-label="Main">
     {pages.map(({ name, href }) => (
       <a href={href} aria-current={current(href)}>
-        {name}
-        {isCurrent(href) && <Stroke name={name} id="stroke-menu" class={styles.stroke} />}
+        <span class={styles.name}>
+          {name}
+          {isCurrent(href) && <Stroke name={name} id="stroke-menu" class={styles.stroke} />}
+        </span>
+        <NavCount count={counts[href]} />
       </a>
     ))}
   </nav>

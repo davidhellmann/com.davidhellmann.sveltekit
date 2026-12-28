@@ -134,6 +134,10 @@ export const CompanyCvFragment = graphql(
       logoMonochrome {
         ...asset_svg
       }
+      logoColor {
+        __typename
+        url
+      }
       hyperLink {
         ...hyper_data
       }

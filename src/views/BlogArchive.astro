@@ -24,16 +24,13 @@ interface Props {
 
 const { posts, position, categories, postCount, word, lead, showCategory } = Astro.props;
 const years = groupByDate(posts, "year");
-const longest = Math.max(...(word ?? "").split(" ").map(({ length }) => length));
 // These letters start with a straight stem and look indented at this size.
 const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
 ---
 
 <div class="wrap">
   {word ? (
-    <h1 class:list={[styles.word, isNudged && styles.nudged]} style={`--letters:${longest}`}>
-      {word}
-    </h1>
+    <h1 class:list={[styles.word, isNudged && styles.nudged]}>{word}</h1>
   ) : (
     <Sentence>
       <slot />

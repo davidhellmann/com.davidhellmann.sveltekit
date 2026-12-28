@@ -18,10 +18,12 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 
 ## Pictures
 
+- [ ] Colour logos of Fredmansky, Fork and nexum, if there are any. Only Dynatrace and Red Bull Creative have one in Craft, the others stay black under the pointer.
 - [ ] More screenshots of Best Website Gallery. The project shows one page in several crops.
 
 ## Before going live
 
+- [ ] Open the photo pages 5 to 8 with the live Craft. The local one answered with errors after many requests in a row.
 - [ ] Look at every kind of page with content from the live Craft, including `/legal-notice` and `/privacy-policy`.
 - [ ] PageSpeed and Lighthouse.
 - [ ] Safari and Firefox. So far only Chromium has been checked.

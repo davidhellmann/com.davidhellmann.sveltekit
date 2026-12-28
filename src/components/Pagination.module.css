@@ -2,12 +2,6 @@
   padding-top: var(--space-32);
 }
 
-.full {
-  display: grid;
-  gap: var(--space-16);
-  justify-items: center;
-}
-
 .controls,
 .numbers {
   display: flex;
@@ -15,23 +9,35 @@
 }
 
 .controls {
-  gap: var(--gap-control);
+  gap: var(--space-4);
+  padding: 6px;
 }
 
+.controls a,
 .numbers > * {
+  display: grid;
+  place-items: center;
   width: var(--control-size);
   height: var(--control-size);
   border-radius: 50%;
   color: var(--color-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  line-height: var(--control-size);
-  text-align: center;
-  transition: color var(--time-quick);
+  transition:
+    color var(--time-quick),
+    background-color var(--time-quick);
 }
 
-.numbers > :focus-visible {
+.controls a:focus-visible {
   border-radius: 50%;
+}
+
+.controls > a {
+  color: var(--color-ink);
+}
+
+.controls > a:not([href]) {
+  opacity: 0.3;
 }
 
 .numbers [aria-current] {
@@ -40,27 +46,18 @@
   color: var(--color-white);
 }
 
-.position {
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
-.simple {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-24);
+.short {
+  display: none;
+  min-width: 128px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: center;
 }
 
 @media (hover: hover) {
-  .numbers a:not([aria-current]):hover {
+  .controls a[href]:not([aria-current]):hover {
+    background-color: var(--color-mist);
     color: var(--color-ink);
-  }
-}
-
-@media (width > 790px) {
-  .pagination[data-variant="auto"] .simple {
-    display: none;
   }
 }
 
@@ -69,11 +66,11 @@
     padding-top: var(--space-16);
   }
 
-  .pagination[data-variant="auto"] .full {
+  .numbers {
     display: none;
   }
 
-  .simple {
-    gap: var(--space-16);
+  .short {
+    display: block;
   }
 }

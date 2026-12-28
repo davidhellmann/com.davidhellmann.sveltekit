@@ -1,0 +1,704 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "resources/images/icon-sets/heroicons/about.svg" as heroicons_about
+import "resources/images/icon-sets/heroicons/blog.svg" as heroicons_blog
+import "resources/images/icon-sets/heroicons/calendar.svg" as heroicons_calendar
+import "resources/images/icon-sets/heroicons/code.svg" as heroicons_code
+import "resources/images/icon-sets/heroicons/folder.svg" as heroicons_folder
+import "resources/images/icon-sets/heroicons/photos.svg" as heroicons_photos
+import "resources/images/icon-sets/heroicons/place.svg" as heroicons_place
+import "resources/images/icon-sets/heroicons/projects.svg" as heroicons_projects
+import "resources/images/icon-sets/heroicons/tag.svg" as heroicons_tag
+import "resources/images/icon-sets/heroicons/work.svg" as heroicons_work
+import "resources/images/icon-sets/phosphor/about.svg" as phosphor_about
+import "resources/images/icon-sets/phosphor/bike.svg" as phosphor_bike
+import "resources/images/icon-sets/phosphor/blog.svg" as phosphor_blog
+import "resources/images/icon-sets/phosphor/calendar.svg" as phosphor_calendar
+import "resources/images/icon-sets/phosphor/cat.svg" as phosphor_cat
+import "resources/images/icon-sets/phosphor/code.svg" as phosphor_code
+import "resources/images/icon-sets/phosphor/coffee.svg" as phosphor_coffee
+import "resources/images/icon-sets/phosphor/folder.svg" as phosphor_folder
+import "resources/images/icon-sets/phosphor/keyboard.svg" as phosphor_keyboard
+import "resources/images/icon-sets/phosphor/photos.svg" as phosphor_photos
+import "resources/images/icon-sets/phosphor/place.svg" as phosphor_place
+import "resources/images/icon-sets/phosphor/projects.svg" as phosphor_projects
+import "resources/images/icon-sets/phosphor/tag.svg" as phosphor_tag
+import "resources/images/icon-sets/phosphor/work.svg" as phosphor_work
+import "resources/images/icon-sets/own/about.svg" as own_about
+import "resources/images/icon-sets/own/bike.svg" as own_bike
+import "resources/images/icon-sets/own/blog.svg" as own_blog
+import "resources/images/icon-sets/own/calendar.svg" as own_calendar
+import "resources/images/icon-sets/own/cat.svg" as own_cat
+import "resources/images/icon-sets/own/code.svg" as own_code
+import "resources/images/icon-sets/own/coffee.svg" as own_coffee
+import "resources/images/icon-sets/own/folder.svg" as own_folder
+import "resources/images/icon-sets/own/keyboard.svg" as own_keyboard
+import "resources/images/icon-sets/own/photos.svg" as own_photos
+import "resources/images/icon-sets/own/place.svg" as own_place
+import "resources/images/icon-sets/own/projects.svg" as own_projects
+import "resources/images/icon-sets/own/tag.svg" as own_tag
+import "resources/images/icon-sets/own/work.svg" as own_work
+
+export heroicons = frame {
+  doc: "1 Heroicons",
+  left: 0px,
+  top: 0px,
+  width: 1460px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+  fill: c.t.paper,
+  padding: [space.step.s-64, 64px],
+  children: [title, note, large, small],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "1 Heroicons",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  note = text {
+    fill: c.t.muted,
+    contents: "Das nutzt die Seite heute. Für Rad, Katze, Tastatur und Kaffee gibt es dort nichts.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  large = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [
+      work,
+      projects,
+      blog,
+      photos,
+      about,
+      calendar,
+      place,
+      tag,
+      folder,
+      code
+    ],
+
+    work = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_work
+    }
+
+    projects = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_projects
+    }
+
+    blog = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_blog
+    }
+
+    photos = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_photos
+    }
+
+    about = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_about
+    }
+
+    calendar = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_calendar
+    }
+
+    place = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_place
+    }
+
+    tag = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_tag
+    }
+
+    folder = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_folder
+    }
+
+    code = asset {
+      width: 48px,
+      height: 48px,
+      contents: heroicons_code
+    }
+  }
+
+  small = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [
+      workSmall,
+      projectsSmall,
+      blogSmall,
+      photosSmall,
+      aboutSmall,
+      calendarSmall,
+      placeSmall,
+      tagSmall,
+      folderSmall,
+      codeSmall
+    ],
+
+    workSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_work
+    }
+
+    projectsSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_projects
+    }
+
+    blogSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_blog
+    }
+
+    photosSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_photos
+    }
+
+    aboutSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_about
+    }
+
+    calendarSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_calendar
+    }
+
+    placeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_place
+    }
+
+    tagSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_tag
+    }
+
+    folderSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_folder
+    }
+
+    codeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: heroicons_code
+    }
+  }
+}
+
+export phosphor = frame {
+  doc: "2 Phosphor Duotone",
+  left: 0px,
+  top: 480px,
+  width: 1460px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+  fill: c.t.paper,
+  padding: [space.step.s-64, 64px],
+  children: [title, note, large, small],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "2 Phosphor Duotone",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  note = text {
+    fill: c.t.muted,
+    contents: "Fertiges Set mit über 1500 Motiven, MIT-Lizenz.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  large = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [
+      work,
+      projects,
+      blog,
+      photos,
+      about,
+      calendar,
+      place,
+      tag,
+      folder,
+      code,
+      bike,
+      cat,
+      keyboard,
+      coffee
+    ],
+
+    work = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_work
+    }
+
+    projects = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_projects
+    }
+
+    blog = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_blog
+    }
+
+    photos = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_photos
+    }
+
+    about = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_about
+    }
+
+    calendar = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_calendar
+    }
+
+    place = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_place
+    }
+
+    tag = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_tag
+    }
+
+    folder = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_folder
+    }
+
+    code = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_code
+    }
+
+    bike = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_bike
+    }
+
+    cat = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_cat
+    }
+
+    keyboard = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_keyboard
+    }
+
+    coffee = asset {
+      width: 48px,
+      height: 48px,
+      contents: phosphor_coffee
+    }
+  }
+
+  small = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [
+      workSmall,
+      projectsSmall,
+      blogSmall,
+      photosSmall,
+      aboutSmall,
+      calendarSmall,
+      placeSmall,
+      tagSmall,
+      folderSmall,
+      codeSmall,
+      bikeSmall,
+      catSmall,
+      keyboardSmall,
+      coffeeSmall
+    ],
+
+    workSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_work
+    }
+
+    projectsSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_projects
+    }
+
+    blogSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_blog
+    }
+
+    photosSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_photos
+    }
+
+    aboutSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_about
+    }
+
+    calendarSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_calendar
+    }
+
+    placeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_place
+    }
+
+    tagSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_tag
+    }
+
+    folderSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_folder
+    }
+
+    codeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_code
+    }
+
+    bikeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_bike
+    }
+
+    catSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_cat
+    }
+
+    keyboardSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_keyboard
+    }
+
+    coffeeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: phosphor_coffee
+    }
+  }
+}
+
+export own = frame {
+  doc: "3 Eigene",
+  left: 0px,
+  top: 960px,
+  width: 1460px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+  fill: c.t.paper,
+  padding: [space.step.s-64, 64px],
+  children: [title, note, large, small],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "3 Eigene",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  note = text {
+    fill: c.t.muted,
+    contents: "Selbst gezeichnet: offener Strich, dahinter eine leicht verrutschte graue Fläche.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  large = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [
+      work,
+      projects,
+      blog,
+      photos,
+      about,
+      calendar,
+      place,
+      tag,
+      folder,
+      code,
+      bike,
+      cat,
+      keyboard,
+      coffee
+    ],
+
+    work = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_work
+    }
+
+    projects = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_projects
+    }
+
+    blog = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_blog
+    }
+
+    photos = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_photos
+    }
+
+    about = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_about
+    }
+
+    calendar = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_calendar
+    }
+
+    place = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_place
+    }
+
+    tag = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_tag
+    }
+
+    folder = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_folder
+    }
+
+    code = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_code
+    }
+
+    bike = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_bike
+    }
+
+    cat = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_cat
+    }
+
+    keyboard = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_keyboard
+    }
+
+    coffee = asset {
+      width: 48px,
+      height: 48px,
+      contents: own_coffee
+    }
+  }
+
+  small = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [
+      workSmall,
+      projectsSmall,
+      blogSmall,
+      photosSmall,
+      aboutSmall,
+      calendarSmall,
+      placeSmall,
+      tagSmall,
+      folderSmall,
+      codeSmall,
+      bikeSmall,
+      catSmall,
+      keyboardSmall,
+      coffeeSmall
+    ],
+
+    workSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_work
+    }
+
+    projectsSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_projects
+    }
+
+    blogSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_blog
+    }
+
+    photosSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_photos
+    }
+
+    aboutSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_about
+    }
+
+    calendarSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_calendar
+    }
+
+    placeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_place
+    }
+
+    tagSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_tag
+    }
+
+    folderSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_folder
+    }
+
+    codeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_code
+    }
+
+    bikeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_bike
+    }
+
+    catSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_cat
+    }
+
+    keyboardSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_keyboard
+    }
+
+    coffeeSmall = asset {
+      width: 20px,
+      height: 20px,
+      contents: own_coffee
+    }
+  }
+}

@@ -25,12 +25,20 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - The tiles on `/projects` show devices and windows that overlap and run out of the tile, never one device in the middle. Websites and plugins sit in a browser frame, zoomed in to one feature. Where the layers lie is data (`showcases.ts`), `shift` lets a layer glide while someone points at the tile. The lens and the light meter of Sunny16 are drawn and belong together.
 - Corners are squircles (`corner-shape: var(--corner)`). Browsers without them get smaller round radii from the tokens, so always use the radius tokens together with `--corner`.
 - A shape close to the edge of another follows its corner: inner radius = outer radius − distance × `--corner-inset` (see `ExifCard`).
+- Everything that leads on at the end of a page is a `Dock`: a white bar, and what belongs to it hangs below as a label. Page numbers (`Pagination`) and the neighbours of an entry (`EntryNav`) both use it.
 - Icon buttons are round and 44 px in size (`RoundButton`).
+
+## Icons
+
+- Things have our own icons (`drawn` in `Icon.astro`): a line of 1.5 px and a light grey shape behind it, a little out of place like a bad print. Arrows and controls are Heroicons.
+- Icons are small and stand next to words, here and there, not everywhere.
 
 ## Type
 
 - Figtree for everything, JetBrains Mono for code. Both are subset files in `src/assets/fonts`.
 - The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
+- Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
+- The headline of a category always has the same size. A long word runs out of the window at the right, without a scrollbar.
 - Meta information is never larger than the title it belongs to.
 
 ## Code

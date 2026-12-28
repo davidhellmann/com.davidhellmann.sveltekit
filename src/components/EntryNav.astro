@@ -1,5 +1,6 @@
 ---
-/* Leads to the neighbours of an entry. The same on every detail page. */
+/* Leads to the neighbours of an entry and back to the overview. The same on every detail page. */
+import Dock from "./Dock.astro";
 import Icon from "./Icon.astro";
 import styles from "./EntryNav.module.css";
 
@@ -12,36 +13,41 @@ export interface Neighbour {
 interface Props {
   /** Name of the navigation, for example "More posts". */
   label: string;
+  /** Hangs below as a label. */
+  overview: { href: string; name: string };
   prev?: Neighbour;
   next?: Neighbour;
 }
 
-const { label, prev, next } = Astro.props;
+const { label, overview, prev, next } = Astro.props;
 ---
 
 {(prev || next) && (
   <nav class:list={["wrap", styles.nav]} aria-label={label} data-reveal>
-    {prev && (
-      <a class={styles.prev} href={prev.href} rel="prev">
-        <i class:list={[styles.arrow, "raised"]}>
-          <Icon name="arrow-left" />
-        </i>
-        <span>
-          <b>{prev.title}</b>
-          <small>{prev.meta}</small>
-        </span>
+    <Dock class={styles.dock}>
+      <div class={styles.links}>
+        {prev && (
+          <a href={prev.href} rel="prev">
+            <Icon name="chevron-left" />
+            <span>
+              <b>{prev.title}</b>
+              <small>{prev.meta}</small>
+            </span>
+          </a>
+        )}
+        {next && (
+          <a class={styles.next} href={next.href} rel="next">
+            <span>
+              <b>{next.title}</b>
+              <small>{next.meta}</small>
+            </span>
+            <Icon name="chevron-right" />
+          </a>
+        )}
+      </div>
+      <a slot="label" class={styles.overview} href={overview.href}>
+        {overview.name}
       </a>
-    )}
-    {next && (
-      <a class={styles.next} href={next.href} rel="next">
-        <span>
-          <b>{next.title}</b>
-          <small>{next.meta}</small>
-        </span>
-        <i class:list={[styles.arrow, "raised"]}>
-          <Icon name="arrow-right" />
-        </i>
-      </a>
-    )}
+    </Dock>
   </nav>
 )}

@@ -1,0 +1,1790 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "resources/images/companies/dynatrace.svg" as dynatraceLogo
+import "resources/images/companies/fredmansky.svg" as fredmanskyLogo
+import "resources/images/companies/red-bull-creative.svg" as redBullLogo
+import "resources/images/companies/fork.svg" as forkLogo
+import "resources/images/companies/nexum.svg" as nexumLogo
+import "resources/images/icon-sets/own/place.svg" as own_place
+import "resources/images/icon-sets/line-down.svg" as lineDown
+import "resources/images/icon-sets/line-across.svg" as lineAcross
+
+export timelineDown = frame {
+  doc: "D: Zeitstrahl nach unten, flache Logos ohne Schatten",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  fill: c.t.paper,
+  padding: [space.step.s-128, 174px],
+  children: [top, timeline],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding-left: 224px,
+    children: heading,
+
+    heading = text {
+      fill: c.t.ink,
+      contents: "Working experience",
+      font-size: font.size.x4,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  timeline = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [line, rows],
+
+    line = asset {
+      left: 42px,
+      top: 0px,
+      width: 12px,
+      height: 100%,
+      ignore-stack: .true,
+      contents: lineDown,
+      sizing: .stretch
+    }
+
+    rows = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 56px}},
+      children: [dynatrace, fredmansky, redBull, fork, nexum],
+
+      dynatrace = frame {
+        width: 100%,
+        layout: {stack: {}},
+        children: [mark, roles, firm],
+
+        mark = frame {
+          width: 224px,
+          height: 96px,
+          children: tile,
+
+          tile = frame {
+            left: 0px,
+            top: 0px,
+            width: 96px,
+            height: 96px,
+            fill: c.t.white,
+            corner-radius: rad.r.window,
+            corner-smoothing: 1,
+            children: logo,
+
+            logo = asset {
+              left: 13px,
+              top: 13px,
+              width: 70px,
+              height: 70px,
+              fill: c.t.ink,
+              contents: dynatraceLogo
+            }
+          }
+        }
+
+        roles = frame {
+          width: 590px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [role0, role1],
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Senior Web Developer & Design Manager",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2024 – present",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          role1 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Fullstack Developer",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2022 – 2024",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Dynatrace",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Linz, Austria",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      fredmansky = frame {
+        width: 100%,
+        layout: {stack: {}},
+        children: [mark, roles, firm],
+
+        mark = frame {
+          width: 224px,
+          height: 96px,
+          children: tile,
+
+          tile = frame {
+            left: 0px,
+            top: 0px,
+            width: 96px,
+            height: 96px,
+            fill: c.t.white,
+            corner-radius: rad.r.window,
+            corner-smoothing: 1,
+            children: logo,
+
+            logo = asset {
+              left: 13px,
+              top: 13px,
+              width: 70px,
+              height: 70px,
+              fill: c.t.ink,
+              contents: fredmanskyLogo
+            }
+          }
+        }
+
+        roles = frame {
+          width: 590px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: role0,
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Designer & Developer",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2016 – 2022",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Fredmansky",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Linz, Austria",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      redBull = frame {
+        width: 100%,
+        layout: {stack: {}},
+        children: [mark, roles, firm],
+
+        mark = frame {
+          width: 224px,
+          height: 96px,
+          children: tile,
+
+          tile = frame {
+            left: 0px,
+            top: 0px,
+            width: 96px,
+            height: 96px,
+            fill: c.t.white,
+            corner-radius: rad.r.window,
+            corner-smoothing: 1,
+            children: logo,
+
+            logo = asset {
+              left: 13px,
+              top: 13px,
+              width: 70px,
+              height: 70px,
+              fill: c.t.ink,
+              contents: redBullLogo
+            }
+          }
+        }
+
+        roles = frame {
+          width: 590px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: role0,
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Art Director & Developer",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2015 – 2016",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Red Bull Creative",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Salzburg, Austria",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      fork = frame {
+        width: 100%,
+        layout: {stack: {}},
+        children: [mark, roles, firm],
+
+        mark = frame {
+          width: 224px,
+          height: 96px,
+          children: tile,
+
+          tile = frame {
+            left: 0px,
+            top: 0px,
+            width: 96px,
+            height: 96px,
+            fill: c.t.white,
+            corner-radius: rad.r.window,
+            corner-smoothing: 1,
+            children: logo,
+
+            logo = asset {
+              left: 13px,
+              top: 13px,
+              width: 70px,
+              height: 70px,
+              fill: c.t.ink,
+              contents: forkLogo
+            }
+          }
+        }
+
+        roles = frame {
+          width: 590px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: role0,
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Art Director & Developer",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2012 – 2015",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Fork Unstable Media",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Cologne, Germany",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      nexum = frame {
+        width: 100%,
+        layout: {stack: {}},
+        children: [mark, roles, firm],
+
+        mark = frame {
+          width: 224px,
+          height: 96px,
+          children: tile,
+
+          tile = frame {
+            left: 0px,
+            top: 0px,
+            width: 96px,
+            height: 96px,
+            fill: c.t.white,
+            corner-radius: rad.r.window,
+            corner-smoothing: 1,
+            children: logo,
+
+            logo = asset {
+              left: 13px,
+              top: 13px,
+              width: 70px,
+              height: 70px,
+              fill: c.t.ink,
+              contents: nexumLogo
+            }
+          }
+        }
+
+        roles = frame {
+          width: 590px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [role0, role1],
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Designer",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2010 – 2012",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          role1 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Designer (Apprentice)",
+              font-size: font.size.xl,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2007 – 2010",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "nexum AG",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Cologne, Germany",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export timelineAcross = frame {
+  doc: "E: Zeitstrahl quer, das Neueste links",
+  left: 0px,
+  top: 1400px,
+  width: 1728px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  fill: c.t.paper,
+  padding: [space.step.s-128, 174px],
+  children: [top, timeline],
+
+  top = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding-left: 224px,
+    children: heading,
+
+    heading = text {
+      fill: c.t.ink,
+      contents: "Working experience",
+      font-size: font.size.x4,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  timeline = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [line, columns],
+
+    line = asset {
+      left: 0px,
+      top: 50px,
+      width: 100%,
+      height: 12px,
+      ignore-stack: .true,
+      contents: lineAcross,
+      sizing: .stretch
+    }
+
+    columns = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      layout: {stack: {item-gap: 30px}},
+      children: [dynatrace, fredmansky, redBull, fork, nexum],
+
+      dynatrace = frame {
+        width: 252px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [tile, firm, roles],
+
+        tile = frame {
+          width: 112px,
+          height: 112px,
+          fill: c.t.white,
+          corner-radius: rad.r.window,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 16px,
+            top: 16px,
+            width: 80px,
+            height: 80px,
+            fill: c.t.ink,
+            contents: dynatraceLogo
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Dynatrace",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Linz, Austria",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        roles = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: [role0, role1],
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Senior Web Developer & Design Manager",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2024 – present",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          role1 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Fullstack Developer",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2022 – 2024",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      fredmansky = frame {
+        width: 252px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [tile, firm, roles],
+
+        tile = frame {
+          width: 112px,
+          height: 112px,
+          fill: c.t.white,
+          corner-radius: rad.r.window,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 16px,
+            top: 16px,
+            width: 80px,
+            height: 80px,
+            fill: c.t.ink,
+            contents: fredmanskyLogo
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Fredmansky",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Linz, Austria",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        roles = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: role0,
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Designer & Developer",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2016 – 2022",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      redBull = frame {
+        width: 252px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [tile, firm, roles],
+
+        tile = frame {
+          width: 112px,
+          height: 112px,
+          fill: c.t.white,
+          corner-radius: rad.r.window,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 16px,
+            top: 16px,
+            width: 80px,
+            height: 80px,
+            fill: c.t.ink,
+            contents: redBullLogo
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Red Bull Creative",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Salzburg, Austria",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        roles = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: role0,
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Art Director & Developer",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2015 – 2016",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      fork = frame {
+        width: 252px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [tile, firm, roles],
+
+        tile = frame {
+          width: 112px,
+          height: 112px,
+          fill: c.t.white,
+          corner-radius: rad.r.window,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 16px,
+            top: 16px,
+            width: 80px,
+            height: 80px,
+            fill: c.t.ink,
+            contents: forkLogo
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Fork Unstable Media",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Cologne, Germany",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        roles = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: role0,
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Art Director & Developer",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2012 – 2015",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+
+      nexum = frame {
+        width: 252px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [tile, firm, roles],
+
+        tile = frame {
+          width: 112px,
+          height: 112px,
+          fill: c.t.white,
+          corner-radius: rad.r.window,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 16px,
+            top: 16px,
+            width: 80px,
+            height: 80px,
+            fill: c.t.ink,
+            contents: nexumLogo
+          }
+        }
+
+        firm = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [name, infoplace],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "nexum AG",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          infoplace = frame {
+            layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+            children: [sign, words],
+
+            sign = asset {
+              width: 20px,
+              height: 20px,
+              contents: own_place
+            }
+
+            words = text {
+              fill: c.t.muted,
+              contents: "Cologne, Germany",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        roles = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: [role0, role1],
+
+          role0 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Designer",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2010 – 2012",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          role1 = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [position, years],
+
+            position = text {
+              width: 100%,
+              fill: c.t.ink,
+              contents: "Designer (Apprentice)",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            years = text {
+              fill: c.t.muted,
+              contents: "2007 – 2010",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export timelinePhone = frame {
+  doc: "D und E am Handy",
+  left: 2100px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: [heading, timeline],
+
+  heading = text {
+    fill: c.t.ink,
+    contents: "Working experience",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  timeline = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [line, rows],
+
+    line = asset {
+      left: 22px,
+      top: 0px,
+      width: 12px,
+      height: 100%,
+      ignore-stack: .true,
+      contents: lineDown,
+      sizing: .stretch
+    }
+
+    rows = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 40px}},
+      children: [dynatrace, fredmansky, redBull, fork, nexum],
+
+      dynatrace = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 20px}},
+        children: [tile, texts],
+
+        tile = frame {
+          width: 56px,
+          height: 56px,
+          fill: c.t.white,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 8px,
+            top: 8px,
+            width: 40px,
+            height: 40px,
+            fill: c.t.ink,
+            contents: dynatraceLogo
+          }
+        }
+
+        texts = frame {
+          width: 266px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [firm, roles],
+
+          firm = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+            children: [name, infoplace],
+
+            name = text {
+              fill: c.t.ink,
+              contents: "Dynatrace",
+              font-size: font.size.sm,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            infoplace = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [sign, words],
+
+              sign = asset {
+                width: 18px,
+                height: 18px,
+                contents: own_place
+              }
+
+              words = text {
+                fill: c.t.muted,
+                contents: "Linz, Austria",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+
+          roles = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+            children: [role0, role1],
+
+            role0 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Senior Web Developer & Design Manager",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2024 – present",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+
+            role1 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Fullstack Developer",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2022 – 2024",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+      }
+
+      fredmansky = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 20px}},
+        children: [tile, texts],
+
+        tile = frame {
+          width: 56px,
+          height: 56px,
+          fill: c.t.white,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 8px,
+            top: 8px,
+            width: 40px,
+            height: 40px,
+            fill: c.t.ink,
+            contents: fredmanskyLogo
+          }
+        }
+
+        texts = frame {
+          width: 266px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [firm, roles],
+
+          firm = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+            children: [name, infoplace],
+
+            name = text {
+              fill: c.t.ink,
+              contents: "Fredmansky",
+              font-size: font.size.sm,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            infoplace = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [sign, words],
+
+              sign = asset {
+                width: 18px,
+                height: 18px,
+                contents: own_place
+              }
+
+              words = text {
+                fill: c.t.muted,
+                contents: "Linz, Austria",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+
+          roles = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+            children: role0,
+
+            role0 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Designer & Developer",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2016 – 2022",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+      }
+
+      redBull = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 20px}},
+        children: [tile, texts],
+
+        tile = frame {
+          width: 56px,
+          height: 56px,
+          fill: c.t.white,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 8px,
+            top: 8px,
+            width: 40px,
+            height: 40px,
+            fill: c.t.ink,
+            contents: redBullLogo
+          }
+        }
+
+        texts = frame {
+          width: 266px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [firm, roles],
+
+          firm = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+            children: [name, infoplace],
+
+            name = text {
+              fill: c.t.ink,
+              contents: "Red Bull Creative",
+              font-size: font.size.sm,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            infoplace = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [sign, words],
+
+              sign = asset {
+                width: 18px,
+                height: 18px,
+                contents: own_place
+              }
+
+              words = text {
+                fill: c.t.muted,
+                contents: "Salzburg, Austria",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+
+          roles = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+            children: role0,
+
+            role0 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Art Director & Developer",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2015 – 2016",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+      }
+
+      fork = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 20px}},
+        children: [tile, texts],
+
+        tile = frame {
+          width: 56px,
+          height: 56px,
+          fill: c.t.white,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 8px,
+            top: 8px,
+            width: 40px,
+            height: 40px,
+            fill: c.t.ink,
+            contents: forkLogo
+          }
+        }
+
+        texts = frame {
+          width: 266px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [firm, roles],
+
+          firm = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+            children: [name, infoplace],
+
+            name = text {
+              fill: c.t.ink,
+              contents: "Fork Unstable Media",
+              font-size: font.size.sm,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            infoplace = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [sign, words],
+
+              sign = asset {
+                width: 18px,
+                height: 18px,
+                contents: own_place
+              }
+
+              words = text {
+                fill: c.t.muted,
+                contents: "Cologne, Germany",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+
+          roles = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+            children: role0,
+
+            role0 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Art Director & Developer",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2012 – 2015",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+      }
+
+      nexum = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 20px}},
+        children: [tile, texts],
+
+        tile = frame {
+          width: 56px,
+          height: 56px,
+          fill: c.t.white,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          children: logo,
+
+          logo = asset {
+            left: 8px,
+            top: 8px,
+            width: 40px,
+            height: 40px,
+            fill: c.t.ink,
+            contents: nexumLogo
+          }
+        }
+
+        texts = frame {
+          width: 266px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [firm, roles],
+
+          firm = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+            children: [name, infoplace],
+
+            name = text {
+              fill: c.t.ink,
+              contents: "nexum AG",
+              font-size: font.size.sm,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            infoplace = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [sign, words],
+
+              sign = asset {
+                width: 18px,
+                height: 18px,
+                contents: own_place
+              }
+
+              words = text {
+                fill: c.t.muted,
+                contents: "Cologne, Germany",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+
+          roles = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+            children: [role0, role1],
+
+            role0 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Designer",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2010 – 2012",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+
+            role1 = frame {
+              width: 100%,
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [position, years],
+
+              position = text {
+                width: 100%,
+                fill: c.t.ink,
+                contents: "Designer (Apprentice)",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.tight
+              }
+
+              years = text {
+                fill: c.t.muted,
+                contents: "2007 – 2010",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

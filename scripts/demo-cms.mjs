@@ -138,6 +138,20 @@ const answers = {
     const { entries } = await slice("/blog", PAGE_SIZE.blog, 0, limit);
     return { entries: await Promise.all(entries.map((entry) => single(entry.uri))) };
   },
+  GetSectionCounts: async ({ since: [since] }) => {
+    const [work, projects, blog, photos] = await Promise.all(["/work", "/projects", "/blog", "/photos"].map(page));
+    const start = new Date(since.replace(">= ", ""));
+    const recent = (entries = []) => entries.filter(({ postDate }) => new Date(postDate) >= start).length;
+    return {
+      work: work.workEntries.length,
+      workNew: recent(work.workEntries),
+      projectsNew: recent(projects.projects),
+      blog: blog.entryCount,
+      blogNew: recent(blog.entries),
+      photos: photos.entryCount,
+      photosNew: recent(photos.entries)
+    };
+  },
   GetWorkArchivePage: async () => {
     const { workEntry, workEntries } = await page("/work");
     return { workListEntries: [workEntry], entries: workEntries };

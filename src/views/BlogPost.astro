@@ -88,5 +88,10 @@ const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
     </div>
   </article>
 </div>
-<EntryNav label="More posts" prev={toNeighbour(post.prev)} next={toNeighbour(post.next)} />
+<EntryNav
+  label="More posts"
+  overview={{ href: "/blog", name: "All posts" }}
+  prev={toNeighbour(post.prev)}
+  next={toNeighbour(post.next)}
+/>
 <Lightbox />
