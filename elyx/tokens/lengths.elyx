@@ -1,0 +1,67 @@
+// --spacing is 4px; the CSS multiplies it with calc(). spacing-2-5 = 2.5 x --spacing.
+export spacing = tokens {
+  spacing: 4,
+  spacing-0-5: 2,
+  spacing-1: 4,
+  spacing-1-5: 6,
+  spacing-2: 8,
+  spacing-2-5: 10,
+  spacing-3: 12,
+  spacing-4: 16,
+  spacing-5: 20,
+  spacing-6: 24,
+  spacing-8: 32,
+  spacing-9: 36,
+  spacing-10: 40,
+  spacing-12: 48,
+  spacing-16: 64,
+  spacing-20: 80,
+  spacing-24: 96,
+  spacing-28: 112,
+  spacing-32: 128,
+  spacing-40: 160,
+  spacing-48: 192,
+  spacing-52: 208,
+  spacing-64: 256,
+  spacing-80: 320,
+  // env(safe-area-inset-bottom) counts as 0
+  spacing-safe: 32
+}
+
+export containers = tokens {
+  container-2xl: 672,
+  breakpoint-2xs: 384,
+  breakpoint-xs: 480,
+  breakpoint-sm: 640,
+  breakpoint-md: 768,
+  breakpoint-lg: 1024,
+  breakpoint-xl: 1280,
+  breakpoint-2xl: 1536,
+  breakpoint-3xl: 1840
+}
+
+export radii = tokens {
+  radius-xs: 2,
+  radius-sm: 4,
+  radius-md: 6,
+  radius-lg: 8,
+  radius-xl: 12,
+  radius-2xl: 16,
+  radius-3xl: 24,
+  radius-4xl: 32,
+  radius-full: 9999
+}
+
+export blurs = tokens {
+  blur-xs: 4,
+  blur-sm: 8,
+  blur-lg: 16,
+  blur-3xl: 64
+}
+
+// width / height
+export aspects = tokens {
+  aspect-portrait: 0.6667,
+  aspect-landscape: 1.5,
+  aspect-instagram: 0.8
+}

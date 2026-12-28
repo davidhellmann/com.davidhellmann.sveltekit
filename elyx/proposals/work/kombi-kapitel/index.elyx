@@ -1,0 +1,67 @@
+import "./rb-leipzig-desktop.elyx" as rb
+import "./best-website-gallery-desktop.elyx" as gallery
+import "./stempelwiese-desktop.elyx" as wiese
+import "./rb-leipzig-mobile.elyx" as narrow
+import "./cms.elyx" as craft
+import "./scroll-sequence.elyx" as motion
+
+leipzig = frame : rb.page {
+  left: 0px,
+  top: 0px
+}
+
+phone = frame : narrow.page {
+  left: 1740px,
+  top: 0px,
+
+  closing {
+    footer {
+      width: 390px
+    }
+  }
+}
+
+galleryPage = frame : gallery.page {
+  left: 2430px,
+  top: 0px
+}
+
+rose = frame : wiese.page {
+  left: 4170px,
+  top: 0px
+}
+
+cms = frame : craft.guide {
+  left: 6010px,
+  top: 0px
+}
+
+step1 = frame : motion.step1 {
+  left: 0px,
+  top: -1180px
+}
+
+step2 = frame : motion.step2 {
+  left: 1740px,
+  top: -1180px
+}
+
+step3 = frame : motion.step3 {
+  left: 3480px,
+  top: -1180px
+}
+
+step4 = frame : motion.step4 {
+  left: 5220px,
+  top: -1180px
+}
+
+step5 = frame : motion.step5 {
+  left: 6960px,
+  top: -1180px
+}
+
+step6 = frame : motion.step6 {
+  left: 8700px,
+  top: -1180px
+}

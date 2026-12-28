@@ -1,0 +1,901 @@
+@font-face {
+  font-family: Geomanist;
+  font-weight: 900;
+  font-display: block;
+  src: url("../shared/fonts/hinted-Geomanist-Ultra.woff2") format("woff2");
+}
+@font-face {
+  font-family: Geomanist;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../shared/fonts/hinted-Geomanist-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: Bitter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../shared/fonts/bitter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../shared/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Die Projektfarben setzt main.js: --haupt, --akzent, --rahmen, --schrift, --navigation. */
+:root {
+  --rand: 14px;
+  --radius: 18px;
+  --radius-innen: 6px;
+  --aussen: 118px;
+  --inhalt: 1068px;
+  --kante: 0px;
+  --nav-oben: clamp(16px, calc(22.2svh - 136px), 64px);
+  --dunkel: #1c1917;
+  --serif: Bitter, Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --titel: Geomanist, system-ui, sans-serif;
+}
+
+html {
+  background: var(--haupt, var(--dunkel));
+  color: var(--schrift, #fff);
+  font: 400 22px/1.6 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+h2 {
+  font: 800 48px/1.2 var(--serif);
+  text-wrap: balance;
+}
+
+/* Kopf */
+
+.logo,
+.nav {
+  position: fixed;
+  z-index: 10;
+  top: var(--nav-oben);
+}
+
+.logo {
+  left: max(24px, calc(50vw - 601.5px));
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: clip;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.nav {
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 32px;
+  background: var(--rahmen);
+  color: var(--navigation);
+}
+
+.nav ul {
+  display: flex;
+  gap: 16px;
+  padding: 0 32px;
+  list-style: none;
+}
+
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 10px;
+  font: 500 22px/1 var(--titel);
+  text-decoration: none;
+}
+
+.nav a:focus-visible {
+  outline-offset: -6px;
+  border-radius: 12px;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 8px;
+  height: 3px;
+  border-radius: 8px;
+  background: currentColor;
+  opacity: 0;
+}
+
+.nav a[aria-current]::after,
+.nav a:hover::after {
+  opacity: 1;
+}
+
+/* Einstieg */
+
+.einstieg {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--nav-oben) + 64px + 34px);
+}
+
+.einstieg h1 {
+  font-family: var(--titel);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.einstieg h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.angaben {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 620px);
+  gap: 18px;
+  width: min(var(--inhalt), 100vw - 48px);
+  margin: 40px auto 0;
+  padding-bottom: 44px;
+}
+
+.angaben ul {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 6px 24px 0 0;
+  list-style: none;
+  font: 600 16px/1.4 var(--mono);
+}
+
+.angaben li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.angaben svg {
+  width: 18px;
+  height: 18px;
+}
+
+html:not(.bewegt) .einstieg {
+  padding-bottom: 10px;
+}
+
+.einstiegsbild {
+  padding-top: 0;
+}
+
+.einstiegsbild .ganze-seite {
+  width: fit-content;
+  max-width: min(var(--inhalt), 100vw - 40px);
+  margin-inline: auto;
+}
+
+/* Abschnitte ohne Bewegung: alles steht untereinander, jeder Inhalt hat seinen eigenen Rahmen. */
+
+.abschnitt {
+  position: relative;
+  padding: 90px 0 calc(90px + var(--kante));
+  background: var(--boden);
+}
+
+.abschnitt.kante-ab {
+  margin-top: calc(var(--kante) * -1);
+  padding-top: calc(90px + var(--kante));
+  clip-path: var(--kante-ab);
+}
+
+.abschnitt.kante-auf {
+  margin-top: calc(var(--kante) * -1);
+  padding-top: calc(90px + var(--kante));
+  clip-path: var(--kante-auf);
+}
+
+.boden-haupt {
+  --boden: var(--haupt);
+}
+
+.boden-akzent {
+  --boden: var(--akzent);
+}
+
+.tafel {
+  position: relative;
+  width: min(var(--inhalt), 100vw - 48px);
+  margin-inline: auto;
+}
+
+.satz .tafel,
+.vergleich .tafel,
+.ganze-seite {
+  border: var(--rand) solid var(--rahmen);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+
+.satz .tafel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 560px;
+  padding: 48px 72px;
+  color: var(--rahmen);
+}
+
+.satz p {
+  font: 800 64px/1.22 var(--serif);
+  text-wrap: pretty;
+}
+
+.text .tafel {
+  display: grid;
+  grid-template-columns: minmax(0, 420fr) minmax(0, 554fr);
+  gap: 94px;
+}
+
+.absaetze {
+  display: grid;
+  gap: 24px;
+}
+
+.vergleich .tafel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--rand);
+  background: var(--rahmen);
+}
+
+.haelfte {
+  position: relative;
+  aspect-ratio: 513 / 650;
+  overflow: clip;
+  border-radius: var(--radius-innen);
+}
+
+.haelfte figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 10px 16px 4px 4px;
+  border-top-right-radius: var(--radius-innen);
+  background: var(--rahmen);
+  color: var(--navigation);
+  font: 600 16px/1.4 var(--mono);
+}
+
+.durchlauf .tafel {
+  display: grid;
+  gap: 40px;
+}
+
+.ganze-seite {
+  max-height: 678px;
+}
+
+.durchlauf .zweiter-boden {
+  position: absolute;
+  inset: 60% 0 -1px;
+  background: var(--akzent);
+  clip-path: var(--kante-auf);
+}
+
+.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.handy {
+  flex: none;
+  width: min(236px, 42vw);
+}
+
+.handy img {
+  border-radius: var(--radius-innen);
+}
+
+/* Die Bühne: nur mit Bewegung. Maße setzt szene.js. */
+
+.bewegt .szene {
+  position: relative;
+  margin-top: var(--b-hoch);
+  padding-bottom: var(--kante);
+  background: linear-gradient(var(--letzter-boden) 0 0) bottom / 100% calc(var(--kante) + 50vh) no-repeat;
+}
+
+.bewegt .buehne {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+  background: var(--haupt);
+}
+
+.ebene,
+.boden,
+.rahmenflaeche,
+.gedimmt > *,
+.spur,
+.bewegt .fenster {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ebene,
+.rahmenflaeche,
+.bewegt .fenster {
+  width: 100%;
+  height: 100%;
+}
+
+.boden {
+  width: 100%;
+  height: calc(100lvh + var(--kante) + 2px);
+  will-change: transform;
+}
+
+.rahmenflaeche {
+  background: var(--rahmen);
+}
+
+.gedimmt {
+  mask-image: linear-gradient(transparent -60px, #000 var(--b-oben), #000 var(--b-unten), transparent calc(100% + 60px));
+}
+
+.gedimmt > * {
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.gedimmt .doppel,
+.gedimmt .reihe-gedimmt {
+  position: absolute;
+}
+
+.gedimmt canvas {
+  border-radius: 2px;
+}
+
+.spur {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  will-change: transform;
+}
+
+.spur div {
+  overflow: clip;
+}
+
+.bewegt .fenster {
+  background: var(--haupt);
+}
+
+.bewegt .fenster .abschnitt {
+  position: absolute;
+  top: var(--b-oben);
+  left: var(--b-links);
+  width: var(--b-breite);
+  margin: 0;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.bewegt .fenster .tafel {
+  width: 100%;
+  min-height: 0;
+}
+
+.bewegt .fenster .zweiter-boden {
+  display: none;
+}
+
+.bewegt .satz .tafel,
+.bewegt .ganze-seite {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.bewegt .satz .tafel,
+.bewegt .vergleich .tafel {
+  height: var(--b-hoehe);
+}
+
+.bewegt .fenster .text .tafel {
+  min-height: var(--b-hoehe);
+  align-content: center;
+  padding: 56px;
+  grid-template-columns: minmax(0, 340fr) minmax(0, 530fr);
+  gap: 58px;
+}
+
+.bewegt .vergleich .tafel {
+  grid-template-rows: minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+}
+
+.bewegt .haelfte {
+  aspect-ratio: auto;
+}
+
+.bewegt .haelfte img {
+  will-change: transform;
+}
+
+.bewegt .durchlauf .tafel {
+  gap: 0;
+}
+
+.bewegt .reihe {
+  flex-wrap: nowrap;
+  justify-content: start;
+  gap: var(--b-abstand);
+  will-change: transform;
+}
+
+.bewegt .handy {
+  width: var(--b-handy);
+  height: var(--b-hoehe);
+}
+
+.bewegt .handy img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Alle Bilder */
+
+.galerie .kopf {
+  margin-bottom: 26px;
+  font-size: 38px;
+}
+
+.galerie-breite {
+  width: min(1203px, 100vw - 48px);
+  margin-inline: auto;
+}
+
+.bilder {
+  position: relative;
+  aspect-ratio: var(--form);
+  padding: 0;
+  list-style: none;
+}
+
+.bilder li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+}
+
+.bilder button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: clip;
+}
+
+.bilder button:hover {
+  outline: 4px solid var(--rahmen);
+}
+
+.bilder button:focus-visible {
+  outline: 4px solid var(--rahmen);
+  outline-offset: 2px;
+}
+
+/* Großansicht */
+
+.ansicht {
+  width: min(1068px, 100vw - 32px);
+  height: calc(100dvh - 48px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: var(--rand) solid var(--rahmen);
+  border-radius: var(--radius);
+  background: var(--rahmen);
+  color: var(--navigation);
+  overflow: clip;
+}
+
+.ansicht[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.ansicht::backdrop {
+  background: var(--haupt);
+  opacity: 0.9;
+}
+
+.leiste {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 10px 6px;
+  font: 600 16px/1.4 var(--mono);
+}
+
+.leiste p {
+  margin-right: auto;
+}
+
+.leiste button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.leiste button:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.leiste button:focus-visible,
+.rolle:focus-visible {
+  outline-offset: -4px;
+}
+
+.rolle {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-innen);
+  background: var(--haupt);
+  color: var(--schrift);
+}
+
+.rolle img {
+  max-width: var(--natur);
+  margin-inline: auto;
+}
+
+/* Seitenende */
+
+.ende {
+  --boden: var(--dunkel);
+  padding-bottom: 0;
+  color: #fafaf9;
+}
+
+.blaettern {
+  display: flex;
+  width: min(672px, 100vw - 40px);
+  margin: 60px auto 150px;
+  border: 1px solid #454039;
+  border-radius: 41px;
+  background: #292524;
+  font: 600 15px/1.6 var(--mono);
+}
+
+.blaettern a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  height: 80px;
+  padding: 16px;
+  border-radius: 41px;
+  text-decoration: none;
+}
+
+.blaettern a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.blaettern .weiter {
+  justify-content: end;
+  text-align: right;
+}
+
+.blaettern b {
+  display: block;
+  font-weight: inherit;
+}
+
+.blaettern small {
+  display: block;
+  color: #d6d3d1;
+  font: 400 11px/1.6 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.blaettern i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #000;
+}
+
+.blaettern svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fuss {
+  margin: 0 28px;
+  padding-top: 72px;
+  background: #211e1b;
+  overflow: clip;
+}
+
+.fuss ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 16px;
+  list-style: none;
+  font: 600 13px/1 var(--mono);
+}
+
+.fuss li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: #1c1917;
+  color: #d6d3d1;
+  text-decoration: none;
+}
+
+.fuss li a:hover {
+  color: #fff;
+}
+
+.fuss svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fuss .wort {
+  margin-top: 40px;
+  padding-top: 0.2em;
+  color: #292524;
+  font: 900 min(30vw, 480px) / 0.72 var(--titel);
+  overflow: clip;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Schmal: Navigation unten, Angaben untereinander */
+
+@media (max-width: 1100px) {
+  .nav ul {
+    gap: 4px;
+    padding: 0 20px;
+  }
+
+  .angaben {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .bewegt .fenster .text .tafel {
+    padding: 40px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --rand: 10px;
+    --radius: 14px;
+    --inhalt: 350px;
+  }
+
+  html {
+    font-size: 19px;
+  }
+
+  h2 {
+    font-size: 33px;
+  }
+
+  .logo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  .nav {
+    top: auto;
+    bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .nav ul {
+    gap: 0;
+    padding: 0 8px;
+  }
+
+  .nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 48px;
+    font: 700 10px/1 system-ui, sans-serif;
+  }
+
+  .nav a::after {
+    bottom: 1px;
+  }
+
+  .nav svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .einstieg {
+    padding-top: 94px;
+  }
+
+  .angaben,
+  .tafel,
+  .galerie-breite {
+    width: calc(100vw - 40px);
+  }
+
+  .angaben {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 22px;
+    padding-bottom: 28px;
+  }
+
+  .angaben ul {
+    gap: 6px;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .satz .tafel {
+    min-height: 432px;
+    padding: 28px;
+  }
+
+  .satz p {
+    font-size: 35px;
+  }
+
+  .text .tafel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bewegt .fenster .text .tafel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .vergleich .tafel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bewegt .vergleich .tafel {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .haelfte {
+    aspect-ratio: 330 / 240;
+  }
+
+  .haelfte figcaption {
+    padding: 7px 12px 2px 2px;
+    font-size: 13px;
+  }
+
+  .ganze-seite {
+    max-height: 432px;
+  }
+
+  .galerie .kopf {
+    margin-bottom: 20px;
+    font-size: 26px;
+  }
+
+  .bilder {
+    aspect-ratio: var(--m-form);
+  }
+
+  .bilder li {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+    height: var(--mh);
+  }
+
+  .ansicht {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
+  }
+
+  .blaettern {
+    margin: 20px auto 80px;
+  }
+
+  .blaettern:has(a + a) {
+    flex-direction: column;
+    border-radius: 32px;
+  }
+
+  .fuss {
+    margin: 0;
+    padding-bottom: 60px;
+  }
+}

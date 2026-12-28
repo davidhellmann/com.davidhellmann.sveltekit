@@ -1,0 +1,86 @@
+import "tokens/colors.elyx" as c
+import "tokens/lengths.elyx" as l
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot
+
+// Browser card from the project page. The site opens a lightbox on click.
+// Set width and height on the card. Swap the picture: view {picture {fill: {image: {ref: X, sizing: .fill}}, height: N}}.
+export browserCard = frame {
+  meta: {code: "src/lib/components/modals/LightboxWork.svelte"},
+  left: 0px,
+  top: 0px,
+  width: 401px,
+  height: 633.4px,
+  fill: c.colors.color-black,
+  border: {color: c.colors.color-neutral-800, position: .outside},
+  shadow: [
+    {
+      drop-shadow: {
+        color: c.colors.color-black,
+        offset: point(0px, 20px),
+        blur-radius: 25px,
+        spread: -5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: c.colors.color-black,
+        offset: point(0px, 8px),
+        blur-radius: 10px,
+        spread: -6px
+      }
+    }
+  ],
+  corner-radius: l.radii.radius-xl,
+  overflow: .clip,
+  children: [view, bar],
+
+  bar = frame {
+    left: 0px,
+    top: 0px,
+    right: 0px,
+    height: 31px,
+    layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-1}},
+    fill: c.colors.color-neutral-900,
+    padding: [0px, 0px, 0px, l.spacing.spacing-4],
+    children: [dotClose, dotMin, dotMax],
+
+    // Hover on the site: red, orange, green
+    dotClose = frame {
+      width: 8px,
+      height: 8px,
+      fill: c.colors.color-neutral-700,
+      corner-radius: 4px
+    }
+
+    dotMin = frame {
+      width: 8px,
+      height: 8px,
+      fill: c.colors.color-neutral-700,
+      corner-radius: 4px
+    }
+
+    dotMax = frame {
+      width: 8px,
+      height: 8px,
+      fill: c.colors.color-neutral-700,
+      corner-radius: 4px
+    }
+  }
+
+  view = frame {
+    left: 0px,
+    top: 31px,
+    right: 0px,
+    bottom: 0px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 1500px,
+      fill: {image: {ref: shot}}
+    }
+  }
+}

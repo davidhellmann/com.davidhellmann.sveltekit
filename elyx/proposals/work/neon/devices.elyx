@@ -1,0 +1,446 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "resources/icons/arrow-right-outline.svg" as arrowRight
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as defaultPage
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as defaultPhone
+
+// Custom refined studio devices and spatial surface primitives for the "Fläche" proposal.
+// Never distort images: always set picture height = displayWidth * (origHeight / origWidth).
+// Ungerahmtes Blatt für die räumliche Umgebung auf der Fläche.
+export surfaceSheet = frame {
+  left: 0px,
+  top: 0px,
+  width: 280px,
+  height: 360px,
+  fill: c.colors.color-neutral-950,
+  border: a.alphas.color-white-a10,
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 45%),
+      offset: point(0px, 16px),
+      blur-radius: 36px,
+      spread: -8px
+    }
+  },
+  corner-radius: l.radii.radius-lg,
+  overflow: .clip,
+  children: picture,
+
+  picture = frame {
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 556px,
+    fill: {image: {ref: defaultPage}}
+  }
+}
+
+// Hochwertiger dunkler Space-Graphit-Laptop mit Kamera-Punkt, feiner Oberkante und verjüngter Basis.
+export studioLaptop = frame {
+  left: 400px,
+  top: 0px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  padding: [0px, 68px, 24px],
+  children: lid,
+
+  lid = frame {
+    layout: {stack: {direction: .column, align-items: .center}},
+    fill: rgb(4%, 3.6%, 3.8%),
+    border: a.alphas.color-white-a20,
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 72%),
+          offset: point(0px, 38px),
+          blur-radius: 80px,
+          spread: -12px
+        }
+      },
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 40%),
+          offset: point(0px, 12px),
+          blur-radius: 24px,
+          spread: -4px
+        }
+      }
+    ],
+    corner-radius: [22px, 22px, 4px, 4px],
+    padding: [10px, 14px, 16px],
+    children: [cameraBar, display, base],
+
+    cameraBar = frame {
+      width: 100%,
+      height: 10px,
+      layout: {stack: {justify-content: .center}},
+      children: cameraDot,
+
+      cameraDot = frame {
+        width: 5px,
+        height: 5px,
+        fill: c.colors.color-neutral-700,
+        border: a.alphas.color-white-a10,
+        corner-radius: 3px
+      }
+    }
+
+    display = frame {
+      width: 820px,
+      height: 512px,
+      fill: c.colors.color-neutral-950,
+      border: a.alphas.color-white-a5,
+      corner-radius: 5px,
+      overflow: .clip,
+      children: [picture, scrollTrack],
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 1628.2px,
+        fill: {image: {ref: defaultPage}}
+      }
+
+      // Dezenter Scroll-Indikator für ganze Seiten im Gerät. Ausblendbar über display: .none.
+      scrollTrack = frame {
+        top: 18px,
+        right: 10px,
+        bottom: 18px,
+        width: 4px,
+        fill: a.alphas.color-black-a50,
+        corner-radius: 2px,
+        children: thumb,
+
+        thumb = frame {
+          left: 0px,
+          top: 0px,
+          width: 4px,
+          height: 110px,
+          fill: a.alphas.color-white-a50,
+          corner-radius: 2px
+        }
+      }
+    }
+
+    base = frame {
+      left: -68px,
+      right: -68px,
+      bottom: -20px,
+      height: 20px,
+      ignore-stack: .true,
+      layout: {stack: {justify-content: .center}},
+      fill: {
+        linear-gradient: {
+          angle: 90deg,
+          stops: [
+            stop(0%, c.colors.color-neutral-800),
+            stop(12%, c.colors.color-neutral-600),
+            stop(50%, c.colors.color-neutral-700),
+            stop(88%, c.colors.color-neutral-600),
+            stop(100%, c.colors.color-neutral-800)
+          ]
+        }
+      },
+      border: {color: a.alphas.color-white-a10, sides: .top},
+      shadow: {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 60%),
+          offset: point(0px, 14px),
+          blur-radius: 32px,
+          spread: -4px
+        }
+      },
+      corner-radius: [2px, 2px, 16px, 16px],
+      children: notch,
+
+      notch = frame {
+        width: 132px,
+        height: 6px,
+        fill: c.colors.color-neutral-900,
+        corner-radius: [0px, 0px, 6px, 6px]
+      }
+    }
+  }
+}
+
+// Präziser dunkler Studio-Browser mit feiner Titelleiste, URL-Kapsel und optionalem Scroll-Indikator.
+export studioBrowser = frame {
+  left: 1640px,
+  top: 0px,
+  layout: {stack: {direction: .column}},
+  fill: rgb(7%, 6.3%, 6.1%),
+  border: a.alphas.color-white-a20,
+  shadow: [
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 68%),
+        offset: point(0px, 32px),
+        blur-radius: 72px,
+        spread: -10px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 35%),
+        offset: point(0px, 10px),
+        blur-radius: 20px,
+        spread: -4px
+      }
+    }
+  ],
+  corner-radius: l.radii.radius-2xl,
+  overflow: .clip,
+  children: [bar, display],
+
+  bar = frame {
+    width: 100%,
+    height: 40px,
+    layout: {stack: {align-items: .center, item-gap: 7px}},
+    fill: rgb(9.5%, 8.7%, 8.3%),
+    border: {color: a.alphas.color-white-a5, sides: .bottom},
+    padding: [0px, 16px],
+    children: [dotOne, dotTwo, dotThree, addressPill],
+
+    dotOne = frame {
+      width: 9px,
+      height: 9px,
+      fill: a.alphas.color-white-a20,
+      corner-radius: 5px
+    }
+
+    dotTwo = frame {
+      width: 9px,
+      height: 9px,
+      fill: a.alphas.color-white-a20,
+      corner-radius: 5px
+    }
+
+    dotThree = frame {
+      width: 9px,
+      height: 9px,
+      fill: a.alphas.color-white-a20,
+      corner-radius: 5px
+    }
+
+    addressPill = frame {
+      left: 26%,
+      top: 8px,
+      right: 26%,
+      height: 24px,
+      ignore-stack: .true,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: a.alphas.color-neutral-950-a50,
+      border: a.alphas.color-white-a5,
+      corner-radius: l.radii.radius-full,
+      children: urlLabel,
+
+      urlLabel = text {
+        fill: c.colors.color-neutral-400,
+        contents: "rbleipzig.com",
+        font-size: s.textMono.text-xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-wider
+      }
+    }
+  }
+
+  display = frame {
+    width: 820px,
+    height: 540px,
+    fill: c.colors.color-neutral-950,
+    overflow: .clip,
+    children: [picture, scrollTrack],
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 1628.2px,
+      fill: {image: {ref: defaultPage}}
+    }
+
+    scrollTrack = frame {
+      top: 18px,
+      right: 10px,
+      bottom: 18px,
+      width: 4px,
+      fill: a.alphas.color-black-a50,
+      corner-radius: 2px,
+      children: thumb,
+
+      thumb = frame {
+        left: 0px,
+        top: 0px,
+        width: 4px,
+        height: 96px,
+        fill: a.alphas.color-white-a50,
+        corner-radius: 2px
+      }
+    }
+  }
+}
+
+// Schlankes dunkles Smartphone-Gehäuse für 9:16-Einzelbildschirme (375x667) ohne Beschnitt.
+export studioPhone = frame {
+  left: 0px,
+  top: 760px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: rgb(5%, 4.5%, 4.4%),
+  border: a.alphas.color-white-a20,
+  shadow: [
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 72%),
+        offset: point(0px, 28px),
+        blur-radius: 60px,
+        spread: -10px
+      }
+    },
+    {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 38%),
+        offset: point(0px, 8px),
+        blur-radius: 18px,
+        spread: -4px
+      }
+    }
+  ],
+  corner-radius: 38px,
+  padding: [14px, 10px, 16px],
+  children: [speakerBar, display, homeBar],
+
+  speakerBar = frame {
+    width: 100%,
+    height: 12px,
+    layout: {stack: {justify-content: .center}},
+    children: slit,
+
+    slit = frame {
+      width: 44px,
+      height: 4px,
+      fill: c.colors.color-neutral-800,
+      corner-radius: 2px
+    }
+  }
+
+  display = frame {
+    width: 264px,
+    height: 469.6px,
+    fill: c.colors.color-neutral-950,
+    border: a.alphas.color-white-a5,
+    corner-radius: 22px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 469.6px,
+      fill: {image: {ref: defaultPhone}}
+    }
+  }
+
+  homeBar = frame {
+    width: 100%,
+    height: 12px,
+    layout: {stack: {justify-content: .center, align-items: .end}},
+    children: pill,
+
+    pill = frame {
+      width: 84px,
+      height: 3px,
+      fill: c.colors.color-neutral-700,
+      corner-radius: 2px
+    }
+  }
+}
+
+// Schlichter externer Projektlink (ruhiger Pill-Button, kein Layout-Shift bei Hover).
+export projectLink = frame {
+  left: 400px,
+  top: 760px,
+  layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2}},
+  fill: a.alphas.color-white-a5,
+  border: a.alphas.color-white-a20,
+  corner-radius: l.radii.radius-full,
+  padding: [l.spacing.spacing-2-5, l.spacing.spacing-5],
+  children: [label, glyph],
+
+  label = text {
+    fill: c.colors.color-neutral-100,
+    contents: "rbleipzig.com",
+    font-size: s.textMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-none,
+    letter-spacing: t.tracking.tracking-wider
+  }
+
+  glyph = asset {
+    width: 14px,
+    height: 14px,
+    fill: c.colors.color-neutral-200,
+    contents: arrowRight
+  }
+}
+
+// Ruhiger Filter-Tab für die Gesamtfläche.
+@variants(filterTabActive)
+export filterTab = frame {
+  left: 400px,
+  top: 840px,
+  layout: {stack: {align-items: .center}},
+  fill: a.alphas.color-white-a2-5,
+  border: a.alphas.color-white-a10,
+  corner-radius: l.radii.radius-full,
+  padding: [l.spacing.spacing-2, l.spacing.spacing-4],
+  children: label,
+
+  label = text {
+    fill: c.colors.color-neutral-400,
+    contents: "Desktop",
+    font-size: s.textMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-medium,
+    line-height: t.leadingMono.leading-none,
+    letter-spacing: t.tracking.tracking-wider
+  }
+}
+
+export filterTabActive = frame : filterTab {
+  left: 560px,
+  top: 840px,
+  border[0].color: c.colors.color-neutral-100,
+  fill[0].color: c.colors.color-neutral-100,
+
+  label {
+    fill[0].color: c.colors.color-neutral-950
+  }
+}
+
+// Dezenter Bereichs-Chip (Role / Discipline).
+export disciplineTag = frame {
+  left: 400px,
+  top: 940px,
+  layout: {stack: {align-items: .center}},
+  fill: a.alphas.color-white-a5,
+  border: a.alphas.color-white-a10,
+  corner-radius: l.radii.radius-full,
+  padding: [6px, 12px],
+  children: label,
+
+  label = text {
+    fill: c.colors.color-neutral-300,
+    contents: "Design",
+    font-size: s.textMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-normal,
+    line-height: t.leadingMono.leading-none
+  }
+}

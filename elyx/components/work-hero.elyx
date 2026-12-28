@@ -1,0 +1,213 @@
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/work-card.elyx" as cards
+
+export colorDot = frame {
+  left: 0px,
+  top: 1200px,
+  width: 32px,
+  height: 32px,
+  fill: rgb(100%, 0%, 21.5686%),
+  corner-radius: 16px,
+  children: ring,
+
+  ring = frame {
+    left: -3px,
+    top: -3px,
+    width: 38px,
+    height: 38px,
+    border: c.colors.color-neutral-800,
+    corner-radius: 19px
+  }
+}
+
+paragraph = text {
+  left: 80px,
+  top: 1200px,
+  width: 478.8px,
+  fill: c.colors.color-neutral-300,
+  contents: "Text",
+  font-size: s.textSerif.text-base,
+  font-family: t.families.font-serif,
+  font-style: t.weights.font-weight-normal,
+  line-height: 1.62
+}
+
+// Head of a project page: T. type, Y. year, C. client, A. agency, project colours, title, text.
+// The site flows the text in two CSS columns; here p3 is split by hand into p3 and p3Rest.
+@variants(workHeroMobile)
+export workHero = frame {
+  meta: {code: "src/lib/components/heros/Work.svelte"},
+  left: 0px,
+  top: 0px,
+  width: s.layout.content-width,
+  layout: {stack: {direction: .column, align-items: .center}},
+  children: [metaLine, dots, headline, description],
+
+  metaLine = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        justify-content: .center,
+        item-gap: l.spacing.spacing-6,
+        wrap: .true,
+        line-gap: l.spacing.spacing-2
+      }
+    },
+    children: [type1, year, client, agency],
+
+    type1 = frame : cards.metaRow {
+      prefix {
+        contents: "T."
+      }
+
+      value {
+        contents: "AGENCY"
+      }
+    }
+
+    year = frame : cards.metaRow {
+      value {
+        contents: "2017"
+      }
+    }
+
+    client = frame : cards.metaRow {
+      prefix {
+        contents: "C."
+      }
+
+      value {
+        contents: "RB LEIPZIG"
+      }
+    }
+
+    agency = frame : cards.metaRow {
+      prefix {
+        contents: "A."
+      }
+
+      value {
+        contents: "RED BULL CREATIVE"
+      }
+    }
+  }
+
+  dots = frame {
+    layout: {stack: {item-gap: l.spacing.spacing-4}},
+    padding: [l.spacing.spacing-6, 0px, l.spacing.spacing-16],
+    children: [dot1, dot2, dot3],
+
+    dot1 = frame : colorDot {}
+
+    dot2 = frame : colorDot {
+      fill[0].color: .white
+    }
+
+    dot3 = frame : colorDot {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+  }
+
+  headline = text {
+    width: 100%,
+    fill: c.colors.color-neutral-50,
+    contents: "RB Leipzig",
+    font-size: s.textSerifBold.text-6xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-none,
+    align: .center
+  }
+
+  description = frame {
+    layout: {stack: {item-gap: s.layout.spacing-fluid}},
+    padding: [l.spacing.spacing-12, 0px, 0px],
+    children: [columnLeft, columnRight],
+
+    columnLeft = frame {
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+      children: [p1, p2, p3],
+
+      p1 = text : paragraph {
+        contents: "ER BE EL! Oder auch RB Leipzig. Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher."
+      }
+
+      p2 = text : paragraph {
+        contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden. Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen."
+      }
+
+      p3 = text : paragraph {
+        contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme",
+        subrange[0].fill[0].color: c.colors.color-neutral-50,
+        subrange[0].range: [25, 33],
+        subrange[0].underline: .single,
+        subrange[1].fill[0].color: c.colors.color-neutral-50,
+        subrange[1].range: [35, 41],
+        subrange[1].underline: .single,
+        subrange[2].fill[0].color: c.colors.color-neutral-50,
+        subrange[2].range: [43, 49],
+        subrange[2].underline: .single,
+        subrange[3].fill[0].color: c.colors.color-neutral-50,
+        subrange[3].range: [54, 57],
+        subrange[3].underline: .single
+      }
+    }
+
+    columnRight = frame {
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+      children: [p3Rest, p4],
+
+      p3Rest = text : paragraph {
+        contents: "um eine Richtung einzuschlagen doch ir-\ngendwann machte es klick und wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten."
+      }
+
+      p4 = text : paragraph {
+        contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version vom\nBaukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantw-\nortlich. Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen. Alles in allem finde ich die Website sehr gelungen. Für mich neben der ManCity Website nach wie vor (auch schon die alte Website) ein Benchmark im Bereich Fußball.",
+        subrange[0].fill[0].color: c.colors.color-neutral-50,
+        subrange[0].range: [72, 93],
+        subrange[0].underline: .single
+      }
+    }
+  }
+}
+
+@context(viewport="mobile")
+workHeroMobile = frame : workHero {
+  left: 1400px,
+
+  description {
+    columnLeft {
+      p1 {
+        width: 351px,
+        contents: "ER BE EL! Oder auch RB Leipzig. Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals ak-\ntuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher."
+      }
+
+      p2 {
+        width: 351px,
+        contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden. Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht im-\nmer gern gesehen."
+      }
+
+      p3 {
+        width: 351px,
+        contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen doch irgendwann machte es klick und wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten."
+      }
+    }
+
+    columnRight {
+      p4 {
+        width: 351px,
+        contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version\nvom Baukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich. Leider kon-\nnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan über-\nnommen. Alles in allem finde ich die Website sehr gelungen. Für mich neben der ManCity Website nach wie vor (auch schon die alte Website) ein Benchmark im Bereich Fußball."
+      }
+
+      p3Rest {
+        display: .none
+      }
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.item-gap: l.spacing.spacing-4
+  }
+}

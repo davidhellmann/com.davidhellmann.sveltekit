@@ -1,0 +1,37 @@
+import "tokens/colors.elyx" as c
+
+// The colours of each project. main and accent are picked in Craft, everything below them is calculated:
+// frame = the remaining project colour whose weaker contrast against main and accent is the strongest. Navigation uses it too.
+// ink   = the project colour that reads best on main. nav = the one that reads best on frame, near-black or white below 4.5:1.
+export leipzig = tokens {
+  main: rgb(1.1765%, 7.0588%, 17.6471%),
+  accent: rgb(100%, 0%, 21.5686%),
+  frame: .white,
+  ink: .white,
+  nav: rgb(1.1765%, 7.0588%, 17.6471%)
+}
+
+export gallery = tokens {
+  main: rgb(90.1961%, 90.1961%, 90.1961%),
+  accent: rgb(9.0196%, 12.94%, 17.25%),
+  frame: rgb(100%, 13.33%, 20.78%),
+  ink: rgb(9.0196%, 12.94%, 17.25%),
+  nav: rgb(4.7059%, 3.92%, 3.5294%)
+}
+
+export wiese = tokens {
+  main: rgb(98.43%, 70.98%, 72.549%),
+  accent: rgb(65.88%, 84.31%, 82.35%),
+  frame: rgb(23.92%, 18.43%, 16.0784%),
+  ink: rgb(23.92%, 18.43%, 16.0784%),
+  nav: rgb(98.0392%, 97.6471%, 94.9%)
+}
+
+// No colours picked in Craft: today's dark page with the purple navigation.
+export standard = tokens {
+  main: c.colors.color-neutral-900,
+  accent: c.colors.color-neutral-950,
+  frame: c.colors.color-accent-purple-600,
+  ink: c.colors.color-neutral-50,
+  nav: c.colors.color-white
+}

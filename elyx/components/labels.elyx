@@ -1,0 +1,88 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "resources/icons/tag-outline.svg" as tagIcon
+
+// theme="dark" as used on work cards. categoryLight is the default theme on light pages.
+@variants(categoryLight)
+export category = frame {
+  meta: {code: "src/lib/components/text/Category.svelte"},
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2}},
+  fill: a.alphas.color-neutral-950-a50,
+  corner-radius: l.radii.radius-lg,
+  padding: [l.spacing.spacing-1-5, l.spacing.spacing-2-5, l.spacing.spacing-1],
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 17.6px,
+    height: 17.6px,
+    opacity: 0.3,
+    fill: c.colors.color-neutral-100,
+    contents: tagIcon
+  }
+
+  label = text {
+    fill: a.alphas.color-neutral-100-a30,
+    contents: "Agency",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-normal,
+    line-height: t.leadingMono.leading-relaxed
+  }
+}
+
+categoryLight = frame : category {
+  top: 80px,
+  fill[0].color: c.colors.color-neutral-100,
+
+  label {
+    fill[0].color: c.colors.color-neutral-700
+  }
+
+  glyph {
+    fill[0].color: c.colors.color-neutral-700,
+    opacity: 1
+  }
+}
+
+@variants(pillSm, pillLg)
+export pill = frame {
+  meta: {code: "src/lib/components/text/Pill.svelte"},
+  left: 280px,
+  top: 0px,
+  layout: {stack: {align-items: .center}},
+  fill: c.colors.color-accent-pink-500,
+  corner-radius: l.radii.radius-full,
+  padding: [l.spacing.spacing-1-5, l.spacing.spacing-3],
+  children: label,
+
+  label = text {
+    fill: c.colors.color-white,
+    contents: "PILL",
+    font-size: s.textSerif.text-xs,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-normal,
+    line-height: t.leadingSerif.leading-relaxed,
+    letter-spacing: t.tracking.tracking-widest
+  }
+}
+
+pillSm = frame : pill {
+  left: 400px,
+  padding-top: l.spacing.spacing-1,
+  padding-left: l.spacing.spacing-2,
+  padding-bottom: l.spacing.spacing-1,
+  padding-right: l.spacing.spacing-2
+}
+
+pillLg = frame : pill {
+  left: 520px,
+  padding-top: l.spacing.spacing-2,
+  padding-left: l.spacing.spacing-4,
+  padding-bottom: l.spacing.spacing-2,
+  padding-right: l.spacing.spacing-4
+}

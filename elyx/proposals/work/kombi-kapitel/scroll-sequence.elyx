@@ -1,0 +1,284 @@
+import "./palette.elyx" as p
+import "components/header.elyx" as site
+import "./focus.elyx" as f
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot2
+
+export step1 = frame {
+  title: "1 · Die Fläche",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  connections: {target: step2},
+  children: [field, mast],
+
+  field = frame : f.field {
+    left: 0px,
+    top: 195px,
+
+    selected {
+      opacity: 0.47
+    }
+  }
+
+  mast = frame : site.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export step2 = frame {
+  title: "2 · Eine Seite leuchtet auf",
+  left: 1740px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  connections: {target: step3},
+  children: [field, mast],
+
+  field = frame : f.field {
+    left: 0px,
+    top: 195px
+  }
+
+  mast = frame : site.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export step3 = frame {
+  title: "3 · Die Startseite rückt näher",
+  left: 3480px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  connections: {target: step4},
+  children: [field, selection, mast],
+
+  field = frame : f.field {
+    left: 0px,
+    top: 195px,
+    opacity: 0.16,
+
+    selected {
+      opacity: 0
+    }
+  }
+
+  selection = frame {
+    left: 336px,
+    top: 244px,
+    width: 768px,
+    height: 464px,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 768px,
+      height: 1525.12px,
+      fill: {image: {ref: shot2}}
+    }
+  }
+
+  mast = frame : site.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export step4 = frame {
+  title: "4 · Der Rahmen steht",
+  left: 5220px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  connections: {target: step5},
+  children: [passage, mast],
+
+  passage = frame : f.passage {
+    left: 0px,
+    top: 0px,
+
+    footFade {
+      fill[0].linear-gradient.stops[1].color: p.rb.ground,
+      fill[0].linear-gradient.stops[0].color: rgb(1.1765%, 7.0588%, 17.6471%, 0%)
+    }
+
+    focus {
+      view {
+        sheet {
+          top: 0px
+        }
+      }
+    }
+
+    continuation {
+      sheet {
+        top: 165px
+      }
+    }
+
+    boundary {
+      top: 960px
+    }
+
+    floor {
+      top: 1060px,
+      height: 900px
+    }
+  }
+
+  mast = frame : site.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export step5 = frame {
+  title: "5 · Die Schräge läuft weiter",
+  left: 6960px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  connections: {target: step6},
+  children: [passage, mast],
+
+  passage = frame : f.passage {
+    left: 0px,
+    top: 0px,
+
+    focus {
+      view {
+        sheet {
+          top: -500px
+        }
+      }
+    }
+
+    continuation {
+      sheet {
+        top: -335px
+      }
+    }
+
+    boundary {
+      top: 460px
+    }
+
+    floor {
+      top: 560px,
+      height: 900px
+    }
+  }
+
+  mast = frame : site.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export step6 = frame {
+  title: "6 · Die Farbe übernimmt",
+  left: 8700px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  children: [passage, mast],
+
+  passage = frame : f.passage {
+    left: 0px,
+    top: 0px
+  }
+
+  mast = frame : site.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

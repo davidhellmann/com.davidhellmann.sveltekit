@@ -1,0 +1,167 @@
+import "tokens/sizes.elyx" as base
+
+// Viewport 390. Context: viewport=mobile.
+@context(viewport="mobile")
+file {}
+
+export mobileTextCss = tokens : base.textCss {
+  text-2xs: 9,
+  text-xs: 12,
+  text-sm: 15,
+  text-base: 19.207,
+  text-lg: 21.84,
+  text-xl: 25.06,
+  text-2xl: 28.65,
+  text-3xl: 32.89,
+  text-4xl: 37.806,
+  text-5xl: 43.736,
+  text-6xl: 50.7,
+  text-7xl: 59.19,
+  text-8xl: 69.218,
+  text-9xl: 81.597,
+  text-10xl: 96.705,
+  text-11xl: 115.289
+}
+
+export mobileTextSerif = tokens : base.textSerif {
+  text-2xs: 9,
+  text-xs: 12,
+  text-sm: 15,
+  text-base: 19.207,
+  text-lg: 21.84,
+  text-xl: 25.06,
+  text-2xl: 28.65,
+  text-3xl: 32.89,
+  text-4xl: 37.806,
+  text-5xl: 43.736,
+  text-6xl: 50.7,
+  text-7xl: 59.19,
+  text-8xl: 69.218,
+  text-9xl: 81.597,
+  text-10xl: 96.705,
+  text-11xl: 115.289
+}
+
+export mobileTextSerifBold = tokens : base.textSerifBold {
+  text-2xs: 8.83,
+  text-xs: 11.778,
+  text-sm: 14.72,
+  text-base: 18.85,
+  text-lg: 21.44,
+  text-xl: 24.598,
+  text-2xl: 28.12,
+  text-3xl: 32.28,
+  text-4xl: 37.107,
+  text-5xl: 42.927,
+  text-6xl: 49.76,
+  text-7xl: 58.1,
+  text-8xl: 67.937,
+  text-9xl: 80.087,
+  text-10xl: 94.916,
+  text-11xl: 113.156
+}
+
+export mobileTextMono = tokens : base.textMono {
+  text-2xs: 8.7,
+  text-xs: 11.6,
+  text-sm: 14.5,
+  text-base: 18.566,
+  text-lg: 21.116,
+  text-xl: 24.226,
+  text-2xl: 27.698,
+  text-3xl: 31.796,
+  text-4xl: 36.54,
+  text-5xl: 42.277,
+  text-6xl: 49.01,
+  text-7xl: 57.22,
+  text-8xl: 66.91,
+  text-9xl: 78.876,
+  text-10xl: 93.48,
+  text-11xl: 111.44
+}
+
+export mobileTextSans = tokens : base.textSans {
+  text-2xs: 8.68,
+  text-xs: 11.579,
+  text-sm: 14.47,
+  text-base: 18.53,
+  text-lg: 21.077,
+  text-xl: 24.18,
+  text-2xl: 27.648,
+  text-3xl: 31.738,
+  text-4xl: 36.479,
+  text-5xl: 42.2,
+  text-6xl: 48.92,
+  text-7xl: 57.117,
+  text-8xl: 66.788,
+  text-9xl: 78.73,
+  text-10xl: 93.31,
+  text-11xl: 111.24
+}
+
+export mobileTextSansBold = tokens : base.textSansBold {
+  text-2xs: 8.57,
+  text-xs: 11.43,
+  text-sm: 14.29,
+  text-base: 18.3,
+  text-lg: 20.81,
+  text-xl: 23.879,
+  text-2xl: 27.3,
+  text-3xl: 31.34,
+  text-4xl: 36.02,
+  text-5xl: 41.67,
+  text-6xl: 48.309,
+  text-7xl: 56.4,
+  text-8xl: 65.95,
+  text-9xl: 77.746,
+  text-10xl: 92.14,
+  text-11xl: 109.847
+}
+
+export mobileTextDecorative = tokens : base.textDecorative {
+  text-2xs: 8.99,
+  text-xs: 11.99,
+  text-sm: 14.99,
+  text-base: 19.19,
+  text-lg: 21.83,
+  text-xl: 25.046,
+  text-2xl: 28.635,
+  text-3xl: 32.87,
+  text-4xl: 37.78,
+  text-5xl: 43.708,
+  text-6xl: 50.669,
+  text-7xl: 59.157,
+  text-8xl: 69.17,
+  text-9xl: 81.54,
+  text-10xl: 96.64,
+  text-11xl: 115.21
+}
+
+export mobileTextDecorativeMedium = tokens : base.textDecorativeMedium {
+  text-2xs: 9.149,
+  text-xs: 12.199,
+  text-sm: 15.248,
+  text-base: 19.52,
+  text-lg: 22.206,
+  text-xl: 25.477,
+  text-2xl: 29.128,
+  text-3xl: 33.437,
+  text-4xl: 38.43,
+  text-5xl: 44.46,
+  text-6xl: 51.54,
+  text-7xl: 60.17,
+  text-8xl: 70.36,
+  text-9xl: 82.947,
+  text-10xl: 98.305,
+  text-11xl: 117.197
+}
+
+export mobileLayout = tokens : base.layout {
+  spacing-fluid: 10.3,
+  shell-width: 390,
+  shell-inset: 0,
+  content-width: 348.789,
+  content-inset: 20.6,
+  popout-width: 369.39,
+  popout-inset: 10.3
+}

@@ -1,0 +1,440 @@
+import "tokens/typography.elyx" as t
+import "tokens/colors.elyx" as c
+import "./parts.elyx" as kit
+import "components/header.elyx" as h
+import "components/footer.elyx" as f
+import "components/prev-next.elyx" as p
+import "./cut.svg" as cut
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as rb8
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as rb30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as rb31
+
+@with-context(viewport="mobile")
+file {}
+
+export mobile = frame {
+  title: "RB Leipzig · Mobile",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: rgb(1.1765%, 7.0588%, 17.6471%),
+  overflow: .clip,
+  children: [opening, brief, player, swipe, credits, finish],
+
+  opening = frame {
+    width: 390px,
+    height: 852px,
+    overflow: .clip,
+    children: [field, agency, title, scope, phone, header],
+
+    field = asset {
+      left: 0px,
+      top: 419px,
+      width: 780px,
+      height: 650px,
+      contents: cut
+    }
+
+    agency = text {
+      top: 33px,
+      right: 24px,
+      fill: .white,
+      contents: "2017   /   Red Bull Creative",
+      font-size: 13,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.35
+    }
+
+    title = text {
+      left: 0px,
+      top: 103px,
+      right: 0px,
+      fill: .white,
+      subrange: {range: [10, 11], fill: rgb(100%, 0%, 21.5686%)},
+      contents: "RB Leipzig.",
+      font-size: 68,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%,
+      align: .center
+    }
+
+    scope = text {
+      left: 0px,
+      top: 184px,
+      right: 0px,
+      fill: .white,
+      contents: "Design, Frontend Development, UX",
+      font-size: 13,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.35,
+      align: .center
+    }
+
+    phone = frame : kit.handset {
+      left: 63px,
+      top: 244px,
+      corner-radius: 34px,
+      padding-top: 38px,
+      padding-left: 12px,
+      padding-bottom: 38px,
+      padding-right: 12px,
+
+      ear {
+        top: 17px
+      }
+
+      lens {
+        top: 16px
+      }
+
+      button {
+        bottom: 5px,
+        width: 28px,
+        height: 28px
+      }
+
+      display {
+        width: 240px,
+        height: 426.88px,
+
+        picture {
+          height: 426.88px
+        }
+      }
+    }
+
+    header = frame : h.headerMobile {
+      left: 0px,
+      top: 0px,
+
+      menu {
+        nav1 {
+          fill[0].color: c.colors.color-accent-purple-600,
+
+          work {
+            activeBar {
+              display: .visible
+            }
+          }
+        }
+      }
+    }
+  }
+
+  brief = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, item-gap: 26px}},
+    fill: rgb(100%, 0%, 21.5686%),
+    padding: [34px, 25px, 76px],
+    children: [chant, story, visit],
+
+    chant = text {
+      fill: .white,
+      contents: "ER BE EL!",
+      font-size: 77,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%
+    }
+
+    story = frame {
+      width: 340px,
+      layout: {stack: {direction: .column, item-gap: 18px}},
+      children: [task, goal, copy],
+
+      task = text {
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Die Aufgabe",
+        font-size: 14,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.35
+      }
+
+      goal = text {
+        width: 100%,
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.48
+      }
+
+      copy = text {
+        width: 100%,
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen.",
+        font-size: 19,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.48
+      }
+    }
+
+    visit = frame : kit.openLink {
+      go {
+        fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+      }
+
+      label {
+        fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+      }
+    }
+  }
+
+  player = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    padding: [74px, 0px, 60px],
+    children: [portrait, full],
+
+    portrait = frame {
+      width: 390px,
+      height: 252px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 390px,
+        height: 1051.7px,
+        fill: {image: {ref: rb8}}
+      }
+    }
+
+    full = frame : kit.openLink {
+      label {
+        contents: "View full player profile",
+        font-size: 14
+      }
+    }
+  }
+
+  swipe = frame {
+    width: 390px,
+    height: 843px,
+    fill: .white,
+    overflow: .clip,
+    children: [cutout, profile, article, nav, open],
+
+    cutout = frame {
+      left: 0px,
+      top: 0px,
+      width: 390px,
+      height: 223px,
+      fill: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+
+    profile = frame {
+      left: 25px,
+      top: 28px,
+      width: 340px,
+      height: 604.75px,
+      fill: {image: {ref: rb31}},
+      shadow: {
+        drop-shadow: {
+          color: rgb(1.1765%, 7.0588%, 17.6471%, 20%),
+          offset: point(0px, 12px),
+          blur-radius: 25px
+        }
+      },
+      corner-radius: 9px
+    }
+
+    article = frame {
+      left: 25px,
+      top: 28px,
+      width: 340px,
+      height: 604.75px,
+      display: .none,
+      fill: {image: {ref: rb30}},
+      shadow: {
+        drop-shadow: {
+          color: rgb(1.1765%, 7.0588%, 17.6471%, 20%),
+          offset: point(0px, 12px),
+          blur-radius: 25px
+        }
+      },
+      corner-radius: 9px
+    }
+
+    nav = frame {
+      left: 25px,
+      top: 662px,
+      width: 340px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [count, next],
+
+      count = text {
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Mobile   1 / 2",
+        font-size: 14,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.35
+      }
+
+      next = frame : kit.openLink {
+        go {
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+        }
+
+        label {
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+          contents: "Next",
+          font-size: 14
+        }
+      }
+    }
+
+    open = frame {
+      left: 0px,
+      top: 752px,
+      width: 390px,
+      layout: {stack: {justify-content: .center}},
+      children: archive,
+
+      archive = frame : kit.openLink {
+        go {
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+        }
+
+        label {
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+          contents: "View all 37 images"
+        }
+      }
+    }
+  }
+
+  credits = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, item-gap: 30px}},
+    padding: [80px, 25px, 85px],
+    children: [team, role],
+
+    team = text {
+      fill: .white,
+      subrange: {range: [12, 24], fill: rgb(100%, 0%, 21.5686%)},
+      contents: "Ein Job für\nTeam Online!",
+      font-size: 51,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%
+    }
+
+    role = text {
+      width: 100%,
+      fill: .white,
+      contents: "Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich. Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen.",
+      font-size: 19,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.48
+    }
+  }
+
+  finish = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 94px}},
+    fill: c.colors.color-neutral-900,
+    padding: [82px, 0px, 0px],
+    children: [pager, footer],
+
+    pager = frame : p.prevNextMobile {
+      height: 82px,
+      overrides: [remove(p.prevNext.previous)],
+
+      next {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Auto Raum Zeit Salzburg"
+          }
+        }
+
+        height: 80px,
+        border[0].sides: .nil
+      }
+    }
+
+    footer = frame : f.footerMobile {
+      width: 390px,
+      height: 372px,
+
+      links {
+        linkRss {
+          label {
+            fill[0].color: c.colors.color-neutral-200
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkLinkedin {
+          label {
+            fill[0].color: c.colors.color-neutral-200
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkTwitter {
+          label {
+            fill[0].color: c.colors.color-neutral-200
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkInstagram {
+          label {
+            fill[0].color: c.colors.color-neutral-200
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkGithub {
+          label {
+            fill[0].color: c.colors.color-neutral-200
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+      }
+
+      bigText {
+        word {
+          fill[0].color: c.colors.color-neutral-500,
+          font-size: 118
+        }
+
+        top: 235px,
+        overflow: .visible
+      }
+    }
+  }
+}

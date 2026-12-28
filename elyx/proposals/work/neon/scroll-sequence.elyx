@@ -1,0 +1,1232 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "proposals/work/neon/devices.elyx" as d
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as image01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as image03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as image04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as image05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as image07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as image14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as image18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as image21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as image23
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+
+// 6 Zustände à 1440x900 nebeneinander (Abstand 320px >= 20%):
+// 1–5 zeigen die zentrale Kamerafahrt über die Fläche ins Gerät, Scrollen im Gerät und Weiterflug.
+// 6 zeigt die statische Fassung bei prefers-reduced-motion.
+// ZUSTAND 1 (0 %): Übersicht auf der Fläche
+export scrollState1 = frame {
+  title: "1 · Fläche im Überblick (0 %)",
+  caption: "Kamera schwebt weit über der Fläche. Seiten liegen flach als Umgebung; die Startseite leuchtet als nächstes Ziel auf.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    glow,
+    c1r1,
+    c2r1,
+    c3r1,
+    c4r1,
+    c1r2,
+    c2r2Focus,
+    c3r2,
+    c4r2,
+    c1r3,
+    c2r3,
+    c3r3,
+    c4r3,
+    progressBar,
+    header
+  ],
+
+  glow = frame {
+    left: 260px,
+    top: 140px,
+    width: 720px,
+    height: 720px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [stop(0%, rgb(100%, 0%, 21.6%, 12%)), stop(100%, .transparent)]
+      }
+    }
+  }
+
+  // Reihe 1 (y: 120)
+  c1r1 = frame : d.surfaceSheet {
+    left: 60px,
+    top: 132px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.34,
+
+    picture {
+      fill[0].image.ref: image03,
+      height: 529.3px
+    }
+  }
+
+  c2r1 = frame : d.surfaceSheet {
+    left: 400px,
+    top: 112px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: image04,
+      height: 999.4px
+    }
+  }
+
+  c3r1 = frame : d.surfaceSheet {
+    left: 740px,
+    top: 132px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.34,
+
+    picture {
+      fill[0].image.ref: image07,
+      height: 1092.9px
+    }
+  }
+
+  c4r1 = frame : d.surfaceSheet {
+    left: 1080px,
+    top: 112px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.32,
+
+    picture {
+      fill[0].image.ref: image05,
+      height: 913.3px
+    }
+  }
+
+  // Reihe 2 (y: 364) — Startseite im Fokus-Vorlauf
+  c1r2 = frame : d.surfaceSheet {
+    left: 60px,
+    top: 374px,
+    width: 300px,
+    height: 220px,
+    opacity: 0.34,
+
+    picture {
+      fill[0].image.ref: image14,
+      height: 938.3px
+    }
+  }
+
+  c2r2Focus = frame : d.surfaceSheet {
+    left: 392px,
+    top: 350px,
+    width: 316px,
+    height: 236px,
+    opacity: 0.96,
+    border[0].color: a.alphas.color-white-a50,
+    shadow[0].drop-shadow.blur-radius: 48px,
+    shadow[0].drop-shadow.color: rgb(100%, 0%, 21.6%, 28%),
+    shadow[0].drop-shadow.spread: -4px,
+
+    picture {
+      height: 627.5px
+    }
+  }
+
+  c3r2 = frame : d.surfaceSheet {
+    left: 740px,
+    top: 374px,
+    width: 300px,
+    height: 220px,
+    opacity: 0.42,
+
+    picture {
+      fill[0].image.ref: image08,
+      height: 808.9px
+    }
+  }
+
+  c4r2 = frame : d.surfaceSheet {
+    left: 1080px,
+    top: 354px,
+    width: 300px,
+    height: 220px,
+    opacity: 0.32,
+
+    picture {
+      fill[0].image.ref: image23,
+      height: 1248.4px
+    }
+  }
+
+  // Reihe 3 (y: 622)
+  c1r3 = frame : d.surfaceSheet {
+    left: 60px,
+    top: 626px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: image21,
+      height: 513px
+    }
+  }
+
+  c2r3 = frame : d.surfaceSheet {
+    left: 400px,
+    top: 616px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: image18,
+      height: 1397.6px
+    }
+  }
+
+  c3r3 = frame : d.surfaceSheet {
+    left: 740px,
+    top: 626px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: designV2,
+      height: 1064px
+    }
+  }
+
+  c4r3 = frame : d.surfaceSheet {
+    left: 1080px,
+    top: 606px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: image01,
+      left: -32px,
+      width: 365px,
+      height: 210px
+    }
+  }
+
+  progressBar = frame {
+    left: 60px,
+    bottom: 24px,
+    width: 1320px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stateLabel, track],
+
+    stateLabel = text {
+      fill: c.colors.color-neutral-400,
+      contents: "SURFACE OVERVIEW · 0%",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    track = frame {
+      width: 240px,
+      height: 3px,
+      fill: a.alphas.color-white-a10,
+      corner-radius: 2px,
+      children: fillBar,
+
+      fillBar = frame {
+        left: 0px,
+        top: 0px,
+        width: 24px,
+        height: 3px,
+        fill: c.colors.color-neutral-100,
+        corner-radius: 2px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+// ZUSTAND 2 (25 %): Anflug auf die Startseite, Laptop-Rahmen blendet ein
+export scrollState2 = frame {
+  title: "2 · Anflug & Einblenden (25 %)",
+  caption: "Kamera zoomt auf die Startseite zu. Nachbarn weichen nach außen und dimmen ab; der Laptop-Rahmen erscheint.",
+  left: 1760px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    glow,
+    envTopLeft,
+    envBotLeft,
+    envTopRight,
+    envBotRight,
+    zoomingLaptop,
+    fadingNote,
+    progressBar,
+    header
+  ],
+
+  glow = frame {
+    left: 180px,
+    top: 100px,
+    width: 920px,
+    height: 760px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [stop(0%, rgb(100%, 0%, 21.6%, 12%)), stop(100%, .transparent)]
+      }
+    }
+  }
+
+  envTopLeft = frame : d.surfaceSheet {
+    left: -130px,
+    top: 90px,
+    width: 340px,
+    height: 310px,
+    opacity: 0.22,
+
+    picture {
+      fill[0].image.ref: image03,
+      height: 600px
+    }
+  }
+
+  envBotLeft = frame : d.surfaceSheet {
+    left: -110px,
+    top: 460px,
+    width: 340px,
+    height: 340px,
+    opacity: 0.2,
+
+    picture {
+      fill[0].image.ref: image14,
+      height: 1063.4px
+    }
+  }
+
+  envTopRight = frame : d.surfaceSheet {
+    left: 1180px,
+    top: 100px,
+    width: 340px,
+    height: 330px,
+    opacity: 0.24,
+
+    picture {
+      fill[0].image.ref: image08,
+      height: 916.7px
+    }
+  }
+
+  envBotRight = frame : d.surfaceSheet {
+    left: 1180px,
+    top: 480px,
+    width: 340px,
+    height: 330px,
+    opacity: 0.2,
+
+    picture {
+      fill[0].image.ref: designV2,
+      height: 1205.8px
+    }
+  }
+
+  // Laptop mid-zoom (display 660x412, noch mittig-links unterwegs, Rahmen bei 82% Deckkraft)
+  zoomingLaptop = frame : d.studioLaptop {
+    left: 240px,
+    top: 224px,
+    opacity: 0.88,
+
+    lid {
+      display {
+        width: 660px,
+        height: 412px,
+
+        scrollTrack {
+          thumb {
+            height: 82px
+          }
+        }
+
+        picture {
+          height: 1310.5px
+        }
+      }
+    }
+  }
+
+  fadingNote = frame {
+    left: 1074px,
+    top: 348px,
+    width: 280px,
+    opacity: 0.38,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+    children: [kicker, textHint],
+
+    kicker = text {
+      fill: c.colors.color-neutral-400,
+      contents: "STARTSEITE · GANZE SEITE",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    textHint = text {
+      width: 100%,
+      fill: c.colors.color-neutral-200,
+      contents: "Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool.",
+      font-size: s.textSerif.text-sm,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  progressBar = frame {
+    left: 60px,
+    bottom: 24px,
+    width: 1320px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stateLabel, track],
+
+    stateLabel = text {
+      fill: c.colors.color-neutral-400,
+      contents: "ZOOM TO DEVICE · 25%",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    track = frame {
+      width: 240px,
+      height: 3px,
+      fill: a.alphas.color-white-a10,
+      corner-radius: 2px,
+      children: fillBar,
+
+      fillBar = frame {
+        left: 0px,
+        top: 0px,
+        width: 64px,
+        height: 3px,
+        fill: c.colors.color-neutral-100,
+        corner-radius: 2px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+// ZUSTAND 3 (45 %): Gepinnt im Gerät — Startposition oben
+export scrollState3 = frame {
+  title: "3 · Gelandet im Gerät, oben (45 %)",
+  caption: "Szene gepinnt: Startseite sitzt scharf im Laptop (Scrollposition oben). Rechts steht Davids kurzer Kontexttext.",
+  left: 3520px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    glow,
+    envEdgeLeft,
+    envEdgeRight,
+    pinnedLaptopTop,
+    editorialPanel,
+    progressBar,
+    header
+  ],
+
+  glow = frame {
+    left: 60px,
+    top: 120px,
+    width: 960px,
+    height: 760px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [stop(0%, rgb(100%, 0%, 21.6%, 11%)), stop(100%, .transparent)]
+      }
+    }
+  }
+
+  envEdgeLeft = frame : d.surfaceSheet {
+    left: -180px,
+    top: 160px,
+    width: 260px,
+    height: 540px,
+    opacity: 0.14,
+
+    picture {
+      fill[0].image.ref: image03,
+      height: 458.7px
+    }
+  }
+
+  envEdgeRight = frame : d.surfaceSheet {
+    left: 1356px,
+    top: 160px,
+    width: 260px,
+    height: 540px,
+    opacity: 0.14,
+
+    picture {
+      fill[0].image.ref: image08,
+      height: 701px
+    }
+  }
+
+  // Laptop gepinnt links/mitte: display 780x488 -> 1600x3177 = 1548.8px Höhe, top: 0px
+  pinnedLaptopTop = frame : d.studioLaptop {
+    left: 44px,
+    top: 184px,
+
+    lid {
+      display {
+        width: 780px,
+        height: 488px,
+
+        scrollTrack {
+          thumb {
+            height: 112px
+          }
+        }
+
+        picture {
+          height: 1548.8px
+        }
+      }
+    }
+  }
+
+  editorialPanel = frame {
+    left: 1028px,
+    top: 256px,
+    width: 344px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-5}},
+    children: [kicker, title, body, scrollHint],
+
+    kicker = text {
+      fill: c.colors.color-neutral-400,
+      contents: "STARTSEITE · PINNED",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    title = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Neuer Anstrich\nfür 2017",
+      font-size: s.textSerifBold.text-xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher.",
+      font-size: s.textSerif.text-sm,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+
+    scrollHint = text {
+      fill: c.colors.color-neutral-400,
+      contents: "Scrollposition: oben (Hero)",
+      font-size: s.textMono.text-xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingMono.leading-none
+    }
+  }
+
+  progressBar = frame {
+    left: 60px,
+    bottom: 24px,
+    width: 1320px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stateLabel, track],
+
+    stateLabel = text {
+      fill: c.colors.color-neutral-400,
+      contents: "IN DEVICE · TOP · 45%",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    track = frame {
+      width: 240px,
+      height: 3px,
+      fill: a.alphas.color-white-a10,
+      corner-radius: 2px,
+      children: fillBar,
+
+      fillBar = frame {
+        left: 0px,
+        top: 0px,
+        width: 112px,
+        height: 3px,
+        fill: c.colors.color-neutral-100,
+        corner-radius: 2px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+// ZUSTAND 4 (70 %): Weiterhin gepinnt — Seite scrollt im Gerät nach unten (Fan-Shop sichtbar)
+export scrollState4 = frame {
+  title: "4 · Scrollen im Gerät (70 %)",
+  caption: "Gerät und Text bleiben ruhig gepinnt; nur die ganze Seite (1600×3177) scrollt im Display bis zum Fan-Shop.",
+  left: 5280px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    glow,
+    envEdgeLeft,
+    envEdgeRight,
+    pinnedLaptopScrolled,
+    editorialPanel,
+    progressBar,
+    header
+  ],
+
+  glow = frame {
+    left: 60px,
+    top: 120px,
+    width: 960px,
+    height: 760px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [stop(0%, rgb(100%, 0%, 21.6%, 11%)), stop(100%, .transparent)]
+      }
+    }
+  }
+
+  envEdgeLeft = frame : d.surfaceSheet {
+    left: -180px,
+    top: 160px,
+    width: 260px,
+    height: 540px,
+    opacity: 0.14,
+
+    picture {
+      fill[0].image.ref: image03,
+      height: 458.7px
+    }
+  }
+
+  envEdgeRight = frame : d.surfaceSheet {
+    left: 1356px,
+    top: 160px,
+    width: 260px,
+    height: 540px,
+    opacity: 0.14,
+
+    picture {
+      fill[0].image.ref: image08,
+      height: 701px
+    }
+  }
+
+  // Identischer Laptop, nur picture.top auf -680px gescrollt (zeigt Fan-Shop + Trikots) & Thumb unten!
+  pinnedLaptopScrolled = frame : d.studioLaptop {
+    left: 44px,
+    top: 184px,
+
+    lid {
+      display {
+        scrollTrack {
+          thumb {
+            top: 224px,
+            height: 112px
+          }
+        }
+
+        picture {
+          top: -680px,
+          height: 1548.8px
+        }
+
+        width: 780px,
+        height: 488px
+      }
+    }
+  }
+
+  editorialPanel = frame {
+    left: 1028px,
+    top: 256px,
+    width: 344px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-5}},
+    children: [kicker, title, body, scrollHint],
+
+    kicker = text {
+      fill: c.colors.color-neutral-400,
+      contents: "STARTSEITE · PINNED",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    title = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Neuer Anstrich\nfür 2017",
+      font-size: s.textSerifBold.text-xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher.",
+      font-size: s.textSerif.text-sm,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+
+    scrollHint = text {
+      fill: c.colors.color-neutral-200,
+      contents: "Scrollposition: Fan-Shop",
+      font-size: s.textMono.text-xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: t.leadingMono.leading-none
+    }
+  }
+
+  progressBar = frame {
+    left: 60px,
+    bottom: 24px,
+    width: 1320px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stateLabel, track],
+
+    stateLabel = text {
+      fill: c.colors.color-neutral-400,
+      contents: "IN DEVICE · SCROLLING · 70%",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    track = frame {
+      width: 240px,
+      height: 3px,
+      fill: a.alphas.color-white-a10,
+      corner-radius: 2px,
+      children: fillBar,
+
+      fillBar = frame {
+        left: 0px,
+        top: 0px,
+        width: 172px,
+        height: 3px,
+        fill: c.colors.color-neutral-100,
+        corner-radius: 2px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+// ZUSTAND 5 (100 %): Zoom-Out & Weiterflug auf die nächste Station (Spielerprofil)
+export scrollState5 = frame {
+  title: "5 · Zoom-Out & Weiterflug (100 %)",
+  caption: "Der Rahmen löst sich auf, die Kamera fährt zurück auf die Fläche und schwenkt weiter zum Spielerprofil.",
+  left: 7040px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    glow,
+    prevStartseite,
+    envTopMid,
+    envCenterMid,
+    envTopRight,
+    envBotLeft,
+    nextPlayerFocus,
+    envMidRight,
+    envBotMid,
+    envBotRight,
+    progressBar,
+    header
+  ],
+
+  glow = frame {
+    left: 520px,
+    top: 150px,
+    width: 760px,
+    height: 700px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [stop(0%, rgb(100%, 0%, 21.6%, 12%)), stop(100%, .transparent)]
+      }
+    }
+  }
+
+  // Startseite sinkt zurück in die linke Umgebung
+  prevStartseite = frame : d.surfaceSheet {
+    left: 48px,
+    top: 230px,
+    width: 310px,
+    height: 230px,
+    opacity: 0.3,
+
+    picture {
+      height: 615.5px
+    }
+  }
+
+  envTopMid = frame : d.surfaceSheet {
+    left: 400px,
+    top: 112px,
+    width: 310px,
+    height: 200px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: image07,
+      height: 1129.4px
+    }
+  }
+
+  envCenterMid = frame : d.surfaceSheet {
+    left: 400px,
+    top: 344px,
+    width: 264px,
+    height: 256px,
+    opacity: 0.28,
+
+    picture {
+      fill[0].image.ref: image05,
+      height: 803.7px
+    }
+  }
+
+  envTopRight = frame : d.surfaceSheet {
+    left: 1104px,
+    top: 120px,
+    width: 300px,
+    height: 210px,
+    opacity: 0.3,
+
+    picture {
+      fill[0].image.ref: image18,
+      height: 1397.6px
+    }
+  }
+
+  envBotLeft = frame : d.surfaceSheet {
+    left: 48px,
+    top: 496px,
+    width: 310px,
+    height: 260px,
+    opacity: 0.28,
+
+    picture {
+      fill[0].image.ref: image14,
+      height: 969.5px
+    }
+  }
+
+  // Nächstes Ziel im Anflug: Spielerprofil Willi Orban (image-08) leuchtet auf
+  nextPlayerFocus = frame : d.surfaceSheet {
+    left: 696px,
+    top: 318px,
+    width: 368px,
+    height: 280px,
+    opacity: 0.96,
+    border[0].color: a.alphas.color-white-a50,
+    shadow[0].drop-shadow.blur-radius: 52px,
+    shadow[0].drop-shadow.color: rgb(100%, 0%, 21.6%, 28%),
+    shadow[0].drop-shadow.offset: [0px, 18px],
+    shadow[0].drop-shadow.spread: -4px,
+
+    picture {
+      fill[0].image.ref: image08,
+      height: 992.2px
+    }
+  }
+
+  envMidRight = frame : d.surfaceSheet {
+    left: 1104px,
+    top: 366px,
+    width: 300px,
+    height: 240px,
+    opacity: 0.32,
+
+    picture {
+      fill[0].image.ref: image23,
+      height: 1248.4px
+    }
+  }
+
+  envBotMid = frame : d.surfaceSheet {
+    left: 396px,
+    top: 632px,
+    width: 268px,
+    height: 200px,
+    opacity: 0.26,
+
+    picture {
+      fill[0].image.ref: image04,
+      height: 892.8px
+    }
+  }
+
+  envBotRight = frame : d.surfaceSheet {
+    left: 1104px,
+    top: 638px,
+    width: 300px,
+    height: 200px,
+    opacity: 0.28,
+
+    picture {
+      fill[0].image.ref: designV2,
+      height: 1064px
+    }
+  }
+
+  progressBar = frame {
+    left: 60px,
+    bottom: 24px,
+    width: 1320px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stateLabel, track],
+
+    stateLabel = text {
+      fill: c.colors.color-neutral-400,
+      contents: "NEXT TARGET: SPIELERPROFIL · 100%",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    track = frame {
+      width: 240px,
+      height: 3px,
+      fill: a.alphas.color-white-a10,
+      corner-radius: 2px,
+      children: fillBar,
+
+      fillBar = frame {
+        left: 0px,
+        top: 0px,
+        width: 240px,
+        height: 3px,
+        fill: c.colors.color-neutral-100,
+        corner-radius: 2px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+// ZUSTAND 6: prefers-reduced-motion — Kein Zoom, kein Pinning, sofort bedienbar
+export scrollStateReducedMotion = frame {
+  title: "prefers-reduced-motion · Statischer Modus",
+  caption: "Ohne Kamerafahrt und Scroll-Pinning: Direktes Split-Layout mit nativ scrollbarem Gerät und umschaltbaren Ansichten.",
+  left: 8800px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [leftColumn, staticBrowser, bottomStrip, header],
+
+  leftColumn = frame {
+    left: s.layout.content-inset,
+    top: 196px,
+    width: 392px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [modeKicker, title, copy, viewSwitch],
+
+    modeKicker = text {
+      fill: c.colors.color-neutral-400,
+      contents: "REDUCED MOTION · STATIC VIEW",
+      font-size: s.textMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-none,
+      letter-spacing: t.tracking.tracking-widest
+    }
+
+    title = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Neuer Anstrich\nfür 2017",
+      font-size: s.textSerifBold.text-2xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    copy = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher.",
+      font-size: s.textSerif.text-sm,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+
+    viewSwitch = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          item-gap: l.spacing.spacing-2,
+          wrap: .true,
+          line-gap: l.spacing.spacing-2
+        }
+      },
+      children: [btnHome, btnPlayer, btnV2],
+
+      btnHome = frame : d.filterTabActive {
+        label {
+          contents: "Startseite"
+        }
+      }
+
+      btnPlayer = frame : d.filterTab {
+        label {
+          contents: "Spielerprofil"
+        }
+      }
+
+      btnV2 = frame : d.filterTab {
+        label {
+          contents: "Entwurf V2"
+        }
+      }
+    }
+  }
+
+  staticBrowser = frame : d.studioBrowser {
+    left: 560px,
+    top: 176px,
+
+    display {
+      width: 760px,
+      height: 500px,
+
+      scrollTrack {
+        thumb {
+          height: 112px
+        }
+      }
+
+      picture {
+        height: 1509.1px
+      }
+    }
+  }
+
+  // Statischer Streifen der Nachbarblätter ohne Bewegung
+  bottomStrip = frame {
+    left: s.layout.content-inset,
+    top: 752px,
+    width: s.layout.content-width,
+    layout: {stack: {item-gap: l.spacing.spacing-4}},
+    children: [t1, t2, t3, t4, t5],
+
+    t1 = frame : d.surfaceSheet {
+      width: 227.8px,
+      height: 116px,
+      opacity: 0.65,
+
+      picture {
+        fill[0].image.ref: image03,
+        height: 401.9px
+      }
+    }
+
+    t2 = frame : d.surfaceSheet {
+      width: 227.8px,
+      height: 116px,
+      opacity: 0.65,
+
+      picture {
+        fill[0].image.ref: image04,
+        height: 758.9px
+      }
+    }
+
+    t3 = frame : d.surfaceSheet {
+      width: 227.8px,
+      height: 116px,
+      opacity: 0.65,
+
+      picture {
+        fill[0].image.ref: image07,
+        height: 829.9px
+      }
+    }
+
+    t4 = frame : d.surfaceSheet {
+      width: 227.8px,
+      height: 116px,
+      opacity: 0.65,
+
+      picture {
+        fill[0].image.ref: image08,
+        height: 614.2px
+      }
+    }
+
+    t5 = frame : d.surfaceSheet {
+      width: 227.8px,
+      height: 116px,
+      opacity: 0.65,
+
+      picture {
+        fill[0].image.ref: image23,
+        height: 947.9px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

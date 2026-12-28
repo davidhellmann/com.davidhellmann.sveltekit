@@ -1,0 +1,76 @@
+import "./leipzig.elyx" as rb
+import "./mobile.elyx" as narrow
+import "./gallery.elyx" as bwg
+import "./scroll.elyx" as motion
+
+leipzig = frame : rb.desktop {
+  title: "RB Leipzig · 1440",
+  caption: "Die Startseite, das Spielerprofil und drei mobile Ansichten.",
+  left: 0px,
+  top: 0px
+}
+
+mobile = frame : narrow.mobile {
+  title: "RB Leipzig · 390",
+  caption: "Handy zuerst, Profil ohne Fixierung.",
+  left: 1740px,
+  top: 0px,
+
+  opening {
+    header {
+      logo {
+        left: 10.3px,
+        top: 10.3px
+      }
+    }
+  }
+}
+
+gallery = frame : bwg.gallery {
+  title: "Best Website Gallery · 1440",
+  caption: "Drei Bilder auf Papierweiß, Grau und Schieferblau.",
+  left: 2430px,
+  top: 0px
+}
+
+profile = frame : motion.profile {
+  title: "Profil · 1440 × 900",
+  caption: "Das Profil bleibt unter der Navigation stehen.",
+  left: 0px,
+  top: 6480px
+}
+
+social = frame : motion.social {
+  title: "Social Media · 1440 × 900",
+  caption: "Das Bild läuft bis zu den Social-Media-Fotos.",
+  left: 1740px,
+  top: 6480px
+}
+
+edge = frame : motion.edge {
+  title: "Farbwechsel · 1440 × 900",
+  caption: "Die Schräge im Bild läuft auf beiden Seiten ins Seitenrot weiter.",
+  left: 3480px,
+  top: 6480px
+}
+
+stats = frame : motion.stats {
+  title: "Statistik · 1440 × 900",
+  caption: "Die rote Fläche erreicht den oberen Rand des Fensters.",
+  left: 5220px,
+  top: 6480px
+}
+
+squad = frame : motion.squad {
+  title: "Kader · 1440 × 900",
+  caption: "Die Mannschaft erscheint. Das Fenster löst sich aus der Fixierung.",
+  left: 6960px,
+  top: 6480px
+}
+
+still = frame : motion.still {
+  title: "Reduced motion · 1440 × 900",
+  caption: "Zwei feste Ausschnitte im Lesefluss. Das ganze Profil öffnet sich auf Wunsch.",
+  left: 8700px,
+  top: 6480px
+}

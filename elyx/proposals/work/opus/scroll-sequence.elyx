@@ -1,0 +1,1306 @@
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "components/work-card.elyx" as cards
+import "components/work-hero.elyx" as heroes
+import "proposals/work/opus/stage.elyx" as st
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as shot07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as shot31
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as shot01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot02
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as shot03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as shot18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as shot23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as shot27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as shot28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as shot29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as shot32
+
+export state1 = frame {
+  title: "1. Auftritt",
+  caption: "Der Laptop fährt unter dem Titel hoch. Sein Bild ist die einzige Lichtquelle.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [shell, heroLight, meta, dots, title, heroLaptop, header],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 900px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  heroLight = frame {
+    left: 140px,
+    top: 520px,
+    width: 1160px,
+    height: 720px,
+    opacity: 0.42,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 110px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 1160px,
+      height: 667px,
+      fill: {image: {ref: shot01}}
+    }
+  }
+
+  meta = frame {
+    left: 118.5px,
+    top: 206px,
+    width: 1203px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        item-gap: l.spacing.spacing-6,
+        wrap: .true,
+        line-gap: l.spacing.spacing-2
+      }
+    },
+    children: [row0, row1, row2, row3],
+
+    row0 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "AGENCY",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        contents: "T.",
+        font-size: s.textMono.text-sm
+      }
+    }
+
+    row1 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "2017",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        font-size: s.textMono.text-sm
+      }
+    }
+
+    row2 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "RB LEIPZIG",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        contents: "C.",
+        font-size: s.textMono.text-sm
+      }
+    }
+
+    row3 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "RED BULL CREATIVE",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        contents: "A.",
+        font-size: s.textMono.text-sm
+      }
+    }
+  }
+
+  dots = frame {
+    left: 656px,
+    top: 246px,
+    layout: {stack: {item-gap: l.spacing.spacing-4}},
+    children: [dot0, dot1, dot2],
+
+    dot0 = frame : heroes.colorDot {
+      fill[0].color: rgb(100%, 0%, 21.5686%)
+    }
+
+    dot1 = frame : heroes.colorDot {
+      fill[0].color: .white
+    }
+
+    dot2 = frame : heroes.colorDot {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+  }
+
+  title = text {
+    left: 118.5px,
+    top: 304px,
+    width: 1203px,
+    fill: c.colors.color-neutral-50,
+    contents: "RB Leipzig",
+    font-size: s.textSerifBold.text-7xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-none,
+    align: .center
+  }
+
+  heroLaptop = frame : st.stageLaptop {
+    left: 189px,
+    top: 542px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: shot01,
+          width: 1040px,
+          height: 598px
+        }
+
+        width: 1040px,
+        height: 598px
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export state2 = frame {
+  title: "2. Zwei Entwürfe",
+  caption: "Der Laptop steht. Beim Scrollen schiebt sich Design v2 über v1, der Griff geht auch von Hand.",
+  left: 1740px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    compareHeadline,
+    compareBody,
+    compareTrail,
+    compareFade,
+    compareLight,
+    compareLaptop,
+    compareSecond,
+    compareHandle,
+    labelV1,
+    labelV2,
+    header
+  ],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 900px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  compareHeadline = text {
+    left: 118.5px,
+    top: 150px,
+    width: 480px,
+    fill: c.colors.color-neutral-50,
+    contents: "Irgendwann machte es klick",
+    font-size: s.textSerifBold.text-2xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-tight
+  }
+
+  compareBody = text {
+    left: 701.5px,
+    top: 158px,
+    width: 620px,
+    fill: c.colors.color-neutral-300,
+    subrange: [
+      {range: [25, 33], underline: .single, fill: c.colors.color-neutral-50},
+      {range: [35, 41], underline: .single, fill: c.colors.color-neutral-50},
+      {range: [43, 49], underline: .single, fill: c.colors.color-neutral-50},
+      {range: [54, 57], underline: .single, fill: c.colors.color-neutral-50}
+    ],
+    contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen.",
+    font-size: s.textSerif.text-base,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-normal,
+    line-height: t.leadingSerif.leading-relaxed
+  }
+
+  compareTrail = frame {
+    left: 320px,
+    top: 290px,
+    width: 800px,
+    height: 610px,
+    overflow: .clip,
+    children: [left, right],
+
+    left = frame {
+      left: 0px,
+      top: 0px,
+      width: 376px,
+      height: 610px,
+      overflow: .clip,
+      children: picture1,
+
+      picture1 = frame {
+        left: 0px,
+        top: 40px,
+        width: 800px,
+        height: 3291.3px,
+        opacity: 0.32,
+        fill: {image: {ref: designV1}}
+      }
+    }
+
+    right = frame {
+      left: 376px,
+      top: 0px,
+      width: 424px,
+      height: 610px,
+      overflow: .clip,
+      children: picture2,
+
+      picture2 = frame {
+        left: -376px,
+        top: 40px,
+        width: 800px,
+        height: 2837.3px,
+        opacity: 0.32,
+        fill: {image: {ref: designV2}}
+      }
+    }
+  }
+
+  compareFade = frame : st.stageTrail {
+    left: 320px,
+    top: 290px,
+    width: 800px,
+    height: 610px,
+
+    fadeTop {
+      height: 200px
+    }
+
+    fadeBottom {
+      height: 260px
+    }
+
+    picture {
+      display: .none
+    }
+  }
+
+  compareLight = frame {
+    left: 240px,
+    top: 330px,
+    width: 960px,
+    height: 560px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 110px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 960px,
+      height: 3949.6px,
+      fill: {image: {ref: designV1}}
+    }
+  }
+
+  compareLaptop = frame : st.stageLaptop {
+    left: 309px,
+    top: 312px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: designV1,
+          width: 800px,
+          height: 3291.3px
+        }
+
+        width: 800px,
+        height: 500px
+      }
+    }
+  }
+
+  compareSecond = frame {
+    left: 696px,
+    top: 330px,
+    width: 424px,
+    height: 500px,
+    corner-radius: [0px, 5px, 5px, 0px],
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: -376px,
+      top: 0px,
+      width: 800px,
+      height: 2837.3px,
+      fill: {image: {ref: designV2}}
+    }
+  }
+
+  compareHandle = frame : st.compareHandle {
+    left: 674px,
+    top: 330px,
+    width: 44px,
+    height: 500px,
+
+    knob {
+      top: 80%
+    }
+  }
+
+  labelV1 = text {
+    left: 118.5px,
+    top: 360px,
+    width: 120px,
+    fill: c.colors.color-neutral-300,
+    contents: "Design v1",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  labelV2 = text {
+    left: 1201.5px,
+    top: 360px,
+    width: 120px,
+    fill: c.colors.color-neutral-300,
+    contents: "Design v2",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed,
+    align: .right
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export state3 = frame {
+  title: "3. Seite läuft durch",
+  caption: "Der Laptop ist nach rechts gerückt und steht. Die Mannschaftsseite läuft hinter ihm durch, hell ist nur das Display.",
+  left: 3480px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    pagesTrail,
+    pagesLight,
+    pagesLaptop,
+    pagesText,
+    pagesSteps,
+    header
+  ],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 900px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  pagesTrail = frame : st.stageTrail {
+    left: 572px,
+    top: 0px,
+    height: 900px,
+
+    picture {
+      top: -60px,
+      width: 720px
+    }
+  }
+
+  pagesLight = frame {
+    left: 512px,
+    top: 165px,
+    width: 840px,
+    height: 570px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 100px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: -225px,
+      width: 840px,
+      height: 3060.3999px,
+      fill: {image: {ref: shot07}}
+    }
+  }
+
+  pagesLaptop = frame : st.stageLaptop {
+    left: 561px,
+    top: 207px,
+
+    lid {
+      display {
+        picture {
+          top: -285px,
+          width: 720px
+        }
+      }
+    }
+  }
+
+  pagesText = frame {
+    left: 118.5px,
+    top: 185px,
+    width: 360px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [headline, body],
+
+    headline = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Durch alle Unterseiten",
+      font-size: s.textSerifBold.text-2xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten.",
+      font-size: s.textSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  pagesSteps = frame {
+    left: 118.5px,
+    top: 580px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+    children: [step0, step1, step2, step3, step4],
+
+    step0 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Startseite",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step1 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Alle Neuigkeiten",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step2 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: rgb(100%, 0%, 21.5686%),
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-50,
+        contents: "1. Mannschaft",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step3 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Bulli",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step4 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Red Bull Arena",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export state4 = frame {
+  title: "4. Nächste Seite",
+  caption: "Gleicher Platz, neue Seite. Die Liste links springt mit, das Licht wechselt die Farbe.",
+  left: 5220px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    pagesTrail,
+    pagesLight,
+    pagesLaptop,
+    pagesText,
+    pagesSteps,
+    header
+  ],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 900px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  pagesTrail = frame : st.stageTrail {
+    left: 572px,
+    top: 0px,
+    height: 900px,
+
+    picture {
+      fill[0].image.ref: shot18,
+      top: -1240px,
+      width: 720px,
+      height: 3354.6px
+    }
+  }
+
+  pagesLight = frame {
+    left: 512px,
+    top: 165px,
+    width: 840px,
+    height: 570px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 100px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: -1405px,
+      width: 840px,
+      height: 3913.7px,
+      fill: {image: {ref: shot18}}
+    }
+  }
+
+  pagesLaptop = frame : st.stageLaptop {
+    left: 561px,
+    top: 207px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: shot18,
+          top: -1465px,
+          width: 720px,
+          height: 3354.6px
+        }
+      }
+    }
+  }
+
+  pagesText = frame {
+    left: 118.5px,
+    top: 185px,
+    width: 360px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [headline, body],
+
+    headline = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Durch alle Unterseiten",
+      font-size: s.textSerifBold.text-2xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten.",
+      font-size: s.textSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  pagesSteps = frame {
+    left: 118.5px,
+    top: 580px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+    children: [step0, step1, step2, step3, step4],
+
+    step0 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Startseite",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step1 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Alle Neuigkeiten",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step2 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "1. Mannschaft",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step3 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: rgb(100%, 0%, 21.5686%),
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-50,
+        contents: "Bulli",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step4 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Red Bull Arena",
+        font-size: s.textSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export state5 = frame {
+  title: "5. Laptop wird Phone",
+  caption: "Das Display wird schmaler wie ein Browserfenster, der Fuß klappt weg. Am Umbruch springt das Bild auf die Handy-Ansicht.",
+  left: 6960px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [shell, morphLight, morphDevice, header],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 900px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  morphLight = frame {
+    left: 420px,
+    top: 180px,
+    width: 600px,
+    height: 560px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 100px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 600px,
+      height: 1191.5px,
+      fill: {image: {ref: shot02}}
+    }
+  }
+
+  morphDevice = frame : st.stageLaptop {
+    left: 494px,
+    top: 200px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: shot02,
+          left: -76px,
+          width: 717px,
+          height: 1423.8px
+        }
+
+        width: 430px,
+        height: 540px,
+        corner-radius: 14px
+      }
+
+      foot {
+        left: 60px,
+        right: 60px,
+        opacity: 0.35
+      }
+
+      hinge {
+        display: .none
+      }
+
+      corner-radius: 26px
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export state6 = frame {
+  title: "6. Quer durchs Phone",
+  caption: "Jetzt läuft das Material quer: ein Handy-Bild nach dem anderen durch das stehende Phone.",
+  left: 8700px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [shell, phoneLight, phoneRow, phoneDevice, phoneLabel, header],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 900px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  phoneLight = frame {
+    left: 470px,
+    top: 170px,
+    width: 500px,
+    height: 660px,
+    opacity: 0.55,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 100px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 500px,
+      height: 889.3px,
+      fill: {image: {ref: shot31}}
+    }
+  }
+
+  phoneRow = frame {
+    left: 28.8px,
+    top: 265.2px,
+    width: 1382.4px,
+    height: 469.6px,
+    overflow: .clip,
+    children: [screen28, screen29, screen27, screen32, fadeLeft, fadeRight],
+
+    screen28 = frame {
+      left: -72.8px,
+      top: 0px,
+      width: 264px,
+      height: 469.6px,
+      opacity: 0.38,
+      fill: {image: {ref: shot28}},
+      corner-radius: 20px
+    }
+
+    screen29 = frame {
+      left: 227.2px,
+      top: 0px,
+      width: 264px,
+      height: 469.6px,
+      opacity: 0.38,
+      fill: {image: {ref: shot29}},
+      corner-radius: 20px
+    }
+
+    screen27 = frame {
+      left: 891.2px,
+      top: 0px,
+      width: 264px,
+      height: 469.6px,
+      opacity: 0.38,
+      fill: {image: {ref: shot27}},
+      corner-radius: 20px
+    }
+
+    screen32 = frame {
+      left: 1191.2px,
+      top: 0px,
+      width: 264px,
+      height: 469.6px,
+      opacity: 0.38,
+      fill: {image: {ref: shot32}},
+      corner-radius: 20px
+    }
+
+    fadeLeft = frame {
+      left: 0px,
+      top: 0px,
+      bottom: 0px,
+      width: 200px,
+      fill: {
+        linear-gradient: {
+          angle: 90deg,
+          stops: [
+            stop(0%, c.colors.color-neutral-950),
+            stop(100%, rgb(4.6959%, 3.9356%, 3.55%, 0%))
+          ]
+        }
+      }
+    }
+
+    fadeRight = frame {
+      top: 0px,
+      right: 0px,
+      bottom: 0px,
+      width: 200px,
+      fill: {
+        linear-gradient: {
+          angle: 270deg,
+          stops: [
+            stop(0%, c.colors.color-neutral-950),
+            stop(100%, rgb(4.6959%, 3.9356%, 3.55%, 0%))
+          ]
+        }
+      }
+    }
+  }
+
+  phoneDevice = frame : st.stagePhone {
+    left: 546px,
+    top: 201.4px,
+
+    display {
+      picture {
+        width: 320px
+      }
+    }
+  }
+
+  phoneLabel = text {
+    left: 520px,
+    top: 828px,
+    width: 400px,
+    fill: c.colors.color-neutral-300,
+    contents: "Spielerprofil",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed,
+    align: .center
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}
+
+export reducedMotion = frame {
+  title: "Mit prefers-reduced-motion",
+  caption: "Nichts steht fest, nichts läuft. Die fünf Seiten der Szene liegen ganz und hell nebeneinander.",
+  left: 10440px,
+  top: 0px,
+  width: 1440px,
+  height: 1400px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    headline,
+    page2,
+    label2,
+    page3,
+    label3,
+    page7,
+    label7,
+    page18,
+    label18,
+    page23,
+    label23,
+    header
+  ],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 1400px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  headline = text {
+    left: 118.5px,
+    top: 170px,
+    width: 600px,
+    fill: c.colors.color-neutral-50,
+    contents: "Durch alle Unterseiten",
+    font-size: s.textSerifBold.text-2xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-tight
+  }
+
+  page2 = frame {
+    left: 118.5px,
+    top: 280px,
+    width: 221.4px,
+    height: 439.7px,
+    fill: {image: {ref: shot02}},
+    corner-radius: l.radii.radius-lg
+  }
+
+  label2 = text {
+    left: 118.5px,
+    top: 246px,
+    width: 221.4px,
+    fill: c.colors.color-neutral-300,
+    contents: "Startseite",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  page3 = frame {
+    left: 363.9px,
+    top: 280px,
+    width: 221.4px,
+    height: 390.6px,
+    fill: {image: {ref: shot03}},
+    corner-radius: l.radii.radius-lg
+  }
+
+  label3 = text {
+    left: 363.9px,
+    top: 246px,
+    width: 221.4px,
+    fill: c.colors.color-neutral-300,
+    contents: "Alle Neuigkeiten",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  page7 = frame {
+    left: 609.3px,
+    top: 280px,
+    width: 221.4px,
+    height: 806.6px,
+    fill: {image: {ref: shot07}},
+    corner-radius: l.radii.radius-lg
+  }
+
+  label7 = text {
+    left: 609.3px,
+    top: 246px,
+    width: 221.4px,
+    fill: c.colors.color-neutral-300,
+    contents: "1. Mannschaft",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  page18 = frame {
+    left: 854.7px,
+    top: 280px,
+    width: 221.4px,
+    height: 1031.5px,
+    fill: {image: {ref: shot18}},
+    corner-radius: l.radii.radius-lg
+  }
+
+  label18 = text {
+    left: 854.7px,
+    top: 246px,
+    width: 221.4px,
+    fill: c.colors.color-neutral-300,
+    contents: "Bulli",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  page23 = frame {
+    left: 1100.1px,
+    top: 280px,
+    width: 221.4px,
+    height: 921.4px,
+    fill: {image: {ref: shot23}},
+    corner-radius: l.radii.radius-lg
+  }
+
+  label23 = text {
+    left: 1100.1px,
+    top: 246px,
+    width: 221.4px,
+    fill: c.colors.color-neutral-300,
+    contents: "Red Bull Arena",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

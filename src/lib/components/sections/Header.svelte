@@ -3,6 +3,7 @@
   import { cx } from "#lib/utils/classNames.js";
   import NavigationMain from "#lib/components/navigation/Main.svelte";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
+  import type { Surface } from "#lib/work/showcase.js";
   import meHi from "#lib/images/me-hi.avif";
 
   type HeaderProps = {
@@ -10,9 +11,11 @@
     className?: string;
     isScrolled?: boolean;
     isPhotos?: boolean;
+    /** Colours of a page that brings its own, such as a project page. */
+    surface?: Surface;
   };
 
-  let { compName = "Header", className, isScrolled = false, isPhotos = false }: HeaderProps = $props();
+  let { compName = "Header", className, isScrolled = false, isPhotos = false, surface }: HeaderProps = $props();
 </script>
 
 <header class={cx("header fluid-grid", className)} data-comp={compName} data-scrolled={isScrolled ? "" : undefined}>
@@ -22,7 +25,7 @@
         <img src={meHi} alt="" width="64" height="64" decoding="async" />
       </a>
     </div>
-    <NavigationMain theme={isPhotos ? "photos" : "default"} className="header-nav" />
+    <NavigationMain theme={isPhotos ? "photos" : surface ? "project" : "default"} {surface} className="header-nav" />
   </div>
 </header>
 

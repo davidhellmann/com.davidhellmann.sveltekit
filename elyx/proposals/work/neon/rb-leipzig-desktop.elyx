@@ -1,0 +1,1246 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/work-hero.elyx" as heroes
+import "components/work-card.elyx" as cards
+import "components/prev-next.elyx" as pager
+import "proposals/work/neon/devices.elyx" as d
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as image01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as image03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as image04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as image05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as image06
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as image07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as image09
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-13.jpg" as image13
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as image14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as image15
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as image16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as image18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as image19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as image21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as image23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as image26
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as image27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as image28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as image29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as image30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as image32
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as image33
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-34.jpg" as image34
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as image35
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+
+// RB Leipzig — Desktop 1440 ("Die Fläche")
+export rbLeipzigDesktop = frame {
+  title: "RB Leipzig — Desktop 1440",
+  caption: "Vollständige Detailseite: räumliche Fläche, geführter Gerätefokus, Mobile-Trio und Kontaktbogen",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 6760px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    ambientGlowTop,
+    ambientGlowMid,
+    projectIntro,
+    heroStage,
+    stationDetail,
+    stationConcept,
+    stationMobile,
+    surfaceArchive,
+    prevNext,
+    footer,
+    header
+  ],
+
+  ambientGlowTop = frame {
+    left: 120px,
+    top: -160px,
+    width: 1200px,
+    height: 1200px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [
+          stop(0%, rgb(100%, 0%, 21.6%, 11%)),
+          stop(55%, rgb(1.2%, 7.1%, 17.6%, 8%)),
+          stop(100%, .transparent)
+        ]
+      }
+    }
+  }
+
+  ambientGlowMid = frame {
+    left: 360px,
+    top: 3420px,
+    width: 980px,
+    height: 980px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [
+          stop(0%, rgb(100%, 0%, 21.6%, 8%)),
+          stop(60%, rgb(1.2%, 7.1%, 17.6%, 6%)),
+          stop(100%, .transparent)
+        ]
+      }
+    }
+  }
+
+  // 1. Projektheader: kompakt, klar, luftig
+  projectIntro = frame {
+    left: s.layout.content-inset,
+    top: 204px,
+    width: s.layout.content-width,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-10}},
+    children: [topMetaBar, titleBlock, introRow],
+
+    topMetaBar = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [metaItems, metaRight],
+
+      metaItems = frame {
+        layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-6}},
+        children: [typeRow, yearRow, clientRow, agencyRow],
+
+        typeRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "AGENCY"
+          }
+
+          prefix {
+            contents: "T."
+          }
+        }
+
+        yearRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "2017"
+          }
+        }
+
+        clientRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "RB LEIPZIG"
+          }
+
+          prefix {
+            contents: "C."
+          }
+        }
+
+        agencyRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "RED BULL CREATIVE"
+          }
+
+          prefix {
+            contents: "A."
+          }
+        }
+      }
+
+      metaRight = frame {
+        layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-6}},
+        children: [colorDots, liveLink],
+
+        colorDots = frame {
+          layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-3}},
+          children: [dotRed, dotWhite, dotNavy],
+
+          dotRed = frame : heroes.colorDot {
+            width: 20px,
+            height: 20px,
+            corner-radius: 10px,
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 26px,
+              height: 26px,
+              corner-radius: 13px
+            }
+          }
+
+          dotWhite = frame : heroes.colorDot {
+            width: 20px,
+            height: 20px,
+            corner-radius: 10px,
+            fill[0].color: .white,
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 26px,
+              height: 26px,
+              corner-radius: 13px
+            }
+          }
+
+          dotNavy = frame : heroes.colorDot {
+            width: 20px,
+            height: 20px,
+            corner-radius: 10px,
+            fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 26px,
+              height: 26px,
+              corner-radius: 13px
+            }
+          }
+        }
+
+        liveLink = frame : d.projectLink {
+          label {
+            contents: "rbleipzig.com"
+          }
+        }
+      }
+    }
+
+    titleBlock = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "RB Leipzig",
+      font-size: s.textSerifBold.text-6xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-none
+    }
+
+    introRow = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [leadText, roleColumn],
+
+      leadText = text {
+        width: 680px,
+        fill: c.colors.color-neutral-200,
+        contents: "ER BE EL! Oder auch RB Leipzig. Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher.",
+        font-size: s.textSerif.text-base,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+
+      roleColumn = frame {
+        width: 380px,
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+        padding: [l.spacing.spacing-1, 0px, 0px],
+        children: [roleKicker, tagRow],
+
+        roleKicker = text {
+          fill: c.colors.color-neutral-400,
+          contents: "DISCIPLINES",
+          font-size: s.textMono.text-2xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-medium,
+          line-height: t.leadingMono.leading-none,
+          letter-spacing: t.tracking.tracking-widest
+        }
+
+        tagRow = frame {
+          width: 100%,
+          layout: {
+            stack: {
+              item-gap: l.spacing.spacing-2,
+              wrap: .true,
+              line-gap: l.spacing.spacing-2
+            }
+          },
+          children: [tagDesign, tagFrontend, tagUx],
+
+          tagDesign = frame : d.disciplineTag {
+            label {
+              contents: "Design"
+            }
+          }
+
+          tagFrontend = frame : d.disciplineTag {
+            label {
+              contents: "Frontend Development"
+            }
+          }
+
+          tagUx = frame : d.disciplineTag {
+            label {
+              contents: "UX"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Hero-Bühne: Die Fläche öffnet sich randlos, Startseite landet im Laptop
+  heroStage = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 820px,
+    fill: rgb(3.8%, 3.3%, 3.1%),
+    overflow: .clip,
+    children: [
+      bgNews,
+      bgMedia,
+      bgArticle,
+      bgAcademy,
+      bgSquad,
+      bgTickets,
+      bgPlayer,
+      bgArena,
+      topFade,
+      bottomFade,
+      heroLaptop,
+      stageCaption
+    ],
+
+    // Umgebung auf der Fläche: flach, ruhig, abgedunkelt
+    bgNews = frame : d.surfaceSheet {
+      left: -36px,
+      top: 40px,
+      width: 248px,
+      height: 336px,
+      opacity: 0.34,
+
+      picture {
+        fill[0].image.ref: image03,
+        height: 437.6px
+      }
+    }
+
+    bgMedia = frame : d.surfaceSheet {
+      left: -36px,
+      top: 408px,
+      width: 248px,
+      height: 364px,
+      opacity: 0.3,
+
+      picture {
+        fill[0].image.ref: image05,
+        height: 755px
+      }
+    }
+
+    bgArticle = frame : d.surfaceSheet {
+      left: 244px,
+      top: 16px,
+      width: 236px,
+      height: 292px,
+      opacity: 0.24,
+
+      picture {
+        fill[0].image.ref: image04,
+        height: 786.2px
+      }
+    }
+
+    bgAcademy = frame : d.surfaceSheet {
+      left: 244px,
+      top: 520px,
+      width: 236px,
+      height: 276px,
+      opacity: 0.28,
+
+      picture {
+        fill[0].image.ref: image14,
+        height: 738.1px
+      }
+    }
+
+    bgSquad = frame : d.surfaceSheet {
+      left: 960px,
+      top: 16px,
+      width: 236px,
+      height: 292px,
+      opacity: 0.3,
+
+      picture {
+        fill[0].image.ref: image07,
+        height: 859.8px
+      }
+    }
+
+    bgTickets = frame : d.surfaceSheet {
+      left: 960px,
+      top: 520px,
+      width: 236px,
+      height: 276px,
+      opacity: 0.28,
+
+      picture {
+        fill[0].image.ref: image21,
+        height: 403.6px
+      }
+    }
+
+    bgPlayer = frame : d.surfaceSheet {
+      left: 1228px,
+      top: 40px,
+      width: 248px,
+      height: 336px,
+      opacity: 0.34,
+
+      picture {
+        fill[0].image.ref: image08,
+        height: 668.7px
+      }
+    }
+
+    bgArena = frame : d.surfaceSheet {
+      left: 1228px,
+      top: 408px,
+      width: 248px,
+      height: 364px,
+      opacity: 0.3,
+
+      picture {
+        fill[0].image.ref: image23,
+        height: 1032px
+      }
+    }
+
+    topFade = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 92px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, c.colors.color-neutral-950),
+            stop(100%, rgb(4.7%, 3.9%, 3.6%, 0%))
+          ]
+        }
+      }
+    }
+
+    bottomFade = frame {
+      left: 0px,
+      bottom: 0px,
+      width: 1440px,
+      height: 96px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(4.7%, 3.9%, 3.6%, 0%)),
+            stop(100%, c.colors.color-neutral-950)
+          ]
+        }
+      }
+    }
+
+    // Fokus im Gerät: Startseite (ganze Seite, 1600x3177 -> bei 820px Breite = 1628.2px Höhe)
+    heroLaptop = frame : d.studioLaptop {
+      left: 228px,
+      top: 108px
+    }
+
+    stageCaption = frame {
+      left: 0px,
+      top: 742px,
+      width: 1440px,
+      layout: {
+        stack: {
+          justify-content: .center,
+          align-items: .center,
+          item-gap: l.spacing.spacing-3
+        }
+      },
+      children: [capTitle, capDot, capMeta],
+
+      capTitle = text {
+        fill: c.colors.color-neutral-200,
+        contents: "Startseite",
+        font-size: s.textMono.text-xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: t.leadingMono.leading-none
+      }
+
+      capDot = frame {
+        width: 3px,
+        height: 3px,
+        fill: c.colors.color-neutral-600,
+        corner-radius: 2px
+      }
+
+      capMeta = text {
+        fill: c.colors.color-neutral-400,
+        contents: "FULL PAGE IN VIEWPORT",
+        font-size: s.textMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+    }
+  }
+
+  // 3. Station 1: Editorial Split — Weiterentwickeln, nicht neu erfinden
+  stationDetail = frame {
+    left: 0px,
+    top: 1680px,
+    width: 1440px,
+    height: 760px,
+    children: [copyCol, visualStage],
+
+    copyCol = frame {
+      left: s.layout.content-inset,
+      top: 136px,
+      width: 400px,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+      children: [kicker, heading, body, captionLine],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "DETAIL VIEW",
+        font-size: s.textMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        width: 100%,
+        fill: c.colors.color-neutral-50,
+        contents: "Vertrautes\nweiterführen",
+        font-size: s.textSerifBold.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      body = text {
+        width: 100%,
+        fill: c.colors.color-neutral-300,
+        contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden. Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen.",
+        font-size: s.textSerif.text-base,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+
+      captionLine = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Spielerprofil · Ganze Seite",
+        font-size: s.textMono.text-xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none
+      }
+    }
+
+    visualStage = frame {
+      left: 560px,
+      top: 0px,
+      width: 880px,
+      height: 760px,
+      overflow: .clip,
+      children: [envSquad, envBulli, envArticle, focusBrowser],
+
+      envSquad = frame : d.surfaceSheet {
+        left: 20px,
+        top: 24px,
+        width: 240px,
+        height: 400px,
+        opacity: 0.28,
+
+        picture {
+          fill[0].image.ref: image07,
+          height: 874.4px
+        }
+      }
+
+      envBulli = frame : d.surfaceSheet {
+        left: 644px,
+        top: 16px,
+        width: 240px,
+        height: 300px,
+        opacity: 0.24,
+
+        picture {
+          fill[0].image.ref: image18,
+          height: 1118.1px
+        }
+      }
+
+      envArticle = frame : d.surfaceSheet {
+        left: 616px,
+        top: 380px,
+        width: 268px,
+        height: 356px,
+        opacity: 0.28,
+
+        picture {
+          fill[0].image.ref: image04,
+          height: 892.8px
+        }
+      }
+
+      // Fokus: Spielerprofil Willi Orban (1600x4314 -> bei 740px = 1995.2px)
+      focusBrowser = frame : d.studioBrowser {
+        left: 64px,
+        top: 86px,
+
+        display {
+          picture {
+            fill[0].image.ref: image08,
+            height: 1995.2px
+          }
+
+          scrollTrack {
+            thumb {
+              top: 24px,
+              height: 120px
+            }
+          }
+
+          width: 740px
+        }
+      }
+    }
+  }
+
+  // 4. Station 2: Konzept & Stil — Design-Iterationen V1 vs V2 auf der Fläche
+  stationConcept = frame {
+    left: 0px,
+    top: 2580px,
+    width: 1440px,
+    height: 980px,
+    children: [conceptHeader, conceptStage],
+
+    conceptHeader = frame {
+      left: s.layout.content-inset,
+      top: 0px,
+      width: s.layout.content-width,
+      layout: {stack: {justify-content: .space-between}},
+      children: [titleCol, copyText],
+
+      titleCol = frame {
+        width: 440px,
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+        children: [kicker, heading],
+
+        kicker = text {
+          fill: c.colors.color-neutral-400,
+          contents: "DESIGN DIRECTION",
+          font-size: s.textMono.text-2xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-medium,
+          line-height: t.leadingMono.leading-none,
+          letter-spacing: t.tracking.tracking-widest
+        }
+
+        heading = text {
+          width: 100%,
+          fill: c.colors.color-neutral-50,
+          contents: "Konzept & Stil",
+          font-size: s.textSerifBold.text-2xl,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-extrabold,
+          line-height: t.leadingSerifBold.leading-tight
+        }
+      }
+
+      copyText = text {
+        width: 680px,
+        fill: c.colors.color-neutral-300,
+        contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen doch irgendwann machte es klick und wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten.",
+        font-size: s.textSerif.text-base,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+    }
+
+    conceptStage = frame {
+      left: 0px,
+      top: 256px,
+      width: 1440px,
+      height: 700px,
+      overflow: .clip,
+      children: [envArenaLeft, envNlzRight, v1Group, v2Group],
+
+      envArenaLeft = frame : d.surfaceSheet {
+        left: -60px,
+        top: 84px,
+        width: 210px,
+        height: 520px,
+        opacity: 0.24,
+
+        picture {
+          fill[0].image.ref: image23,
+          height: 873.9px
+        }
+      }
+
+      envNlzRight = frame : d.surfaceSheet {
+        left: 1290px,
+        top: 84px,
+        width: 210px,
+        height: 520px,
+        opacity: 0.24,
+
+        picture {
+          fill[0].image.ref: image15,
+          height: 1119.6px
+        }
+      }
+
+      // Entwurf V1 (1440x5924 -> bei 420px = 1727.8px)
+      v1Group = frame {
+        left: 176px,
+        top: 76px,
+        width: 420px,
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+        children: [sheetV1, v1Label],
+
+        sheetV1 = frame : d.surfaceSheet {
+          width: 420px,
+          height: 530px,
+          opacity: 0.72,
+
+          picture {
+            fill[0].image.ref: designV1,
+            height: 1727.8px
+          }
+        }
+
+        v1Label = text {
+          fill: c.colors.color-neutral-400,
+          contents: "Entwurf V1 · Umgebung",
+          font-size: s.textMono.text-xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: t.leadingMono.leading-none
+        }
+      }
+
+      // Entwurf V2 im Studio-Browser (1440x5107 -> bei 640px = 2269.8px)
+      v2Group = frame {
+        left: 636px,
+        top: 24px,
+        width: 642px,
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+        children: [browserV2, v2Label],
+
+        browserV2 = frame : d.studioBrowser {
+          display {
+            picture {
+              fill[0].image.ref: designV2,
+              height: 2269.8px
+            }
+
+            width: 640px,
+
+            scrollTrack {
+              thumb {
+                height: 108px
+              }
+            }
+          }
+        }
+
+        v2Label = text {
+          fill: c.colors.color-neutral-200,
+          contents: "Entwurf V2 · Fokus im Viewport",
+          font-size: s.textMono.text-xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: t.leadingMono.leading-none
+        }
+      }
+    }
+  }
+
+  // 5. Station 3: Mobile Cluster — 9 Einzelbildschirme (kein Scrollen im Gerät!)
+  stationMobile = frame {
+    left: 0px,
+    top: 3700px,
+    width: 1440px,
+    height: 1000px,
+    children: [mobileHeader, mobileStage],
+
+    mobileHeader = frame {
+      left: s.layout.content-inset,
+      top: 0px,
+      width: s.layout.content-width,
+      layout: {stack: {justify-content: .space-between}},
+      children: [titleCol, copyText],
+
+      titleCol = frame {
+        width: 440px,
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+        children: [kicker, heading],
+
+        kicker = text {
+          fill: c.colors.color-neutral-400,
+          contents: "FRONTEND & MOBILE",
+          font-size: s.textMono.text-2xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-medium,
+          line-height: t.leadingMono.leading-none,
+          letter-spacing: t.tracking.tracking-widest
+        }
+
+        heading = text {
+          width: 100%,
+          fill: c.colors.color-neutral-50,
+          contents: "Auf dem\nSmartphone",
+          font-size: s.textSerifBold.text-2xl,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-extrabold,
+          line-height: t.leadingSerifBold.leading-tight
+        }
+      }
+
+      copyText = text {
+        width: 680px,
+        fill: c.colors.color-neutral-300,
+        contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version vom Baukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich. Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen. Alles in allem finde ich die Website sehr gelungen. Für mich neben der ManCity Website nach wie vor (auch schon die alte Website) ein Benchmark im Bereich Fußball.",
+        font-size: s.textSerif.text-base,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+    }
+
+    mobileStage = frame {
+      left: 0px,
+      top: 376px,
+      width: 1440px,
+      height: 610px,
+      overflow: .clip,
+      children: [
+        envM28,
+        envM29,
+        envM30,
+        envM32,
+        envM34,
+        envM35,
+        phoneLeft,
+        phoneCenter,
+        phoneRight
+      ],
+
+      // 6 umgebende Mobile-Einzelscreens (375x667 -> 180x320, unverzerrt)
+      envM28 = frame : d.surfaceSheet {
+        left: 24px,
+        top: 64px,
+        width: 180px,
+        height: 320px,
+        opacity: 0.3,
+
+        picture {
+          fill[0].image.ref: image28,
+          height: 320.2px
+        }
+      }
+
+      envM29 = frame : d.surfaceSheet {
+        left: 92px,
+        top: 256px,
+        width: 180px,
+        height: 320px,
+        opacity: 0.24,
+
+        picture {
+          fill[0].image.ref: image29,
+          height: 320.2px
+        }
+      }
+
+      envM30 = frame : d.surfaceSheet {
+        left: 432px,
+        top: 40px,
+        width: 162px,
+        height: 288px,
+        opacity: 0.22,
+
+        picture {
+          fill[0].image.ref: image30,
+          height: 288.1px
+        }
+      }
+
+      envM32 = frame : d.surfaceSheet {
+        left: 846px,
+        top: 40px,
+        width: 162px,
+        height: 288px,
+        opacity: 0.22,
+
+        picture {
+          fill[0].image.ref: image32,
+          height: 288.1px
+        }
+      }
+
+      envM34 = frame : d.surfaceSheet {
+        left: 1168px,
+        top: 256px,
+        width: 180px,
+        height: 320px,
+        opacity: 0.24,
+
+        picture {
+          fill[0].image.ref: image34,
+          height: 320.2px
+        }
+      }
+
+      envM35 = frame : d.surfaceSheet {
+        left: 1236px,
+        top: 64px,
+        width: 180px,
+        height: 320px,
+        opacity: 0.3,
+
+        picture {
+          fill[0].image.ref: image35,
+          height: 320.2px
+        }
+      }
+
+      // Fokus-Trio in Studio-Phones (je 284px breit, 524px hoch, exaktes 9:16-Verhältnis)
+      phoneLeft = frame : d.studioPhone {
+        left: 256px,
+        top: 68px,
+
+        display {
+          picture {
+            fill[0].image.ref: image27
+          }
+        }
+      }
+
+      phoneCenter = frame : d.studioPhone {
+        left: 578px,
+        top: 20px
+      }
+
+      phoneRight = frame : d.studioPhone {
+        left: 900px,
+        top: 68px,
+
+        display {
+          picture {
+            fill[0].image.ref: image33
+          }
+        }
+      }
+    }
+  }
+
+  // 6. Die gesamte Fläche: alle weiteren Ansichten geordnet im ruhigen Kontaktbogen
+  surfaceArchive = frame {
+    left: s.layout.content-inset,
+    top: 4840px,
+    width: s.layout.content-width,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-10}},
+    children: [archiveBar, archiveGrid, archiveHint],
+
+    archiveBar = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .end}},
+      children: [headingGroup, filterGroup],
+
+      headingGroup = frame {
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+        children: [kicker, title],
+
+        kicker = text {
+          fill: c.colors.color-neutral-400,
+          contents: "COMPLETE SURFACE",
+          font-size: s.textMono.text-2xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-medium,
+          line-height: t.leadingMono.leading-none,
+          letter-spacing: t.tracking.tracking-widest
+        }
+
+        title = text {
+          fill: c.colors.color-neutral-50,
+          contents: "Alle Ansichten",
+          font-size: s.textSerifBold.text-2xl,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-extrabold,
+          line-height: t.leadingSerifBold.leading-none
+        }
+      }
+
+      filterGroup = frame {
+        layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2}},
+        children: [tabAll, tabDesktop, tabMobile],
+
+        tabAll = frame : d.filterTabActive {
+          label {
+            contents: "All"
+          }
+        }
+
+        tabDesktop = frame : d.filterTab {
+          label {
+            contents: "Desktop"
+          }
+        }
+
+        tabMobile = frame : d.filterTab {
+          label {
+            contents: "Mobile"
+          }
+        }
+      }
+    }
+
+    // 3 Reihen x 5 Spalten (je 221.4px breit, 24px Abstand -> 1203px)
+    archiveGrid = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+      children: [row1, row2, row3],
+
+      row1 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-6}},
+        children: [s01, s03, s04, s05, s06],
+
+        // 1600x920 -> 221.4 x 127.3 (Fenster-Ansicht)
+        s01 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image01,
+            left: -98px,
+            width: 417.4px,
+            height: 240px
+          }
+        }
+
+        s03 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image03,
+            height: 390.6px
+          }
+        }
+
+        s04 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image04,
+            height: 737.5px
+          }
+        }
+
+        s05 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image05,
+            height: 674px
+          }
+        }
+
+        s06 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image06,
+            height: 272.5px
+          }
+        }
+      }
+
+      row2 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-6}},
+        children: [s07, s09, s13, s14, s16],
+
+        s07 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image07,
+            height: 806.6px
+          }
+        }
+
+        s09 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image09,
+            left: -7.1px,
+            width: 235.6px,
+            height: 240px
+          }
+        }
+
+        s13 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image13,
+            height: 397px
+          }
+        }
+
+        s14 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image14,
+            height: 692.4px
+          }
+        }
+
+        s16 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image16,
+            height: 751.5px
+          }
+        }
+      }
+
+      row3 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-6}},
+        children: [s18, s19, s21, s23, s26],
+
+        s18 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image18,
+            height: 1031.5px
+          }
+        }
+
+        s19 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image19,
+            height: 906.1px
+          }
+        }
+
+        s21 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image21,
+            height: 378.6px
+          }
+        }
+
+        s23 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image23,
+            height: 921.3px
+          }
+        }
+
+        s26 = frame : d.surfaceSheet {
+          width: 221.4px,
+          height: 240px,
+
+          picture {
+            fill[0].image.ref: image26,
+            height: 675.1px
+          }
+        }
+      }
+    }
+
+    archiveHint = text {
+      width: 100%,
+      fill: c.colors.color-neutral-400,
+      contents: "Click any view to inspect in full size",
+      font-size: s.textMono.text-xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingMono.leading-none,
+      align: .center
+    }
+  }
+
+  prevNext = frame : pager.prevNext {
+    left: 384px,
+    top: 5950px,
+    overrides: [remove(pager.prevNext.previous)],
+
+    next {
+      border[0].color: .black,
+      width: 100%,
+      border[0].sides: .nil,
+
+      label {
+        title {
+          contents: "Auto Raum Zeit Salzburg"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.footer {
+    left: s.layout.shell-inset,
+    top: 6193px
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

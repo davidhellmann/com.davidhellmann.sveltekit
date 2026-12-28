@@ -1,0 +1,31 @@
+// Site colours with alpha, for "color-mix(in oklch, var(--color-x) N%, transparent)" in the Svelte components.
+// Name: colour token + percent (2-5 = 2.5 %). Needed because Elyx ignores "opacity" on a solid fill or border.
+export alphas = tokens {
+  color-white-a2-5: rgb(100%, 100%, 100%, 2.5%),
+  color-white-a5: rgb(100%, 100%, 100%, 5%),
+  color-white-a10: rgb(100%, 100%, 100%, 10%),
+  color-white-a20: rgb(100%, 100%, 100%, 20%),
+  color-white-a50: rgb(100%, 100%, 100%, 50%),
+  color-black-a5: rgb(0%, 0%, 0%, 5%),
+  color-black-a30: rgb(0%, 0%, 0%, 30%),
+  color-black-a50: rgb(0%, 0%, 0%, 50%),
+  color-neutral-50-a80: rgb(98.05%, 98.05%, 97.7561%, 80%),
+  color-neutral-100-a10: rgb(96.0863%, 96.0863%, 95.79%, 10%),
+  color-neutral-100-a30: rgb(96.0863%, 96.0863%, 95.79%, 30%),
+  color-neutral-200-a50: rgb(90.67%, 89.75%, 89.29%, 50%),
+  color-neutral-400-a10: rgb(65.21%, 62.62%, 60.89%, 10%),
+  color-neutral-500-a5: rgb(47.27%, 44.2%, 42%, 5%),
+  color-neutral-500-a10: rgb(47.27%, 44.2%, 42%, 10%),
+  color-neutral-500-a20: rgb(47.27%, 44.2%, 42%, 20%),
+  color-neutral-600-a20: rgb(34.26%, 32.4675%, 30.2183%, 20%),
+  color-neutral-700-a5: rgb(26.8488%, 25.04%, 23.23%, 5%),
+  color-neutral-700-a20: rgb(26.8488%, 25.04%, 23.23%, 20%),
+  color-neutral-700-a30: rgb(26.8488%, 25.04%, 23.23%, 30%),
+  color-neutral-800-a80: rgb(16.16%, 14.4195%, 13.98%, 80%),
+  color-neutral-900-a30: rgb(10.95%, 9.7988%, 9.03%, 30%),
+  color-neutral-900-a50: rgb(10.95%, 9.7988%, 9.03%, 50%),
+  color-neutral-950-a10: rgb(4.6959%, 3.9356%, 3.55%, 10%),
+  color-neutral-950-a50: rgb(4.6959%, 3.9356%, 3.55%, 50%),
+  color-accent-purple-600-a75: rgb(53.9097%, 0%, 91.14%, 75%),
+  color-accent-purple-900-a70: rgb(29.746%, 0%, 48.3152%, 70%)
+}

@@ -1,0 +1,2922 @@
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "tokens/shadows.elyx" as sh
+
+foundation = frame {
+  title: "Foundation",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: 80px}},
+  fill: c.colors.color-neutral-50,
+  padding: 64px,
+  children: [
+    section107,
+    section133,
+    section163,
+    section230,
+    section329,
+    section359,
+    section380,
+    section384
+  ],
+
+  section107 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [label106, group42, group57, group69, group105],
+
+    label106 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Farben",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    group42 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [label1, row41],
+
+      label1 = text {
+        fill: c.colors.color-neutral-700,
+        contents: "Neutral",
+        font-size: 12,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.5
+      }
+
+      row41 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 16px, wrap: .true, line-gap: 24px}},
+        children: [
+          swatch4,
+          swatch7,
+          swatch10,
+          swatch13,
+          swatch16,
+          swatch19,
+          swatch22,
+          swatch25,
+          swatch28,
+          swatch31,
+          swatch34,
+          swatch37,
+          swatch40
+        ],
+
+        swatch4 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip2, label3],
+
+          chip2 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-black,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label3 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "black",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch7 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip5, label6],
+
+          chip5 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-white,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label6 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "white",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch10 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip8, label9],
+
+          chip8 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-50,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label9 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-50",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch13 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip11, label12],
+
+          chip11 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-100,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label12 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-100",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch16 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip14, label15],
+
+          chip14 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-200,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label15 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-200",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch19 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip17, label18],
+
+          chip17 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-300,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label18 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-300",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch22 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip20, label21],
+
+          chip20 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-400,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label21 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-400",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch25 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip23, label24],
+
+          chip23 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-500,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label24 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-500",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch28 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip26, label27],
+
+          chip26 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-600,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label27 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-600",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch31 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip29, label30],
+
+          chip29 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-700,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label30 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-700",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch34 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip32, label33],
+
+          chip32 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-800,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label33 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-800",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch37 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip35, label36],
+
+          chip35 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-900,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label36 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-900",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch40 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip38, label39],
+
+          chip38 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neutral-950,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label39 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neutral-950",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+      }
+    }
+
+    group57 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [label43, row56],
+
+      label43 = text {
+        fill: c.colors.color-neutral-700,
+        contents: "Neon",
+        font-size: 12,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.5
+      }
+
+      row56 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 16px, wrap: .true, line-gap: 24px}},
+        children: [swatch46, swatch49, swatch52, swatch55],
+
+        swatch46 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip44, label45],
+
+          chip44 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neon-green,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label45 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neon-green",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch49 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip47, label48],
+
+          chip47 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neon-orange,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label48 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neon-orange",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch52 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip50, label51],
+
+          chip50 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neon-pink,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label51 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neon-pink",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch55 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip53, label54],
+
+          chip53 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-neon-yellow,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label54 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "neon-yellow",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+      }
+    }
+
+    group69 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [label58, row68],
+
+      label58 = text {
+        fill: c.colors.color-neutral-700,
+        contents: "Accent pink, primary",
+        font-size: 12,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.5
+      }
+
+      row68 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 16px, wrap: .true, line-gap: 24px}},
+        children: [swatch61, swatch64, swatch67],
+
+        swatch61 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip59, label60],
+
+          chip59 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-pink-50,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label60 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-pink-50",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch64 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip62, label63],
+
+          chip62 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-pink-500,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label63 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-pink-500",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch67 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip65, label66],
+
+          chip65 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-primary-500,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label66 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "primary-500",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+      }
+    }
+
+    group105 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [label70, row104],
+
+      label70 = text {
+        fill: c.colors.color-neutral-700,
+        contents: "Accent purple",
+        font-size: 12,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.5
+      }
+
+      row104 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 16px, wrap: .true, line-gap: 24px}},
+        children: [
+          swatch73,
+          swatch76,
+          swatch79,
+          swatch82,
+          swatch85,
+          swatch88,
+          swatch91,
+          swatch94,
+          swatch97,
+          swatch100,
+          swatch103
+        ],
+
+        swatch73 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip71, label72],
+
+          chip71 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-50,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label72 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-50",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch76 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip74, label75],
+
+          chip74 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-100,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label75 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-100",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch79 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip77, label78],
+
+          chip77 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-200,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label78 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-200",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch82 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip80, label81],
+
+          chip80 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-300,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label81 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-300",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch85 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip83, label84],
+
+          chip83 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-400,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label84 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-400",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch88 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip86, label87],
+
+          chip86 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-500,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label87 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-500",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch91 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip89, label90],
+
+          chip89 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-600,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label90 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-600",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch94 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip92, label93],
+
+          chip92 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-700,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label93 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-700",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch97 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip95, label96],
+
+          chip95 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-800,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label96 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-800",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch100 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip98, label99],
+
+          chip98 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-900,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label99 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-900",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+
+        swatch103 = frame {
+          width: 118px,
+          layout: {stack: {direction: .column, item-gap: 6px}},
+          children: [chip101, label102],
+
+          chip101 = frame {
+            width: 100%,
+            height: 72px,
+            fill: c.colors.color-accent-purple-950,
+            border: rgb(0%, 0%, 0%, 10%),
+            corner-radius: 8px
+          }
+
+          label102 = text {
+            width: 100%,
+            fill: c.colors.color-neutral-700,
+            contents: "accent-purple-950",
+            font-size: 12,
+            font-family: t.families.font-mono,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.5
+          }
+        }
+      }
+    }
+  }
+
+  section133 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [label132, row111, row115, row119, row123, row127, row131],
+
+    label132 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Schriften (text-2xl)",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    row111 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [cell109, label110],
+
+      cell109 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label108,
+
+        label108 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "font-serif",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label110 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard. Play hard. äöüß 123",
+        font-size: s.textSerif.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.25
+      }
+    }
+
+    row115 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [cell113, label114],
+
+      cell113 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label112,
+
+        label112 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "font-serif, ExtraBold",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label114 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard. Play hard. äöüß 123",
+        font-size: s.textSerifBold.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: 1.25
+      }
+    }
+
+    row119 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [cell117, label118],
+
+      cell117 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label116,
+
+        label116 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "font-sans",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label118 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard. Play hard. äöüß 123",
+        font-size: s.textSans.text-2xl,
+        font-family: t.families.font-sans,
+        font-style: t.weights.font-weight-medium,
+        line-height: 1.25
+      }
+    }
+
+    row123 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [cell121, label122],
+
+      cell121 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label120,
+
+        label120 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "font-mono",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label122 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard. Play hard. äöüß 123",
+        font-size: s.textMono.text-2xl,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.25
+      }
+    }
+
+    row127 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [cell125, label126],
+
+      cell125 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label124,
+
+        label124 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "font-decorative, Ultra",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label126 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard. Play hard. äöüß 123",
+        font-size: s.textDecorative.text-2xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: 1.25
+      }
+    }
+
+    row131 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [cell129, label130],
+
+      cell129 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label128,
+
+        label128 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "font-decorative, Medium",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label130 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard. Play hard. äöüß 123",
+        font-size: s.textDecorativeMedium.text-2xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-normal,
+        line-height: 1.25
+      }
+    }
+  }
+
+  section163 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [label162, row161],
+
+    label162 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Schriftschnitte (Bitter)",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    row161 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px, wrap: .true, line-gap: 24px}},
+      children: [
+        cell136,
+        cell139,
+        cell142,
+        cell145,
+        cell148,
+        cell151,
+        cell154,
+        cell157,
+        cell160
+      ],
+
+      cell136 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label134, label135],
+
+        label134 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-hairline,
+          line-height: 1.25
+        }
+
+        label135 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "hairline",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell139 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label137, label138],
+
+        label137 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-thin,
+          line-height: 1.25
+        }
+
+        label138 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "thin",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell142 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label140, label141],
+
+        label140 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-light,
+          line-height: 1.25
+        }
+
+        label141 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "light",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell145 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label143, label144],
+
+        label143 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.25
+        }
+
+        label144 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "normal",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell148 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label146, label147],
+
+        label146 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-medium,
+          line-height: 1.25
+        }
+
+        label147 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "medium",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell151 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label149, label150],
+
+        label149 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1.25
+        }
+
+        label150 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "semibold",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell154 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label152, label153],
+
+        label152 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-bold,
+          line-height: 1.25
+        }
+
+        label153 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "bold",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell157 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label155, label156],
+
+        label155 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-extrabold,
+          line-height: 1.25
+        }
+
+        label156 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "extrabold",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell160 = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [label158, label159],
+
+        label158 = text {
+          fill: c.colors.color-neutral-950,
+          contents: "Work",
+          font-size: 32,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-black,
+          line-height: 1.25
+        }
+
+        label159 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "black",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+    }
+  }
+
+  section230 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [
+      label229,
+      row167,
+      row171,
+      row175,
+      row179,
+      row183,
+      row187,
+      row191,
+      row195,
+      row199,
+      row203,
+      row207,
+      row211,
+      row215,
+      row219,
+      row223,
+      row227,
+      label228
+    ],
+
+    label229 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Typo-Skala, gesetzt in font-decorative Ultra",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    row167 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell165, label166],
+
+      cell165 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label164,
+
+        label164 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-2xs   9 / 9",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label166 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-2xs,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row171 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell169, label170],
+
+      cell169 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label168,
+
+        label168 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-xs   12 / 12",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label170 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-xs,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row175 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell173, label174],
+
+      cell173 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label172,
+
+        label172 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-sm   15 / 15",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label174 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-sm,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row179 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell177, label178],
+
+      cell177 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label176,
+
+        label176 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-base   22.67 / 19.207",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label178 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-base,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row183 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell181, label182],
+
+      cell181 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label180,
+
+        label180 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-lg   29.82 / 21.84",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label182 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-lg,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row187 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell185, label186],
+
+      cell185 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label184,
+
+        label184 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-xl   39.55 / 25.06",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label186 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row191 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell189, label190],
+
+      cell189 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label188,
+
+        label188 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-2xl   52.38 / 28.65",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label190 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-2xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row195 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell193, label194],
+
+      cell193 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label192,
+
+        label192 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-3xl   69.328 / 32.89",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label194 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-3xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row199 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell197, label198],
+
+      cell197 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label196,
+
+        label196 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-4xl   91.776 / 37.806",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label198 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-4xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row203 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell201, label202],
+
+      cell201 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label200,
+
+        label200 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-5xl   121.856 / 43.736",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label202 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-5xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row207 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell205, label206],
+
+      cell205 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label204,
+
+        label204 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-6xl   161.79 / 50.7",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label206 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-6xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row211 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell209, label210],
+
+      cell209 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label208,
+
+        label208 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-7xl   215.12 / 59.19",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label210 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-7xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row215 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell213, label214],
+
+      cell213 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label212,
+
+        label212 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-8xl   285.728 / 69.218",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label214 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-8xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row219 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell217, label218],
+
+      cell217 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label216,
+
+        label216 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-9xl   380.11 / 81.597",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label218 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-9xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row223 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell221, label222],
+
+      cell221 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label220,
+
+        label220 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-10xl   505.68 / 96.705",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label222 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-10xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    row227 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      overflow: .clip,
+      children: [cell225, label226],
+
+      cell225 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label224,
+
+        label224 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "text-11xl   672.94 / 115.289",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      label226 = text {
+        fill: c.colors.color-neutral-950,
+        contents: "Work hard",
+        font-size: s.textDecorative.text-11xl,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: t.leadingDecorative.leading-none
+      }
+    }
+
+    label228 = text {
+      fill: c.colors.color-neutral-700,
+      contents: "Werte: CSS-Pixel bei 1440 / 390",
+      font-size: 12,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.5
+    }
+  }
+
+  section329 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [
+      label328,
+      row234,
+      row238,
+      row242,
+      row246,
+      row250,
+      row254,
+      row258,
+      row262,
+      row266,
+      row270,
+      row274,
+      row278,
+      row282,
+      row286,
+      row290,
+      row294,
+      row298,
+      row302,
+      row306,
+      row310,
+      row314,
+      row318,
+      row322,
+      row326,
+      label327
+    ],
+
+    label328 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Abstände",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    row234 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell232, barLine233],
+
+      cell232 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label231,
+
+        label231 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-0-5   2",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine233 = frame {
+        width: 2px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row238 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell236, barLine237],
+
+      cell236 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label235,
+
+        label235 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-1   4",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine237 = frame {
+        width: 4px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row242 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell240, barLine241],
+
+      cell240 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label239,
+
+        label239 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-1-5   6",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine241 = frame {
+        width: 6px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row246 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell244, barLine245],
+
+      cell244 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label243,
+
+        label243 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-2   8",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine245 = frame {
+        width: 8px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row250 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell248, barLine249],
+
+      cell248 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label247,
+
+        label247 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-2-5   10",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine249 = frame {
+        width: 10px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row254 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell252, barLine253],
+
+      cell252 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label251,
+
+        label251 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-3   12",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine253 = frame {
+        width: 12px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row258 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell256, barLine257],
+
+      cell256 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label255,
+
+        label255 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-4   16",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine257 = frame {
+        width: 16px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row262 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell260, barLine261],
+
+      cell260 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label259,
+
+        label259 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-5   20",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine261 = frame {
+        width: 20px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row266 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell264, barLine265],
+
+      cell264 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label263,
+
+        label263 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-6   24",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine265 = frame {
+        width: 24px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row270 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell268, barLine269],
+
+      cell268 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label267,
+
+        label267 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-8   32",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine269 = frame {
+        width: 32px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row274 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell272, barLine273],
+
+      cell272 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label271,
+
+        label271 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-9   36",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine273 = frame {
+        width: 36px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row278 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell276, barLine277],
+
+      cell276 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label275,
+
+        label275 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-10   40",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine277 = frame {
+        width: 40px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row282 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell280, barLine281],
+
+      cell280 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label279,
+
+        label279 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-12   48",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine281 = frame {
+        width: 48px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row286 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell284, barLine285],
+
+      cell284 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label283,
+
+        label283 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-16   64",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine285 = frame {
+        width: 64px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row290 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell288, barLine289],
+
+      cell288 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label287,
+
+        label287 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-20   80",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine289 = frame {
+        width: 80px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row294 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell292, barLine293],
+
+      cell292 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label291,
+
+        label291 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-24   96",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine293 = frame {
+        width: 96px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row298 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell296, barLine297],
+
+      cell296 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label295,
+
+        label295 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-28   112",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine297 = frame {
+        width: 112px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row302 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell300, barLine301],
+
+      cell300 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label299,
+
+        label299 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-32   128",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine301 = frame {
+        width: 128px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row306 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell304, barLine305],
+
+      cell304 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label303,
+
+        label303 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-40   160",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine305 = frame {
+        width: 160px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row310 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell308, barLine309],
+
+      cell308 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label307,
+
+        label307 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-48   192",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine309 = frame {
+        width: 192px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row314 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell312, barLine313],
+
+      cell312 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label311,
+
+        label311 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-52   208",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine313 = frame {
+        width: 208px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row318 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell316, barLine317],
+
+      cell316 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label315,
+
+        label315 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-64   256",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine317 = frame {
+        width: 256px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row322 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell320, barLine321],
+
+      cell320 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label319,
+
+        label319 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-80   320",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine321 = frame {
+        width: 320px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    row326 = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [cell324, barLine325],
+
+      cell324 = frame {
+        width: 260px,
+        layout: {stack: {}},
+        children: label323,
+
+        label323 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "spacing-safe   32",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      barLine325 = frame {
+        width: 32px,
+        height: 12px,
+        fill: c.colors.color-accent-purple-600
+      }
+    }
+
+    label327 = text {
+      fill: c.colors.color-neutral-700,
+      contents: "spacing-fluid   44.84 bei 1440, 10.3 bei 390 (tokens/sizes.elyx, Gruppe layout)",
+      font-size: 12,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.5
+    }
+  }
+
+  section359 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [label358, row357],
+
+    label358 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Radien",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    row357 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px, wrap: .true, line-gap: 24px}},
+      children: [
+        cell332,
+        cell335,
+        cell338,
+        cell341,
+        cell344,
+        cell347,
+        cell350,
+        cell353,
+        cell356
+      ],
+
+      cell332 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box330, label331],
+
+        box330 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-xs
+        }
+
+        label331 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "xs   2",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell335 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box333, label334],
+
+        box333 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-sm
+        }
+
+        label334 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "sm   4",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell338 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box336, label337],
+
+        box336 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-md
+        }
+
+        label337 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "md   6",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell341 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box339, label340],
+
+        box339 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-lg
+        }
+
+        label340 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "lg   8",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell344 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box342, label343],
+
+        box342 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-xl
+        }
+
+        label343 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "xl   12",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell347 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box345, label346],
+
+        box345 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-2xl
+        }
+
+        label346 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "2xl   16",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell350 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box348, label349],
+
+        box348 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-3xl
+        }
+
+        label349 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "3xl   24",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell353 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box351, label352],
+
+        box351 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-4xl
+        }
+
+        label352 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "4xl   32",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell356 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [box354, label355],
+
+        box354 = frame {
+          width: 104px,
+          height: 104px,
+          fill: c.colors.color-neutral-200,
+          border: c.colors.color-neutral-400,
+          corner-radius: l.radii.radius-full
+        }
+
+        label355 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "full   9999",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+    }
+  }
+
+  section380 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [label379, row378],
+
+    label379 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Schatten",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    row378 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 48px, wrap: .true, line-gap: 24px}},
+      padding: [8px, 24px, 48px],
+      children: [cell362, cell365, cell368, cell371, cell374, cell377],
+
+      cell362 = frame {
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [demo360, label361],
+
+        demo360 = frame : sh.shadowXs {}
+
+        label361 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "shadowXs",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell365 = frame {
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [demo363, label364],
+
+        demo363 = frame : sh.shadowSm {}
+
+        label364 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "shadowSm",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell368 = frame {
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [demo366, label367],
+
+        demo366 = frame : sh.shadowMd {}
+
+        label367 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "shadowMd",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell371 = frame {
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [demo369, label370],
+
+        demo369 = frame : sh.shadowLg {}
+
+        label370 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "shadowLg",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell374 = frame {
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [demo372, label373],
+
+        demo372 = frame : sh.shadowXl {}
+
+        label373 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "shadowXl",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+
+      cell377 = frame {
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [demo375, label376],
+
+        demo375 = frame : sh.shadow2xl {}
+
+        label376 = text {
+          fill: c.colors.color-neutral-700,
+          contents: "shadow2xl",
+          font-size: 12,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-normal,
+          line-height: 1.5
+        }
+      }
+    }
+  }
+
+  section384 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [label383, label381, label382],
+
+    label383 = text {
+      fill: c.colors.color-neutral-950,
+      contents: "Container, Breakpoints, Blurs",
+      font-size: 32,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.25
+    }
+
+    label381 = text {
+      width: 100%,
+      fill: c.colors.color-neutral-700,
+      contents: "container-2xl 672   breakpoint-2xs 384   breakpoint-xs 480   breakpoint-sm 640   breakpoint-md 768   breakpoint-lg 1024   breakpoint-xl 1280   breakpoint-2xl 1536   breakpoint-3xl 1840",
+      font-size: 12,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.5
+    }
+
+    label382 = text {
+      fill: c.colors.color-neutral-700,
+      contents: "blur-xs 4   blur-sm 8   blur-lg 16   blur-3xl 64",
+      font-size: 12,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.5
+    }
+  }
+}

@@ -1,0 +1,1187 @@
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/prev-next.elyx" as pager
+import "components/work-card.elyx" as cards
+import "components/link.elyx" as links
+import "proposals/work/opus/stage.elyx" as st
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as shot07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as shot31
+import "proposals/work/opus/index.elyx" as overview
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as shot01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot02
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as shot03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as shot04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as shot05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as shot06
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as shot08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as shot09
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as shot10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-11.jpg" as shot11
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-12.jpg" as shot12
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-13.jpg" as shot13
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as shot14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as shot15
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as shot16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-17.jpg" as shot17
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as shot18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as shot19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-20.jpg" as shot20
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as shot21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-22.jpg" as shot22
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as shot23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-24.jpg" as shot24
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-25.jpg" as shot25
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as shot26
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as shot27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as shot28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as shot29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as shot30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as shot32
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as shot33
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-34.jpg" as shot34
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as shot35
+
+@with-context(viewport="mobile")
+file {}
+
+@variants(overview.rbMobile)
+export rbMobile = frame {
+  title: "RB Leipzig 390",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 7410.7px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    heroLight,
+    title,
+    meta,
+    heroShot,
+    intro,
+    fans,
+    compareText,
+    compare,
+    labelV1,
+    labelV2,
+    pagesText,
+    pagesTrail,
+    pagesLight,
+    pagesLaptop,
+    pagesSteps,
+    phoneText,
+    phoneLight,
+    screen28,
+    screen31,
+    screen35,
+    phoneLabel,
+    end,
+    allHeadline,
+    wall,
+    prevNext,
+    footer,
+    header
+  ],
+
+  shell = frame {
+    left: 0px,
+    top: 0px,
+    width: 390px,
+    height: 7410.7px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  heroLight = frame {
+    left: 10px,
+    top: 300px,
+    width: 370px,
+    height: 560px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 60px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 370px,
+      height: 658.1px,
+      fill: {image: {ref: shot27}}
+    }
+  }
+
+  title = text {
+    left: 20.6px,
+    top: 112px,
+    width: 348.8px,
+    fill: c.colors.color-neutral-50,
+    contents: "RB Leipzig",
+    font-size: s.mobile.mobileTextSerifBold.text-8xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-none
+  }
+
+  meta = frame {
+    left: 20.6px,
+    top: 204px,
+    width: 348.8px,
+    layout: {
+      stack: {
+        item-gap: l.spacing.spacing-6,
+        wrap: .true,
+        line-gap: l.spacing.spacing-2
+      }
+    },
+    children: [row0, row1, row2, row3],
+
+    row0 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "AGENCY"
+      }
+
+      prefix {
+        contents: "T."
+      }
+    }
+
+    row1 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "2017"
+      }
+    }
+
+    row2 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "RB LEIPZIG"
+      }
+
+      prefix {
+        contents: "C."
+      }
+    }
+
+    row3 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "RED BULL CREATIVE"
+      }
+
+      prefix {
+        contents: "A."
+      }
+    }
+  }
+
+  heroShot = frame {
+    left: 20.6px,
+    top: 284px,
+    width: 348.8px,
+    height: 620.4px,
+    fill: {image: {ref: shot27}},
+    corner-radius: 20px
+  }
+
+  intro = frame {
+    left: 20.6px,
+    top: 970px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [body, roles, visit],
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-200,
+      contents: "ER BE EL! Oder auch RB Leipzig. Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+
+    roles = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Design, Frontend Development, UX",
+      font-size: s.mobile.mobileTextMono.text-xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: t.leadingMono.leading-relaxed
+    }
+
+    visit = frame : links.linkPrimary {
+      label {
+        contents: "rbleipzig.com"
+      }
+    }
+  }
+
+  fans = frame {
+    left: 20.6px,
+    top: 1480px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [quote, body],
+
+    quote = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen.",
+      font-size: s.mobile.mobileTextSerifBold.text-4xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  compareText = frame {
+    left: 20.6px,
+    top: 2130px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [headline, body],
+
+    headline = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Irgendwann machte es klick",
+      font-size: s.mobile.mobileTextSerifBold.text-3xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      subrange: [
+        {range: [25, 33], underline: .single, fill: c.colors.color-neutral-50},
+        {range: [35, 41], underline: .single, fill: c.colors.color-neutral-50},
+        {range: [43, 49], underline: .single, fill: c.colors.color-neutral-50},
+        {range: [54, 57], underline: .single, fill: c.colors.color-neutral-50}
+      ],
+      contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  compare = frame {
+    left: 20.6px,
+    top: 2470px,
+    width: 348.8px,
+    height: 600px,
+    corner-radius: 12px,
+    overflow: .clip,
+    children: [first, second, handle],
+
+    first = frame {
+      left: 0px,
+      top: 0px,
+      width: 348.8px,
+      height: 600px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 523.2px,
+        height: 2152.5px,
+        fill: {image: {ref: designV1}}
+      }
+    }
+
+    second = frame {
+      left: 174.4px,
+      top: 0px,
+      width: 174.4px,
+      height: 600px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: -174.4px,
+        top: 0px,
+        width: 523.2px,
+        height: 1855.6px,
+        fill: {image: {ref: designV2}}
+      }
+    }
+
+    handle = frame : st.compareHandle {
+      left: 152.4px,
+      top: 0px,
+      width: 44px,
+      height: 600px
+    }
+  }
+
+  labelV1 = text {
+    left: 20.6px,
+    top: 3082px,
+    width: 120px,
+    fill: c.colors.color-neutral-300,
+    contents: "Design v1",
+    font-size: s.mobile.mobileTextMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  labelV2 = text {
+    left: 249.4px,
+    top: 3082px,
+    width: 120px,
+    fill: c.colors.color-neutral-300,
+    contents: "Design v2",
+    font-size: s.mobile.mobileTextMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed,
+    align: .right
+  }
+
+  pagesText = frame {
+    left: 20.6px,
+    top: 3190px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [headline, body],
+
+    headline = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Durch alle Unterseiten",
+      font-size: s.mobile.mobileTextSerifBold.text-3xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  pagesTrail = frame : st.stageTrail {
+    left: 60px,
+    top: 3450px,
+    width: 270px,
+    height: 640px,
+
+    picture {
+      top: 30px,
+      width: 270px,
+      height: 983.7px
+    }
+
+    fadeBottom {
+      height: 170px
+    }
+
+    fadeTop {
+      height: 110px
+    }
+  }
+
+  pagesLight = frame {
+    left: 30px,
+    top: 3600px,
+    width: 330px,
+    height: 260px,
+    opacity: 0.55,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 50px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: -60px,
+      width: 330px,
+      height: 1202.3px,
+      fill: {image: {ref: shot07}}
+    }
+  }
+
+  pagesLaptop = frame : st.stageLaptop {
+    left: 49px,
+    top: 3622px,
+
+    lid {
+      foot {
+        left: -26px,
+        right: -26px
+      }
+
+      display {
+        picture {
+          top: -160px,
+          width: 270px,
+          height: 983.7px
+        }
+
+        width: 270px,
+        height: 169px
+      }
+    }
+  }
+
+  pagesSteps = frame {
+    left: 20.6px,
+    top: 4120px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+    children: [step0, step1, step2, step3, step4],
+
+    step0 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Startseite",
+        font-size: s.mobile.mobileTextSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step1 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Alle Neuigkeiten",
+        font-size: s.mobile.mobileTextSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step2 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: rgb(100%, 0%, 21.5686%),
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-50,
+        contents: "1. Mannschaft",
+        font-size: s.mobile.mobileTextSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step3 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Bulli",
+        font-size: s.mobile.mobileTextSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+
+    step4 = frame {
+      layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+      children: [mark, label],
+
+      mark = frame {
+        width: 10px,
+        height: 10px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: 5px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Red Bull Arena",
+        font-size: s.mobile.mobileTextSerifBold.text-lg,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+    }
+  }
+
+  phoneText = frame {
+    left: 20.6px,
+    top: 4430px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [headline, body],
+
+    headline = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Und auf dem Handy",
+      font-size: s.mobile.mobileTextSerifBold.text-3xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      subrange: {
+        range: [72, 93],
+        underline: .single,
+        fill: c.colors.color-neutral-50
+      },
+      contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version vom Baukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  phoneLight = frame {
+    left: 40px,
+    top: 4840px,
+    width: 310px,
+    height: 501.6px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 60px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 310px,
+      height: 551.4px,
+      fill: {image: {ref: shot31}}
+    }
+  }
+
+  screen28 = frame {
+    left: -244px,
+    top: 4840px,
+    width: 282px,
+    height: 501.6px,
+    opacity: 0.38,
+    fill: {image: {ref: shot28}},
+    corner-radius: 18px
+  }
+
+  screen31 = frame {
+    left: 54px,
+    top: 4840px,
+    width: 282px,
+    height: 501.6px,
+    fill: {image: {ref: shot31}},
+    corner-radius: 18px
+  }
+
+  screen35 = frame {
+    left: 352px,
+    top: 4840px,
+    width: 282px,
+    height: 501.6px,
+    opacity: 0.38,
+    fill: {image: {ref: shot35}},
+    corner-radius: 18px
+  }
+
+  phoneLabel = text {
+    left: 20.6px,
+    top: 5355.6px,
+    width: 348.8px,
+    fill: c.colors.color-neutral-300,
+    contents: "Spielerprofil",
+    font-size: s.mobile.mobileTextMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed,
+    align: .center
+  }
+
+  end = frame {
+    left: 20.6px,
+    top: 5500px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [quote, bench, left],
+
+    quote = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Alles in allem finde ich die Website sehr gelungen.",
+      font-size: s.mobile.mobileTextSerifBold.text-4xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    bench = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Für mich neben der ManCity Website nach wie vor (auch schon die alte Website) ein Benchmark im Bereich Fußball.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+
+    left = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      contents: "Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen.",
+      font-size: s.mobile.mobileTextSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  allHeadline = text {
+    left: 20.6px,
+    top: 6180px,
+    width: 348.8px,
+    fill: c.colors.color-neutral-50,
+    contents: "All 37 screens",
+    font-size: s.mobile.mobileTextSerifBold.text-lg,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-tight
+  }
+
+  wall = frame {
+    left: 20.6px,
+    top: 6228px,
+    width: 348.8px,
+    height: 573.3px,
+    children: [
+      thumb01,
+      thumb02,
+      thumb03,
+      thumb04,
+      thumb05,
+      thumb06,
+      thumb07,
+      thumb08,
+      thumb09,
+      thumb10,
+      thumb11,
+      thumb12,
+      thumb13,
+      thumb14,
+      thumb15,
+      thumb16,
+      thumb17,
+      thumb18,
+      thumb19,
+      thumb20,
+      thumb21,
+      thumb22,
+      thumb23,
+      thumb24,
+      thumb25,
+      thumb26,
+      thumb27,
+      thumb28,
+      thumb29,
+      thumb30,
+      thumb31,
+      thumb32,
+      thumb33,
+      thumb34,
+      thumb35,
+      thumb36,
+      thumb37
+    ],
+
+    thumb01 = frame {
+      left: 0px,
+      top: 0px,
+      width: 43px,
+      height: 229.1px,
+      fill: {image: {ref: shot15}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb02 = frame {
+      left: 51px,
+      top: 0px,
+      width: 43px,
+      height: 200.2px,
+      fill: {image: {ref: shot18}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb03 = frame {
+      left: 101.9px,
+      top: 0px,
+      width: 43px,
+      height: 178.8px,
+      fill: {image: {ref: shot23}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb04 = frame {
+      left: 152.9px,
+      top: 0px,
+      width: 43px,
+      height: 176.8px,
+      fill: {image: {ref: designV1}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb05 = frame {
+      left: 203.9px,
+      top: 0px,
+      width: 43px,
+      height: 175.9px,
+      fill: {image: {ref: shot19}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb06 = frame {
+      left: 254.9px,
+      top: 0px,
+      width: 43px,
+      height: 167.6px,
+      fill: {image: {ref: shot25}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb07 = frame {
+      left: 305.8px,
+      top: 0px,
+      width: 43px,
+      height: 156.6px,
+      fill: {image: {ref: shot07}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb08 = frame {
+      left: 305.8px,
+      top: 164.6px,
+      width: 43px,
+      height: 152.4px,
+      fill: {image: {ref: designV2}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb09 = frame {
+      left: 254.9px,
+      top: 175.6px,
+      width: 43px,
+      height: 145.9px,
+      fill: {image: {ref: shot16}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb10 = frame {
+      left: 203.9px,
+      top: 183.9px,
+      width: 43px,
+      height: 143.2px,
+      fill: {image: {ref: shot04}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb11 = frame {
+      left: 152.9px,
+      top: 184.8px,
+      width: 43px,
+      height: 134.4px,
+      fill: {image: {ref: shot14}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb12 = frame {
+      left: 101.9px,
+      top: 186.8px,
+      width: 43px,
+      height: 131px,
+      fill: {image: {ref: shot26}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb13 = frame {
+      left: 51px,
+      top: 208.2px,
+      width: 43px,
+      height: 130.8px,
+      fill: {image: {ref: shot05}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb14 = frame {
+      left: 0px,
+      top: 237.1px,
+      width: 43px,
+      height: 115.9px,
+      fill: {image: {ref: shot08}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb15 = frame {
+      left: 305.8px,
+      top: 325px,
+      width: 43px,
+      height: 93.6px,
+      fill: {image: {ref: shot22}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb16 = frame {
+      left: 101.9px,
+      top: 325.9px,
+      width: 43px,
+      height: 85.5px,
+      fill: {image: {ref: shot20}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb17 = frame {
+      left: 152.9px,
+      top: 327.2px,
+      width: 43px,
+      height: 85.3px,
+      fill: {image: {ref: shot02}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb18 = frame {
+      left: 254.9px,
+      top: 329.5px,
+      width: 43px,
+      height: 77.1px,
+      fill: {image: {ref: shot13}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb19 = frame {
+      left: 203.9px,
+      top: 335px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot27}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb20 = frame {
+      left: 51px,
+      top: 347px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot28}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb21 = frame {
+      left: 0px,
+      top: 361px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot29}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb22 = frame {
+      left: 254.9px,
+      top: 414.5px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot30}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb23 = frame {
+      left: 101.9px,
+      top: 419.4px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot31}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb24 = frame {
+      left: 203.9px,
+      top: 419.5px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot32}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb25 = frame {
+      left: 152.9px,
+      top: 420.5px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot33}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb26 = frame {
+      left: 305.8px,
+      top: 426.6px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot34}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb27 = frame {
+      left: 51px,
+      top: 431.5px,
+      width: 43px,
+      height: 76.4px,
+      fill: {image: {ref: shot35}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb28 = frame {
+      left: 0px,
+      top: 445.4px,
+      width: 43px,
+      height: 75.8px,
+      fill: {image: {ref: shot03}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb29 = frame {
+      left: 254.9px,
+      top: 499px,
+      width: 43px,
+      height: 73.5px,
+      fill: {image: {ref: shot21}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb30 = frame {
+      left: 101.9px,
+      top: 503.8px,
+      width: 43px,
+      height: 52.9px,
+      fill: {image: {ref: shot06}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb31 = frame {
+      left: 203.9px,
+      top: 503.9px,
+      width: 43px,
+      height: 52.9px,
+      fill: {image: {ref: shot17}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb32 = frame {
+      left: 152.9px,
+      top: 505px,
+      width: 43px,
+      height: 43.8px,
+      fill: {image: {ref: shot09}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb33 = frame {
+      left: 305.8px,
+      top: 511px,
+      width: 43px,
+      height: 24.7px,
+      fill: {image: {ref: shot01}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb34 = frame {
+      left: 51px,
+      top: 515.9px,
+      width: 43px,
+      height: 24.7px,
+      fill: {image: {ref: shot10}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb35 = frame {
+      left: 0px,
+      top: 529.2px,
+      width: 43px,
+      height: 24.7px,
+      fill: {image: {ref: shot11}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb36 = frame {
+      left: 305.8px,
+      top: 543.7px,
+      width: 43px,
+      height: 24.7px,
+      fill: {image: {ref: shot12}},
+      corner-radius: l.radii.radius-sm
+    }
+
+    thumb37 = frame {
+      left: 51px,
+      top: 548.6px,
+      width: 43px,
+      height: 24.7px,
+      fill: {image: {ref: shot24}},
+      corner-radius: l.radii.radius-sm
+    }
+  }
+
+  prevNext = frame : pager.prevNextMobile {
+    left: 20.6px,
+    top: 6897.2998px,
+    height: 82px,
+    overrides: [remove(pager.prevNext.previous)],
+
+    next {
+      height: 80px,
+
+      label {
+        title {
+          contents: "Auto Raum Zeit Salzburg"
+        }
+      }
+
+      border[0].sides: .nil
+    }
+  }
+
+  footer = frame : footers.footerMobile {
+    left: 0px,
+    top: 7075.2998px,
+
+    links {
+      linkRss {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkLinkedin {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkTwitter {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkInstagram {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkGithub {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+    }
+  }
+
+  header = frame : headers.headerMobile {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

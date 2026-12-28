@@ -1,0 +1,23 @@
+export rb = tokens {
+  ground: rgb(1.1765%, 7.0588%, 17.6471%),
+  accent: rgb(100%, 0%, 21.5686%),
+  ink: .white,
+  menu: rgb(90.1961%, 0%, 19.6078%),
+  rim: .white
+}
+
+export gallery = tokens {
+  ground: rgb(98.0392%, 98.43%, 98.43%),
+  accent: rgb(10.1961%, 14.9%, 20%),
+  ink: rgb(9.0196%, 12.94%, 17.25%),
+  menu: rgb(10.1961%, 14.9%, 20%),
+  rim: rgb(100%, 13.33%, 20.78%)
+}
+
+export wiese = tokens {
+  ground: rgb(98.43%, 70.98%, 72.549%),
+  accent: rgb(98.0392%, 97.6471%, 94.9%),
+  ink: rgb(23.92%, 18.43%, 16.0784%),
+  menu: rgb(21.1765%, 48.6275%, 55.29%),
+  rim: rgb(23.92%, 18.43%, 16.0784%)
+}

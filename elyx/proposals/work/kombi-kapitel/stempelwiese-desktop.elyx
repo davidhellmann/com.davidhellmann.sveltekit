@@ -1,0 +1,557 @@
+import "./palette.elyx" as p
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/colors.elyx" as c
+import "./parts.elyx" as k
+import "components/header.elyx" as site
+import "./teeth.svg" as cut
+import "resources/images/work/stempelwiese/stempelwiese_01_image_01.jpg" as shot1
+import "resources/images/work/stempelwiese/stempelwiese_01_image_02.jpg" as shot2
+import "resources/images/work/stempelwiese/stempelwiese_01_image_03.jpg" as shot3
+import "resources/images/work/stempelwiese/stempelwiese_01_image_04.jpg" as shot4
+import "resources/images/work/stempelwiese/stempelwiese_01_image_05.jpg" as shot5
+import "components/prev-next.elyx" as pn
+import "components/footer.elyx" as foot
+
+export page = frame {
+  title: "Stempelwiese · 1440",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: p.wiese.ground,
+  overflow: .clip,
+  children: [opening, passage, statement, archive, closing],
+
+  opening = frame {
+    width: 1440px,
+    height: 1080px,
+    fill: p.wiese.ground,
+    overflow: .clip,
+    children: [project, facts, field, mast],
+
+    project = text {
+      left: 0px,
+      top: 237px,
+      width: 1440px,
+      fill: p.wiese.ink,
+      subrange: {range: [12, 13], fill: p.wiese.menu},
+      contents: "Stempelwiese.",
+      font-size: 169,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1.02,
+      align: .center
+    }
+
+    facts = frame {
+      left: 120px,
+      top: 170px,
+      width: 1200px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [year, scope, visit],
+
+      year = text {
+        width: 328px,
+        fill: p.wiese.ink,
+        contents: "2011     /     Client",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      scope = text {
+        fill: p.wiese.ink,
+        contents: "Design, Frontend Development, UX",
+        font-size: 20,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-normal,
+        line-height: 1.25,
+        align: .center
+      }
+
+      visit = text {
+        width: 328px,
+        fill: p.wiese.ink,
+        contents: "stempelwiese.de",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4,
+        underline: .single,
+        align: .right
+      }
+    }
+
+    field = frame {
+      left: 0px,
+      top: 465px,
+      width: 1440px,
+      height: 560px,
+      fill: p.wiese.ground,
+      overflow: .clip,
+      children: [view5, view3, selected, view2, view4],
+
+      view5 = frame {
+        left: -167.4px,
+        top: 215.365px,
+        width: 312.2px,
+        height: 129.27px,
+        opacity: 0.45,
+        overflow: .clip,
+        children: sheet,
+
+        sheet = frame {
+          left: 0px,
+          top: 0px,
+          width: 313px,
+          height: 129.6px,
+          fill: {image: {ref: shot5}}
+        }
+      }
+
+      view3 = frame {
+        left: 164.8px,
+        top: 100px,
+        width: 312.2px,
+        height: 360px,
+        opacity: 0.45,
+        overflow: .clip,
+        children: sheet,
+
+        sheet = frame {
+          left: 0px,
+          top: 0px,
+          width: 312.2px,
+          height: 762.94px,
+          fill: {image: {ref: shot3}}
+        }
+      }
+
+      selected = frame {
+        left: 497px,
+        top: 43px,
+        width: 446px,
+        height: 474px,
+        overflow: .clip,
+        children: sheet,
+
+        sheet = frame {
+          left: 0px,
+          top: 0px,
+          width: 446px,
+          height: 1314.31px,
+          fill: {image: {ref: shot1}}
+        }
+      }
+
+      view2 = frame {
+        left: 963px,
+        top: 100px,
+        width: 312.2px,
+        height: 360px,
+        opacity: 0.45,
+        overflow: .clip,
+        children: sheet,
+
+        sheet = frame {
+          left: 0px,
+          top: 0px,
+          width: 312.2px,
+          height: 760.5px,
+          fill: {image: {ref: shot2}}
+        }
+      }
+
+      view4 = frame {
+        left: 1295.2px,
+        top: 100px,
+        width: 312.2px,
+        height: 360px,
+        opacity: 0.45,
+        overflow: .clip,
+        children: sheet,
+
+        sheet = frame {
+          left: 0px,
+          top: 0px,
+          width: 312.2px,
+          height: 1509.05px,
+          fill: {image: {ref: shot4}}
+        }
+      }
+    }
+
+    mast = frame : site.header {
+      left: 0px,
+      top: 0px,
+
+      menu {
+        nav1 {
+          fill[0].color: p.wiese.menu,
+
+          work {
+            activeBar {
+              display: .visible
+            }
+          }
+        }
+      }
+    }
+  }
+
+  passage = frame {
+    width: 1440px,
+    height: 900px,
+    fill: p.wiese.ground,
+    overflow: .clip,
+    children: [floor, boundary, continuation, footFade, headFade, focus],
+
+    floor = frame {
+      left: 0px,
+      top: 325px,
+      width: 1440px,
+      height: 575px,
+      fill: p.wiese.accent
+    }
+
+    boundary = asset {
+      left: 0px,
+      top: 308px,
+      width: 1440px,
+      height: 18px,
+      fill: p.wiese.accent,
+      contents: cut,
+      sizing: .stretch
+    }
+
+    continuation = frame {
+      left: 220px,
+      top: 0px,
+      width: 1000px,
+      height: 900px,
+      opacity: 0.25,
+      overflow: .clip,
+      children: sheet,
+
+      sheet = frame {
+        left: 0px,
+        top: 105px,
+        width: 1000px,
+        height: 2946.8799px,
+        fill: {image: {ref: shot1}}
+      }
+    }
+
+    footFade = frame {
+      left: 0px,
+      top: 765px,
+      width: 1440px,
+      height: 135px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(98.0392%, 97.6471%, 94.9%, 0%)),
+            stop(100%, p.wiese.accent)
+          ]
+        }
+      }
+    }
+
+    headFade = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 120px,
+      fill: {
+        linear-gradient: {
+          angle: 0deg,
+          stops: [
+            stop(0%, rgb(98.43%, 70.98%, 72.549%, 0%)),
+            stop(100%, p.wiese.ground)
+          ]
+        }
+      }
+    }
+
+    focus = frame : k.window {
+      left: 208px,
+      top: 153px,
+      fill[0].color: p.wiese.rim,
+
+      view {
+        sheet {
+          fill[0].image.ref: shot1,
+          top: -60px,
+          height: 2946.8799px
+        }
+      }
+    }
+  }
+
+  statement = frame {
+    width: 1440px,
+    height: 796px,
+    fill: p.wiese.accent,
+    children: [headline, copy, detail, boundary],
+
+    headline = text {
+      left: 116px,
+      top: 188px,
+      fill: p.wiese.ink,
+      contents: "Definitiv Rosa.",
+      font-size: 82,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    copy = text {
+      left: 120px,
+      top: 352px,
+      width: 508px,
+      fill: p.wiese.ink,
+      contents: "Die Stempelwiese sollte neu gemacht werden. Es sollte sehr weiblich werden und definitiv Rosa in der Farbgebung integriert werden.",
+      font-size: s.textSerif.text-lg,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.45
+    }
+
+    detail = frame : k.window {
+      left: 771px,
+      top: 232px,
+      padding-top: 10px,
+      padding-left: 10px,
+      padding-bottom: 10px,
+      padding-right: 10px,
+      fill[0].color: p.wiese.rim,
+
+      view {
+        sheet {
+          fill[0].image.ref: shot5,
+          width: 560px,
+          height: 231.88px
+        }
+
+        width: 560px,
+        height: 231.88px
+      }
+    }
+
+    boundary = asset {
+      left: 0px,
+      top: 778px,
+      width: 1440px,
+      height: 18px,
+      fill: p.wiese.ground,
+      contents: cut,
+      sizing: .stretch
+    }
+  }
+
+  archive = frame {
+    width: 1440px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 59px}},
+    fill: p.wiese.ground,
+    padding: [123px, 0px, 152px],
+    children: [heading, contactSheet],
+
+    heading = text {
+      fill: p.wiese.ink,
+      contents: "Alle 5 Bilder",
+      font-size: s.textDecorative.text-3xl,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    contactSheet = frame {
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 12px}
+      },
+      children: pages,
+
+      pages = frame {
+        width: 1200px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px
+          }
+        },
+        children: [shotView1, shotView2, shotView3, shotView4, shotView5],
+
+        shotView1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 230.4px,
+          height: 164px,
+          overflow: .clip,
+          children: sheet,
+
+          sheet = frame {
+            left: 0px,
+            top: 0px,
+            width: 230.4px,
+            height: 678.96px,
+            fill: {image: {ref: shot1}}
+          }
+        }
+
+        shotView2 = frame {
+          left: 0px,
+          top: 0px,
+          width: 230.4px,
+          height: 164px,
+          overflow: .clip,
+          children: sheet,
+
+          sheet = frame {
+            left: 0px,
+            top: 0px,
+            width: 230.4px,
+            height: 561.24px,
+            fill: {image: {ref: shot2}}
+          }
+        }
+
+        shotView3 = frame {
+          left: 0px,
+          top: 0px,
+          width: 230.4px,
+          height: 164px,
+          overflow: .clip,
+          children: sheet,
+
+          sheet = frame {
+            left: 0px,
+            top: 0px,
+            width: 230.4px,
+            height: 563.04px,
+            fill: {image: {ref: shot3}}
+          }
+        }
+
+        shotView4 = frame {
+          left: 0px,
+          top: 0px,
+          width: 230.4px,
+          height: 164px,
+          overflow: .clip,
+          children: sheet,
+
+          sheet = frame {
+            left: 0px,
+            top: 0px,
+            width: 230.4px,
+            height: 1113.66px,
+            fill: {image: {ref: shot4}}
+          }
+        }
+
+        shotView5 = frame {
+          left: 0px,
+          top: 0px,
+          width: 230.4px,
+          height: 164px,
+          overflow: .clip,
+          children: sheet,
+
+          sheet = frame {
+            left: 0px,
+            top: 0px,
+            width: 397px,
+            height: 164.38px,
+            fill: {image: {ref: shot5}}
+          }
+        }
+      }
+    }
+  }
+
+  closing = frame {
+    width: 1440px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 125px}},
+    fill: c.colors.color-neutral-950,
+    padding-top: 122px,
+    children: [projects, footer],
+
+    projects = frame : pn.prevNext {
+      overrides: [remove(pn.prevNext.next)],
+
+      previous {
+        width: 100%,
+
+        label {
+          title {
+            contents: "Deutsches Obst und Gemüse"
+          }
+        }
+      }
+    }
+
+    footer = frame : foot.footer {
+      links {
+        linkRss {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkLinkedin {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkTwitter {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkInstagram {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkGithub {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+      }
+
+      bigText {
+        word {
+          fill[0].color: c.colors.color-neutral-700
+        }
+      }
+    }
+  }
+}

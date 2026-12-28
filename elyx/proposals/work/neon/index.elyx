@@ -1,0 +1,51 @@
+import "proposals/work/neon/rb-leipzig-desktop.elyx" as rblDesktop
+import "proposals/work/neon/rb-leipzig-mobile.elyx" as rblMobile
+import "proposals/work/neon/bwg-desktop.elyx" as bwg
+import "proposals/work/neon/scroll-sequence.elyx" as seq
+
+// Gesamtboard: Richtung „Die Fläche“ für /work/[slug] auf davidhellmann.com
+rbLeipzigDesktopBoard = frame : rblDesktop.rbLeipzigDesktop {
+  left: 0px,
+  top: 0px
+}
+
+@context(viewport="mobile")
+export rbLeipzigMobileBoard = frame : rblMobile.rbLeipzigMobile {
+  left: 1800px,
+  top: 0px
+}
+
+bwgDesktopBoard = frame : bwg.bwgDesktop {
+  left: 2550px,
+  top: 0px
+}
+
+scrollStep1 = frame : seq.scrollState1 {
+  left: 0px,
+  top: 7400px
+}
+
+scrollStep2 = frame : seq.scrollState2 {
+  left: 1760px,
+  top: 7400px
+}
+
+scrollStep3 = frame : seq.scrollState3 {
+  left: 3520px,
+  top: 7400px
+}
+
+scrollStep4 = frame : seq.scrollState4 {
+  left: 5280px,
+  top: 7400px
+}
+
+scrollStep5 = frame : seq.scrollState5 {
+  left: 7040px,
+  top: 7400px
+}
+
+scrollStepReducedMotion = frame : seq.scrollStateReducedMotion {
+  left: 8800px,
+  top: 7400px
+}

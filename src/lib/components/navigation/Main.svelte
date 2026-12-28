@@ -1,17 +1,19 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import IconSprite from "#lib/components/media/IconSprite.svelte";
+  import type { Surface } from "#lib/work/showcase.js";
   import { page } from "$app/state";
 
-  type NavigationMainTheme = "default" | "photos";
+  type NavigationMainTheme = "default" | "photos" | "project";
 
   type NavigationMainProps = {
     compName?: string;
     className?: string;
     theme?: NavigationMainTheme;
+    surface?: Surface;
   };
 
-  const { compName = "NavigationMain", className, theme = "default" }: NavigationMainProps = $props();
+  const { compName = "NavigationMain", className, theme = "default", surface }: NavigationMainProps = $props();
 
   const navigationItems = [
     { href: "/", label: "home.", icon: "home-modern-outline" },
@@ -40,7 +42,14 @@
   };
 </script>
 
-<nav aria-label="Primary" class={cx("nav-main", className)} data-comp={compName} data-theme={theme}>
+<nav
+  aria-label="Primary"
+  class={cx("nav-main", className)}
+  data-comp={compName}
+  data-theme={theme}
+  style:--nav-background={surface?.background}
+  style:--nav-ink={surface?.ink}
+>
   <ul class="nav-list">
     {#each navigationItems as item (item.href)}
       <li data-waypoint-target class="is-zoomInDown">
@@ -64,6 +73,12 @@
         box-shadow:
           inset 0 0 0 1px color-mix(in oklch, var(--color-white) 50%, transparent),
           0 20px 80px color-mix(in oklch, var(--color-neutral-900) 30%, transparent);
+      }
+
+      &[data-theme="project"] .nav-list {
+        color: var(--nav-ink);
+        background-color: var(--nav-background);
+        box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--nav-ink) 30%, transparent);
       }
 
       &[data-theme="photos"] .nav-list {

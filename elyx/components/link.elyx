@@ -1,0 +1,113 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "resources/icons/arrow-right-outline.svg" as arrowRight
+
+// Default variant of Link.svelte with the icon on the right, as on work cards ("This way!").
+@variants(linkSecondary, linkOutline)
+export linkPrimary = frame {
+  meta: {code: "src/lib/components/text/Link.svelte"},
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2}},
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, c.colors.color-neutral-800),
+        stop(100%, c.colors.color-neutral-700)
+      ]
+    }
+  },
+  border: c.colors.color-neutral-700,
+  shadow: [
+    {
+      drop-shadow: {
+        color: c.colors.color-neutral-900,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: c.colors.color-neutral-900,
+        offset: point(0px, 4px),
+        blur-radius: 6px,
+        spread: -1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: c.colors.color-neutral-900,
+        offset: point(0px, 2px),
+        blur-radius: 4px,
+        spread: -2px
+      }
+    }
+  ],
+  corner-radius: l.radii.radius-full,
+  padding: [l.spacing.spacing-3, l.spacing.spacing-5],
+  children: [label, glyph],
+
+  label = text {
+    fill: c.colors.color-neutral-200,
+    contents: "This way!",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  glyph = asset {
+    width: 20px,
+    height: 20px,
+    fill: c.colors.color-neutral-200,
+    contents: arrowRight
+  }
+}
+
+linkSecondary = frame : linkPrimary {
+  left: 240px,
+  border[0].color: c.colors.color-neutral-50,
+  fill[0].linear-gradient.stops[0].color: c.colors.color-neutral-200,
+  fill[0].linear-gradient.stops[1].color: c.colors.color-neutral-50,
+  shadow[0].drop-shadow.color: c.colors.color-neutral-300,
+  shadow[1].drop-shadow.color: a.alphas.color-neutral-900-a50,
+  shadow[2].drop-shadow.color: a.alphas.color-neutral-900-a50,
+
+  glyph {
+    fill[0].color: c.colors.color-accent-purple-900,
+    opacity: 0.7
+  }
+
+  label {
+    fill[0].color: a.alphas.color-accent-purple-900-a70
+  }
+}
+
+linkOutline = frame : linkPrimary {
+  left: 480px,
+  border[0].color: c.colors.color-neutral-50,
+  border[0].position: .outside,
+  border[0].width: 4px,
+  shadow[0]: .nil,
+  shadow[1]: .nil,
+  shadow[2]: .nil
+}
+
+// Text link. The site draws a wavy neon-orange underline, Elyx only knows a straight one in text colour.
+export linkInline = text {
+  meta: {code: "src/lib/components/text/Link.svelte"},
+  left: 720px,
+  top: 12px,
+  fill: c.colors.color-accent-purple-700,
+  contents: "Inline link",
+  font-size: s.textMono.text-sm,
+  font-family: t.families.font-mono,
+  font-style: t.weights.font-weight-semibold,
+  line-height: t.leadingMono.leading-relaxed,
+  underline: .single
+}

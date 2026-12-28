@@ -1,0 +1,155 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "resources/icons/service-github.svg" as github
+import "resources/icons/service-instagram.svg" as instagram
+import "resources/icons/service-twitter.svg" as twitter
+import "resources/icons/service-linkedin.svg" as linkedin
+import "resources/icons/service-rss.svg" as rss
+
+export serviceLink = frame {
+  meta: {code: "src/lib/components/sections/Footer.svelte"},
+  left: 0px,
+  top: 640px,
+  layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2}},
+  fill: a.alphas.color-neutral-950-a10,
+  border: a.alphas.color-neutral-500-a20,
+  corner-radius: l.radii.radius-full,
+  padding: [9px, 17px],
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.colors.color-neutral-700,
+    contents: github
+  }
+
+  label = text {
+    fill: c.colors.color-neutral-700,
+    contents: "GitHub",
+    font-size: s.textMono.text-xs,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+}
+
+// Sits inside the shell: width = layout.shell-width.
+@variants(footerMobile)
+export footer = frame {
+  meta: {code: "src/lib/components/sections/Footer.svelte"},
+  left: 0px,
+  top: 0px,
+  width: s.layout.shell-width,
+  height: 567px,
+  fill: a.alphas.color-white-a2-5,
+  border: {color: a.alphas.color-neutral-500-a20, sides: .top},
+  overflow: .clip,
+  children: [bigText, links],
+
+  // The live site fits this word to the width by script (useFullWidthText).
+  bigText = frame {
+    left: 0px,
+    top: 257px,
+    right: 0px,
+    bottom: 0px,
+    overflow: .clip,
+    children: word,
+
+    word = text {
+      left: 0px,
+      top: 0px,
+      right: 0px,
+      fill: a.alphas.color-neutral-500-a5,
+      contents: "LÄUFT",
+      font-size: 464.8,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1,
+      align: .center
+    }
+  }
+
+  links = frame {
+    left: 0px,
+    top: 110px,
+    right: 0px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        item-gap: l.spacing.spacing-3,
+        wrap: .true,
+        align-content: .center,
+        line-gap: l.spacing.spacing-3
+      }
+    },
+    children: [linkGithub, linkInstagram, linkTwitter, linkLinkedin, linkRss],
+
+    linkGithub = frame : serviceLink {}
+
+    linkInstagram = frame : serviceLink {
+      glyph {
+        contents: instagram
+      }
+
+      label {
+        contents: "Instagram"
+      }
+    }
+
+    linkTwitter = frame : serviceLink {
+      glyph {
+        contents: twitter
+      }
+
+      label {
+        contents: "Twitter"
+      }
+    }
+
+    linkLinkedin = frame : serviceLink {
+      glyph {
+        contents: linkedin
+      }
+
+      label {
+        contents: "LinkedIn"
+      }
+    }
+
+    linkRss = frame : serviceLink {
+      glyph {
+        contents: rss
+      }
+
+      label {
+        contents: "RSS"
+      }
+    }
+  }
+}
+
+@context(viewport="mobile")
+footerMobile = frame : footer {
+  left: 1700px,
+  height: 335.4px,
+
+  bigText {
+    top: 248px,
+
+    word {
+      font-size: 131
+    }
+  }
+
+  links {
+    top: 81px,
+    padding-top: 0px,
+    padding-left: 20px,
+    padding-bottom: 0px,
+    padding-right: 20px
+  }
+}

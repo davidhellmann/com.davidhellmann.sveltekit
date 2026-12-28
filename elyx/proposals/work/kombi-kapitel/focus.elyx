@@ -1,0 +1,839 @@
+import "./palette.elyx" as p
+import "./parts.elyx" as k
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot2
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as shot1
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as shot3
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as shot4
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as shot5
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as shot6
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as shot7
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as shot8
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as shot9
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as shot10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-11.jpg" as shot11
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-12.jpg" as shot12
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-13.jpg" as shot13
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as shot14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as shot15
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as shot16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-17.jpg" as shot17
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as shot18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as shot19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-20.jpg" as shot20
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as shot21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-22.jpg" as shot22
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as shot23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-24.jpg" as shot24
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-25.jpg" as shot25
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as shot26
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as shot27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as shot28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as shot29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as shot30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as shot31
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as shot32
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as shot33
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-34.jpg" as shot34
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as shot35
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as shot36
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as shot37
+import "./slope.svg" as cut
+
+export field = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 560px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  children: [
+    view1,
+    view3,
+    view4,
+    view5,
+    view6,
+    view7,
+    view8,
+    view9,
+    view10,
+    view11,
+    view12,
+    view13,
+    view14,
+    view15,
+    view16,
+    view17,
+    view18,
+    view19,
+    view20,
+    view21,
+    view22,
+    view23,
+    view24,
+    view25,
+    view26,
+    view27,
+    view28,
+    view29,
+    view30,
+    view31,
+    view32,
+    view33,
+    view34,
+    view35,
+    view36,
+    view37,
+    selected
+  ],
+
+  view1 = frame {
+    left: -49.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 181px,
+      height: 104.08px,
+      fill: {image: {ref: shot1}}
+    }
+  }
+
+  view3 = frame {
+    left: 122.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 287.56px,
+      fill: {image: {ref: shot3}}
+    }
+  }
+
+  view4 = frame {
+    left: 294.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 543.06px,
+      fill: {image: {ref: shot4}}
+    }
+  }
+
+  view5 = frame {
+    left: 466.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 496.2px,
+      fill: {image: {ref: shot5}}
+    }
+  }
+
+  view6 = frame {
+    left: 638.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 200.63px,
+      fill: {image: {ref: shot6}}
+    }
+  }
+
+  view7 = frame {
+    left: 810.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 593.86px,
+      fill: {image: {ref: shot7}}
+    }
+  }
+
+  view8 = frame {
+    left: 982.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 439.56px,
+      fill: {image: {ref: shot8}}
+    }
+  }
+
+  view9 = frame {
+    left: 1154.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 166.12px,
+      fill: {image: {ref: shot9}}
+    }
+  }
+
+  view10 = frame {
+    left: 1326.5px,
+    top: 2px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 181px,
+      height: 104.08px,
+      fill: {image: {ref: shot10}}
+    }
+  }
+
+  view11 = frame {
+    left: -49.5px,
+    top: 115px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 181px,
+      height: 104.08px,
+      fill: {image: {ref: shot11}}
+    }
+  }
+
+  view12 = frame {
+    left: 122.5px,
+    top: 115px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 181px,
+      height: 104.08px,
+      fill: {image: {ref: shot12}}
+    }
+  }
+
+  view13 = frame {
+    left: 294.5px,
+    top: 115px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 292.31px,
+      fill: {image: {ref: shot13}}
+    }
+  }
+
+  view14 = frame {
+    left: 982.5px,
+    top: 115px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 509.78px,
+      fill: {image: {ref: shot14}}
+    }
+  }
+
+  view15 = frame {
+    left: 1154.5px,
+    top: 115px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 869.06px,
+      fill: {image: {ref: shot15}}
+    }
+  }
+
+  view16 = frame {
+    left: 1326.5px,
+    top: 115px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 553.25px,
+      fill: {image: {ref: shot16}}
+    }
+  }
+
+  view17 = frame {
+    left: -49.5px,
+    top: 228px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 200.63px,
+      fill: {image: {ref: shot17}}
+    }
+  }
+
+  view18 = frame {
+    left: 122.5px,
+    top: 228px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 759.44px,
+      fill: {image: {ref: shot18}}
+    }
+  }
+
+  view19 = frame {
+    left: 294.5px,
+    top: 228px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 667.08px,
+      fill: {image: {ref: shot19}}
+    }
+  }
+
+  view20 = frame {
+    left: 982.5px,
+    top: 228px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 324.51px,
+      fill: {image: {ref: shot20}}
+    }
+  }
+
+  view21 = frame {
+    left: 1154.5px,
+    top: 228px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 278.73px,
+      fill: {image: {ref: shot21}}
+    }
+  }
+
+  view22 = frame {
+    left: 1326.5px,
+    top: 228px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 355.07px,
+      fill: {image: {ref: shot22}}
+    }
+  }
+
+  view23 = frame {
+    left: -49.5px,
+    top: 341px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 678.35px,
+      fill: {image: {ref: shot23}}
+    }
+  }
+
+  view24 = frame {
+    left: 122.5px,
+    top: 341px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 182px,
+      height: 104.5px,
+      fill: {image: {ref: shot24}}
+    }
+  }
+
+  view25 = frame {
+    left: 294.5px,
+    top: 341px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 635.84px,
+      fill: {image: {ref: shot25}}
+    }
+  }
+
+  view26 = frame {
+    left: 982.5px,
+    top: 341px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 497.01px,
+      fill: {image: {ref: shot26}}
+    }
+  }
+
+  view27 = frame {
+    left: 1154.5px,
+    top: 341px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot27}}
+    }
+  }
+
+  view28 = frame {
+    left: 1326.5px,
+    top: 341px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot28}}
+    }
+  }
+
+  view29 = frame {
+    left: -49.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot29}}
+    }
+  }
+
+  view30 = frame {
+    left: 122.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot30}}
+    }
+  }
+
+  view31 = frame {
+    left: 294.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot31}}
+    }
+  }
+
+  view32 = frame {
+    left: 466.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot32}}
+    }
+  }
+
+  view33 = frame {
+    left: 638.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot33}}
+    }
+  }
+
+  view34 = frame {
+    left: 810.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot34}}
+    }
+  }
+
+  view35 = frame {
+    left: 982.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 289.92px,
+      fill: {image: {ref: shot35}}
+    }
+  }
+
+  view36 = frame {
+    left: 1154.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 670.61px,
+      fill: {image: {ref: shot36}}
+    }
+  }
+
+  view37 = frame {
+    left: 1326.5px,
+    top: 454px,
+    width: 163px,
+    height: 104px,
+    opacity: 0.47,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 163px,
+      height: 578.11px,
+      fill: {image: {ref: shot37}}
+    }
+  }
+
+  selected = frame {
+    left: 466.5px,
+    top: 115px,
+    width: 507px,
+    height: 330px,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 507px,
+      height: 1006.82px,
+      fill: {image: {ref: shot2}}
+    }
+  }
+}
+
+export passage = frame {
+  left: 1760px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.rb.ground,
+  overflow: .clip,
+  children: [floor, boundary, continuation, footFade, headFade, focus],
+
+  floor = frame {
+    left: 0px,
+    top: 295px,
+    width: 1440px,
+    height: 605px,
+    fill: p.rb.accent
+  }
+
+  boundary = asset {
+    left: 0px,
+    top: 195px,
+    width: 1440px,
+    height: 100.8px,
+    fill: p.rb.accent,
+    contents: cut,
+    sizing: .stretch
+  }
+
+  continuation = frame {
+    left: 220px,
+    top: 0px,
+    width: 1000px,
+    height: 900px,
+    opacity: 0.25,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: -600px,
+      width: 1000px,
+      height: 1985.83px,
+      fill: {image: {ref: shot2}}
+    }
+  }
+
+  footFade = frame {
+    left: 0px,
+    top: 765px,
+    width: 1440px,
+    height: 135px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, rgb(100%, 0%, 21.5686%, 0%)), stop(100%, p.rb.accent)]
+      }
+    }
+  }
+
+  headFade = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 120px,
+    fill: {
+      linear-gradient: {
+        angle: 0deg,
+        stops: [
+          stop(0%, rgb(1.1765%, 7.0588%, 17.6471%, 0%)),
+          stop(100%, p.rb.ground)
+        ]
+      }
+    }
+  }
+
+  focus = frame : k.window {
+    left: 208px,
+    top: 153px,
+
+    view {
+      sheet {
+        top: -765px
+      }
+    }
+  }
+}

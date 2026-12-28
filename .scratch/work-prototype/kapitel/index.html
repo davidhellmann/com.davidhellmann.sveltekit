@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work · David Hellmann</title>
+    <link rel="icon" href="../shared/img/me-hi.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../shared/vendor/gsap.min.js"></script>
+    <script defer src="../shared/vendor/ScrollTrigger.min.js"></script>
+    <script type="module" src="main.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a class="portrait" href="#top" aria-label="Zum Seitenanfang"
+        ><img src="../shared/img/me-hi.png" width="64" height="64" alt="David Hellmann"
+      /></a>
+      <nav aria-label="Navigation">
+        <a href="#top"
+          ><svg viewBox="0 0 24 24"><path d="M2 21h20M5 21V4h3v4m-4 3 16-6M6 10v11m4 0v-7h4v7m4-15v15m0-9 4 2" /></svg
+          >home.</a
+        >
+        <a href="#album" aria-current="page"
+          ><svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="9" height="7" rx="1" />
+            <rect x="4" y="14" width="8" height="6" rx="1" />
+            <rect x="15" y="5" width="7" height="13" rx="1" /></svg
+          >work.</a
+        >
+        <span
+          ><svg viewBox="0 0 24 24"><path d="M4 3q0-2 2-2h7l7 7v13q0 2-2 2H6q-2 0-2-2ZM13 1v7h7M8 14h8m-8 4h5" /></svg
+          >blog.</span
+        >
+        <span
+          ><svg viewBox="0 0 24 24">
+            <rect x="1" y="4" width="22" height="17" rx="2" />
+            <circle cx="16" cy="9" r="2" />
+            <path d="m1 18 7-7 10 10m-3-3 4-4 4 4" /></svg
+          >photos.</span
+        >
+        <span
+          ><svg viewBox="0 0 24 24">
+            <rect x="1" y="5" width="22" height="15" rx="2" />
+            <circle cx="8" cy="11" r="2" />
+            <path d="M4 17q4-6 8 0m2-7h5m-5 4h4" /></svg
+          >about.</span
+        >
+      </nav>
+    </header>
+    <main></main>
+    <noscript>Bitte JavaScript aktivieren, um die lokalen Projektdaten zu laden.</noscript>
+    <footer>
+      <nav aria-label="Weitere Projekte" class="adjacent"></nav>
+      <div class="signoff">
+        <div>GitHub　 Instagram　 Twitter　 LinkedIn　 RSS</div>
+        <strong aria-hidden="true">LÄUFT</strong>
+      </div>
+    </footer>
+    <dialog aria-label="Großansicht">
+      <div class="tools">
+        <button data-step="-1" aria-label="Vorheriges Bild">←</button>
+        <output aria-live="polite"></output>
+        <button data-step="1" aria-label="Nächstes Bild">→</button>
+        <button autofocus aria-label="Schließen">×</button>
+      </div>
+      <div class="detail" tabindex="0"></div>
+    </dialog>
+  </body>
+</html>

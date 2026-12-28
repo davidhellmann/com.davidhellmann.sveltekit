@@ -1,0 +1,516 @@
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/prev-next.elyx" as pager
+import "components/work-card.elyx" as cards
+import "components/link.elyx" as links
+import "components/work-hero.elyx" as heroes
+import "proposals/work/opus/stage.elyx" as st
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_01.jpg" as gallery01
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_02.jpg" as gallery02
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_03.jpg" as gallery03
+
+export bwgDesktop = frame {
+  title: "Best Website Gallery 1440",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 6959px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    heroLight,
+    meta,
+    dots,
+    title,
+    heroLaptop,
+    intro,
+    roles,
+    visit,
+    homeTrail,
+    homeLight,
+    homeLaptop,
+    homeText,
+    homeLabel,
+    siteTrail,
+    siteLight,
+    siteLaptop,
+    siteLabel,
+    menuLabel,
+    menu,
+    end,
+    prevNext,
+    footer,
+    header
+  ],
+
+  shell = frame {
+    left: 28.8px,
+    top: 0px,
+    width: 1382.4px,
+    height: 6959px,
+    fill: c.colors.color-neutral-950,
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  heroLight = frame {
+    left: 140px,
+    top: 690px,
+    width: 1160px,
+    height: 720px,
+    opacity: 0.24,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 120px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: 0px,
+      width: 1160px,
+      height: 4931px,
+      fill: {image: {ref: gallery01}}
+    }
+  }
+
+  meta = frame {
+    left: 118.5px,
+    top: 206px,
+    width: 1203px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        item-gap: l.spacing.spacing-6,
+        wrap: .true,
+        line-gap: l.spacing.spacing-2
+      }
+    },
+    children: [row0, row1, row2],
+
+    row0 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "SIDE PROJECT",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        contents: "T.",
+        font-size: s.textMono.text-sm
+      }
+    }
+
+    row1 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "2015",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        font-size: s.textMono.text-sm
+      }
+    }
+
+    row2 = frame : cards.metaRow {
+      value {
+        fill[0].color: c.colors.color-neutral-300,
+        contents: "PRIVATE",
+        font-size: s.textMono.text-sm
+      }
+
+      prefix {
+        contents: "C.",
+        font-size: s.textMono.text-sm
+      }
+    }
+  }
+
+  dots = frame {
+    left: 608px,
+    top: 246px,
+    layout: {stack: {item-gap: l.spacing.spacing-4}},
+    children: [dot0, dot1, dot2, dot3, dot4],
+
+    dot0 = frame : heroes.colorDot {
+      fill[0].color: rgb(90.2%, 90.2%, 90.2%)
+    }
+
+    dot1 = frame : heroes.colorDot {
+      fill[0].color: rgb(100%, 13.33%, 20.78%)
+    }
+
+    dot2 = frame : heroes.colorDot {
+      fill[0].color: rgb(98%, 98.4%, 98.4%)
+    }
+
+    dot3 = frame : heroes.colorDot {
+      fill[0].color: rgb(10.2%, 14.9%, 20%)
+    }
+
+    dot4 = frame : heroes.colorDot {
+      fill[0].color: rgb(9%, 12.9%, 17.3%)
+    }
+  }
+
+  title = text {
+    left: 118.5px,
+    top: 304px,
+    width: 1203px,
+    fill: c.colors.color-neutral-50,
+    contents: "Best Website\nGallery",
+    font-size: s.textSerifBold.text-6xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-none,
+    align: .center
+  }
+
+  heroLaptop = frame : st.stageLaptop {
+    left: 189px,
+    top: 682px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: gallery01,
+          width: 1040px,
+          height: 4420.8999px
+        }
+
+        width: 1040px,
+        height: 650px
+      }
+    }
+  }
+
+  intro = text {
+    left: 118.5px,
+    top: 1500px,
+    width: 740px,
+    fill: c.colors.color-neutral-200,
+    contents: "MakeBetterWebsites ist eines meiner größten privaten Projekte, das nun mittlerweile schon seit 2008 online ist.",
+    font-size: s.textSerif.text-lg,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-normal,
+    line-height: t.leadingSerif.leading-relaxed
+  }
+
+  roles = text {
+    left: 1000px,
+    top: 1504px,
+    width: 322px,
+    fill: c.colors.color-neutral-300,
+    contents: "Design, UX\nFrontend and Backend Development\nWordPress\nInformations Architecture",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-loose
+  }
+
+  visit = frame : links.linkPrimary {
+    left: 1000px,
+    top: 1654px,
+
+    label {
+      contents: "bestwebsite.gallery"
+    }
+  }
+
+  homeTrail = frame : st.stageTrail {
+    left: 572px,
+    top: 1900px,
+    height: 1300px,
+
+    picture {
+      fill[0].image.ref: gallery01,
+      top: -160px,
+      width: 720px,
+      height: 3060.6px
+    }
+  }
+
+  homeLight = frame {
+    left: 512px,
+    top: 2240px,
+    width: 840px,
+    height: 570px,
+    opacity: 0.5,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 100px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: -500px,
+      width: 840px,
+      height: 3570.7px,
+      fill: {image: {ref: gallery01}}
+    }
+  }
+
+  homeLaptop = frame : st.stageLaptop {
+    left: 561px,
+    top: 2282px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: gallery01,
+          top: -560px,
+          width: 720px,
+          height: 3060.6px
+        }
+      }
+    }
+  }
+
+  homeText = frame {
+    left: 118.5px,
+    top: 2260px,
+    width: 360px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+    children: [headline, body],
+
+    headline = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Eine Galerie für Websites",
+      font-size: s.textSerifBold.text-2xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    body = text {
+      width: 100%,
+      fill: c.colors.color-neutral-300,
+      subrange: [
+        {range: [35, 38], underline: .single, fill: c.colors.color-neutral-50},
+        {range: [57, 66], underline: .single, fill: c.colors.color-neutral-50}
+      ],
+      contents: "Das Ganze basiert auf der Idee von Jan, der eine Galerie für Flyer startete.",
+      font-size: s.textSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  homeLabel = text {
+    left: 118.5px,
+    top: 2600px,
+    width: 160px,
+    fill: c.colors.color-neutral-300,
+    contents: "Startseite",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  siteTrail = frame : st.stageTrail {
+    left: 280px,
+    top: 3380px,
+    width: 880px,
+    height: 1480px,
+
+    picture {
+      fill[0].image.ref: gallery02,
+      top: -70px,
+      width: 880px,
+      height: 6295.7px
+    }
+  }
+
+  siteLight = frame {
+    left: 240px,
+    top: 3690px,
+    width: 960px,
+    height: 560px,
+    opacity: 0.6,
+    mix-blend-mode: .screen,
+    filter: {type: .gaussian-blur, radius: 110px},
+    overflow: .clip,
+    children: glow,
+
+    glow = frame {
+      left: 0px,
+      top: -500px,
+      width: 960px,
+      height: 6868px,
+      fill: {image: {ref: gallery02}}
+    }
+  }
+
+  siteLaptop = frame : st.stageLaptop {
+    left: 269px,
+    top: 3692px,
+
+    lid {
+      display {
+        picture {
+          fill[0].image.ref: gallery02,
+          top: -400px,
+          width: 880px,
+          height: 6295.7px
+        }
+
+        width: 880px,
+        height: 550px
+      }
+    }
+  }
+
+  siteLabel = text {
+    left: 118.5px,
+    top: 3730px,
+    width: 160px,
+    fill: c.colors.color-neutral-300,
+    contents: "Einzelansicht",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  menuLabel = text {
+    left: 118.5px,
+    top: 6038px,
+    width: 160px,
+    fill: c.colors.color-neutral-300,
+    contents: "Menü",
+    font-size: s.textMono.text-sm,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: t.leadingMono.leading-relaxed
+  }
+
+  menu = frame {
+    left: 118.5px,
+    top: 5030px,
+    width: 375px,
+    height: 992px,
+    corner-radius: l.radii.radius-xl,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: -825px,
+      top: 0px,
+      width: 1200px,
+      height: 1239px,
+      fill: {image: {ref: gallery03}}
+    }
+  }
+
+  end = text {
+    left: 620px,
+    top: 5030px,
+    width: 702px,
+    fill: c.colors.color-neutral-50,
+    contents: "Über die Jahre wurde MakeBetterWebsite zu einer der größten und qualitativ hochwertigsten Website-Galerien weltweit.",
+    font-size: s.textSerifBold.text-3xl,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: t.leadingSerifBold.leading-tight
+  }
+
+  prevNext = frame : pager.prevNext {
+    left: 384px,
+    top: 6182px,
+
+    previous {
+      label {
+        title {
+          contents: "Concept: Schwarzkopf"
+        }
+      }
+    }
+
+    next {
+      label {
+        title {
+          contents: "Initiative Ich kann was"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.footer {
+    left: 28.8px,
+    top: 6392px,
+
+    links {
+      linkRss {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkLinkedin {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkTwitter {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkInstagram {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+
+      linkGithub {
+        label {
+          fill[0].color: c.colors.color-neutral-400
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-400
+        }
+      }
+    }
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

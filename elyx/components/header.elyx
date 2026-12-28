@@ -1,0 +1,303 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "resources/icons/home-modern-outline.svg" as homeIcon
+import "resources/icons/rectangle-group-outline.svg" as workIcon
+import "resources/icons/document-text-outline.svg" as blogIcon
+import "resources/icons/photo-outline.svg" as photosIcon
+import "resources/icons/identification-outline.svg" as aboutIcon
+import "resources/icons/folder-open-outline.svg" as projectsIcon
+import "resources/images/site/me-hi.png" as me
+
+// One menu entry. Active entry: activeBar {display: .visible}
+@variants(navItemMobile)
+export navItem = frame {
+  meta: {code: "src/lib/components/navigation/Main.svelte"},
+  left: 0px,
+  top: 200px,
+  height: 64px,
+  layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2-5}},
+  padding: [l.spacing.spacing-1, l.spacing.spacing-2-5, 0px],
+  children: [glyph, label, activeBar],
+
+  glyph = asset {
+    width: 20px,
+    height: 20px,
+    fill: c.colors.color-white,
+    contents: homeIcon
+  }
+
+  label = text {
+    fill: c.colors.color-white,
+    contents: "home.",
+    font-size: s.textDecorativeMedium.text-base,
+    font-family: t.families.font-decorative,
+    font-style: t.weights.decorative-normal,
+    line-height: t.leadingDecorativeMedium.leading-none
+  }
+
+  activeBar = frame {
+    left: 10px,
+    right: 10px,
+    bottom: -2px,
+    height: 3px,
+    display: .none,
+    ignore-stack: .true,
+    fill: c.colors.color-white,
+    corner-radius: l.radii.radius-lg
+  }
+}
+
+@context(viewport="mobile")
+navItemMobile = frame : navItem {
+  top: 300px,
+  height: 48px,
+  padding-top: 0px,
+  padding-left: l.spacing.spacing-2-5,
+  padding-bottom: 0px,
+  padding-right: l.spacing.spacing-2-5,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: l.spacing.spacing-1,
+  layout.stack.justify-content: .center,
+
+  glyph {
+    width: 24px,
+    height: 24px
+  }
+
+  label {
+    font-size: s.mobile.mobileTextSansBold.text-2xs,
+    font-family: t.families.font-sans,
+    font-style: t.weights.font-weight-bold,
+    line-height: t.leadingSansBold.leading-none
+  }
+}
+
+// The purple pill. Entries as on the live site.
+@variants(navMobile, navProjects)
+export nav = frame {
+  meta: {code: "src/lib/components/navigation/Main.svelte"},
+  left: 0px,
+  top: 400px,
+  height: 64px,
+  layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-4}},
+  fill: a.alphas.color-accent-purple-600-a75,
+  border: a.alphas.color-white-a50,
+  shadow: {
+    drop-shadow: {
+      color: a.alphas.color-neutral-900-a30,
+      offset: point(0px, 20px),
+      blur-radius: 80px,
+      spread: 0px
+    }
+  },
+  corner-radius: l.radii.radius-full,
+  padding: [0px, l.spacing.spacing-8],
+  children: [home, work, blog, photos, about],
+
+  home = frame : navItem {}
+
+  work = frame : navItem {
+    glyph {
+      contents: workIcon
+    }
+
+    label {
+      contents: "work."
+    }
+  }
+
+  blog = frame : navItem {
+    glyph {
+      contents: blogIcon
+    }
+
+    label {
+      contents: "blog."
+    }
+  }
+
+  photos = frame : navItem {
+    glyph {
+      contents: photosIcon
+    }
+
+    label {
+      contents: "photos."
+    }
+  }
+
+  about = frame : navItem {
+    glyph {
+      contents: aboutIcon
+    }
+
+    label {
+      contents: "about."
+    }
+  }
+}
+
+@variants(navProjectsMobile)
+@context(viewport="mobile")
+navMobile = frame : nav {
+  top: 600px,
+  height: 48px,
+  padding-left: l.spacing.spacing-2,
+  padding-right: l.spacing.spacing-2,
+  layout.stack.item-gap: 0,
+
+  @with-variant(navItemMobile)
+  about {}
+
+  @with-variant(navItemMobile)
+  photos {}
+
+  @with-variant(navItemMobile)
+  blog {}
+
+  @with-variant(navItemMobile)
+  work {}
+
+  @with-variant(navItemMobile)
+  home {}
+}
+
+// PROPOSAL, not on the live site: "projects." after "work.". The icon is a placeholder from the existing icon set. "projects." is marked active.
+export navProjects = frame : nav {
+  top: 500px,
+  overrides: [insert(projects, after = nav.work)],
+
+  projects = frame : navItem {
+    glyph {
+      contents: projectsIcon
+    }
+
+    label {
+      contents: "projects."
+    }
+
+    activeBar {
+      display: .visible
+    }
+  }
+}
+
+// Logo and menu. Width = canvas width; put it at left 0, top 0 of a screen.
+// On mobile it is as high as a phone screen (844), because the menu sits at the bottom edge.
+@variants(headerMobile, headerProjects)
+export header = frame {
+  meta: {code: "src/lib/components/sections/Header.svelte"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 128px,
+  children: [logo, menu],
+
+  logo = frame {
+    left: s.layout.content-inset,
+    top: 64px,
+    width: 64px,
+    height: 64px,
+    fill: a.alphas.color-white-a10,
+    corner-radius: l.radii.radius-full,
+    overflow: .clip,
+    children: portrait,
+
+    portrait = frame {
+      left: 0px,
+      top: 0px,
+      width: 64px,
+      height: 64px,
+      fill: {image: {ref: me, sizing: .fit}}
+    }
+  }
+
+  menu = frame {
+    left: 0px,
+    top: 64px,
+    right: 0px,
+    height: 64px,
+    layout: {stack: {justify-content: .center}},
+    children: nav1,
+
+    nav1 = frame : nav {}
+  }
+}
+
+@context(viewport="mobile")
+headerMobile = frame : header {
+  left: 1600px,
+  width: 390px,
+  height: 844px,
+
+  menu {
+    top: 764px,
+    height: 48px,
+
+    @with-variant(navMobile)
+    nav1 {}
+  }
+
+  logo {
+    left: s.mobile.mobileLayout.spacing-fluid,
+    top: s.mobile.mobileLayout.spacing-fluid
+  }
+}
+
+navProjectsMobile = frame : navMobile {
+  left: 0px,
+  top: 700px,
+  overrides: [insert(projects, after = nav.work)],
+
+  projects = frame : navItemMobile {
+    glyph {
+      contents: projectsIcon
+    }
+
+    label {
+      contents: "projects."
+    }
+
+    activeBar {
+      display: .visible
+    }
+  }
+}
+
+// PROPOSAL, not on the live site: header with "projects.".
+@variants(headerProjectsMobile)
+export headerProjects = frame : header {
+  left: 0px,
+  top: 1000px,
+
+  menu {
+    @with-variant(navProjects)
+    nav1 {}
+  }
+}
+
+@context(viewport="mobile")
+headerProjectsMobile = frame : headerProjects {
+  left: 2200px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+
+  menu {
+    top: 764px,
+    height: 48px,
+
+    @with-variant(navProjectsMobile)
+    nav1 {
+      left: .nil
+    }
+  }
+
+  logo {
+    left: s.mobile.mobileLayout.spacing-fluid,
+    top: s.mobile.mobileLayout.spacing-fluid
+  }
+}

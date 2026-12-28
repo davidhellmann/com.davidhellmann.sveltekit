@@ -1,0 +1,562 @@
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/colors.elyx" as c
+import "./projects.elyx" as p
+import "./kit.elyx" as k
+import "components/footer.elyx" as f
+import "components/prev-next.elyx" as n
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_01.jpg" as gallery1
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_02.jpg" as gallery2
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_03.jpg" as gallery3
+
+export galleryDesktop = frame {
+  title: "Best Website Gallery, 1440",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: p.gallery.main,
+  overflow: .clip,
+  children: [opening, run, statement, allImages, closing, mast],
+
+  opening = frame {
+    width: 1440px,
+    height: 1960px,
+    fill: p.gallery.main,
+    children: [wall, name, facts, intro],
+
+    wall = frame {
+      left: 0px,
+      top: 880px,
+      width: 1440px,
+      height: 1080px,
+      overflow: .clip,
+      children: [lane1, lane2, lane3, lane4, litPage, fade, device],
+
+      lane1 = frame {
+        left: -154px,
+        top: 60px,
+        width: 220px,
+        height: 1020px,
+        opacity: 0.3,
+        children: page1,
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 1000px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: -1200px,
+            width: 220px,
+            height: 1573.9px,
+            fill: {image: {ref: gallery2}}
+          }
+        }
+      }
+
+      lane2 = frame {
+        left: 86px,
+        top: 0px,
+        width: 220px,
+        height: 1020px,
+        opacity: 0.3,
+        children: page1,
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 1000px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: -90px,
+            width: 220px,
+            height: 935.2px,
+            fill: {image: {ref: gallery1}}
+          }
+        }
+      }
+
+      lane3 = frame {
+        left: 1134px,
+        top: 30px,
+        width: 220px,
+        height: 1020px,
+        opacity: 0.3,
+        children: page1,
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 1000px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: -470px,
+            width: 220px,
+            height: 1573.9px,
+            fill: {image: {ref: gallery2}}
+          }
+        }
+      }
+
+      lane4 = frame {
+        left: 1374px,
+        top: 90px,
+        width: 220px,
+        height: 1020px,
+        opacity: 0.3,
+        children: page1,
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 1000px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: -330px,
+            width: 220px,
+            height: 935.2px,
+            fill: {image: {ref: gallery1}}
+          }
+        }
+      }
+
+      litPage = frame {
+        left: 340px,
+        top: 14px,
+        width: 760px,
+        height: 3230.6px,
+        opacity: 0.3,
+        fill: {image: {ref: gallery1}}
+      }
+
+      fade = frame {
+        left: 0px,
+        top: 660px,
+        width: 1440px,
+        height: 420px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(90.1961%, 90.1961%, 90.1961%, 0%)),
+              stop(100%, rgb(90.1961%, 90.1961%, 90.1961%))
+            ]
+          }
+        }
+      }
+
+      device = frame : k.stageFrame {
+        left: 326px,
+        top: 0px,
+        fill[0].color: p.gallery.frame,
+
+        display {
+          picture {
+            fill[0].image.ref: gallery1,
+            width: 760px,
+            height: 3230.6px
+          }
+
+          width: 760px,
+          height: 475px
+        }
+      }
+    }
+
+    name = text {
+      left: 0px,
+      top: 172px,
+      right: 0px,
+      fill: p.gallery.ink,
+      contents: "Best Website\nGallery",
+      font-size: 196,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%,
+      align: .center
+    }
+
+    facts = frame {
+      left: 186px,
+      top: 620px,
+      width: 430px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [fact1, fact2, fact3, visit],
+
+      fact1 = text {
+        width: 100%,
+        fill: p.gallery.ink,
+        contents: "2015",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      fact2 = text {
+        width: 100%,
+        fill: p.gallery.ink,
+        contents: "Side Project",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      fact3 = text {
+        width: 100%,
+        fill: p.gallery.ink,
+        contents: "Design, Frontend und Backend Development, UX, WordPress, Informations Architecture",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      visit = frame : k.siteLink {
+        label {
+          fill[0].color: p.gallery.ink,
+          contents: "bestwebsite.gallery"
+        }
+
+        go {
+          fill[0].color: p.gallery.ink
+        }
+      }
+    }
+
+    intro = text {
+      left: 634px,
+      top: 614px,
+      width: 620px,
+      fill: p.gallery.ink,
+      subrange: [
+        {range: [147, 150], underline: .single},
+        {range: [169, 178], underline: .single}
+      ],
+      contents: "MakeBetterWebsites ist eines meiner größten privaten Projekte, das nun mittlerweile schon seit 2008 online ist. Das Ganze basiert auf der Idee von Jan, der eine Galerie für Flyer startete.",
+      font-size: s.textSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  run = frame {
+    width: 1440px,
+    height: 2110px,
+    fill: p.gallery.main,
+    children: [floor, track, fadeTop, fadeBottom, device],
+
+    floor = frame {
+      left: 0px,
+      top: 940px,
+      width: 1440px,
+      height: 1170px,
+      fill: p.gallery.accent
+    }
+
+    track = frame {
+      left: 200px,
+      top: 0px,
+      width: 1040px,
+      height: 2110px,
+      opacity: 0.3,
+      overflow: .clip,
+      children: [pageBefore, pageLit],
+
+      pageBefore = frame {
+        left: 0px,
+        top: 0px,
+        width: 1040px,
+        height: 520px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: -3900.8999px,
+          width: 1040px,
+          height: 4420.8999px,
+          fill: {image: {ref: gallery1}}
+        }
+      }
+
+      pageLit = frame {
+        left: 0px,
+        top: 560px,
+        width: 1040px,
+        height: 1550px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 1040px,
+          height: 7440.2998px,
+          fill: {image: {ref: gallery2}}
+        }
+      }
+    }
+
+    fadeTop = frame {
+      left: 200px,
+      top: 0px,
+      width: 1040px,
+      height: 300px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(90.1961%, 90.1961%, 90.1961%)),
+            stop(100%, rgb(90.1961%, 90.1961%, 90.1961%, 0%))
+          ]
+        }
+      }
+    }
+
+    fadeBottom = frame {
+      left: 200px,
+      top: 1770px,
+      width: 1040px,
+      height: 340px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(9.0196%, 12.94%, 17.25%, 0%)),
+            stop(100%, rgb(9.0196%, 12.94%, 17.25%))
+          ]
+        }
+      }
+    }
+
+    device = frame : k.stageFrame {
+      left: 186px,
+      top: 546px,
+      fill[0].color: p.gallery.frame,
+
+      display {
+        picture {
+          fill[0].image.ref: gallery2,
+          height: 7440.2998px
+        }
+      }
+    }
+  }
+
+  statement = frame {
+    width: 1440px,
+    height: 1000px,
+    fill: p.gallery.accent,
+    children: device,
+
+    device = frame : k.statementFrame {
+      left: 186px,
+      top: 101px,
+      fill[0].color: p.gallery.frame,
+
+      display {
+        fill[0].color: p.gallery.accent,
+
+        sentence {
+          fill[0].color: p.gallery.frame,
+          contents: "Über die Jahre wurde MakeBetterWebsite zu einer der größten und qualitativ hochwertigsten Website-Galerien weltweit.",
+          font-size: 62
+        }
+      }
+    }
+  }
+
+  allImages = frame {
+    width: 1440px,
+    height: 1266px,
+    fill: p.gallery.main,
+    children: [label, images],
+
+    label = text {
+      left: 118.5px,
+      top: 150px,
+      fill: p.gallery.ink,
+      contents: "Alle 3 Bilder",
+      font-size: s.textSerifBold.text-xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    images = frame {
+      left: 118.5px,
+      top: 228px,
+      width: 1203px,
+      height: 808.5px,
+      children: [shot01, shot02, shot03],
+
+      shot01 = frame {
+        left: 0px,
+        top: 0px,
+        width: 385px,
+        height: 808.5px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 385px,
+          height: 1636.6px,
+          fill: {image: {ref: gallery1}}
+        }
+      }
+
+      shot02 = frame {
+        left: 409px,
+        top: 0px,
+        width: 385px,
+        height: 808.5px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 385px,
+          height: 2754.3999px,
+          fill: {image: {ref: gallery2}}
+        }
+      }
+
+      shot03 = frame {
+        left: 818px,
+        top: 0px,
+        width: 385px,
+        height: 397.5px,
+        fill: {image: {ref: gallery3}}
+      }
+    }
+  }
+
+  closing = frame {
+    width: 1440px,
+    height: 927px,
+    fill: c.colors.color-neutral-900,
+    children: [pager, footer],
+
+    pager = frame : n.prevNext {
+      left: 384px,
+      top: 150px,
+
+      previous {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Concept: Schwarzkopf"
+          }
+        }
+      }
+
+      next {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Initiative Ich kann was"
+          }
+        }
+      }
+    }
+
+    footer = frame : f.footer {
+      left: 28.8px,
+      top: 360px,
+
+      links {
+        linkGithub {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkInstagram {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkTwitter {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkLinkedin {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkRss {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+      }
+
+      bigText {
+        word {
+          fill[0].color: c.colors.color-neutral-800
+        }
+      }
+    }
+  }
+
+  mast = frame : k.mastGallery {
+    left: 0px,
+    top: 0px,
+    ignore-stack: .true
+  }
+}

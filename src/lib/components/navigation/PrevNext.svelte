@@ -3,7 +3,7 @@
   import IconSprite from "#lib/components/media/IconSprite.svelte";
   import type { ContentLink } from "#lib/types/content.js";
 
-  type PrevNextTheme = "default" | "photos" | "work";
+  type PrevNextTheme = "default" | "photos" | "work" | "project";
 
   type PrevNextProps = {
     prev?: ContentLink;
@@ -96,6 +96,20 @@
           background-color: var(--color-neutral-700);
         }
       }
+
+      /* Takes the text colour of the surface it sits on. */
+      &[data-theme="project"] {
+        --divider-color: color-mix(in oklch, currentColor 25%, transparent);
+        box-shadow: none;
+
+        .prev-next-link:hover {
+          background-color: color-mix(in oklch, currentColor 8%, transparent);
+        }
+
+        .prev-next-label {
+          color: inherit;
+        }
+      }
     }
 
     .prev-next-link {
@@ -178,6 +192,11 @@
     .prev-next[data-theme="work"] .prev-next-link:hover :global(.prev-next-icon) {
       background-color: var(--color-white);
       color: var(--color-neutral-950);
+    }
+
+    .prev-next[data-theme="project"] :global(.prev-next-icon) {
+      background-color: var(--ink, var(--color-black));
+      color: var(--surface, var(--color-white));
     }
   }
 </style>

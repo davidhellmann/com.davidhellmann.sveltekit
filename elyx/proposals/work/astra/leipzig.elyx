@@ -1,0 +1,241 @@
+import "tokens/typography.elyx" as t
+import "./parts.elyx" as kit
+import "./cut.svg" as cut
+import "./profile.elyx" as scene
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as rb30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as rb31
+
+export desktop = frame {
+  title: "RB Leipzig · Desktop",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: rgb(1.1765%, 7.0588%, 17.6471%),
+  overflow: .clip,
+  children: [opening, brief, player, mobile, credits, finish],
+
+  opening = frame {
+    width: 1440px,
+    height: 1300px,
+    overflow: .clip,
+    children: [field, mast, title, details, laptop],
+
+    field = asset {
+      left: 0px,
+      top: 731px,
+      width: 1440px,
+      height: 1200px,
+      contents: cut
+    }
+
+    mast = frame : kit.mast {
+      left: 0px,
+      top: 0px
+    }
+
+    title = text {
+      left: 0px,
+      top: 195px,
+      right: 0px,
+      fill: .white,
+      subrange: {range: [10, 11], fill: rgb(100%, 0%, 21.5686%)},
+      contents: "RB Leipzig.",
+      font-size: 231,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%,
+      align: .center
+    }
+
+    details = frame {
+      left: 120px,
+      top: 456px,
+      width: 1200px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [agency, scope, visit],
+
+      agency = text {
+        fill: .white,
+        contents: "2017   /   Red Bull Creative",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.35
+      }
+
+      scope = text {
+        fill: .white,
+        contents: "Design, Frontend Development, UX",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.35
+      }
+
+      visit = frame : kit.openLink {}
+    }
+
+    laptop = frame : kit.notebook {
+      left: 112px,
+      top: 554px
+    }
+  }
+
+  brief = frame {
+    width: 1440px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    fill: rgb(100%, 0%, 21.5686%),
+    padding: [56px, 120px, 156px],
+    children: [chant, story],
+
+    chant = text {
+      fill: .white,
+      contents: "ER BE EL!",
+      font-size: 124,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%
+    }
+
+    story = frame {
+      width: 574px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [task, goal, copy],
+
+      task = text {
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Die Aufgabe",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.35
+      }
+
+      goal = text {
+        width: 100%,
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden.",
+        font-size: 28,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.48
+      }
+
+      copy = text {
+        width: 100%,
+        fill: rgb(1.1765%, 7.0588%, 17.6471%),
+        contents: "Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen.",
+        font-size: 25,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.48
+      }
+    }
+  }
+
+  player = frame : scene.player {
+    full {
+      left: 1053px
+    }
+
+    mast {
+      display: .none
+    }
+  }
+
+  mobile = frame {
+    width: 1440px,
+    height: 1070px,
+    fill: .white,
+    overflow: .clip,
+    children: [field, start, profile, article, open],
+
+    field = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 420px,
+      fill: rgb(100%, 0%, 21.5686%)
+    }
+
+    start = frame : kit.handset {
+      left: 159px,
+      top: 179px
+    }
+
+    profile = frame : kit.handset {
+      left: 957px,
+      top: 179px,
+
+      display {
+        picture {
+          fill[0].image.ref: rb31
+        }
+      }
+    }
+
+    article = frame : kit.handset {
+      left: 558px,
+      top: 100px,
+
+      display {
+        picture {
+          fill[0].image.ref: rb30
+        }
+      }
+    }
+
+    open = frame {
+      left: 0px,
+      top: 922px,
+      width: 1440px,
+      layout: {stack: {justify-content: .center}},
+      children: archive,
+
+      archive = frame : kit.openLink {
+        go {
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+        }
+
+        label {
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+          contents: "View all 37 images"
+        }
+      }
+    }
+  }
+
+  credits = frame {
+    width: 1440px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 49px}},
+    fill: rgb(1.1765%, 7.0588%, 17.6471%),
+    padding: [142px, 0px, 158px],
+    children: [team, role],
+
+    team = text {
+      fill: .white,
+      subrange: {range: [12, 24], fill: rgb(100%, 0%, 21.5686%)},
+      contents: "Ein Job für Team Online!",
+      font-size: 110,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%
+    }
+
+    role = text {
+      width: 825px,
+      fill: .white,
+      contents: "Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich. Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen.",
+      font-size: 28,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.48
+    }
+  }
+
+  finish = frame : kit.finish {}
+}

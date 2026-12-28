@@ -1,0 +1,601 @@
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/colors.elyx" as c
+import "./projects.elyx" as p
+import "./kit.elyx" as k
+import "components/footer.elyx" as f
+import "components/prev-next.elyx" as n
+import "./edge-zigzag.svg" as zigzag
+import "resources/images/work/stempelwiese/stempelwiese_01_image_01.jpg" as wiese1
+import "resources/images/work/stempelwiese/stempelwiese_01_image_02.jpg" as wiese2
+import "resources/images/work/stempelwiese/stempelwiese_01_image_03.jpg" as wiese3
+import "resources/images/work/stempelwiese/stempelwiese_01_image_04.jpg" as wiese4
+import "resources/images/work/stempelwiese/stempelwiese_01_image_05.jpg" as wiese5
+
+export stempelwieseDesktop = frame {
+  title: "Stempelwiese, 1440",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: p.wiese.main,
+  overflow: .clip,
+  children: [opening, statement, run, allImages, closing, mast],
+
+  opening = frame {
+    width: 1440px,
+    height: 1690px,
+    fill: p.wiese.main,
+    children: [wall, name, facts, intro],
+
+    wall = frame {
+      left: 0px,
+      top: 640px,
+      width: 1440px,
+      height: 1050px,
+      overflow: .clip,
+      children: [lane1, lane2, lane3, lane4, litPage, device],
+
+      lane1 = frame {
+        left: -154px,
+        top: 60px,
+        width: 220px,
+        height: 1020px,
+        opacity: 0.5,
+        children: page1,
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 1000px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: 0px,
+            width: 220px,
+            height: 1063.4px,
+            fill: {image: {ref: wiese4}}
+          }
+        }
+      }
+
+      lane2 = frame {
+        left: 86px,
+        top: 0px,
+        width: 220px,
+        height: 1055.9px,
+        opacity: 0.5,
+        children: [page1, page2],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 535.9px,
+          fill: {image: {ref: wiese2}}
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 555.9px,
+          width: 220px,
+          height: 480px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: 0px,
+            width: 220px,
+            height: 537.6px,
+            fill: {image: {ref: wiese3}}
+          }
+        }
+      }
+
+      lane3 = frame {
+        left: 1134px,
+        top: 30px,
+        width: 220px,
+        height: 1057.6px,
+        opacity: 0.5,
+        children: [page1, page2],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 537.6px,
+          fill: {image: {ref: wiese3}}
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 557.6px,
+          width: 220px,
+          height: 480px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: -120px,
+            width: 220px,
+            height: 1063.4px,
+            fill: {image: {ref: wiese4}}
+          }
+        }
+      }
+
+      lane4 = frame {
+        left: 1374px,
+        top: 90px,
+        width: 220px,
+        height: 1015.9px,
+        opacity: 0.5,
+        children: [page1, page2],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 440px,
+          overflow: .clip,
+          children: picture,
+
+          picture = frame {
+            left: 0px,
+            top: -200px,
+            width: 220px,
+            height: 648.3px,
+            fill: {image: {ref: wiese1}}
+          }
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 460px,
+          width: 220px,
+          height: 535.9px,
+          fill: {image: {ref: wiese2}}
+        }
+      }
+
+      litPage = frame {
+        left: 340px,
+        top: 14px,
+        width: 760px,
+        height: 2239.6px,
+        opacity: 0.45,
+        fill: {image: {ref: wiese1}}
+      }
+
+      device = frame : k.stageFrame {
+        left: 326px,
+        top: 0px,
+        fill[0].color: p.wiese.frame,
+
+        display {
+          picture {
+            fill[0].image.ref: wiese1,
+            width: 760px,
+            height: 2239.6px
+          }
+
+          width: 760px,
+          height: 475px
+        }
+      }
+    }
+
+    name = text {
+      left: 0px,
+      top: 196px,
+      right: 0px,
+      fill: p.wiese.ink,
+      contents: "Stempelwiese",
+      font-size: 180,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%,
+      align: .center
+    }
+
+    facts = frame {
+      left: 186px,
+      top: 428px,
+      width: 430px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [fact1, fact2, visit],
+
+      fact1 = text {
+        width: 100%,
+        fill: p.wiese.ink,
+        contents: "2011",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      fact2 = text {
+        width: 100%,
+        fill: p.wiese.ink,
+        contents: "Design, Frontend Development, UX",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      visit = frame : k.siteLink {
+        label {
+          fill[0].color: p.wiese.ink,
+          contents: "stempelwiese.de"
+        }
+
+        go {
+          fill[0].color: p.wiese.ink
+        }
+      }
+    }
+
+    intro = text {
+      left: 634px,
+      top: 422px,
+      width: 620px,
+      fill: p.wiese.ink,
+      contents: "Die Stempelwiese sollte neu gemacht werden. Es sollte sehr weiblich werden und definitiv Rosa in der Farbgebung integriert werden.",
+      font-size: s.textSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  statement = frame {
+    width: 1440px,
+    height: 1060px,
+    fill: p.wiese.accent,
+    children: [edge, device],
+
+    edge = asset {
+      left: 0px,
+      top: -24px,
+      width: 1440px,
+      height: 25px,
+      fill: p.wiese.accent,
+      contents: zigzag
+    }
+
+    device = frame : k.statementFrame {
+      left: 186px,
+      top: 191px,
+      fill[0].color: p.wiese.frame,
+
+      display {
+        fill[0].color: p.wiese.accent,
+
+        sentence {
+          fill[0].color: p.wiese.frame,
+          contents: "Ich würde sogar so weit gehen, dass es eine meiner besten Websites ist die ich gemacht habe."
+        }
+      }
+    }
+  }
+
+  run = frame {
+    width: 1440px,
+    height: 2320px,
+    fill: p.wiese.main,
+    children: [edgeTop, floor, edge, track, fadeTop, fadeBottom, device],
+
+    edgeTop = asset {
+      left: 0px,
+      top: -24px,
+      width: 1440px,
+      height: 25px,
+      fill: p.wiese.main,
+      contents: zigzag
+    }
+
+    floor = frame {
+      left: 0px,
+      top: 1090px,
+      width: 1440px,
+      height: 1230px,
+      fill: p.wiese.accent
+    }
+
+    edge = asset {
+      left: 0px,
+      top: 1066px,
+      width: 1440px,
+      height: 25px,
+      fill: p.wiese.accent,
+      contents: zigzag
+    }
+
+    track = frame {
+      left: 200px,
+      top: 150px,
+      width: 1040px,
+      height: 2110px,
+      opacity: 0.5,
+      overflow: .clip,
+      children: [pageBefore, pageLit],
+
+      pageBefore = frame {
+        left: 0px,
+        top: 0px,
+        width: 1040px,
+        height: 520px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: -2013.4px,
+          width: 1040px,
+          height: 2533.3999px,
+          fill: {image: {ref: wiese2}}
+        }
+      }
+
+      pageLit = frame {
+        left: 0px,
+        top: 560px,
+        width: 1040px,
+        height: 1550px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 1040px,
+          height: 5026.8999px,
+          fill: {image: {ref: wiese4}}
+        }
+      }
+    }
+
+    fadeTop = frame {
+      left: 200px,
+      top: 150px,
+      width: 1040px,
+      height: 300px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(98.43%, 70.98%, 72.549%)),
+            stop(100%, rgb(98.43%, 70.98%, 72.549%, 0%))
+          ]
+        }
+      }
+    }
+
+    fadeBottom = frame {
+      left: 200px,
+      top: 1920px,
+      width: 1040px,
+      height: 340px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(65.88%, 84.31%, 82.35%, 0%)),
+            stop(100%, rgb(65.88%, 84.31%, 82.35%))
+          ]
+        }
+      }
+    }
+
+    device = frame : k.stageFrame {
+      left: 186px,
+      top: 696px,
+      fill[0].color: p.wiese.frame,
+
+      display {
+        picture {
+          fill[0].image.ref: wiese4,
+          height: 5026.8999px
+        }
+      }
+    }
+  }
+
+  allImages = frame {
+    width: 1440px,
+    height: 1121px,
+    fill: p.wiese.main,
+    children: [edge, label, images],
+
+    edge = asset {
+      left: 0px,
+      top: -24px,
+      width: 1440px,
+      height: 25px,
+      fill: p.wiese.main,
+      contents: zigzag
+    }
+
+    label = text {
+      left: 118.5px,
+      top: 150px,
+      fill: p.wiese.ink,
+      contents: "Alle 5 Bilder",
+      font-size: s.textSerifBold.text-xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    images = frame {
+      left: 118.5px,
+      top: 228px,
+      width: 1203px,
+      height: 662.6px,
+      children: [shot01, shot02, shot03, shot04, shot05],
+
+      shot01 = frame {
+        left: 0px,
+        top: 0px,
+        width: 224.6px,
+        height: 661.9px,
+        fill: {image: {ref: wiese1}}
+      }
+
+      shot02 = frame {
+        left: 244.6px,
+        top: 0px,
+        width: 224.6px,
+        height: 547.1px,
+        fill: {image: {ref: wiese2}}
+      }
+
+      shot03 = frame {
+        left: 489.2px,
+        top: 0px,
+        width: 224.6px,
+        height: 548.9px,
+        fill: {image: {ref: wiese3}}
+      }
+
+      shot04 = frame {
+        left: 733.8px,
+        top: 0px,
+        width: 224.6px,
+        height: 662.6px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 224.6px,
+          height: 1085.6px,
+          fill: {image: {ref: wiese4}}
+        }
+      }
+
+      shot05 = frame {
+        left: 978.4px,
+        top: 0px,
+        width: 224.6px,
+        height: 93px,
+        fill: {image: {ref: wiese5}}
+      }
+    }
+  }
+
+  closing = frame {
+    width: 1440px,
+    height: 927px,
+    fill: c.colors.color-neutral-900,
+    children: [edge, pager, footer],
+
+    edge = asset {
+      left: 0px,
+      top: -24px,
+      width: 1440px,
+      height: 25px,
+      fill: c.colors.color-neutral-900,
+      contents: zigzag
+    }
+
+    pager = frame : n.prevNext {
+      left: 384px,
+      top: 150px,
+      overrides: [remove(n.prevNext.next)],
+
+      previous {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Deutsches Obst und Gemüse"
+          }
+        }
+
+        width: 100%
+      }
+    }
+
+    footer = frame : f.footer {
+      left: 28.8px,
+      top: 360px,
+
+      links {
+        linkGithub {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkInstagram {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkTwitter {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkLinkedin {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkRss {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+      }
+
+      bigText {
+        word {
+          fill[0].color: c.colors.color-neutral-800
+        }
+      }
+    }
+  }
+
+  mast = frame : k.mastWiese {
+    left: 0px,
+    top: 0px,
+    ignore-stack: .true
+  }
+}

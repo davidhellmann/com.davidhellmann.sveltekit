@@ -1,0 +1,708 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/work-hero.elyx" as heroes
+import "components/work-card.elyx" as cards
+import "components/prev-next.elyx" as pager
+import "proposals/work/neon/devices.elyx" as d
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_01.jpg" as bwg01
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_02.jpg" as bwg02
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_03.jpg" as bwg03
+
+// Best Website Gallery (3 Bilder) — Desktop 1440 ("Die Fläche" mit wenig Material)
+// Statt 37 Kacheln nutzt die Fläche die volle Höhe der 2 langen Seiten als ruhige Bahnen plus den statischen Menüzustand.
+export bwgDesktop = frame {
+  title: "Best Website Gallery — Desktop 1440",
+  caption: "Stresstest mit nur 3 Bildern: lange Seitenbahnen als Umgebung, fokussierte Geräteansichten, Menüzustand ohne Scrollen",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 4460px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    ambientGlowTop,
+    ambientGlowBottom,
+    projectIntro,
+    heroStage,
+    detailStage,
+    menuStage,
+    prevNext,
+    footer,
+    header
+  ],
+
+  ambientGlowTop = frame {
+    left: 160px,
+    top: -120px,
+    width: 1120px,
+    height: 1120px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [
+          stop(0%, rgb(100%, 13.3%, 20.8%, 10%)),
+          stop(55%, rgb(10.2%, 14.9%, 20%, 8%)),
+          stop(100%, .transparent)
+        ]
+      }
+    }
+  }
+
+  ambientGlowBottom = frame {
+    left: 140px,
+    top: 2500px,
+    width: 960px,
+    height: 960px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [
+          stop(0%, rgb(10.2%, 14.9%, 20%, 14%)),
+          stop(60%, rgb(100%, 13.3%, 20.8%, 5%)),
+          stop(100%, .transparent)
+        ]
+      }
+    }
+  }
+
+  // 1. Projektheader (keine Agentur, da laut content/work/best-website-gallery.md fehlend)
+  projectIntro = frame {
+    left: s.layout.content-inset,
+    top: 204px,
+    width: s.layout.content-width,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-10}},
+    children: [topMetaBar, titleBlock, introRow],
+
+    topMetaBar = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [metaItems, metaRight],
+
+      metaItems = frame {
+        layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-6}},
+        children: [typeRow, yearRow, clientRow],
+
+        typeRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "SIDE PROJECT"
+          }
+
+          prefix {
+            contents: "T."
+          }
+        }
+
+        yearRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "2015"
+          }
+        }
+
+        clientRow = frame : cards.metaRow {
+          value {
+            fill[0].color: c.colors.color-neutral-300,
+            contents: "PRIVATE"
+          }
+
+          prefix {
+            contents: "C."
+          }
+        }
+      }
+
+      metaRight = frame {
+        layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-6}},
+        children: [colorDots, liveLink],
+
+        // 5 echte Projektfarben: #e6e6e6, #ff2235, #fafbfb, #1a2633, #17212c
+        colorDots = frame {
+          layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-3}},
+          children: [d1, d2, d3, d4, d5],
+
+          d1 = frame : heroes.colorDot {
+            width: 18px,
+            height: 18px,
+            corner-radius: 9px,
+            fill[0].color: rgb(90.1961%, 90.1961%, 90.1961%),
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 24px,
+              height: 24px,
+              corner-radius: 12px
+            }
+          }
+
+          d2 = frame : heroes.colorDot {
+            width: 18px,
+            height: 18px,
+            corner-radius: 9px,
+            fill[0].color: rgb(100%, 13.33%, 20.78%),
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 24px,
+              height: 24px,
+              corner-radius: 12px
+            }
+          }
+
+          d3 = frame : heroes.colorDot {
+            width: 18px,
+            height: 18px,
+            corner-radius: 9px,
+            fill[0].color: rgb(98.0392%, 98.43%, 98.43%),
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 24px,
+              height: 24px,
+              corner-radius: 12px
+            }
+          }
+
+          d4 = frame : heroes.colorDot {
+            width: 18px,
+            height: 18px,
+            corner-radius: 9px,
+            fill[0].color: rgb(10.1961%, 14.9%, 20%),
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 24px,
+              height: 24px,
+              corner-radius: 12px
+            }
+          }
+
+          d5 = frame : heroes.colorDot {
+            width: 18px,
+            height: 18px,
+            corner-radius: 9px,
+            fill[0].color: rgb(9.0196%, 12.94%, 17.25%),
+
+            ring {
+              border[0].color: a.alphas.color-white-a20,
+              width: 24px,
+              height: 24px,
+              corner-radius: 12px
+            }
+          }
+        }
+
+        liveLink = frame : d.projectLink {
+          label {
+            contents: "bestwebsite.gallery"
+          }
+        }
+      }
+    }
+
+    titleBlock = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "Best Website\nGallery",
+      font-size: s.textSerifBold.text-5xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-none
+    }
+
+    introRow = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [leadText, roleColumn],
+
+      leadText = text {
+        width: 640px,
+        fill: c.colors.color-neutral-200,
+        contents: "MakeBetterWebsites ist eines meiner größten privaten Projekte, das nun mittlerweile schon seit 2008 online ist. Das Ganze basiert auf der Idee von Jan, der eine Galerie für Flyer startete.",
+        font-size: s.textSerif.text-base,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+
+      roleColumn = frame {
+        width: 440px,
+        layout: {stack: {direction: .column, item-gap: l.spacing.spacing-3}},
+        padding: [l.spacing.spacing-1, 0px, 0px],
+        children: [roleKicker, tagRow],
+
+        roleKicker = text {
+          fill: c.colors.color-neutral-400,
+          contents: "DISCIPLINES",
+          font-size: s.textMono.text-2xs,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-medium,
+          line-height: t.leadingMono.leading-none,
+          letter-spacing: t.tracking.tracking-widest
+        }
+
+        tagRow = frame {
+          width: 100%,
+          layout: {
+            stack: {
+              item-gap: l.spacing.spacing-2,
+              wrap: .true,
+              line-gap: l.spacing.spacing-2
+            }
+          },
+          children: [t1, t2, t3, t4, t5, t6],
+
+          t1 = frame : d.disciplineTag {
+            label {
+              contents: "Backend Development"
+            }
+          }
+
+          t2 = frame : d.disciplineTag {
+            label {
+              contents: "Design"
+            }
+          }
+
+          t3 = frame : d.disciplineTag {
+            label {
+              contents: "Frontend Development"
+            }
+          }
+
+          t4 = frame : d.disciplineTag {
+            label {
+              contents: "UX"
+            }
+          }
+
+          t5 = frame : d.disciplineTag {
+            label {
+              contents: "WordPress"
+            }
+          }
+
+          t6 = frame : d.disciplineTag {
+            label {
+              contents: "Informations Architecture"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Hero-Bühne: Die 3 Bilder als ruhige räumliche Fläche — Startseite im Laptop, Detailbahn links, Menü & Galerie-Ausschnitt rechts
+  heroStage = frame {
+    left: 0px,
+    top: 780px,
+    width: 1440px,
+    height: 820px,
+    fill: rgb(3.8%, 3.3%, 3.1%),
+    overflow: .clip,
+    children: [
+      ribbonDetailLeft,
+      sheetMenuRight,
+      ribbonHomeRight,
+      topFade,
+      bottomFade,
+      heroLaptop,
+      stageCaption
+    ],
+
+    // Detailseite (1280x9157) als lange vertikale Bahn links auf der Fläche
+    ribbonDetailLeft = frame : d.surfaceSheet {
+      left: 24px,
+      top: 20px,
+      width: 268px,
+      height: 780px,
+      opacity: 0.34,
+
+      picture {
+        fill[0].image.ref: bwg02,
+        height: 1917.2px
+      }
+    }
+
+    // Menüzustand (1280x1322 -> bei 268px = 276.8px) rechts oben als Umgebung
+    sheetMenuRight = frame : d.surfaceSheet {
+      left: 1148px,
+      top: 44px,
+      width: 268px,
+      height: 276.8px,
+      opacity: 0.36,
+
+      picture {
+        fill[0].image.ref: bwg03,
+        height: 276.8px
+      }
+    }
+
+    // Unterer Abschnitt der Startseite (1280x5441 -> bei 268px = 1139.2px) rechts unten als Umgebung
+    ribbonHomeRight = frame : d.surfaceSheet {
+      left: 1148px,
+      top: 356px,
+      width: 268px,
+      height: 440px,
+      opacity: 0.32,
+
+      picture {
+        fill[0].image.ref: bwg01,
+        top: -260px,
+        height: 1139.2px
+      }
+    }
+
+    topFade = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 92px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, c.colors.color-neutral-950),
+            stop(100%, rgb(4.7%, 3.9%, 3.6%, 0%))
+          ]
+        }
+      }
+    }
+
+    bottomFade = frame {
+      left: 0px,
+      bottom: 0px,
+      width: 1440px,
+      height: 96px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(4.7%, 3.9%, 3.6%, 0%)),
+            stop(100%, c.colors.color-neutral-950)
+          ]
+        }
+      }
+    }
+
+    // Fokus: Startseite (1280x5441 -> bei 820px = 3485.6px) im Studio-Laptop
+    heroLaptop = frame : d.studioLaptop {
+      left: 228px,
+      top: 108px,
+
+      lid {
+        display {
+          picture {
+            fill[0].image.ref: bwg01,
+            height: 3485.6px
+          }
+
+          scrollTrack {
+            thumb {
+              height: 82px
+            }
+          }
+        }
+      }
+    }
+
+    stageCaption = frame {
+      left: 0px,
+      top: 742px,
+      width: 1440px,
+      layout: {
+        stack: {
+          justify-content: .center,
+          align-items: .center,
+          item-gap: l.spacing.spacing-3
+        }
+      },
+      children: [capTitle, capDot, capMeta],
+
+      capTitle = text {
+        fill: c.colors.color-neutral-200,
+        contents: "Startseite",
+        font-size: s.textMono.text-xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: t.leadingMono.leading-none
+      }
+
+      capDot = frame {
+        width: 3px,
+        height: 3px,
+        fill: c.colors.color-neutral-600,
+        corner-radius: 2px
+      }
+
+      capMeta = text {
+        fill: c.colors.color-neutral-400,
+        contents: "FULL PAGE IN VIEWPORT",
+        font-size: s.textMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+    }
+  }
+
+  // 3. Station 1: Detailansicht (9157px hohe Seite im Browser + lange Begleitbahn auf der Fläche)
+  detailStage = frame {
+    left: 0px,
+    top: 1720px,
+    width: 1440px,
+    height: 780px,
+    children: [copyCol, visualCol],
+
+    copyCol = frame {
+      left: s.layout.content-inset,
+      top: 152px,
+      width: 368px,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-6}},
+      children: [kicker, heading, body, captionLine],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "DETAIL VIEW",
+        font-size: s.textMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        width: 100%,
+        fill: c.colors.color-neutral-50,
+        contents: "Detailansicht\nin voller Länge",
+        font-size: s.textSerifBold.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      body = text {
+        width: 100%,
+        fill: c.colors.color-neutral-300,
+        contents: "Über die Jahre wurde MakeBetterWebsite zu einer der größten und qualitativ hochwertigsten Website-Galerien weltweit.",
+        font-size: s.textSerif.text-base,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+
+      captionLine = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Einzelansicht · Ganze Seite",
+        font-size: s.textMono.text-xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none
+      }
+    }
+
+    visualCol = frame {
+      left: 520px,
+      top: 0px,
+      width: 920px,
+      height: 780px,
+      overflow: .clip,
+      children: [longRibbon, focusBrowser],
+
+      // Lange Begleitbahn auf der Fläche: zeigt den unteren Teil der 9157px-Detailseite
+      longRibbon = frame : d.surfaceSheet {
+        left: 696px,
+        top: 28px,
+        width: 232px,
+        height: 716px,
+        opacity: 0.42,
+
+        picture {
+          fill[0].image.ref: bwg02,
+          top: -420px,
+          height: 1659.7px
+        }
+      }
+
+      // Fokus: Detailseite (1280x9157 -> bei 620px = 4435.4px) im Studio-Browser
+      focusBrowser = frame : d.studioBrowser {
+        left: 36px,
+        top: 76px,
+
+        display {
+          picture {
+            fill[0].image.ref: bwg02,
+            height: 4435.3999px
+          }
+
+          scrollTrack {
+            thumb {
+              top: 48px,
+              height: 68px
+            }
+          }
+
+          width: 620px,
+          height: 580px
+        }
+
+        bar {
+          addressPill {
+            urlLabel {
+              contents: "bestwebsite.gallery"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 4. Station 2: Menüzustand (1280x1322 — statischer Zustand, kein Scrollen im Gerät!)
+  menuStage = frame {
+    left: 0px,
+    top: 2640px,
+    width: 1440px,
+    height: 820px,
+    children: [visualLeft, copyRight],
+
+    visualLeft = frame {
+      left: 0px,
+      top: 0px,
+      width: 960px,
+      height: 820px,
+      overflow: .clip,
+      children: [envStartBehind, menuBrowser],
+
+      // Abgedunkelte Startseite dahinter zeigt den Kontext des ausgeklappten Menüs
+      envStartBehind = frame : d.surfaceSheet {
+        left: 40px,
+        top: 84px,
+        width: 340px,
+        height: 640px,
+        opacity: 0.28,
+
+        picture {
+          fill[0].image.ref: bwg01,
+          height: 1445.3px
+        }
+      }
+
+      // 1280x1322 -> bei 640px Breite genau 661px Höhe, kein Scroll-Indikator!
+      menuBrowser = frame : d.studioBrowser {
+        left: 244px,
+        top: 48px,
+
+        display {
+          picture {
+            fill[0].image.ref: bwg03,
+            height: 661px
+          }
+
+          width: 640px,
+          height: 661px,
+
+          scrollTrack {
+            display: .none
+          }
+        }
+
+        bar {
+          addressPill {
+            urlLabel {
+              contents: "bestwebsite.gallery"
+            }
+          }
+        }
+      }
+    }
+
+    copyRight = frame {
+      left: 980px,
+      top: 248px,
+      width: 340px,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-5}},
+      children: [kicker, heading, captionLine],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "MENU STATE",
+        font-size: s.textMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        width: 100%,
+        fill: c.colors.color-neutral-50,
+        contents: "Suche, Tags\n& Farben",
+        font-size: s.textSerifBold.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      captionLine = text {
+        width: 100%,
+        fill: c.colors.color-neutral-400,
+        contents: "Menüzustand · Statische Ansicht",
+        font-size: s.textMono.text-xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-relaxed
+      }
+    }
+  }
+
+  prevNext = frame : pager.prevNext {
+    left: 384px,
+    top: 3640px,
+
+    previous {
+      label {
+        title {
+          contents: "Concept: Schwarzkopf"
+        }
+      }
+    }
+
+    next {
+      label {
+        title {
+          contents: "Initiative Ich kann was"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.footer {
+    left: s.layout.shell-inset,
+    top: 3893px
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,575 @@
+import "tokens/colors.elyx" as c
+import "tokens/sizes.elyx" as s
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/headline.elyx" as headlines
+import "components/work-card.elyx" as cards
+import "resources/images/covers/rb-leipzig.jpg" as rbLeipzig
+import "resources/images/covers/red-bull-world.jpg" as redBullWorld
+import "resources/images/covers/hospitality-die-roten-bullen.jpg" as hospitalityDieRotenBullen
+import "resources/images/covers/fanatic.jpg" as fanatic
+import "resources/images/covers/concept-schwarzkopf.jpg" as conceptSchwarzkopf
+import "resources/images/covers/best-website-gallery.jpg" as bestWebsiteGallery
+import "resources/images/covers/initiative-ich-kann-was.jpg" as initiativeIchKannWas
+import "resources/images/covers/millhaus.jpg" as millhaus
+import "resources/images/covers/home-on-earth.jpg" as homeOnEarth
+import "resources/images/covers/betterdoc.jpg" as betterdoc
+import "resources/images/covers/deutsches-obst-und-gemuse.jpg" as deutschesObstUndGemuse
+import "resources/images/covers/stempelwiese.jpg" as stempelwiese
+
+workDesktop = frame {
+  title: "/work 1440",
+  meta: {code: "src/routes/work/+page.svelte"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 6493.8999px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    title,
+    card1,
+    card2,
+    card3,
+    card4,
+    card5,
+    card6,
+    card7,
+    card8,
+    card9,
+    card10,
+    card11,
+    card12,
+    card13,
+    footer,
+    header
+  ],
+
+  shell = frame {
+    left: s.layout.shell-inset,
+    top: 0px,
+    width: s.layout.shell-width,
+    height: 6493.8999px,
+    fill: {
+      linear-gradient: {
+        from: point(-50%, 50%),
+        to: point(150%, 50%),
+        stops: [
+          stop(0%, c.colors.color-neutral-800),
+          stop(100%, c.colors.color-neutral-950)
+        ]
+      }
+    },
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  title = text : headlines.pageTitle {
+    left: s.layout.content-inset,
+    top: 320px,
+    width: s.layout.content-width
+  }
+
+  card1 = frame : cards.workCardStart {
+    left: 118.6px,
+    top: 803.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: rbLeipzig,
+        width: 771.1px,
+        height: 443.4px
+      }
+    }
+  }
+
+  card2 = frame : cards.workCard {
+    left: 534.5px,
+    top: 803.2px,
+
+    image {
+      top: 238.8px
+    }
+
+    content {
+      metaRows {
+        overrides: [remove(cards.workCard.content.metaRows.agency)]
+      }
+
+      category {
+        label {
+          contents: "Client"
+        }
+      }
+    }
+  }
+
+  card3 = frame : cards.workCard {
+    left: 118.6px,
+    top: 1549.7px,
+
+    image {
+      picture {
+        fill[0].image.ref: redBullWorld
+      }
+    }
+
+    content {
+      metaRows {
+        client {
+          value {
+            contents: "RED BULL"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Red Bull World"
+        }
+      }
+    }
+  }
+
+  card4 = frame : cards.workCardEnd {
+    left: 950.4px,
+    top: 1549.7px,
+
+    image {
+      picture {
+        fill[0].image.ref: hospitalityDieRotenBullen,
+        height: 485.9px
+      }
+
+      top: 357.2px
+    }
+
+    content {
+      metaRows {
+        client {
+          value {
+            contents: "RB LEIPZIG"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Hospitality\n— Die\nRoten Bullen"
+        }
+      }
+
+      category {
+        label {
+          contents: "Agency"
+        }
+      }
+    }
+  }
+
+  card5 = frame : cards.workCardStart {
+    left: 118.6px,
+    top: 2296.3px,
+
+    image {
+      picture {
+        fill[0].image.ref: fanatic,
+        width: 709.4px,
+        height: 443.4px
+      }
+    }
+
+    content {
+      metaRows {
+        agency {
+          value {
+            contents: "FORK UNSTABLE MEDIA"
+          }
+        }
+
+        client {
+          value {
+            contents: "BOARDS & MORE GMBH"
+          }
+        }
+
+        year {
+          value {
+            contents: "2016"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Fanatic"
+        }
+      }
+    }
+  }
+
+  card6 = frame : cards.workCard {
+    left: 534.5px,
+    top: 2296.3px,
+
+    image {
+      picture {
+        fill[0].image.ref: conceptSchwarzkopf
+      }
+    }
+
+    content {
+      metaRows {
+        agency {
+          value {
+            contents: "NEXUM AG"
+          }
+        }
+
+        client {
+          value {
+            contents: "SCHWARZKOPF"
+          }
+        }
+
+        year {
+          value {
+            contents: "2015"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Concept: Schwarzkopf"
+        }
+      }
+    }
+  }
+
+  card7 = frame : cards.workCard {
+    left: 118.6px,
+    top: 3042.8px,
+    height: 682.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: bestWebsiteGallery
+      }
+
+      top: 238.8px
+    }
+
+    content {
+      metaRows {
+        overrides: [remove(cards.workCard.content.metaRows.agency)],
+
+        client {
+          value {
+            contents: "PRIVATE"
+          }
+        }
+
+        year {
+          value {
+            contents: "2015"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Best Website Gallery"
+        }
+      }
+
+      category {
+        label {
+          contents: "Side Project"
+        }
+      }
+    }
+  }
+
+  card8 = frame : cards.workCardEnd {
+    left: 950.4px,
+    top: 3042.8px,
+    height: 682.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: initiativeIchKannWas,
+        height: 485.9px
+      }
+
+      top: 307.8px
+    }
+
+    content {
+      metaRows {
+        agency {
+          value {
+            contents: "FORK UNSTABLE MEDIA"
+          }
+        }
+
+        client {
+          value {
+            contents: "DEUTSCHE TELEKOM AG"
+          }
+        }
+
+        year {
+          value {
+            contents: "2015"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Initiative Ich kann was"
+        }
+      }
+
+      category {
+        label {
+          contents: "Agency"
+        }
+      }
+    }
+  }
+
+  card9 = frame : cards.workCardStart {
+    left: 118.6px,
+    top: 3769.8px,
+    height: 682.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: millhaus,
+        height: 485.9px
+      }
+    }
+
+    content {
+      metaRows {
+        agency {
+          value {
+            contents: "FORK UNSTABLE MEDIA"
+          }
+        }
+
+        client {
+          value {
+            contents: "MILLHAUS"
+          }
+        }
+
+        year {
+          value {
+            contents: "2014"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Millhaus"
+        }
+      }
+    }
+  }
+
+  card10 = frame : cards.workCard {
+    left: 534.5px,
+    top: 3769.8px,
+    height: 682.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: homeOnEarth
+      }
+
+      top: 238.8px
+    }
+
+    content {
+      metaRows {
+        overrides: [remove(cards.workCard.content.metaRows.agency)],
+
+        client {
+          value {
+            contents: "HOME ON EARTH"
+          }
+        }
+
+        year {
+          value {
+            contents: "2013"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Home on Earth"
+        }
+      }
+
+      category {
+        label {
+          contents: "Client"
+        }
+      }
+    }
+  }
+
+  card11 = frame : cards.workCard {
+    left: 118.6px,
+    top: 4496.8999px,
+    height: 682.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: betterdoc
+      }
+
+      top: 238.8px
+    }
+
+    content {
+      metaRows {
+        overrides: [remove(cards.workCard.content.metaRows.client)],
+
+        agency {
+          value {
+            contents: "BETTERDOC"
+          }
+        }
+
+        year {
+          value {
+            contents: "2013"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "BetterDoc"
+        }
+      }
+
+      category {
+        label {
+          contents: "Client"
+        }
+      }
+    }
+  }
+
+  card12 = frame : cards.workCardEnd {
+    left: 950.4px,
+    top: 4496.8999px,
+    height: 682.2px,
+
+    image {
+      picture {
+        fill[0].image.ref: deutschesObstUndGemuse,
+        height: 485.9px
+      }
+
+      top: 337.7px
+    }
+
+    content {
+      metaRows {
+        overrides: [remove(cards.workCard.content.metaRows.agency)],
+
+        client {
+          value {
+            contents: "BVEO"
+          }
+        }
+
+        year {
+          value {
+            contents: "2012"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Deutsches Obst und Gemüse"
+        }
+      }
+    }
+  }
+
+  card13 = frame : cards.workCardStart {
+    left: 118.6px,
+    top: 5223.8999px,
+    height: 447.1px,
+
+    image {
+      picture {
+        fill[0].image.ref: stempelwiese,
+        height: 485.9px
+      }
+
+      top: 238.9px
+    }
+
+    content {
+      metaRows {
+        overrides: [remove(cards.workCard.content.metaRows.agency)],
+
+        client {
+          value {
+            contents: "STEMPELWIESE"
+          }
+        }
+
+        year {
+          value {
+            contents: "2011"
+          }
+        }
+      }
+
+      headline {
+        title {
+          contents: "Stempelwiese"
+        }
+      }
+
+      category {
+        label {
+          contents: "Client"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.footer {
+    left: s.layout.shell-inset,
+    top: 5926.8999px
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+import "tokens/sizes-mobile.elyx" as mobile
+
+// Viewport 1440, the default. clamp() solved with 1vi = 14.4px, 1rem = 16px; mobile with 1vi = 3.9px.
+// textCss holds the values from tokens.css. The site sets font-size-adjust: from-font on <html>, so every face is
+// scaled to the x-height of Bitter Regular. text<Face> holds what is really drawn: use those in text layers.
+@variants(mobile.mobileTextCss)
+export textCss = tokens {
+  text-2xs: 9,
+  text-xs: 12,
+  text-sm: 15,
+  text-base: 22.67,
+  text-lg: 29.82,
+  text-xl: 39.55,
+  text-2xl: 52.38,
+  text-3xl: 69.328,
+  text-4xl: 91.776,
+  text-5xl: 121.856,
+  text-6xl: 161.79,
+  text-7xl: 215.12,
+  text-8xl: 285.728,
+  text-9xl: 380.11,
+  text-10xl: 505.68,
+  text-11xl: 672.94
+}
+
+// Serif: CSS size x 1
+@variants(mobile.mobileTextSerif)
+export textSerif = tokens {
+  text-2xs: 9,
+  text-xs: 12,
+  text-sm: 15,
+  text-base: 22.67,
+  text-lg: 29.82,
+  text-xl: 39.55,
+  text-2xl: 52.38,
+  text-3xl: 69.328,
+  text-4xl: 91.776,
+  text-5xl: 121.856,
+  text-6xl: 161.79,
+  text-7xl: 215.12,
+  text-8xl: 285.728,
+  text-9xl: 380.11,
+  text-10xl: 505.68,
+  text-11xl: 672.94
+}
+
+// SerifBold: CSS size x 0.9815
+@variants(mobile.mobileTextSerifBold)
+export textSerifBold = tokens {
+  text-2xs: 8.83,
+  text-xs: 11.778,
+  text-sm: 14.72,
+  text-base: 22.25,
+  text-lg: 29.27,
+  text-xl: 38.82,
+  text-2xl: 51.415,
+  text-3xl: 68.04,
+  text-4xl: 90.078,
+  text-5xl: 119.6,
+  text-6xl: 158.799,
+  text-7xl: 211.14,
+  text-8xl: 280.44,
+  text-9xl: 373.08,
+  text-10xl: 496.325,
+  text-11xl: 660.49
+}
+
+// Mono: CSS size x 0.96665
+@variants(mobile.mobileTextMono)
+export textMono = tokens {
+  text-2xs: 8.7,
+  text-xs: 11.6,
+  text-sm: 14.5,
+  text-base: 21.916,
+  text-lg: 28.829,
+  text-xl: 38.23,
+  text-2xl: 50.637,
+  text-3xl: 67.016,
+  text-4xl: 88.71,
+  text-5xl: 117.79,
+  text-6xl: 156.396,
+  text-7xl: 207.946,
+  text-8xl: 276.199,
+  text-9xl: 367.43,
+  text-10xl: 488.816,
+  text-11xl: 650.5
+}
+
+// Sans: CSS size x 0.9649
+@variants(mobile.mobileTextSans)
+export textSans = tokens {
+  text-2xs: 8.68,
+  text-xs: 11.579,
+  text-sm: 14.47,
+  text-base: 21.876,
+  text-lg: 28.777,
+  text-xl: 38.16,
+  text-2xl: 50.54,
+  text-3xl: 66.89,
+  text-4xl: 88.555,
+  text-5xl: 117.579,
+  text-6xl: 156.11,
+  text-7xl: 207.569,
+  text-8xl: 275.699,
+  text-9xl: 366.77,
+  text-10xl: 487.93,
+  text-11xl: 649.32
+}
+
+// SansBold: CSS size x 0.9528
+@variants(mobile.mobileTextSansBold)
+export textSansBold = tokens {
+  text-2xs: 8.57,
+  text-xs: 11.43,
+  text-sm: 14.29,
+  text-base: 21.6,
+  text-lg: 28.416,
+  text-xl: 37.685,
+  text-2xl: 49.91,
+  text-3xl: 66.056,
+  text-4xl: 87.44,
+  text-5xl: 116.1,
+  text-6xl: 154.15,
+  text-7xl: 204.966,
+  text-8xl: 272.24,
+  text-9xl: 362.17,
+  text-10xl: 481.81,
+  text-11xl: 641.18
+}
+
+// Decorative: CSS size x 0.99935
+@variants(mobile.mobileTextDecorative)
+export textDecorative = tokens {
+  text-2xs: 8.99,
+  text-xs: 11.99,
+  text-sm: 14.99,
+  text-base: 22.657,
+  text-lg: 29.805,
+  text-xl: 39.526,
+  text-2xl: 52.35,
+  text-3xl: 69.28,
+  text-4xl: 91.716,
+  text-5xl: 121.777,
+  text-6xl: 161.687,
+  text-7xl: 214.98,
+  text-8xl: 285.54,
+  text-9xl: 379.86,
+  text-10xl: 505.35,
+  text-11xl: 672.507
+}
+
+// DecorativeMedium: CSS size x 1.01655
+@variants(mobile.mobileTextDecorativeMedium)
+export textDecorativeMedium = tokens {
+  text-2xs: 9.149,
+  text-xs: 12.199,
+  text-sm: 15.248,
+  text-base: 23.047,
+  text-lg: 30.318,
+  text-xl: 40.207,
+  text-2xl: 53.25,
+  text-3xl: 70.47,
+  text-4xl: 93.29,
+  text-5xl: 123.87,
+  text-6xl: 164.47,
+  text-7xl: 218.68,
+  text-8xl: 290.457,
+  text-9xl: 386.4,
+  text-10xl: 514.049,
+  text-11xl: 684.08
+}
+
+// --spacing-fluid (= --col-gap) from src/lib/styles/layout.css: linear from 8px at 320 to 48px at 1536.
+// content-inset: distance from the canvas edge to .span-content. content-width: its width.
+@variants(mobile.mobileLayout)
+export layout = tokens {
+  spacing-fluid: 44.84,
+  shell-width: 1382.4,
+  shell-inset: 28.8,
+  content-width: 1203.03,
+  content-inset: 118.48,
+  popout-width: 1292.7159,
+  popout-inset: 73.64
+}

@@ -1,0 +1,634 @@
+import "tokens/colors.elyx" as c
+import "tokens/sizes.elyx" as s
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/work-hero.elyx" as heroes
+import "components/browser-card.elyx" as cards
+import "components/prev-next.elyx" as pager
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as image01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as image03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as image04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as image05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as image06
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as image07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as image09
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as image10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-11.jpg" as image11
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-12.jpg" as image12
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-13.jpg" as image13
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as image14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as image15
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as image16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-17.jpg" as image17
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as image18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as image19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-20.jpg" as image20
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as image21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-22.jpg" as image22
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as image23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-24.jpg" as image24
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-25.jpg" as image25
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as image26
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as image27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as image28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as image29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as image30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as image31
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as image32
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as image33
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-34.jpg" as image34
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as image35
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+
+rbLeipzigDesktop = frame {
+  title: "/work/rb-leipzig 1440",
+  meta: {code: "src/routes/work/[slug]/+page.svelte"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 15456.7px,
+  fill: c.colors.color-neutral-900,
+  overflow: .clip,
+  children: [
+    shell,
+    hero,
+    card1,
+    card2,
+    card3,
+    card4,
+    card5,
+    card6,
+    card7,
+    card8,
+    card9,
+    card10,
+    card11,
+    card12,
+    card13,
+    card14,
+    card15,
+    card16,
+    card17,
+    card18,
+    card19,
+    card20,
+    card21,
+    card22,
+    card23,
+    card24,
+    card25,
+    card26,
+    card27,
+    card28,
+    card29,
+    card30,
+    card31,
+    card32,
+    card33,
+    card34,
+    card35,
+    card36,
+    card37,
+    prevNext,
+    footer,
+    header
+  ],
+
+  shell = frame {
+    left: s.layout.shell-inset,
+    top: 0px,
+    width: s.layout.shell-width,
+    height: 15456.7px,
+    fill: {
+      linear-gradient: {
+        from: point(-50%, 50%),
+        to: point(150%, 50%),
+        stops: [
+          stop(0%, c.colors.color-neutral-800),
+          stop(100%, c.colors.color-neutral-950)
+        ]
+      }
+    },
+    border: {color: c.colors.color-black, position: .outside}
+  }
+
+  hero = frame : heroes.workHero {
+    left: s.layout.content-inset,
+    top: 320px
+  }
+
+  card1 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 1481.2px,
+    width: 1292.6px,
+    height: 775.2px,
+
+    view {
+      picture {
+        fill[0].image.ref: image01,
+        left: -0.8px,
+        width: 1294.3px,
+        height: 744.2px
+      }
+    }
+  }
+
+  card2 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 2301.2px,
+
+    view {
+      picture {
+        height: 796.3px
+      }
+    }
+  }
+
+  card3 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 2301.2px,
+    width: 846.8px,
+    height: 1311.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image03,
+        height: 1493.9px
+      }
+    }
+  }
+
+  card4 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 2979.5px,
+
+    view {
+      picture {
+        fill[0].image.ref: image04,
+        height: 1336px
+      }
+    }
+  }
+
+  card5 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 3657.8px,
+
+    view {
+      picture {
+        fill[0].image.ref: image05,
+        height: 1220.7px
+      }
+    }
+  }
+
+  card6 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 3657.8px,
+
+    view {
+      picture {
+        fill[0].image.ref: image06,
+        left: -44.2px,
+        width: 489.4px,
+        height: 602.4px
+      }
+    }
+  }
+
+  card7 = frame : cards.browserCard {
+    left: 965.3px,
+    top: 3657.8px,
+
+    view {
+      picture {
+        fill[0].image.ref: image07,
+        height: 1461px
+      }
+    }
+  }
+
+  card8 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 4336px,
+    height: 814.1px,
+
+    view {
+      picture {
+        fill[0].image.ref: image08,
+        height: 1081.4px
+      }
+    }
+  }
+
+  card9 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 4336px,
+    width: 846.8px,
+    height: 1302.1px,
+
+    view {
+      picture {
+        fill[0].image.ref: image09,
+        left: -200.2px,
+        width: 1247.2px,
+        height: 1271.1px
+      }
+    }
+  }
+
+  card10 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 5195px,
+    height: 443.2px,
+
+    view {
+      picture {
+        fill[0].image.ref: image10,
+        left: -157.9px,
+        width: 716.9px,
+        height: 412.2px
+      }
+    }
+  }
+
+  card11 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 5683px,
+
+    view {
+      picture {
+        fill[0].image.ref: image11,
+        left: -323.3px,
+        width: 1047.7px,
+        height: 602.4px
+      }
+    }
+  }
+
+  card12 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 5683px,
+
+    view {
+      picture {
+        fill[0].image.ref: image12,
+        left: -323.3px,
+        width: 1047.7px,
+        height: 602.4px
+      }
+    }
+  }
+
+  card13 = frame : cards.browserCard {
+    left: 965.3px,
+    top: 5683px,
+
+    view {
+      picture {
+        fill[0].image.ref: image13,
+        height: 719.1px
+      }
+    }
+  }
+
+  card14 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 6361.2998px,
+
+    view {
+      picture {
+        fill[0].image.ref: image14,
+        height: 1254.1px
+      }
+    }
+  }
+
+  card15 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 6361.2998px,
+    width: 846.8px,
+    height: 1311.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image15,
+        height: 4514.8999px
+      }
+    }
+  }
+
+  card16 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 7039.6px,
+
+    view {
+      picture {
+        fill[0].image.ref: image16,
+        height: 1361.1px
+      }
+    }
+  }
+
+  card17 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 7717.7998px,
+
+    view {
+      picture {
+        fill[0].image.ref: image17,
+        left: -44.2px,
+        width: 489.4px,
+        height: 602.4px
+      }
+    }
+  }
+
+  card18 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 7717.7998px,
+
+    view {
+      picture {
+        fill[0].image.ref: image18,
+        height: 1868.3px
+      }
+    }
+  }
+
+  card19 = frame : cards.browserCard {
+    left: 965.3px,
+    top: 7717.7998px,
+
+    view {
+      picture {
+        fill[0].image.ref: image19,
+        height: 1641.1px
+      }
+    }
+  }
+
+  card20 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 8396.0996px,
+
+    view {
+      picture {
+        fill[0].image.ref: image20,
+        height: 798.3px
+      }
+    }
+  }
+
+  card21 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 8396.0996px,
+    width: 846.8px,
+    height: 1311.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image21,
+        height: 1448px
+      }
+    }
+  }
+
+  card22 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 9074.4px,
+
+    view {
+      picture {
+        fill[0].image.ref: image22,
+        height: 873.5px
+      }
+    }
+  }
+
+  card23 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 9752.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image23,
+        height: 1668.8px
+      }
+    }
+  }
+
+  card24 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 9752.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image24,
+        left: -324.1px,
+        width: 1049.2px,
+        height: 602.4px
+      }
+    }
+  }
+
+  card25 = frame : cards.browserCard {
+    left: 965.3px,
+    top: 9752.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image25,
+        height: 1564.2px
+      }
+    }
+  }
+
+  card26 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 10430.9px,
+
+    view {
+      picture {
+        fill[0].image.ref: image26,
+        height: 1222.7px
+      }
+    }
+  }
+
+  card27 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 10430.9px,
+    width: 846.8px,
+    height: 1311.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image27,
+        height: 1506.2px
+      }
+    }
+  }
+
+  card28 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 11109.2px,
+
+    view {
+      picture {
+        fill[0].image.ref: image28,
+        height: 713.2px
+      }
+    }
+  }
+
+  card29 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 11787.5px,
+
+    view {
+      picture {
+        fill[0].image.ref: image29,
+        height: 713.2px
+      }
+    }
+  }
+
+  card30 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 11787.5px,
+
+    view {
+      picture {
+        fill[0].image.ref: image30,
+        height: 713.2px
+      }
+    }
+  }
+
+  card31 = frame : cards.browserCard {
+    left: 965.3px,
+    top: 11787.5px,
+
+    view {
+      picture {
+        fill[0].image.ref: image31,
+        height: 713.2px
+      }
+    }
+  }
+
+  card32 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 12465.7998px,
+
+    view {
+      picture {
+        fill[0].image.ref: image32,
+        height: 713.2px
+      }
+    }
+  }
+
+  card33 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 12465.7998px,
+    width: 846.8px,
+    height: 1311.7px,
+
+    view {
+      picture {
+        fill[0].image.ref: image33,
+        height: 1506.2px
+      }
+    }
+  }
+
+  card34 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 13144px,
+
+    view {
+      picture {
+        fill[0].image.ref: image34,
+        height: 713.2px
+      }
+    }
+  }
+
+  card35 = frame : cards.browserCard {
+    left: 73.7px,
+    top: 13822.2998px,
+
+    view {
+      picture {
+        fill[0].image.ref: image35,
+        height: 713.2px
+      }
+    }
+  }
+
+  card36 = frame : cards.browserCard {
+    left: 519.5px,
+    top: 13822.2998px,
+
+    view {
+      picture {
+        fill[0].image.ref: designV1,
+        height: 1649.8px
+      }
+    }
+  }
+
+  card37 = frame : cards.browserCard {
+    left: 965.3px,
+    top: 13822.2998px,
+
+    view {
+      picture {
+        fill[0].image.ref: designV2,
+        height: 1422.2px
+      }
+    }
+  }
+
+  prevNext = frame : pager.prevNext {
+    left: 384px,
+    top: 14551.7px,
+    overrides: [remove(pager.prevNext.previous)],
+
+    next {
+      border[0].color: .black,
+      width: 100%,
+      border[0].sides: .nil,
+
+      label {
+        title {
+          contents: "Auto Raum Zeit Salzburg"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.footer {
+    left: s.layout.shell-inset,
+    top: 14889.7px
+  }
+
+  header = frame : headers.header {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

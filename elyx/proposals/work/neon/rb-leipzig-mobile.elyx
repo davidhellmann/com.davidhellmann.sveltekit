@@ -1,0 +1,1002 @@
+import "tokens/alphas.elyx" as a
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/lengths.elyx" as l
+import "components/header.elyx" as headers
+import "components/footer.elyx" as footers
+import "components/work-hero.elyx" as heroes
+import "components/prev-next.elyx" as pager
+import "proposals/work/neon/devices.elyx" as d
+import "proposals/work/neon/index.elyx" as overview
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as image01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as image03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as image04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as image05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as image07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as image14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as image21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as image23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as image27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as image33
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+
+@with-context(viewport="mobile")
+file {}
+
+// RB Leipzig — Mobile 390: eigenständig als horizontaler Raumstreifen (Swipe statt Scroll-Pinning)
+@variants(overview.rbLeipzigMobileBoard)
+export rbLeipzigMobile = frame {
+  title: "RB Leipzig — Mobile 390",
+  caption: "Eigenständige mobile Lösung: horizontale Raumstreifen mit angeschnittenen Nachbarblättern und Phone-Karussell",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 4720px,
+  fill: c.colors.color-neutral-950,
+  overflow: .clip,
+  children: [
+    ambientGlowTop,
+    introBlock,
+    heroRail,
+    sectionDetail,
+    sectionConcept,
+    sectionMobile,
+    archiveSection,
+    prevNext,
+    footer,
+    header
+  ],
+
+  ambientGlowTop = frame {
+    left: -95px,
+    top: -120px,
+    width: 580px,
+    height: 580px,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 0deg,
+        radius: 50%,
+        stops: [
+          stop(0%, rgb(100%, 0%, 21.6%, 14%)),
+          stop(60%, rgb(1.2%, 7.1%, 17.6%, 7%)),
+          stop(100%, .transparent)
+        ]
+      }
+    }
+  }
+
+  // 1. Kompakter Projektheader: Text endet sauber über dem ersten Raumstreifen
+  introBlock = frame {
+    left: 20.6px,
+    top: 84px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+    children: [metaLine, titleRow, actionRow, leadCopy],
+
+    metaLine = text {
+      width: 100%,
+      fill: c.colors.color-neutral-400,
+      contents: "AGENCY · 2017 · RB LEIPZIG · RED BULL CREATIVE",
+      font-size: s.mobile.mobileTextMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-medium,
+      line-height: t.leadingMono.leading-normal,
+      letter-spacing: t.tracking.tracking-wider
+    }
+
+    titleRow = text {
+      width: 100%,
+      fill: c.colors.color-neutral-50,
+      contents: "RB Leipzig",
+      font-size: s.mobile.mobileTextSerifBold.text-6xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-none
+    }
+
+    actionRow = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [dots, liveLink],
+
+      dots = frame {
+        layout: {stack: {align-items: .center, item-gap: l.spacing.spacing-2-5}},
+        children: [dotRed, dotWhite, dotNavy],
+
+        dotRed = frame : heroes.colorDot {
+          width: 16px,
+          height: 16px,
+          corner-radius: 8px,
+
+          ring {
+            border[0].color: a.alphas.color-white-a20,
+            left: -2px,
+            top: -2px,
+            width: 20px,
+            height: 20px,
+            corner-radius: 10px
+          }
+        }
+
+        dotWhite = frame : heroes.colorDot {
+          width: 16px,
+          height: 16px,
+          corner-radius: 8px,
+          fill[0].color: .white,
+
+          ring {
+            border[0].color: a.alphas.color-white-a20,
+            left: -2px,
+            top: -2px,
+            width: 20px,
+            height: 20px,
+            corner-radius: 10px
+          }
+        }
+
+        dotNavy = frame : heroes.colorDot {
+          width: 16px,
+          height: 16px,
+          corner-radius: 8px,
+          fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+
+          ring {
+            border[0].color: a.alphas.color-white-a20,
+            left: -2px,
+            top: -2px,
+            width: 20px,
+            height: 20px,
+            corner-radius: 10px
+          }
+        }
+      }
+
+      liveLink = frame : d.projectLink {
+        padding-top: 8px,
+        padding-left: 14px,
+        padding-bottom: 8px,
+        padding-right: 14px,
+
+        label {
+          contents: "rbleipzig.com",
+          font-size: s.mobile.mobileTextMono.text-xs
+        }
+      }
+    }
+
+    leadCopy = text {
+      width: 100%,
+      fill: c.colors.color-neutral-200,
+      contents: "ER BE EL! Oder auch RB Leipzig. Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher.",
+      font-size: s.mobile.mobileTextSerif.text-sm,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  // 2. Hero-Raumstreifen: Startseite im Fokus, Nachbarblätter ragen links & rechts in den Viewport
+  heroRail = frame {
+    left: 0px,
+    top: 486px,
+    width: 390px,
+    height: 276px,
+    fill: rgb(3.8%, 3.3%, 3.1%),
+    overflow: .clip,
+    children: [peekLeft, peekRight, mainBrowser, railCaption],
+
+    peekLeft = frame : d.surfaceSheet {
+      left: -82px,
+      top: 32px,
+      width: 104px,
+      height: 176px,
+      opacity: 0.34,
+
+      picture {
+        fill[0].image.ref: image03,
+        height: 183.5px
+      }
+    }
+
+    peekRight = frame : d.surfaceSheet {
+      left: 368px,
+      top: 32px,
+      width: 104px,
+      height: 176px,
+      opacity: 0.34,
+
+      picture {
+        fill[0].image.ref: image07,
+        height: 378.9px
+      }
+    }
+
+    // 1600x3177 -> bei 316px = 627.5px
+    mainBrowser = frame : d.studioBrowser {
+      left: 36px,
+      top: 12px,
+      corner-radius: l.radii.radius-xl,
+
+      bar {
+        addressPill {
+          left: 24%,
+          top: 4px,
+          right: 24%,
+          height: 20px,
+
+          urlLabel {
+            font-size: s.mobile.mobileTextMono.text-2xs
+          }
+        }
+
+        dotThree {
+          width: 6px,
+          height: 6px
+        }
+
+        dotTwo {
+          width: 6px,
+          height: 6px
+        }
+
+        dotOne {
+          width: 6px,
+          height: 6px
+        }
+
+        height: 28px,
+        padding-left: 12px,
+        padding-right: 12px
+      }
+
+      display {
+        scrollTrack {
+          top: 12px,
+          right: 6px,
+          bottom: 12px,
+          width: 3px,
+
+          thumb {
+            width: 3px,
+            height: 40px
+          }
+        }
+
+        width: 316px,
+        height: 186px,
+
+        picture {
+          height: 627.5px
+        }
+      }
+    }
+
+    railCaption = frame {
+      left: 0px,
+      top: 244px,
+      width: 390px,
+      layout: {
+        stack: {
+          justify-content: .center,
+          align-items: .center,
+          item-gap: l.spacing.spacing-2
+        }
+      },
+      children: [dot1, dot2, dot3, sep, label],
+
+      dot1 = frame {
+        width: 14px,
+        height: 4px,
+        fill: c.colors.color-neutral-100,
+        corner-radius: 2px
+      }
+
+      dot2 = frame {
+        width: 4px,
+        height: 4px,
+        fill: c.colors.color-neutral-600,
+        corner-radius: 2px
+      }
+
+      dot3 = frame {
+        width: 4px,
+        height: 4px,
+        fill: c.colors.color-neutral-600,
+        corner-radius: 2px
+      }
+
+      sep = frame {
+        width: 8px,
+        height: 1px
+      }
+
+      label = text {
+        fill: c.colors.color-neutral-400,
+        contents: "Startseite · Swipe",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none
+      }
+    }
+  }
+
+  // 3. Station 1: Vertrautes weiterführen + Spielerprofil-Streifen
+  sectionDetail = frame {
+    left: 0px,
+    top: 890px,
+    width: 390px,
+    height: 550px,
+    children: [copy, stage],
+
+    copy = frame {
+      left: 20.6px,
+      top: 0px,
+      width: 348.8px,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+      children: [kicker, heading, body],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "DETAIL VIEW",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        width: 100%,
+        fill: c.colors.color-neutral-50,
+        contents: "Vertrautes weiterführen",
+        font-size: s.mobile.mobileTextSerifBold.text-3xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      body = text {
+        width: 100%,
+        fill: c.colors.color-neutral-300,
+        contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden. Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen.",
+        font-size: s.mobile.mobileTextSerif.text-sm,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+    }
+
+    stage = frame {
+      left: 0px,
+      top: 256px,
+      width: 390px,
+      height: 292px,
+      overflow: .clip,
+      children: [peekSquad, peekArticle, browserPlayer, cap],
+
+      peekSquad = frame : d.surfaceSheet {
+        left: -76px,
+        top: 32px,
+        width: 98px,
+        height: 186px,
+        opacity: 0.3,
+
+        picture {
+          fill[0].image.ref: image07,
+          height: 357px
+        }
+      }
+
+      peekArticle = frame : d.surfaceSheet {
+        left: 368px,
+        top: 32px,
+        width: 98px,
+        height: 186px,
+        opacity: 0.3,
+
+        picture {
+          fill[0].image.ref: image04,
+          height: 326.5px
+        }
+      }
+
+      // Willi Orban 1600x4314 -> bei 316px = 852px
+      browserPlayer = frame : d.studioBrowser {
+        left: 36px,
+        top: 8px,
+        corner-radius: l.radii.radius-xl,
+
+        display {
+          picture {
+            fill[0].image.ref: image08,
+            height: 852px
+          }
+
+          scrollTrack {
+            top: 12px,
+
+            thumb {
+              top: 16px,
+              width: 3px,
+              height: 40px
+            }
+
+            right: 6px,
+            bottom: 12px,
+            width: 3px
+          }
+
+          width: 316px,
+          height: 214px
+        }
+
+        bar {
+          addressPill {
+            left: 24%,
+            top: 5px,
+            right: 24%,
+            height: 20px,
+
+            urlLabel {
+              font-size: s.mobile.mobileTextMono.text-2xs
+            }
+          }
+
+          dotThree {
+            width: 6px,
+            height: 6px
+          }
+
+          dotTwo {
+            width: 6px,
+            height: 6px
+          }
+
+          dotOne {
+            width: 6px,
+            height: 6px
+          }
+
+          height: 30px,
+          padding-left: 12px,
+          padding-right: 12px
+        }
+      }
+
+      cap = text {
+        left: 36px,
+        top: 268px,
+        fill: c.colors.color-neutral-400,
+        contents: "Spielerprofil · Ganze Seite",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none
+      }
+    }
+  }
+
+  // 4. Station 2: Konzept & Stil — Design-Vergleich V1 links angeschnitten, V2 im Fokus
+  sectionConcept = frame {
+    left: 0px,
+    top: 1510px,
+    width: 390px,
+    height: 600px,
+    children: [copy, stage],
+
+    copy = frame {
+      left: 20.6px,
+      top: 0px,
+      width: 348.8px,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+      children: [kicker, heading, body],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "DESIGN DIRECTION",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        width: 100%,
+        fill: c.colors.color-neutral-50,
+        contents: "Konzept & Stil",
+        font-size: s.mobile.mobileTextSerifBold.text-3xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      body = text {
+        width: 100%,
+        fill: c.colors.color-neutral-300,
+        contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen doch irgendwann machte es klick und wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten.",
+        font-size: s.mobile.mobileTextSerif.text-sm,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+    }
+
+    stage = frame {
+      left: 0px,
+      top: 268px,
+      width: 390px,
+      height: 300px,
+      overflow: .clip,
+      children: [sheetV1Peek, browserV2, cap],
+
+      // Entwurf V1 (1440x5924 -> bei 200px = 822.8px)
+      sheetV1Peek = frame : d.surfaceSheet {
+        left: -146px,
+        top: 24px,
+        width: 200px,
+        height: 230px,
+        opacity: 0.52,
+
+        picture {
+          fill[0].image.ref: designV1,
+          height: 822.8px
+        }
+      }
+
+      // Entwurf V2 (1440x5107 -> bei 296px = 1049.8px)
+      browserV2 = frame : d.studioBrowser {
+        left: 72px,
+        top: 12px,
+        corner-radius: l.radii.radius-xl,
+
+        display {
+          picture {
+            fill[0].image.ref: designV2,
+            height: 1049.8px
+          }
+
+          scrollTrack {
+            top: 12px,
+            right: 6px,
+            bottom: 12px,
+            width: 3px,
+
+            thumb {
+              width: 3px,
+              height: 44px
+            }
+          }
+
+          width: 296px,
+          height: 220px
+        }
+
+        bar {
+          addressPill {
+            left: 24%,
+            top: 5px,
+            right: 24%,
+            height: 20px,
+
+            urlLabel {
+              font-size: s.mobile.mobileTextMono.text-2xs
+            }
+          }
+
+          dotThree {
+            width: 6px,
+            height: 6px
+          }
+
+          dotTwo {
+            width: 6px,
+            height: 6px
+          }
+
+          dotOne {
+            width: 6px,
+            height: 6px
+          }
+
+          height: 30px,
+          padding-left: 12px,
+          padding-right: 12px
+        }
+      }
+
+      cap = text {
+        left: 72px,
+        top: 274px,
+        fill: c.colors.color-neutral-400,
+        contents: "Entwurf V2 · Links: V1",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingMono.leading-none
+      }
+    }
+  }
+
+  // 5. Station 3: Auf dem Smartphone — natives Phone-Karussell (Einzelbildschirme, kein Scrollen!)
+  sectionMobile = frame {
+    left: 0px,
+    top: 2150px,
+    width: 390px,
+    height: 850px,
+    children: [copy, phoneCarousel],
+
+    copy = frame {
+      left: 20.6px,
+      top: 0px,
+      width: 348.8px,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+      children: [kicker, heading, body],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "FRONTEND & MOBILE",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        width: 100%,
+        fill: c.colors.color-neutral-50,
+        contents: "Auf dem Smartphone",
+        font-size: s.mobile.mobileTextSerifBold.text-3xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      body = text {
+        width: 100%,
+        fill: c.colors.color-neutral-300,
+        contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version vom Baukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich. Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen. Alles in allem finde ich die Website sehr gelungen. Für mich neben der ManCity Website nach wie vor (auch schon die alte Website) ein Benchmark im Bereich Fußball.",
+        font-size: s.mobile.mobileTextSerif.text-sm,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: t.leadingSerif.leading-relaxed
+      }
+    }
+
+    phoneCarousel = frame {
+      left: 0px,
+      top: 388px,
+      width: 390px,
+      height: 452px,
+      overflow: .clip,
+      children: [leftPhonePeek, rightPhonePeek, centerPhone, dotsBar],
+
+      leftPhonePeek = frame : d.surfaceSheet {
+        left: -102px,
+        top: 52px,
+        width: 162px,
+        height: 288px,
+        opacity: 0.38,
+        corner-radius: 18px,
+
+        picture {
+          fill[0].image.ref: image27,
+          height: 288.1px
+        }
+      }
+
+      rightPhonePeek = frame : d.surfaceSheet {
+        left: 330px,
+        top: 52px,
+        width: 162px,
+        height: 288px,
+        opacity: 0.38,
+        corner-radius: 18px,
+
+        picture {
+          fill[0].image.ref: image33,
+          height: 288.1px
+        }
+      }
+
+      // 375x667 -> 200 x 355.7px (exaktes 9:16)
+      centerPhone = frame : d.studioPhone {
+        left: 85px,
+        top: 8px,
+        corner-radius: 30px,
+        padding-top: 10px,
+        padding-left: 8px,
+        padding-bottom: 12px,
+        padding-right: 8px,
+
+        display {
+          width: 200px,
+          height: 355.7px,
+
+          picture {
+            height: 355.7px
+          }
+
+          corner-radius: 18px
+        }
+      }
+
+      dotsBar = frame {
+        left: 0px,
+        top: 422px,
+        width: 390px,
+        layout: {
+          stack: {
+            justify-content: .center,
+            align-items: .center,
+            item-gap: l.spacing.spacing-2
+          }
+        },
+        children: [d1, d2, d3, d4, d5],
+
+        d1 = frame {
+          width: 4px,
+          height: 4px,
+          fill: c.colors.color-neutral-600,
+          corner-radius: 2px
+        }
+
+        d2 = frame {
+          width: 14px,
+          height: 4px,
+          fill: c.colors.color-neutral-100,
+          corner-radius: 2px
+        }
+
+        d3 = frame {
+          width: 4px,
+          height: 4px,
+          fill: c.colors.color-neutral-600,
+          corner-radius: 2px
+        }
+
+        d4 = frame {
+          width: 4px,
+          height: 4px,
+          fill: c.colors.color-neutral-600,
+          corner-radius: 2px
+        }
+
+        d5 = frame {
+          width: 4px,
+          height: 4px,
+          fill: c.colors.color-neutral-600,
+          corner-radius: 2px
+        }
+      }
+    }
+  }
+
+  // 6. Alle Ansichten: kompakter 2-Spalten-Kontaktbogen
+  archiveSection = frame {
+    left: 20.6px,
+    top: 3050px,
+    width: 348.8px,
+    layout: {stack: {direction: .column, item-gap: l.spacing.spacing-5}},
+    children: [headerStack, filterRow, grid, hint],
+
+    headerStack = frame {
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-2}},
+      children: [kicker, heading],
+
+      kicker = text {
+        fill: c.colors.color-neutral-400,
+        contents: "COMPLETE SURFACE",
+        font-size: s.mobile.mobileTextMono.text-2xs,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-medium,
+        line-height: t.leadingMono.leading-none,
+        letter-spacing: t.tracking.tracking-widest
+      }
+
+      heading = text {
+        fill: c.colors.color-neutral-50,
+        contents: "Alle Ansichten",
+        font-size: s.mobile.mobileTextSerifBold.text-3xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-none
+      }
+    }
+
+    filterRow = frame {
+      layout: {stack: {item-gap: l.spacing.spacing-2}},
+      children: [tAll, tDesk, tMob],
+
+      tAll = frame : d.filterTabActive {
+        label {
+          contents: "All",
+          font-size: s.mobile.mobileTextMono.text-xs
+        }
+      }
+
+      tDesk = frame : d.filterTab {
+        label {
+          contents: "Desktop",
+          font-size: s.mobile.mobileTextMono.text-xs
+        }
+      }
+
+      tMob = frame : d.filterTab {
+        label {
+          contents: "Mobile",
+          font-size: s.mobile.mobileTextMono.text-xs
+        }
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: l.spacing.spacing-4}},
+      children: [r1, r2, r3, r4],
+
+      r1 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-4}},
+        children: [m01, m03],
+
+        m01 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image01,
+            left: -87px,
+            width: 340.9px,
+            height: 196px
+          }
+        }
+
+        m03 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image03,
+            height: 293.6px
+          }
+        }
+      }
+
+      r2 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-4}},
+        children: [m04, m05],
+
+        m04 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image04,
+            height: 554.3px
+          }
+        }
+
+        m05 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image05,
+            height: 506.6px
+          }
+        }
+      }
+
+      r3 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-4}},
+        children: [m07, m14],
+
+        m07 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image07,
+            height: 606.2px
+          }
+        }
+
+        m14 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image14,
+            height: 520.4px
+          }
+        }
+      }
+
+      r4 = frame {
+        width: 100%,
+        layout: {stack: {item-gap: l.spacing.spacing-4}},
+        children: [m21, m23],
+
+        m21 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image21,
+            height: 284.5px
+          }
+        }
+
+        m23 = frame : d.surfaceSheet {
+          width: 166.4px,
+          height: 196px,
+
+          picture {
+            fill[0].image.ref: image23,
+            height: 692.4px
+          }
+        }
+      }
+    }
+
+    hint = text {
+      width: 100%,
+      fill: c.colors.color-neutral-400,
+      contents: "Tap any view to inspect",
+      font-size: s.mobile.mobileTextMono.text-2xs,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingMono.leading-none,
+      align: .center
+    }
+  }
+
+  prevNext = frame : pager.prevNextMobile {
+    left: 20.6px,
+    top: 4200px,
+    height: 82px,
+    overrides: [remove(pager.prevNext.previous)],
+
+    next {
+      border[0].color: .black,
+      height: 80px,
+      border[0].sides: .nil,
+
+      label {
+        title {
+          contents: "Auto Raum Zeit Salzburg"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.footerMobile {
+    left: 0px,
+    top: 4384px,
+    width: 390px
+  }
+
+  header = frame : headers.headerMobile {
+    left: 0px,
+    top: 0px,
+
+    menu {
+      nav1 {
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+}

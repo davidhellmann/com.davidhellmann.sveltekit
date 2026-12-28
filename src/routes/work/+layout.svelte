@@ -1,16 +1,30 @@
 <script lang="ts">
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
+  import { page } from "$app/state";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
+
+  // Projects with their own design bring their own surfaces, everything else sits on the dark shell.
+  let hasTheme = $derived(Boolean(page.data.theme));
 </script>
 
-<main class="work-main fluid-grid stack-24" use:useWaypoint data-waypoint data-theme="dark">
+<main
+  class={hasTheme ? "work-themed" : "work-main fluid-grid stack-24"}
+  use:useWaypoint
+  data-waypoint
+  data-theme={hasTheme ? undefined : "dark"}
+>
   {@render children?.()}
 </main>
 
 <style>
   @layer components {
+    .work-themed {
+      position: relative;
+      z-index: 10;
+    }
+
     .work-main {
       margin-inline: auto;
       position: relative;

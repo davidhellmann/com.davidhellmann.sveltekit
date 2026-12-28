@@ -1,0 +1,801 @@
+import "./palette.elyx" as p
+import "tokens/typography.elyx" as t
+import "tokens/colors.elyx" as c
+import "components/header.elyx" as site
+import "./parts.elyx" as k
+import "./slope.svg" as slope
+import "./teeth.svg" as teeth
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_01.jpg" as shot3
+import "resources/images/work/stempelwiese/stempelwiese_01_image_01.jpg" as shot4
+
+export guide = frame {
+  title: "Craft · Drei Projekte",
+  width: 1920px,
+  layout: {stack: {direction: .column, item-gap: 32px}},
+  fill: c.colors.color-neutral-950,
+  padding: [83px, 90px, 90px],
+  children: [title, intro, headings, project0, project1, project2, rule],
+
+  title = text {
+    fill: .white,
+    contents: "Wie kommt die Farbe auf die Seite?",
+    font-size: 94,
+    font-family: t.families.font-decorative,
+    font-style: t.weights.decorative-extrabold,
+    line-height: 1
+  }
+
+  intro = text {
+    fill: .white,
+    contents: "Du wählst zwei Farben und eine Kante. Jeder Abschnitt lässt sich verschieben oder weglassen.",
+    font-size: 31,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-normal,
+    line-height: 1.3
+  }
+
+  headings = frame {
+    width: 1740px,
+    height: 76px,
+    children: [entry, result],
+
+    entry = text {
+      left: 0px,
+      top: 28px,
+      fill: c.colors.color-neutral-300,
+      contents: "In Craft",
+      font-size: 34,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    result = text {
+      left: 830px,
+      top: 28px,
+      fill: c.colors.color-neutral-300,
+      contents: "Auf der Seite",
+      font-size: 34,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+  }
+
+  project0 = frame {
+    width: 1740px,
+    height: 353px,
+    fill: c.colors.color-neutral-900,
+    overflow: .clip,
+    children: [
+      project,
+      choice0,
+      choice1,
+      edge,
+      style,
+      blocks,
+      preview,
+      example,
+      output,
+      count
+    ],
+
+    project = text {
+      left: 48px,
+      top: 38px,
+      fill: .white,
+      contents: "RB Leipzig",
+      font-size: 51,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    choice0 = frame {
+      left: 48px,
+      top: 122px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      children: [chip, pair],
+
+      chip = frame {
+        width: 52px,
+        height: 52px,
+        fill: p.rb.ground,
+        border: rgb(100%, 100%, 100%, 28%),
+        corner-radius: 26px
+      }
+
+      pair = frame {
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [label, value],
+
+        label = text {
+          fill: c.colors.color-neutral-300,
+          contents: "Hauptfarbe",
+          font-size: 22,
+          font-family: t.families.font-decorative,
+          font-style: t.weights.decorative-normal,
+          line-height: 1
+        }
+
+        value = text {
+          fill: .white,
+          contents: "#03122D",
+          font-size: 19,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1
+        }
+      }
+    }
+
+    choice1 = frame {
+      left: 306px,
+      top: 122px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      children: [chip, pair],
+
+      chip = frame {
+        width: 52px,
+        height: 52px,
+        fill: p.rb.accent,
+        border: rgb(100%, 100%, 100%, 28%),
+        corner-radius: 26px
+      }
+
+      pair = frame {
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [label, value],
+
+        label = text {
+          fill: c.colors.color-neutral-300,
+          contents: "Akzent",
+          font-size: 22,
+          font-family: t.families.font-decorative,
+          font-style: t.weights.decorative-normal,
+          line-height: 1
+        }
+
+        value = text {
+          fill: .white,
+          contents: "#FF0037",
+          font-size: 19,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1
+        }
+      }
+    }
+
+    edge = text {
+      left: 565px,
+      top: 122px,
+      fill: c.colors.color-neutral-300,
+      contents: "Kante",
+      font-size: 22,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    style = text {
+      left: 565px,
+      top: 148px,
+      fill: .white,
+      contents: "Schräg",
+      font-size: 24,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    blocks = text {
+      left: 48px,
+      top: 220px,
+      width: 704px,
+      fill: .white,
+      contents: "Bild 2 läuft durch. Danach folgen ein Satz, der Vergleich von Bild 36 und 37 und fünf Handyansichten.",
+      font-size: 23,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.38
+    }
+
+    preview = frame {
+      left: 830px,
+      top: 0px,
+      width: 910px,
+      height: 353px,
+      fill: p.rb.ground,
+      children: navigation,
+
+      navigation = frame : site.nav {
+        left: 103px,
+        top: 28px,
+        fill[0].color: p.rb.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+
+    example = frame {
+      left: 870px,
+      top: 116px,
+      width: 432px,
+      height: 204px,
+      overflow: .clip,
+      children: [floor, cut, focus],
+
+      floor = frame {
+        left: 0px,
+        top: 124px,
+        width: 432px,
+        height: 130px,
+        fill: p.rb.accent
+      }
+
+      cut = asset {
+        left: 0px,
+        top: 94px,
+        width: 432px,
+        height: 31px,
+        fill: p.rb.accent,
+        contents: slope,
+        sizing: .stretch
+      }
+
+      focus = frame : k.window {
+        left: 83px,
+        top: 22px,
+        padding-top: 5px,
+        padding-left: 5px,
+        padding-bottom: 5px,
+        padding-right: 5px,
+
+        view {
+          width: 256px,
+
+          sheet {
+            width: 256px,
+            height: 508.37px
+          }
+
+          height: 150px
+        }
+      }
+    }
+
+    output = text {
+      left: 1347px,
+      top: 146px,
+      width: 375px,
+      fill: p.rb.ink,
+      contents: "Menü   #E60032\nRahmen   #FFFFFF",
+      font-size: 21,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.68
+    }
+
+    count = text {
+      left: 1347px,
+      top: 243px,
+      fill: p.rb.ink,
+      contents: "37 Bilder",
+      font-size: 40,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+  }
+
+  project1 = frame {
+    width: 1740px,
+    height: 353px,
+    fill: c.colors.color-neutral-900,
+    overflow: .clip,
+    children: [
+      project,
+      choice0,
+      choice1,
+      edge,
+      style,
+      blocks,
+      preview,
+      example,
+      output,
+      count
+    ],
+
+    project = text {
+      left: 48px,
+      top: 38px,
+      fill: .white,
+      contents: "Best Website Gallery",
+      font-size: 51,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    choice0 = frame {
+      left: 48px,
+      top: 122px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      children: [chip, pair],
+
+      chip = frame {
+        width: 52px,
+        height: 52px,
+        fill: p.gallery.ground,
+        border: rgb(100%, 100%, 100%, 28%),
+        corner-radius: 26px
+      }
+
+      pair = frame {
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [label, value],
+
+        label = text {
+          fill: c.colors.color-neutral-300,
+          contents: "Hauptfarbe",
+          font-size: 22,
+          font-family: t.families.font-decorative,
+          font-style: t.weights.decorative-normal,
+          line-height: 1
+        }
+
+        value = text {
+          fill: .white,
+          contents: "#FAFBFB",
+          font-size: 19,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1
+        }
+      }
+    }
+
+    choice1 = frame {
+      left: 306px,
+      top: 122px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      children: [chip, pair],
+
+      chip = frame {
+        width: 52px,
+        height: 52px,
+        fill: p.gallery.accent,
+        border: rgb(100%, 100%, 100%, 28%),
+        corner-radius: 26px
+      }
+
+      pair = frame {
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [label, value],
+
+        label = text {
+          fill: c.colors.color-neutral-300,
+          contents: "Akzent",
+          font-size: 22,
+          font-family: t.families.font-decorative,
+          font-style: t.weights.decorative-normal,
+          line-height: 1
+        }
+
+        value = text {
+          fill: .white,
+          contents: "#1A2633",
+          font-size: 19,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1
+        }
+      }
+    }
+
+    edge = text {
+      left: 565px,
+      top: 122px,
+      fill: c.colors.color-neutral-300,
+      contents: "Kante",
+      font-size: 22,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    style = text {
+      left: 565px,
+      top: 148px,
+      fill: .white,
+      contents: "Gerade",
+      font-size: 24,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    blocks = text {
+      left: 48px,
+      top: 220px,
+      width: 704px,
+      fill: .white,
+      contents: "Durchlauf mit Bild 1, dann ein Satz zum Start der Galerie mit dem geöffneten Menü aus Bild 3.",
+      font-size: 23,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.38
+    }
+
+    preview = frame {
+      left: 830px,
+      top: 0px,
+      width: 910px,
+      height: 353px,
+      fill: p.gallery.ground,
+      children: navigation,
+
+      navigation = frame : site.nav {
+        left: 103px,
+        top: 28px,
+        fill[0].color: p.gallery.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+
+    example = frame {
+      left: 870px,
+      top: 116px,
+      width: 432px,
+      height: 204px,
+      overflow: .clip,
+      children: [floor, focus],
+
+      floor = frame {
+        left: 0px,
+        top: 93px,
+        width: 432px,
+        height: 130px,
+        fill: p.gallery.accent
+      }
+
+      focus = frame : k.window {
+        left: 83px,
+        top: 22px,
+        padding-top: 5px,
+        padding-left: 5px,
+        padding-bottom: 5px,
+        padding-right: 5px,
+        fill[0].color: p.gallery.rim,
+
+        view {
+          sheet {
+            fill[0].image.ref: shot3,
+            width: 256px,
+            height: 1088.21px
+          }
+
+          width: 256px,
+          height: 150px
+        }
+      }
+    }
+
+    output = text {
+      left: 1347px,
+      top: 146px,
+      width: 375px,
+      fill: p.gallery.ink,
+      contents: "Menü   #1A2633\nRahmen   #FF2235",
+      font-size: 21,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.68
+    }
+
+    count = text {
+      left: 1347px,
+      top: 243px,
+      fill: p.gallery.ink,
+      contents: "3 Bilder",
+      font-size: 40,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+  }
+
+  project2 = frame {
+    width: 1740px,
+    height: 353px,
+    fill: c.colors.color-neutral-900,
+    overflow: .clip,
+    children: [
+      project,
+      choice0,
+      choice1,
+      edge,
+      style,
+      blocks,
+      preview,
+      example,
+      output,
+      count
+    ],
+
+    project = text {
+      left: 48px,
+      top: 38px,
+      fill: .white,
+      contents: "Stempelwiese",
+      font-size: 51,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    choice0 = frame {
+      left: 48px,
+      top: 122px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      children: [chip, pair],
+
+      chip = frame {
+        width: 52px,
+        height: 52px,
+        fill: p.wiese.ground,
+        border: rgb(100%, 100%, 100%, 28%),
+        corner-radius: 26px
+      }
+
+      pair = frame {
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [label, value],
+
+        label = text {
+          fill: c.colors.color-neutral-300,
+          contents: "Hauptfarbe",
+          font-size: 22,
+          font-family: t.families.font-decorative,
+          font-style: t.weights.decorative-normal,
+          line-height: 1
+        }
+
+        value = text {
+          fill: .white,
+          contents: "#FBB5B9",
+          font-size: 19,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1
+        }
+      }
+    }
+
+    choice1 = frame {
+      left: 306px,
+      top: 122px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      children: [chip, pair],
+
+      chip = frame {
+        width: 52px,
+        height: 52px,
+        fill: p.wiese.accent,
+        border: rgb(100%, 100%, 100%, 28%),
+        corner-radius: 26px
+      }
+
+      pair = frame {
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [label, value],
+
+        label = text {
+          fill: c.colors.color-neutral-300,
+          contents: "Akzent",
+          font-size: 22,
+          font-family: t.families.font-decorative,
+          font-style: t.weights.decorative-normal,
+          line-height: 1
+        }
+
+        value = text {
+          fill: .white,
+          contents: "#FAF9F2",
+          font-size: 19,
+          font-family: t.families.font-mono,
+          font-style: t.weights.font-weight-semibold,
+          line-height: 1
+        }
+      }
+    }
+
+    edge = text {
+      left: 565px,
+      top: 122px,
+      fill: c.colors.color-neutral-300,
+      contents: "Kante",
+      font-size: 22,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    style = text {
+      left: 565px,
+      top: 148px,
+      fill: .white,
+      contents: "Zacken",
+      font-size: 24,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-normal,
+      line-height: 1
+    }
+
+    blocks = text {
+      left: 48px,
+      top: 220px,
+      width: 704px,
+      fill: .white,
+      contents: "Durchlauf mit Bild 1, dann ein Satz zur Farbwahl mit dem Ausschnitt aus Bild 5.",
+      font-size: 23,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.38
+    }
+
+    preview = frame {
+      left: 830px,
+      top: 0px,
+      width: 910px,
+      height: 353px,
+      fill: p.wiese.ground,
+      children: navigation,
+
+      navigation = frame : site.nav {
+        left: 103px,
+        top: 28px,
+        fill[0].color: p.wiese.menu,
+
+        work {
+          activeBar {
+            display: .visible
+          }
+        }
+      }
+    }
+
+    example = frame {
+      left: 870px,
+      top: 116px,
+      width: 432px,
+      height: 204px,
+      overflow: .clip,
+      children: [floor, cut, focus],
+
+      floor = frame {
+        left: 0px,
+        top: 99px,
+        width: 432px,
+        height: 130px,
+        fill: p.wiese.accent
+      }
+
+      cut = asset {
+        left: 0px,
+        top: 94px,
+        width: 432px,
+        height: 6px,
+        fill: p.wiese.accent,
+        contents: teeth,
+        sizing: .stretch
+      }
+
+      focus = frame : k.window {
+        left: 83px,
+        top: 22px,
+        padding-top: 5px,
+        padding-left: 5px,
+        padding-bottom: 5px,
+        padding-right: 5px,
+        fill[0].color: p.wiese.rim,
+
+        view {
+          sheet {
+            fill[0].image.ref: shot4,
+            width: 256px,
+            height: 754.4px
+          }
+
+          width: 256px,
+          height: 150px
+        }
+      }
+    }
+
+    output = text {
+      left: 1347px,
+      top: 146px,
+      width: 375px,
+      fill: p.wiese.ink,
+      contents: "Menü   #367C8D\nRahmen   #3D2F29",
+      font-size: 21,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.68
+    }
+
+    count = text {
+      left: 1347px,
+      top: 243px,
+      fill: p.wiese.ink,
+      contents: "5 Bilder",
+      font-size: 40,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+  }
+
+  rule = frame {
+    width: 1740px,
+    height: 218px,
+    children: [auto, explain, fallback, explainDefault],
+
+    auto = text {
+      left: 0px,
+      top: 24px,
+      fill: .white,
+      contents: "Was von selbst passiert",
+      font-size: 42,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    explain = text {
+      left: 0px,
+      top: 88px,
+      width: 790px,
+      fill: c.colors.color-neutral-300,
+      contents: "Die Bilder füllen den Einstieg und das Album am Ende. Menü und Rahmen kommen aus der Projektpalette. Bei Bedarf wird das Menü für die weiße Schrift dunkler.",
+      font-size: 24,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.4
+    }
+
+    fallback = text {
+      left: 830px,
+      top: 24px,
+      fill: .white,
+      contents: "Ohne neue Angaben",
+      font-size: 42,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 1
+    }
+
+    explainDefault = text {
+      left: 830px,
+      top: 88px,
+      width: 850px,
+      fill: c.colors.color-neutral-300,
+      contents: "Das Projekt behält die dunkle Seite mit lila Menü. Der vorhandene Text und alle Bilder bleiben sichtbar.",
+      font-size: 24,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: 1.4
+    }
+  }
+}

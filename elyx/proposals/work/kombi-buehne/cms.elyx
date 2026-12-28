@@ -1,0 +1,1469 @@
+import "tokens/typography.elyx" as t
+import "tokens/colors.elyx" as c
+import "tokens/alphas.elyx" as a
+import "./projects.elyx" as p
+import "./kit.elyx" as k
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "./edge-slant-up.svg" as slantUp
+import "./edge-zigzag.svg" as zigzag
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_01.jpg" as gallery1
+import "resources/images/work/stempelwiese/stempelwiese_01_image_01.jpg" as wiese1
+import "resources/images/work/fanatic/fanatic_website_image_02.jpg" as fanatic2
+
+export cmsBoard = frame {
+  title: "Pflege in Craft",
+  left: 0px,
+  top: 0px,
+  width: 2040px,
+  height: 3500px,
+  fill: c.colors.color-neutral-50,
+  overflow: .clip,
+  children: [
+    heading,
+    rule,
+    colGiven,
+    colCalculated,
+    colResult,
+    rbRow,
+    bestRow,
+    stempelwieseRow,
+    fallbackRow
+  ],
+
+  heading = text {
+    left: 100px,
+    top: 90px,
+    fill: c.colors.color-neutral-900,
+    contents: "Woher die Seite ihren Stil kennt",
+    font-size: 84,
+    font-family: t.families.font-decorative,
+    font-style: t.weights.decorative-extrabold,
+    line-height: 1
+  }
+
+  rule = text {
+    left: 100px,
+    top: 200px,
+    width: 1100px,
+    fill: c.colors.color-neutral-900,
+    contents: "Einstieg und alle Bilder kommen immer von selbst dazu. Satz und Handy-Reihe stehen auf der Akzentfarbe, beim Durchlauf wechselt die Farbe, alles andere steht auf der Hauptfarbe.",
+    font-size: 24,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-normal,
+    line-height: 1.5
+  }
+
+  colGiven = text {
+    left: 100px,
+    top: 340px,
+    fill: c.colors.color-neutral-900,
+    contents: "Das gibst du in Craft an",
+    font-size: 32,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: 1.3
+  }
+
+  colCalculated = text {
+    left: 640px,
+    top: 340px,
+    fill: c.colors.color-neutral-900,
+    contents: "Das ergibt sich daraus",
+    font-size: 32,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: 1.3
+  }
+
+  colResult = text {
+    left: 1140px,
+    top: 340px,
+    fill: c.colors.color-neutral-900,
+    contents: "So sieht es aus",
+    font-size: 32,
+    font-family: t.families.font-serif,
+    font-style: t.weights.font-weight-extrabold,
+    line-height: 1.3
+  }
+
+  rbRow = frame {
+    left: 0px,
+    top: 390px,
+    width: 2040px,
+    height: 760px,
+    children: [given, calculated, result],
+
+    given = frame {
+      left: 100px,
+      top: 90px,
+      width: 470px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [
+        project,
+        fieldColors,
+        dots,
+        mainField,
+        accentField,
+        fieldEdge,
+        edgeValue,
+        fieldBlocks,
+        blocks
+      ],
+
+      project = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "RB Leipzig",
+        font-size: 46,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: 1
+      }
+
+      fieldColors = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Projektfarben",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      dots = frame {
+        layout: {stack: {item-gap: 8px}},
+        children: [dot1, dot2, dot3],
+
+        dot1 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(100%, 0%, 21.5686%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot2 = frame {
+          width: 28px,
+          height: 28px,
+          fill: .white,
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot3 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(1.1765%, 7.0588%, 17.6471%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+      }
+
+      mainField = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.leipzig.main,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [label, note],
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+
+          note = text {
+            fill: c.colors.color-neutral-600,
+            contents: "das Dunkelblau",
+            font-size: 18,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.4
+          }
+        }
+      }
+
+      accentField = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.leipzig.accent,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [label, note],
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Akzentfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+
+          note = text {
+            fill: c.colors.color-neutral-600,
+            contents: "das Rot",
+            font-size: 18,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.4
+          }
+        }
+      }
+
+      fieldEdge = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Kante",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      edgeValue = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Schräg",
+        font-size: 22,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: 1.3
+      }
+
+      fieldBlocks = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Abschnitte",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      blocks = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Satz: „Fußball Fans sind schwierig …“\nText\nVergleich: 2 Bilder\nDurchlauf: 3 Bilder\nHandy-Reihe: 5 Bilder\nText",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    calculated = frame {
+      left: 640px,
+      top: 90px,
+      width: 420px,
+      layout: {stack: {direction: .column, item-gap: 26px}},
+      children: [frameColor, why, navText, whyNav, inkColor, whyText],
+
+      frameColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.leipzig.frame,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Rahmen und Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      why = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Weiß ist die einzige übrige Farbe. Sie steht auf Blau und auf Rot.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      navText = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.leipzig.nav,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Schrift in der Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyNav = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Das Dunkelblau hebt sich am stärksten von Weiß ab.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      inkColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.leipzig.ink,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Text auf der Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyText = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Weiß. Auf dem Rot stehen nur große Sätze, nie kleiner Text.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    result = frame {
+      left: 1140px,
+      top: 90px,
+      width: 800px,
+      height: 560px,
+      fill: p.leipzig.main,
+      corner-radius: 12px,
+      overflow: .clip,
+      children: [floor, edge, pageBehind, device, nav],
+
+      floor = frame {
+        left: 0px,
+        top: 370px,
+        width: 800px,
+        height: 190px,
+        fill: p.leipzig.accent
+      }
+
+      edge = asset {
+        left: 0px,
+        top: 308.9px,
+        width: 800px,
+        height: 62.1px,
+        fill: p.leipzig.accent,
+        contents: slantUp
+      }
+
+      pageBehind = frame {
+        left: 150px,
+        top: 150px,
+        width: 500px,
+        height: 1348.3px,
+        opacity: 0.3,
+        fill: {image: {ref: image08}}
+      }
+
+      device = frame : k.stageFrame {
+        left: 140px,
+        top: 140px,
+        corner-radius: 14px,
+        padding-top: 10px,
+        padding-left: 10px,
+        padding-bottom: 10px,
+        padding-right: 10px,
+
+        display {
+          width: 500px,
+
+          picture {
+            width: 500px,
+            height: 1348.3px
+          }
+
+          height: 312px,
+          corner-radius: 5px
+        }
+      }
+
+      nav = frame : k.mastLeipzig {
+        left: 0px,
+        top: -40px,
+        width: 800px,
+
+        logo {
+          display: .none
+        }
+      }
+    }
+  }
+
+  bestRow = frame {
+    left: 0px,
+    top: 1170px,
+    width: 2040px,
+    height: 760px,
+    children: [given, calculated, result],
+
+    given = frame {
+      left: 100px,
+      top: 90px,
+      width: 470px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [
+        project,
+        fieldColors,
+        dots,
+        mainField,
+        accentField,
+        fieldEdge,
+        edgeValue,
+        fieldBlocks,
+        blocks
+      ],
+
+      project = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Best Website Gallery",
+        font-size: 46,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: 1
+      }
+
+      fieldColors = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Projektfarben",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      dots = frame {
+        layout: {stack: {item-gap: 8px}},
+        children: [dot1, dot2, dot3, dot4, dot5],
+
+        dot1 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(90.1961%, 90.1961%, 90.1961%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot2 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(100%, 13.33%, 20.78%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot3 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(98.0392%, 98.43%, 98.43%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot4 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(10.1961%, 14.9%, 20%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot5 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(9.0196%, 12.94%, 17.25%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+      }
+
+      mainField = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.gallery.main,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [label, note],
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+
+          note = text {
+            fill: c.colors.color-neutral-600,
+            contents: "das helle Grau",
+            font-size: 18,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.4
+          }
+        }
+      }
+
+      accentField = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.gallery.accent,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [label, note],
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Akzentfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+
+          note = text {
+            fill: c.colors.color-neutral-600,
+            contents: "das Dunkelblau",
+            font-size: 18,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.4
+          }
+        }
+      }
+
+      fieldEdge = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Kante",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      edgeValue = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Gerade",
+        font-size: 22,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: 1.3
+      }
+
+      fieldBlocks = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Abschnitte",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      blocks = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Durchlauf: 2 Bilder\nSatz: „Über die Jahre …“",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    calculated = frame {
+      left: 640px,
+      top: 90px,
+      width: 420px,
+      layout: {stack: {direction: .column, item-gap: 26px}},
+      children: [frameColor, why, navText, whyNav, inkColor, whyText],
+
+      frameColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.gallery.frame,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Rahmen und Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      why = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Rot ist die einzige übrige Farbe, die auf Hell und auf Dunkel zu sehen ist.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      navText = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.gallery.nav,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Schrift in der Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyNav = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Keine Projektfarbe ist auf Rot gut genug lesbar. Deshalb nimmt die Seite fast Schwarz.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      inkColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.gallery.ink,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Text auf der Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyText = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Das Dunkelblau.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    result = frame {
+      left: 1140px,
+      top: 90px,
+      width: 800px,
+      height: 560px,
+      fill: p.gallery.main,
+      corner-radius: 12px,
+      overflow: .clip,
+      children: [floor, pageBehind, device, nav],
+
+      floor = frame {
+        left: 0px,
+        top: 370px,
+        width: 800px,
+        height: 190px,
+        fill: p.gallery.accent
+      }
+
+      pageBehind = frame {
+        left: 150px,
+        top: 150px,
+        width: 500px,
+        height: 2125.3999px,
+        opacity: 0.3,
+        fill: {image: {ref: gallery1}}
+      }
+
+      device = frame : k.stageFrame {
+        left: 140px,
+        top: 140px,
+        corner-radius: 14px,
+        padding-top: 10px,
+        padding-left: 10px,
+        padding-bottom: 10px,
+        padding-right: 10px,
+        fill[0].color: p.gallery.frame,
+
+        display {
+          picture {
+            fill[0].image.ref: gallery1,
+            width: 500px,
+            height: 2125.3999px
+          }
+
+          width: 500px,
+          height: 312px,
+          corner-radius: 5px
+        }
+      }
+
+      nav = frame : k.mastGallery {
+        left: 0px,
+        top: -40px,
+        width: 800px,
+
+        logo {
+          display: .none
+        }
+      }
+    }
+  }
+
+  stempelwieseRow = frame {
+    left: 0px,
+    top: 1950px,
+    width: 2040px,
+    height: 760px,
+    children: [given, calculated, result],
+
+    given = frame {
+      left: 100px,
+      top: 90px,
+      width: 470px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [
+        project,
+        fieldColors,
+        dots,
+        mainField,
+        accentField,
+        fieldEdge,
+        edgeValue,
+        fieldBlocks,
+        blocks
+      ],
+
+      project = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Stempelwiese",
+        font-size: 46,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: 1
+      }
+
+      fieldColors = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Projektfarben",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      dots = frame {
+        layout: {stack: {item-gap: 8px}},
+        children: [dot1, dot2, dot3, dot4, dot5, dot6, dot7, dot8],
+
+        dot1 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(81.5686%, 30.1961%, 42.7451%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot2 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(98.0392%, 97.6471%, 94.9%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot3 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(98.43%, 70.98%, 72.549%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot4 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(96.86%, 75.6863%, 76.0784%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot5 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(65.88%, 84.31%, 82.35%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot6 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(21.1765%, 48.6275%, 55.29%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot7 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(90.5882%, 89.41%, 83.92%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+
+        dot8 = frame {
+          width: 28px,
+          height: 28px,
+          fill: rgb(23.92%, 18.43%, 16.0784%),
+          border: a.alphas.color-black-a30,
+          corner-radius: 14px
+        }
+      }
+
+      mainField = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.wiese.main,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [label, note],
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+
+          note = text {
+            fill: c.colors.color-neutral-600,
+            contents: "das helle Rosa",
+            font-size: 18,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.4
+          }
+        }
+      }
+
+      accentField = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.wiese.accent,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [label, note],
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Akzentfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+
+          note = text {
+            fill: c.colors.color-neutral-600,
+            contents: "das Mint",
+            font-size: 18,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-normal,
+            line-height: 1.4
+          }
+        }
+      }
+
+      fieldEdge = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Kante",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      edgeValue = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Zacken",
+        font-size: 22,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: 1.3
+      }
+
+      fieldBlocks = text {
+        fill: c.colors.color-neutral-600,
+        contents: "Abschnitte",
+        font-size: 15,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      blocks = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Satz: „Ich würde sogar so weit gehen …“\nDurchlauf: 2 Bilder",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    calculated = frame {
+      left: 640px,
+      top: 90px,
+      width: 420px,
+      layout: {stack: {direction: .column, item-gap: 26px}},
+      children: [frameColor, why, navText, whyNav, inkColor, whyText],
+
+      frameColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.wiese.frame,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Rahmen und Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      why = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Braun hebt sich von Rosa und Mint am deutlichsten ab.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      navText = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.wiese.nav,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Schrift in der Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyNav = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Das Cremeweiß.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      inkColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.wiese.ink,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Text auf der Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyText = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Auch das Braun.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    result = frame {
+      left: 1140px,
+      top: 90px,
+      width: 800px,
+      height: 560px,
+      fill: p.wiese.main,
+      corner-radius: 12px,
+      overflow: .clip,
+      children: [floor, edge, pageBehind, device, nav],
+
+      floor = frame {
+        left: 0px,
+        top: 370px,
+        width: 800px,
+        height: 190px,
+        fill: p.wiese.accent
+      }
+
+      edge = asset {
+        left: 0px,
+        top: 346px,
+        width: 1440px,
+        height: 25px,
+        fill: p.wiese.accent,
+        contents: zigzag
+      }
+
+      pageBehind = frame {
+        left: 150px,
+        top: 150px,
+        width: 500px,
+        height: 1473.4px,
+        opacity: 0.3,
+        fill: {image: {ref: wiese1}}
+      }
+
+      device = frame : k.stageFrame {
+        left: 140px,
+        top: 140px,
+        corner-radius: 14px,
+        padding-top: 10px,
+        padding-left: 10px,
+        padding-bottom: 10px,
+        padding-right: 10px,
+        fill[0].color: p.wiese.frame,
+
+        display {
+          picture {
+            fill[0].image.ref: wiese1,
+            width: 500px,
+            height: 1473.4px
+          }
+
+          width: 500px,
+          height: 312px,
+          corner-radius: 5px
+        }
+      }
+
+      nav = frame : k.mastWiese {
+        left: 0px,
+        top: -40px,
+        width: 800px,
+
+        logo {
+          display: .none
+        }
+      }
+    }
+  }
+
+  fallbackRow = frame {
+    left: 0px,
+    top: 2730px,
+    width: 2040px,
+    height: 760px,
+    children: [given, calculated, result],
+
+    given = frame {
+      left: 100px,
+      top: 90px,
+      width: 470px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [project, none],
+
+      project = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Ohne Angaben",
+        font-size: 46,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: 1
+      }
+
+      none = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Nichts angegeben",
+        font-size: 22,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: 1.3
+      }
+    }
+
+    calculated = frame {
+      left: 640px,
+      top: 90px,
+      width: 420px,
+      layout: {stack: {direction: .column, item-gap: 26px}},
+      children: [frameColor, why, navText, whyNav, inkColor, whyText],
+
+      frameColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.standard.frame,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Rahmen und Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      why = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Das Lila von heute.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      navText = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.standard.nav,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Schrift in der Navigation",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyNav = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Weiß, wie heute.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+
+      inkColor = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [chip, words],
+
+        chip = frame {
+          width: 44px,
+          height: 44px,
+          fill: p.standard.ink,
+          border: a.alphas.color-black-a30,
+          corner-radius: 22px
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: label,
+
+          label = text {
+            fill: c.colors.color-neutral-900,
+            contents: "Text auf der Hauptfarbe",
+            font-size: 22,
+            font-family: t.families.font-serif,
+            font-style: t.weights.font-weight-extrabold,
+            line-height: 1.3
+          }
+        }
+      }
+
+      whyText = text {
+        width: 100%,
+        fill: c.colors.color-neutral-900,
+        contents: "Hell auf dem Dunkel von heute. Zu sehen sind der Einstieg und alle Bilder. So starten alle 13 Projekte.",
+        font-size: 21,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.55
+      }
+    }
+
+    result = frame {
+      left: 1140px,
+      top: 90px,
+      width: 800px,
+      height: 560px,
+      fill: p.standard.main,
+      corner-radius: 12px,
+      overflow: .clip,
+      children: [floor, pageBehind, device, nav],
+
+      floor = frame {
+        left: 0px,
+        top: 370px,
+        width: 800px,
+        height: 190px,
+        fill: p.standard.accent
+      }
+
+      pageBehind = frame {
+        left: 150px,
+        top: 150px,
+        width: 500px,
+        height: 2183.3px,
+        opacity: 0.3,
+        fill: {image: {ref: fanatic2}}
+      }
+
+      device = frame : k.stageFrame {
+        left: 140px,
+        top: 140px,
+        corner-radius: 14px,
+        padding-top: 10px,
+        padding-left: 10px,
+        padding-bottom: 10px,
+        padding-right: 10px,
+        fill[0].color: p.standard.frame,
+
+        display {
+          picture {
+            fill[0].image.ref: fanatic2,
+            width: 500px,
+            height: 2183.3px
+          }
+
+          width: 500px,
+          height: 312px,
+          corner-radius: 5px
+        }
+      }
+
+      nav = frame : k.mastStandard {
+        left: 0px,
+        top: -40px,
+        width: 800px,
+
+        logo {
+          display: .none
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,283 @@
+import "tokens/typography.elyx" as t
+import "tokens/colors.elyx" as c
+import "./parts.elyx" as kit
+import "components/prev-next.elyx" as p
+import "components/devices.elyx" as d
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_01.jpg" as shot1
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_02.jpg" as shot2
+import "resources/images/work/best-website-gallery/best-website-gallery_01_image_03.jpg" as shot3
+
+export gallery = frame {
+  title: "Best Website Gallery · Desktop",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: rgb(98.0392%, 98.43%, 98.43%),
+  overflow: .clip,
+  children: [opening, story, feature, close],
+
+  opening = frame {
+    width: 1440px,
+    height: 1010px,
+    children: [mast, year, title, stack, visit, scope],
+
+    mast = frame : kit.mast {
+      left: 0px,
+      top: 0px,
+
+      menu {
+        nav1 {
+          shadow[0].drop-shadow.color: rgb(9.0196%, 12.94%, 17.25%, 14.9%),
+          shadow[0].drop-shadow.offset: [0px, 12px],
+          shadow[0].drop-shadow.blur-radius: 32px,
+          shadow[0].drop-shadow.spread: .nil
+        }
+      }
+
+      logo {
+        fill[0].color: rgb(90.1961%, 90.1961%, 90.1961%)
+      }
+    }
+
+    year = text {
+      left: 115px,
+      top: 256px,
+      fill: rgb(9.0196%, 12.94%, 17.25%),
+      contents: "2015   /   Side Project",
+      font-size: 17,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.35
+    }
+
+    title = text {
+      left: 108px,
+      top: 313px,
+      fill: rgb(9.0196%, 12.94%, 17.25%),
+      subrange: {range: [20, 21], fill: rgb(100%, 13.33%, 20.78%)},
+      contents: "Best\nWebsite\nGallery.",
+      font-size: 135,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%
+    }
+
+    stack = frame {
+      left: 709px,
+      top: 239px,
+      width: 612px,
+      height: 614px,
+      children: [print, home],
+
+      print = frame {
+        left: 24px,
+        top: 24px,
+        width: 612px,
+        height: 594px,
+        fill: rgb(100%, 13.33%, 20.78%),
+        corner-radius: 13px
+      }
+
+      home = frame : d.desktopBrowserLight {
+        left: 0px,
+        top: 0px,
+        corner-radius: 12px,
+        shadow[0].drop-shadow.blur-radius: 34px,
+        shadow[0].drop-shadow.color: rgb(9.0196%, 12.94%, 17.25%, 25.098%),
+        shadow[0].drop-shadow.offset: [0px, 12px],
+
+        display {
+          picture {
+            fill[0].image.ref: shot1,
+            height: 2601.51px
+          }
+
+          width: 612px,
+          height: 557px
+        }
+
+        bar {
+          height: 37px,
+
+          address {
+            height: 19px
+          }
+        }
+      }
+    }
+
+    visit = frame : kit.openLink {
+      left: 115px,
+      top: 812px,
+
+      go {
+        fill[0].color: rgb(9.0196%, 12.94%, 17.25%)
+      }
+
+      label {
+        fill[0].color: rgb(9.0196%, 12.94%, 17.25%)
+      }
+    }
+
+    scope = text {
+      left: 115px,
+      top: 728px,
+      fill: rgb(9.0196%, 12.94%, 17.25%),
+      contents: "Backend Development, Design, Frontend Development,\nUX, WordPress, Informations Architecture",
+      font-size: 15,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.35
+    }
+  }
+
+  story = frame {
+    width: 1440px,
+    height: 910px,
+    fill: rgb(90.1961%, 90.1961%, 90.1961%),
+    children: [menu, origin],
+
+    menu = frame {
+      left: 116px,
+      top: 139px,
+      width: 610px,
+      height: 629.825px,
+      fill: {image: {ref: shot3}},
+      shadow: {
+        drop-shadow: {
+          color: rgb(9.0196%, 12.94%, 17.25%, 21.96%),
+          offset: point(0px, 18px),
+          blur-radius: 36px
+        }
+      },
+      corner-radius: 9px
+    }
+
+    origin = frame {
+      left: 820px,
+      top: 193px,
+      width: 506px,
+      layout: {stack: {direction: .column, item-gap: 32px}},
+      children: [since, copy, idea],
+
+      since = text {
+        fill: rgb(9.0196%, 12.94%, 17.25%),
+        subrange: {range: [4, 5], fill: rgb(100%, 13.33%, 20.78%)},
+        contents: "2008.",
+        font-size: 169,
+        font-family: t.families.font-decorative,
+        font-style: t.weights.decorative-extrabold,
+        line-height: 0.94,
+        letter-spacing: -1%
+      }
+
+      copy = text {
+        width: 100%,
+        fill: rgb(9.0196%, 12.94%, 17.25%),
+        contents: "MakeBetterWebsites ist eines meiner größten privaten Projekte, das nun mittlerweile schon seit 2008 online ist.",
+        font-size: 29,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.48
+      }
+
+      idea = text {
+        width: 100%,
+        fill: rgb(9.0196%, 12.94%, 17.25%),
+        subrange: [
+          {range: [35, 38], underline: .single},
+          {range: [57, 66], underline: .single}
+        ],
+        contents: "Das Ganze basiert auf der Idee von Jan, der eine Galerie für Flyer startete.",
+        font-size: 24,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-normal,
+        line-height: 1.48
+      }
+    }
+  }
+
+  feature = frame {
+    width: 1440px,
+    height: 1230px,
+    fill: rgb(9.0196%, 12.94%, 17.25%),
+    children: [heading, laptop, open],
+
+    heading = text {
+      left: 0px,
+      top: 125px,
+      right: 0px,
+      fill: .white,
+      subrange: {range: [14, 15], fill: rgb(100%, 13.33%, 20.78%)},
+      contents: "In der Galerie.",
+      font-size: 111,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%,
+      align: .center
+    }
+
+    laptop = frame : kit.notebook {
+      left: 112px,
+      top: 318px,
+
+      lid {
+        display {
+          picture {
+            fill[0].image.ref: shot2,
+            height: 7440.33px
+          }
+
+          height: 666px
+        }
+      }
+    }
+
+    open = frame {
+      left: 0px,
+      top: 1106px,
+      width: 1440px,
+      layout: {stack: {justify-content: .center}},
+      children: archive,
+
+      archive = frame : kit.openLink {
+        label {
+          contents: "View all 3 images"
+        }
+      }
+    }
+  }
+
+  close = frame : kit.finish {
+    overrides: [insert(neighbours, after = .nil), remove(kit.finish.pager)],
+
+    neighbours = frame : p.prevNext {
+      next {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Initiative Ich kann was"
+          }
+        }
+      }
+
+      previous {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Concept: Schwarzkopf"
+          }
+        }
+      }
+    }
+  }
+}

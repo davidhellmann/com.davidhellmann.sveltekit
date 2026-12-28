@@ -13,6 +13,7 @@
   let isScrolled = $state(false);
 
   let isPhotos = $derived(page.url.pathname.startsWith("/photos"));
+  let theme = $derived(page.data.theme);
   let isHome = $derived(page.url.pathname === "/");
 
   $effect(() => {
@@ -50,9 +51,9 @@
 </script>
 
 <svelte:body class:is-home={isHome} class:is-photos={isPhotos}></svelte:body>
-<Header {isScrolled} {isPhotos} />
+<Header {isScrolled} {isPhotos} surface={theme?.nav} />
 {@render children?.()}
-<Footer {isPhotos} />
+<Footer {isPhotos} surface={theme?.footer} />
 
 <style>
   @keyframes fade-in {

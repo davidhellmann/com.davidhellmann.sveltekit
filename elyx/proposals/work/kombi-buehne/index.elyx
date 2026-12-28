@@ -1,0 +1,61 @@
+import "./scroll-sequence.elyx" as seq
+import "./rb-leipzig-desktop.elyx" as desk
+import "./rb-leipzig-mobile.elyx" as mob
+import "./best-website-gallery-desktop.elyx" as bwg
+import "./stempelwiese-desktop.elyx" as st
+import "./cms.elyx" as cms
+
+state1 = frame : seq.state1 {
+  left: 0px,
+  top: 0px
+}
+
+state2 = frame : seq.state2 {
+  left: 1740px,
+  top: 0px
+}
+
+state3 = frame : seq.state3 {
+  left: 3480px,
+  top: 0px
+}
+
+state4 = frame : seq.state4 {
+  left: 5220px,
+  top: 0px
+}
+
+state5 = frame : seq.state5 {
+  left: 6960px,
+  top: 0px
+}
+
+state6 = frame : seq.state6 {
+  left: 8700px,
+  top: 0px
+}
+
+leipzig = frame : desk.rbLeipzigDesktop {
+  left: 0px,
+  top: 1300px
+}
+
+leipzigMobile = frame : mob.rbLeipzigMobile {
+  left: 1760px,
+  top: 1300px
+}
+
+gallery = frame : bwg.galleryDesktop {
+  left: 2480px,
+  top: 1300px
+}
+
+wiese = frame : st.stempelwieseDesktop {
+  left: 4240px,
+  top: 1300px
+}
+
+craft = frame : cms.cmsBoard {
+  left: 6000px,
+  top: 1300px
+}

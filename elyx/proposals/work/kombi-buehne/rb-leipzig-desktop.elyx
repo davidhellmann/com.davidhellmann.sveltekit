@@ -1,0 +1,1319 @@
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+import "tokens/colors.elyx" as c
+import "./projects.elyx" as p
+import "./kit.elyx" as k
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+import "components/footer.elyx" as f
+import "components/prev-next.elyx" as n
+import "./edge-slant-down.svg" as slantDown
+import "./edge-slant-up.svg" as slantUp
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as image01
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as image02
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as image03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as image04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as image05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as image06
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as image07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as image09
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as image10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-11.jpg" as image11
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-12.jpg" as image12
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-13.jpg" as image13
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as image14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as image15
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as image16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-17.jpg" as image17
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as image18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as image19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-20.jpg" as image20
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as image21
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-22.jpg" as image22
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as image23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-24.jpg" as image24
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-25.jpg" as image25
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as image26
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as image27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as image28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as image29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as image30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as image31
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as image32
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as image33
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-34.jpg" as image34
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as image35
+
+export rbLeipzigDesktop = frame {
+  title: "RB Leipzig, 1440",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: p.leipzig.main,
+  overflow: .clip,
+  children: [
+    opening,
+    statement,
+    comparison,
+    run,
+    phones,
+    allImages,
+    closing,
+    mast
+  ],
+
+  opening = frame {
+    width: 1440px,
+    height: 1690px,
+    fill: p.leipzig.main,
+    children: [wall, name, facts, intro],
+
+    wall = frame {
+      left: 0px,
+      top: 640px,
+      width: 1440px,
+      height: 1050px,
+      overflow: .clip,
+      children: [lane1, lane2, lane3, lane4, litPage, device],
+
+      lane1 = frame {
+        left: -154px,
+        top: 60px,
+        width: 220px,
+        height: 1925.8px,
+        opacity: 0.3,
+        children: [page1, page2, page3],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 801.5px,
+          fill: {image: {ref: image07}}
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 821.5px,
+          width: 220px,
+          height: 688px,
+          fill: {image: {ref: image14}}
+        }
+
+        page3 = frame {
+          left: 0px,
+          top: 1529.6px,
+          width: 220px,
+          height: 376.2px,
+          fill: {image: {ref: image21}}
+        }
+      }
+
+      lane2 = frame {
+        left: 86px,
+        top: 0px,
+        width: 220px,
+        height: 1835px,
+        opacity: 0.3,
+        children: [page1, page2, page3],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 733px,
+          fill: {image: {ref: image04}}
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 753px,
+          width: 220px,
+          height: 915.6px,
+          fill: {image: {ref: image23}}
+        }
+
+        page3 = frame {
+          left: 0px,
+          top: 1688.5px,
+          width: 220px,
+          height: 126.5px,
+          fill: {image: {ref: image10}}
+        }
+      }
+
+      lane3 = frame {
+        left: 1134px,
+        top: 30px,
+        width: 220px,
+        height: 1941.7px,
+        opacity: 0.3,
+        children: [page1, page2, page3],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 593.3px,
+          fill: {image: {ref: image08}}
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 613.3px,
+          width: 220px,
+          height: 900.4px,
+          fill: {image: {ref: image19}}
+        }
+
+        page3 = frame {
+          left: 0px,
+          top: 1533.6px,
+          width: 220px,
+          height: 388.1px,
+          fill: {image: {ref: image03}}
+        }
+      }
+
+      lane4 = frame {
+        left: 1374px,
+        top: 90px,
+        width: 220px,
+        height: 2837.8999px,
+        opacity: 0.3,
+        children: [page1, page2, page3],
+
+        page1 = frame {
+          left: 0px,
+          top: 0px,
+          width: 220px,
+          height: 746.7px,
+          fill: {image: {ref: image16}}
+        }
+
+        page2 = frame {
+          left: 0px,
+          top: 766.7px,
+          width: 220px,
+          height: 1173px,
+          fill: {image: {ref: image15}}
+        }
+
+        page3 = frame {
+          left: 0px,
+          top: 1959.7px,
+          width: 220px,
+          height: 858.2px,
+          fill: {image: {ref: image25}}
+        }
+      }
+
+      litPage = frame {
+        left: 340px,
+        top: 14px,
+        width: 760px,
+        height: 1509.2px,
+        opacity: 0.3,
+        fill: {image: {ref: image02}}
+      }
+
+      device = frame : k.stageFrame {
+        left: 326px,
+        top: 0px,
+
+        display {
+          picture {
+            fill[0].image.ref: image02,
+            width: 760px,
+            height: 1509.2px
+          }
+
+          width: 760px,
+          height: 475px
+        }
+      }
+    }
+
+    name = text {
+      left: 0px,
+      top: 172px,
+      right: 0px,
+      fill: p.leipzig.ink,
+      contents: "RB Leipzig",
+      font-size: 231,
+      font-family: t.families.font-decorative,
+      font-style: t.weights.decorative-extrabold,
+      line-height: 0.94,
+      letter-spacing: -1%,
+      align: .center
+    }
+
+    facts = frame {
+      left: 186px,
+      top: 428px,
+      width: 430px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [fact1, fact2, fact3, visit],
+
+      fact1 = text {
+        width: 100%,
+        fill: p.leipzig.ink,
+        contents: "2017",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      fact2 = text {
+        width: 100%,
+        fill: p.leipzig.ink,
+        contents: "Red Bull Creative",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      fact3 = text {
+        width: 100%,
+        fill: p.leipzig.ink,
+        contents: "Design, Frontend Development, UX",
+        font-size: 16,
+        font-family: t.families.font-mono,
+        font-style: t.weights.font-weight-semibold,
+        line-height: 1.4
+      }
+
+      visit = frame : k.siteLink {
+        label {
+          fill[0].color: p.leipzig.ink,
+          contents: "rbleipzig.com"
+        }
+
+        go {
+          fill[0].color: p.leipzig.ink
+        }
+      }
+    }
+
+    intro = text {
+      left: 634px,
+      top: 422px,
+      width: 620px,
+      fill: p.leipzig.ink,
+      contents: "Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017.",
+      font-size: s.textSerif.text-base,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-normal,
+      line-height: t.leadingSerif.leading-relaxed
+    }
+  }
+
+  statement = frame {
+    width: 1440px,
+    height: 1060px,
+    fill: p.leipzig.accent,
+    children: [edge, device],
+
+    edge = asset {
+      left: 0px,
+      top: -110px,
+      width: 1440px,
+      height: 111px,
+      fill: p.leipzig.accent,
+      contents: slantDown
+    }
+
+    device = frame : k.statementFrame {
+      left: 186px,
+      top: 191px,
+      fill[0].color: p.leipzig.frame,
+
+      display {
+        fill[0].color: p.leipzig.accent,
+
+        sentence {
+          fill[0].color: p.leipzig.frame,
+          contents: "Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen."
+        }
+      }
+    }
+  }
+
+  comparison = frame {
+    width: 1440px,
+    height: 1880px,
+    fill: p.leipzig.main,
+    children: [
+      edge,
+      copy,
+      firstBehind,
+      secondBehind,
+      fade,
+      firstLabel,
+      secondLabel,
+      device
+    ],
+
+    edge = asset {
+      left: 0px,
+      top: -110px,
+      width: 1440px,
+      height: 111px,
+      fill: p.leipzig.main,
+      contents: slantUp
+    }
+
+    copy = frame {
+      left: 186px,
+      top: 150px,
+      width: 1068px,
+      layout: {stack: {justify-content: .space-between}},
+      children: [heading, paragraphs],
+
+      heading = text {
+        width: 420px,
+        fill: p.leipzig.ink,
+        contents: "Irgendwann machte es klick",
+        font-size: s.textSerifBold.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      paragraphs = frame {
+        width: 554px,
+        layout: {stack: {direction: .column, item-gap: 24px}},
+        children: [paragraph1, paragraph2],
+
+        paragraph1 = text {
+          width: 100%,
+          fill: p.leipzig.ink,
+          contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden.",
+          font-size: s.textSerif.text-base,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-normal,
+          line-height: t.leadingSerif.leading-relaxed
+        }
+
+        paragraph2 = text {
+          width: 100%,
+          fill: p.leipzig.ink,
+          subrange: [
+            {range: [25, 33], underline: .single},
+            {range: [35, 41], underline: .single},
+            {range: [43, 49], underline: .single},
+            {range: [54, 57], underline: .single}
+          ],
+          contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen.",
+          font-size: s.textSerif.text-base,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-normal,
+          line-height: t.leadingSerif.leading-relaxed
+        }
+      }
+    }
+
+    firstBehind = frame {
+      left: 200px,
+      top: 680px,
+      width: 513px,
+      height: 1200px,
+      opacity: 0.3,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 513px,
+        height: 2110.6px,
+        fill: {image: {ref: designV1}}
+      }
+    }
+
+    secondBehind = frame {
+      left: 727px,
+      top: 680px,
+      width: 513px,
+      height: 1200px,
+      opacity: 0.3,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 513px,
+        height: 1819.4px,
+        fill: {image: {ref: designV2}}
+      }
+    }
+
+    fade = frame {
+      left: 200px,
+      top: 1460px,
+      width: 1040px,
+      height: 420px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(1.1765%, 7.0588%, 17.6471%, 0%)),
+            stop(100%, rgb(1.1765%, 7.0588%, 17.6471%))
+          ]
+        }
+      }
+    }
+
+    firstLabel = text {
+      left: 186px,
+      top: 626px,
+      fill: p.leipzig.ink,
+      contents: "Erster Entwurf",
+      font-size: 16,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.4
+    }
+
+    secondLabel = text {
+      left: 727px,
+      top: 626px,
+      fill: p.leipzig.ink,
+      contents: "Zweiter Entwurf",
+      font-size: 16,
+      font-family: t.families.font-mono,
+      font-style: t.weights.font-weight-semibold,
+      line-height: 1.4
+    }
+
+    device = frame : k.compareFrame {
+      left: 186px,
+      top: 666px,
+      fill[0].color: p.leipzig.frame
+    }
+  }
+
+  run = frame {
+    width: 1440px,
+    height: 2150px,
+    fill: p.leipzig.main,
+    children: [floor, edge, track, fadeTop, fadeBottom, device],
+
+    floor = frame {
+      left: 0px,
+      top: 940px,
+      width: 1440px,
+      height: 1210px,
+      fill: p.leipzig.accent
+    }
+
+    edge = asset {
+      left: 0px,
+      top: 830px,
+      width: 1440px,
+      height: 111px,
+      fill: p.leipzig.accent,
+      contents: slantUp
+    }
+
+    track = frame {
+      left: 200px,
+      top: 0px,
+      width: 1040px,
+      height: 2110px,
+      opacity: 0.3,
+      overflow: .clip,
+      children: [pageBefore, pageLit],
+
+      pageBefore = frame {
+        left: 0px,
+        top: 0px,
+        width: 1040px,
+        height: 520px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: -3269.1px,
+          width: 1040px,
+          height: 3789.1px,
+          fill: {image: {ref: image07}}
+        }
+      }
+
+      pageLit = frame {
+        left: 0px,
+        top: 560px,
+        width: 1040px,
+        height: 1550px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 1040px,
+          height: 2804.5px,
+          fill: {image: {ref: image08}}
+        }
+      }
+    }
+
+    fadeTop = frame {
+      left: 200px,
+      top: 0px,
+      width: 1040px,
+      height: 300px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(1.1765%, 7.0588%, 17.6471%)),
+            stop(100%, rgb(1.1765%, 7.0588%, 17.6471%, 0%))
+          ]
+        }
+      }
+    }
+
+    fadeBottom = frame {
+      left: 200px,
+      top: 1770px,
+      width: 1040px,
+      height: 340px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(100%, 0%, 21.5686%, 0%)),
+            stop(100%, rgb(100%, 0%, 21.5686%))
+          ]
+        }
+      }
+    }
+
+    device = frame : k.stageFrame {
+      left: 186px,
+      top: 546px
+    }
+  }
+
+  phones = frame {
+    width: 1440px,
+    height: 940px,
+    fill: p.leipzig.accent,
+    children: [phone1, phone2, phone4, phone5, device],
+
+    phone1 = frame {
+      left: -263px,
+      top: 94px,
+      width: 366px,
+      height: 651px,
+      opacity: 0.35,
+      fill: {image: {ref: image29}}
+    }
+
+    phone2 = frame {
+      left: 137px,
+      top: 94px,
+      width: 366px,
+      height: 651px,
+      opacity: 0.35,
+      fill: {image: {ref: image27}}
+    }
+
+    phone4 = frame {
+      left: 937px,
+      top: 94px,
+      width: 366px,
+      height: 651px,
+      opacity: 0.35,
+      fill: {image: {ref: image30}}
+    }
+
+    phone5 = frame {
+      left: 1337px,
+      top: 94px,
+      width: 366px,
+      height: 651px,
+      opacity: 0.35,
+      fill: {image: {ref: image35}}
+    }
+
+    device = frame : k.stageFrame {
+      left: 523px,
+      top: 80px,
+
+      display {
+        picture {
+          fill[0].image.ref: image31,
+          width: 366px,
+          height: 651px
+        }
+
+        width: 366px,
+        height: 651px
+      }
+    }
+  }
+
+  allImages = frame {
+    width: 1440px,
+    height: 2249px,
+    fill: p.leipzig.main,
+    children: [edge, copy, label, images],
+
+    edge = asset {
+      left: 0px,
+      top: -110px,
+      width: 1440px,
+      height: 111px,
+      fill: p.leipzig.main,
+      contents: slantUp
+    }
+
+    copy = frame {
+      left: 186px,
+      top: 150px,
+      width: 1068px,
+      layout: {stack: {justify-content: .space-between}},
+      children: [heading, paragraphs],
+
+      heading = text {
+        width: 420px,
+        fill: p.leipzig.ink,
+        contents: "Alles in allem finde ich die Website sehr gelungen.",
+        font-size: s.textSerifBold.text-2xl,
+        font-family: t.families.font-serif,
+        font-style: t.weights.font-weight-extrabold,
+        line-height: t.leadingSerifBold.leading-tight
+      }
+
+      paragraphs = frame {
+        width: 554px,
+        layout: {stack: {direction: .column, item-gap: 24px}},
+        children: [paragraph1, paragraph2],
+
+        paragraph1 = text {
+          width: 100%,
+          fill: p.leipzig.ink,
+          subrange: {range: [72, 93], underline: .single},
+          contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version vom Baukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich.",
+          font-size: s.textSerif.text-base,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-normal,
+          line-height: t.leadingSerif.leading-relaxed
+        }
+
+        paragraph2 = text {
+          width: 100%,
+          fill: p.leipzig.ink,
+          contents: "Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen.",
+          font-size: s.textSerif.text-base,
+          font-family: t.families.font-serif,
+          font-style: t.weights.font-weight-normal,
+          line-height: t.leadingSerif.leading-relaxed
+        }
+      }
+    }
+
+    label = text {
+      left: 118.5px,
+      top: 690px,
+      fill: p.leipzig.ink,
+      contents: "Alle 37 Bilder",
+      font-size: s.textSerifBold.text-xl,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: t.leadingSerifBold.leading-tight
+    }
+
+    images = frame {
+      left: 118.5px,
+      top: 768px,
+      width: 1203px,
+      height: 1251.2px,
+      children: [
+        shot01,
+        shot02,
+        shot03,
+        shot04,
+        shot05,
+        shot06,
+        shot07,
+        shot08,
+        shot09,
+        shot10,
+        shot11,
+        shot12,
+        shot13,
+        shot14,
+        shot15,
+        shot16,
+        shot17,
+        shot18,
+        shot19,
+        shot20,
+        shot21,
+        shot22,
+        shot23,
+        shot24,
+        shot25,
+        shot26,
+        shot27,
+        shot28,
+        shot29,
+        shot30,
+        shot31,
+        shot32,
+        shot33,
+        shot34,
+        shot35,
+        shot36,
+        shot37
+      ],
+
+      shot01 = frame {
+        left: 0px,
+        top: 0px,
+        width: 138.1px,
+        height: 79.4px,
+        fill: {image: {ref: image01}}
+      }
+
+      shot02 = frame {
+        left: 152.1px,
+        top: 0px,
+        width: 138.1px,
+        height: 274.3px,
+        fill: {image: {ref: image02}}
+      }
+
+      shot03 = frame {
+        left: 304.2px,
+        top: 0px,
+        width: 138.1px,
+        height: 243.7px,
+        fill: {image: {ref: image03}}
+      }
+
+      shot04 = frame {
+        left: 456.4px,
+        top: 0px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 460.2px,
+          fill: {image: {ref: image04}}
+        }
+      }
+
+      shot05 = frame {
+        left: 608.5px,
+        top: 0px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 420.5px,
+          fill: {image: {ref: image05}}
+        }
+      }
+
+      shot06 = frame {
+        left: 760.6px,
+        top: 0px,
+        width: 138.1px,
+        height: 170px,
+        fill: {image: {ref: image06}}
+      }
+
+      shot07 = frame {
+        left: 912.8px,
+        top: 0px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 503.2px,
+          fill: {image: {ref: image07}}
+        }
+      }
+
+      shot08 = frame {
+        left: 1064.9px,
+        top: 0px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 372.5px,
+          fill: {image: {ref: image08}}
+        }
+      }
+
+      shot09 = frame {
+        left: 0px,
+        top: 93.4px,
+        width: 138.1px,
+        height: 140.8px,
+        fill: {image: {ref: image09}}
+      }
+
+      shot10 = frame {
+        left: 760.6px,
+        top: 184px,
+        width: 138.1px,
+        height: 79.4px,
+        fill: {image: {ref: image10}}
+      }
+
+      shot11 = frame {
+        left: 0px,
+        top: 248.2px,
+        width: 138.1px,
+        height: 79.4px,
+        fill: {image: {ref: image11}}
+      }
+
+      shot12 = frame {
+        left: 304.2px,
+        top: 257.7px,
+        width: 138.1px,
+        height: 79.4px,
+        fill: {image: {ref: image12}}
+      }
+
+      shot13 = frame {
+        left: 760.6px,
+        top: 277.4px,
+        width: 138.1px,
+        height: 247.7px,
+        fill: {image: {ref: image13}}
+      }
+
+      shot14 = frame {
+        left: 152.1px,
+        top: 288.3px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 432px,
+          fill: {image: {ref: image14}}
+        }
+      }
+
+      shot15 = frame {
+        left: 456.4px,
+        top: 304.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 736.4px,
+          fill: {image: {ref: image15}}
+        }
+      }
+
+      shot16 = frame {
+        left: 608.5px,
+        top: 304.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 468.8px,
+          fill: {image: {ref: image16}}
+        }
+      }
+
+      shot17 = frame {
+        left: 912.8px,
+        top: 304.1px,
+        width: 138.1px,
+        height: 170px,
+        fill: {image: {ref: image17}}
+      }
+
+      shot18 = frame {
+        left: 1064.9px,
+        top: 304.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 643.5px,
+          fill: {image: {ref: image18}}
+        }
+      }
+
+      shot19 = frame {
+        left: 0px,
+        top: 341.6px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 565.3px,
+          fill: {image: {ref: image19}}
+        }
+      }
+
+      shot20 = frame {
+        left: 304.2px,
+        top: 351.1px,
+        width: 138.1px,
+        height: 275px,
+        fill: {image: {ref: image20}}
+      }
+
+      shot21 = frame {
+        left: 912.8px,
+        top: 488.1px,
+        width: 138.1px,
+        height: 236.2px,
+        fill: {image: {ref: image21}}
+      }
+
+      shot22 = frame {
+        left: 760.6px,
+        top: 539.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 300.9px,
+          fill: {image: {ref: image22}}
+        }
+      }
+
+      shot23 = frame {
+        left: 152.1px,
+        top: 592.4px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 574.8px,
+          fill: {image: {ref: image23}}
+        }
+      }
+
+      shot24 = frame {
+        left: 456.4px,
+        top: 608.1px,
+        width: 138.1px,
+        height: 79.3px,
+        fill: {image: {ref: image24}}
+      }
+
+      shot25 = frame {
+        left: 608.5px,
+        top: 608.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 538.8px,
+          fill: {image: {ref: image25}}
+        }
+      }
+
+      shot26 = frame {
+        left: 1064.9px,
+        top: 608.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 421.2px,
+          fill: {image: {ref: image26}}
+        }
+      }
+
+      shot27 = frame {
+        left: 304.2px,
+        top: 640.1px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image27}}
+      }
+
+      shot28 = frame {
+        left: 0px,
+        top: 645.7px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image28}}
+      }
+
+      shot29 = frame {
+        left: 456.4px,
+        top: 701.4px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image29}}
+      }
+
+      shot30 = frame {
+        left: 912.8px,
+        top: 738.3px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image30}}
+      }
+
+      shot31 = frame {
+        left: 760.6px,
+        top: 843.2px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image31}}
+      }
+
+      shot32 = frame {
+        left: 152.1px,
+        top: 896.4px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image32}}
+      }
+
+      shot33 = frame {
+        left: 304.2px,
+        top: 899.8px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image33}}
+      }
+
+      shot34 = frame {
+        left: 0px,
+        top: 905.4px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image34}}
+      }
+
+      shot35 = frame {
+        left: 608.5px,
+        top: 912.2px,
+        width: 138.1px,
+        height: 245.7px,
+        fill: {image: {ref: image35}}
+      }
+
+      shot36 = frame {
+        left: 1064.9px,
+        top: 912.2px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 568.3px,
+          fill: {image: {ref: designV1}}
+        }
+      }
+
+      shot37 = frame {
+        left: 456.4px,
+        top: 961.1px,
+        width: 138.1px,
+        height: 290.1px,
+        overflow: .clip,
+        children: picture,
+
+        picture = frame {
+          left: 0px,
+          top: 0px,
+          width: 138.1px,
+          height: 489.9px,
+          fill: {image: {ref: designV2}}
+        }
+      }
+    }
+  }
+
+  closing = frame {
+    width: 1440px,
+    height: 927px,
+    fill: c.colors.color-neutral-900,
+    children: [edge, pager, footer],
+
+    edge = asset {
+      left: 0px,
+      top: -110px,
+      width: 1440px,
+      height: 111px,
+      fill: c.colors.color-neutral-900,
+      contents: slantDown
+    }
+
+    pager = frame : n.prevNext {
+      left: 384px,
+      top: 150px,
+      overrides: [remove(n.prevNext.previous)],
+
+      next {
+        label {
+          kicker {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          title {
+            contents: "Auto Raum Zeit Salzburg"
+          }
+        }
+
+        width: 100%,
+        border[0].sides: .nil
+      }
+    }
+
+    footer = frame : f.footer {
+      left: 28.8px,
+      top: 360px,
+
+      links {
+        linkGithub {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkInstagram {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkTwitter {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkLinkedin {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+
+        linkRss {
+          label {
+            fill[0].color: c.colors.color-neutral-300
+          }
+
+          glyph {
+            fill[0].color: c.colors.color-neutral-300
+          }
+        }
+      }
+
+      bigText {
+        word {
+          fill[0].color: c.colors.color-neutral-800
+        }
+      }
+    }
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px,
+    ignore-stack: .true
+  }
+}

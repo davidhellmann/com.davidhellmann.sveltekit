@@ -1,6 +1,7 @@
 <script lang="ts">
   import { cx } from "#lib/utils/classNames.js";
   import { useWaypoint } from "#lib/actions/action.waypoint.js";
+  import type { Surface } from "#lib/work/showcase.js";
   import { useFullWidthText } from "#lib/actions/action.fullWidthText.js";
 
   type FooterServiceIcon = "github" | "instagram" | "twitter" | "linkedin" | "rss";
@@ -23,9 +24,11 @@
     compName?: string;
     className?: string;
     isPhotos?: boolean;
+    /** Continues the last colour of a page that brings its own. */
+    surface?: Surface;
   };
 
-  let { compName = "Footer", className, isPhotos = false }: FooterProps = $props();
+  let { compName = "Footer", className, isPhotos = false, surface }: FooterProps = $props();
 </script>
 
 {#snippet serviceIcon(icon: FooterServiceIcon)}
@@ -66,6 +69,9 @@
   class={cx("footer fluid-grid", className)}
   data-comp={compName}
   data-photos={isPhotos ? "" : undefined}
+  data-surface={surface ? "" : undefined}
+  style:--footer-background={surface?.background}
+  style:--footer-ink={surface?.ink}
   use:useWaypoint
   data-waypoint
 >
@@ -138,6 +144,14 @@
       &[data-photos] {
         border-block-start-width: 0;
       }
+
+      &[data-surface] {
+        max-inline-size: none;
+        margin-block-start: 0;
+        border-block-start-width: 0;
+        color: var(--footer-ink);
+        background-color: var(--footer-background);
+      }
     }
 
     .content {
@@ -202,6 +216,23 @@
         }
       }
 
+      [data-surface] & {
+        border-color: color-mix(in oklch, currentColor 30%, transparent);
+        background-color: transparent;
+        color: inherit;
+        backdrop-filter: none;
+
+        &:hover {
+          border-color: currentColor;
+          background-color: transparent;
+          color: inherit;
+        }
+
+        &:focus-visible {
+          outline-color: currentColor;
+        }
+      }
+
       &[data-planned] {
         pointer-events: none;
         border-style: dashed;
@@ -245,6 +276,10 @@
       inset-block-end: 0;
       color: color-mix(in oklch, var(--color-neutral-500) 5%, transparent);
       display: inline;
+
+      [data-surface] & {
+        color: color-mix(in oklch, var(--footer-ink) 10%, transparent);
+      }
     }
 
     .big-text-letter {

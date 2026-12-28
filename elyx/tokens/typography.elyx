@@ -1,0 +1,195 @@
+use "resources/fonts/Bitter-Variable.ttf"
+use "resources/fonts/JetBrainsMono-Variable.ttf"
+use "resources/fonts/Poppins-Medium.ttf"
+use "resources/fonts/Poppins-Bold.ttf"
+use "resources/fonts/hinted-Geomanist-Medium.woff2"
+use "resources/fonts/hinted-Geomanist-Ultra.woff2"
+
+// font-family. Names as in tokens.css.
+export families = tokens {
+  font-sans: "Poppins",
+  font-serif: "Bitter Variable",
+  font-mono: "JetBrains Mono Variable",
+  font-decorative: "Geomanist"
+}
+
+// font-weight-* as style names, valid for Bitter Variable and JetBrains Mono Variable (mono ends at ExtraBold).
+// Poppins ships only Medium and Bold on the site. Geomanist: see decorative-*.
+export weights = tokens {
+  font-weight-hairline: "Thin",
+  font-weight-thin: "ExtraLight",
+  font-weight-light: "Light",
+  font-weight-normal: "Regular",
+  font-weight-medium: "Medium",
+  font-weight-semibold: "SemiBold",
+  font-weight-bold: "Bold",
+  font-weight-extrabold: "ExtraBold",
+  font-weight-black: "Black",
+  // Geomanist in webfonts.css: file Ultra = 950, file Medium = 700. CSS 800 resolves to Ultra, CSS 400 to Medium.
+  decorative-extrabold: "Ultra",
+  decorative-normal: "Medium"
+}
+
+// letter-spacing
+export tracking = tokens {
+  tracking-wider: 0.05,
+  tracking-widest: 0.1
+}
+
+// line-height for Serif: CSS value / 1. Belongs to sizes.textSerif.
+export leadingSerif = tokens {
+  leading-xs: 0.8,
+  leading-sm: 0.9,
+  leading-none: 1,
+  leading-tight: 1.25,
+  leading-snug: 1.375,
+  leading-normal: 1.5,
+  leading-relaxed: 1.62,
+  leading-loose: 2
+}
+
+// line-height for SerifBold: CSS value / 0.9815. Belongs to sizes.textSerifBold.
+export leadingSerifBold = tokens {
+  leading-xs: 0.8151,
+  leading-sm: 0.917,
+  leading-none: 1.0188,
+  leading-tight: 1.27,
+  leading-snug: 1.4,
+  leading-normal: 1.5283,
+  leading-relaxed: 1.6556,
+  leading-loose: 2.0377
+}
+
+// line-height for Mono: CSS value / 0.96665. Belongs to sizes.textMono.
+export leadingMono = tokens {
+  leading-xs: 0.8276,
+  leading-sm: 0.93,
+  leading-none: 1.03,
+  leading-tight: 1.29,
+  leading-snug: 1.42,
+  leading-normal: 1.55,
+  leading-relaxed: 1.68,
+  leading-loose: 2.069
+}
+
+// line-height for Sans: CSS value / 0.9649. Belongs to sizes.textSans.
+export leadingSans = tokens {
+  leading-xs: 0.8291,
+  leading-sm: 0.93,
+  leading-none: 1.0364,
+  leading-tight: 1.2955,
+  leading-snug: 1.42,
+  leading-normal: 1.55,
+  leading-relaxed: 1.68,
+  leading-loose: 2.07
+}
+
+// line-height for SansBold: CSS value / 0.9528. Belongs to sizes.textSansBold.
+export leadingSansBold = tokens {
+  leading-xs: 0.8396,
+  leading-sm: 0.94,
+  leading-none: 1.0495,
+  leading-tight: 1.31,
+  leading-snug: 1.44,
+  leading-normal: 1.57,
+  leading-relaxed: 1.7055,
+  leading-loose: 2.0991
+}
+
+// line-height for Decorative: CSS value / 0.99935. Belongs to sizes.textDecorative.
+export leadingDecorative = tokens {
+  leading-xs: 0.8,
+  leading-sm: 0.9,
+  leading-none: 1,
+  leading-tight: 1.25,
+  leading-snug: 1.3759,
+  leading-normal: 1.5,
+  leading-relaxed: 1.6261,
+  leading-loose: 2
+}
+
+// line-height for DecorativeMedium: CSS value / 1.01655. Belongs to sizes.textDecorativeMedium.
+export leadingDecorativeMedium = tokens {
+  leading-xs: 0.787,
+  leading-sm: 0.8853,
+  leading-none: 0.98,
+  leading-tight: 1.2296,
+  leading-snug: 1.35,
+  leading-normal: 1.4756,
+  leading-relaxed: 1.5985,
+  leading-loose: 1.9674
+}
+
+// Do not delete: "elyx normalize" drops the "use" lines above when no text layer in this file needs the fonts.
+fontSpecimen = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: .white,
+  padding: 40px,
+  children: [serif, serifBold, mono, monoSemi, sans, sansBold, deco, decoUltra],
+
+  serif = text {
+    fill: .black,
+    contents: "Bitter Variable Regular 400",
+    font-size: 32,
+    font-family: families.font-serif,
+    font-style: "Regular"
+  }
+
+  serifBold = text {
+    fill: .black,
+    contents: "Bitter Variable ExtraBold 800",
+    font-size: 32,
+    font-family: families.font-serif,
+    font-style: "ExtraBold"
+  }
+
+  mono = text {
+    fill: .black,
+    contents: "JetBrains Mono Variable Regular 400",
+    font-size: 32,
+    font-family: families.font-mono,
+    font-style: "Regular"
+  }
+
+  monoSemi = text {
+    fill: .black,
+    contents: "JetBrains Mono Variable SemiBold 600",
+    font-size: 32,
+    font-family: families.font-mono,
+    font-style: "SemiBold"
+  }
+
+  sans = text {
+    fill: .black,
+    contents: "Poppins Medium 500",
+    font-size: 32,
+    font-family: families.font-sans,
+    font-style: "Medium"
+  }
+
+  sansBold = text {
+    fill: .black,
+    contents: "Poppins Bold 700",
+    font-size: 32,
+    font-family: families.font-sans,
+    font-style: "Bold"
+  }
+
+  deco = text {
+    fill: .black,
+    contents: "Geomanist Medium 700",
+    font-size: 32,
+    font-family: families.font-decorative,
+    font-style: "Medium"
+  }
+
+  decoUltra = text {
+    fill: .black,
+    contents: "Geomanist Ultra 950",
+    font-size: 32,
+    font-family: families.font-decorative,
+    font-style: "Ultra"
+  }
+}

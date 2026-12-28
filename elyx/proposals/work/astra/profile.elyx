@@ -1,0 +1,82 @@
+import "tokens/typography.elyx" as t
+import "./parts.elyx" as kit
+import "./cut.svg" as cut
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as rb8
+
+export player = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: rgb(1.1765%, 7.0588%, 17.6471%),
+  overflow: .clip,
+  children: [field, window, topic, full, mast],
+
+  field = asset {
+    left: 0px,
+    top: 1348px,
+    width: 1440px,
+    height: 1200px,
+    contents: cut
+  }
+
+  window = frame {
+    left: 220px,
+    top: 174px,
+    width: 1000px,
+    height: 621px,
+    border: rgb(100%, 100%, 100%, 26.6667%),
+    shadow: [
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 25.098%),
+          offset: point(0px, 7px),
+          blur-radius: 22px
+        }
+      },
+      {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 14.9%),
+          offset: point(0px, 5px),
+          blur-radius: 12px
+        }
+      }
+    ],
+    corner-radius: 13px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 1000px,
+      height: 2696.6699px,
+      fill: {image: {ref: rb8}}
+    }
+  }
+
+  topic = text {
+    left: 220px,
+    top: 827px,
+    fill: .white,
+    contents: "Willi Orban   /   Player profile",
+    font-size: 16,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: 1.35
+  }
+
+  full = frame : kit.openLink {
+    left: 1053px,
+    top: 827px,
+
+    label {
+      contents: "View full page"
+    }
+  }
+
+  mast = frame : kit.mast {
+    left: 0px,
+    top: 0px
+  }
+}

@@ -1,0 +1,405 @@
+import "tokens/typography.elyx" as t
+import "./projects.elyx" as p
+import "components/header.elyx" as h
+import "resources/icons/arrow-right-outline.svg" as arrow
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designV1
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designV2
+
+// The one flat frame of the stage. No device, no depth: the format alone says desktop or phone.
+export stageFrame = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {}},
+  fill: p.leipzig.frame,
+  corner-radius: 18px,
+  padding: 14px,
+  children: display,
+
+  display = frame {
+    width: 1040px,
+    height: 650px,
+    corner-radius: 6px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 1040px,
+      height: 2804.5px,
+      fill: {image: {ref: image08}}
+    }
+  }
+}
+
+export compareFrame = frame {
+  left: 0px,
+  top: 800px,
+  layout: {stack: {item-gap: 14px}},
+  fill: p.leipzig.frame,
+  corner-radius: 18px,
+  padding: 14px,
+  children: [first, second],
+
+  first = frame {
+    width: 513px,
+    height: 650px,
+    corner-radius: 6px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 513px,
+      height: 2110.6px,
+      fill: {image: {ref: designV1}}
+    }
+  }
+
+  second = frame {
+    width: 513px,
+    height: 650px,
+    corner-radius: 6px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 513px,
+      height: 1819.4px,
+      fill: {image: {ref: designV2}}
+    }
+  }
+}
+
+export statementFrame = frame {
+  left: 0px,
+  top: 1600px,
+  layout: {stack: {}},
+  fill: p.leipzig.frame,
+  corner-radius: 18px,
+  padding: 14px,
+  children: display,
+
+  display = frame {
+    width: 1040px,
+    height: 650px,
+    layout: {stack: {direction: .column, justify-content: .center}},
+    fill: p.leipzig.accent,
+    corner-radius: 6px,
+    padding: [0px, 72px],
+    children: sentence,
+
+    sentence = text {
+      width: 100%,
+      fill: p.leipzig.frame,
+      contents: "Satz",
+      font-size: 69,
+      font-family: t.families.font-serif,
+      font-style: t.weights.font-weight-extrabold,
+      line-height: 1.24
+    }
+  }
+}
+
+export siteLink = frame {
+  left: 0px,
+  top: 2400px,
+  layout: {stack: {align-items: .center, item-gap: 10px}},
+  children: [label, go],
+
+  label = text {
+    fill: p.leipzig.ink,
+    contents: "rbleipzig.com",
+    font-size: 16,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: 1.4,
+    underline: .single
+  }
+
+  go = asset {
+    width: 18px,
+    height: 18px,
+    fill: p.leipzig.ink,
+    contents: arrow
+  }
+}
+
+export mastLeipzig = frame : h.header {
+  left: 0px,
+  top: 2600px,
+
+  menu {
+    nav1 {
+      fill[0].color: p.leipzig.frame,
+      border[0].color: p.leipzig.frame,
+      shadow[0]: .nil,
+
+      home {
+        glyph {
+          fill[0].color: p.leipzig.nav
+        }
+
+        label {
+          fill[0].color: p.leipzig.nav
+        }
+
+        activeBar {
+          fill[0].color: p.leipzig.nav
+        }
+      }
+
+      work {
+        glyph {
+          fill[0].color: p.leipzig.nav
+        }
+
+        label {
+          fill[0].color: p.leipzig.nav
+        }
+
+        activeBar {
+          fill[0].color: p.leipzig.nav,
+          bottom: 8px,
+          display: .visible
+        }
+      }
+
+      blog {
+        glyph {
+          fill[0].color: p.leipzig.nav
+        }
+
+        label {
+          fill[0].color: p.leipzig.nav
+        }
+
+        activeBar {
+          fill[0].color: p.leipzig.nav
+        }
+      }
+
+      photos {
+        glyph {
+          fill[0].color: p.leipzig.nav
+        }
+
+        label {
+          fill[0].color: p.leipzig.nav
+        }
+
+        activeBar {
+          fill[0].color: p.leipzig.nav
+        }
+      }
+
+      about {
+        glyph {
+          fill[0].color: p.leipzig.nav
+        }
+
+        label {
+          fill[0].color: p.leipzig.nav
+        }
+
+        activeBar {
+          fill[0].color: p.leipzig.nav
+        }
+      }
+    }
+  }
+}
+
+export mastGallery = frame : h.header {
+  left: 0px,
+  top: 2800px,
+
+  menu {
+    nav1 {
+      fill[0].color: p.gallery.frame,
+      border[0].color: p.gallery.frame,
+      shadow[0]: .nil,
+
+      home {
+        glyph {
+          fill[0].color: p.gallery.nav
+        }
+
+        label {
+          fill[0].color: p.gallery.nav
+        }
+
+        activeBar {
+          fill[0].color: p.gallery.nav
+        }
+      }
+
+      work {
+        glyph {
+          fill[0].color: p.gallery.nav
+        }
+
+        label {
+          fill[0].color: p.gallery.nav
+        }
+
+        activeBar {
+          fill[0].color: p.gallery.nav,
+          bottom: 8px,
+          display: .visible
+        }
+      }
+
+      blog {
+        glyph {
+          fill[0].color: p.gallery.nav
+        }
+
+        label {
+          fill[0].color: p.gallery.nav
+        }
+
+        activeBar {
+          fill[0].color: p.gallery.nav
+        }
+      }
+
+      photos {
+        glyph {
+          fill[0].color: p.gallery.nav
+        }
+
+        label {
+          fill[0].color: p.gallery.nav
+        }
+
+        activeBar {
+          fill[0].color: p.gallery.nav
+        }
+      }
+
+      about {
+        glyph {
+          fill[0].color: p.gallery.nav
+        }
+
+        label {
+          fill[0].color: p.gallery.nav
+        }
+
+        activeBar {
+          fill[0].color: p.gallery.nav
+        }
+      }
+    }
+  }
+}
+
+export mastWiese = frame : h.header {
+  left: 0px,
+  top: 3000px,
+
+  menu {
+    nav1 {
+      fill[0].color: p.wiese.frame,
+      border[0].color: p.wiese.frame,
+      shadow[0]: .nil,
+
+      home {
+        glyph {
+          fill[0].color: p.wiese.nav
+        }
+
+        label {
+          fill[0].color: p.wiese.nav
+        }
+
+        activeBar {
+          fill[0].color: p.wiese.nav
+        }
+      }
+
+      work {
+        glyph {
+          fill[0].color: p.wiese.nav
+        }
+
+        label {
+          fill[0].color: p.wiese.nav
+        }
+
+        activeBar {
+          fill[0].color: p.wiese.nav,
+          bottom: 8px,
+          display: .visible
+        }
+      }
+
+      blog {
+        glyph {
+          fill[0].color: p.wiese.nav
+        }
+
+        label {
+          fill[0].color: p.wiese.nav
+        }
+
+        activeBar {
+          fill[0].color: p.wiese.nav
+        }
+      }
+
+      photos {
+        glyph {
+          fill[0].color: p.wiese.nav
+        }
+
+        label {
+          fill[0].color: p.wiese.nav
+        }
+
+        activeBar {
+          fill[0].color: p.wiese.nav
+        }
+      }
+
+      about {
+        glyph {
+          fill[0].color: p.wiese.nav
+        }
+
+        label {
+          fill[0].color: p.wiese.nav
+        }
+
+        activeBar {
+          fill[0].color: p.wiese.nav
+        }
+      }
+    }
+  }
+}
+
+export mastStandard = frame : h.header {
+  left: 0px,
+  top: 3200px,
+
+  menu {
+    nav1 {
+      fill[0].color: p.standard.frame,
+      border[0].color: p.standard.frame,
+      shadow[0]: .nil,
+
+      work {
+        activeBar {
+          bottom: 8px,
+          display: .visible
+        }
+      }
+    }
+  }
+}

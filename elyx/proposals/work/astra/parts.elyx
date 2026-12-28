@@ -1,0 +1,300 @@
+import "tokens/typography.elyx" as t
+import "tokens/colors.elyx" as c
+import "components/header.elyx" as h
+import "components/footer.elyx" as f
+import "components/prev-next.elyx" as p
+import "resources/icons/arrow-right-outline.svg" as arrow
+import "components/devices.elyx" as d
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-01.jpg" as rb1
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as rb27
+
+export mast = frame : h.header {
+  left: 0px,
+  top: 0px,
+
+  menu {
+    nav1 {
+      fill[0].color: c.colors.color-accent-purple-600,
+
+      work {
+        activeBar {
+          display: .visible
+        }
+      }
+    }
+  }
+}
+
+export notebook = frame : d.laptop {
+  left: 0px,
+  top: 240px,
+
+  lid {
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 29.0196%),
+    border[0].color: rgb(68.2353%, 69.8%, 71.76%),
+    fill[0].color: rgb(3.5294%, 3.92%, 5.098%),
+
+    base {
+      shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 34.9%),
+      fill[0].linear-gradient.from: [0%, 50%],
+      fill[0].linear-gradient.stops[8].position: 100%,
+      fill[0].linear-gradient.stops[7].position: 99%,
+      fill[0].linear-gradient.stops[6].position: 97%,
+      fill[0].linear-gradient.stops[5].position: 91%,
+      fill[0].linear-gradient.stops[4].position: 48%,
+      fill[0].linear-gradient.stops[3].position: 8%,
+      fill[0].linear-gradient.stops[2].position: 3%,
+      fill[0].linear-gradient.stops[1].position: 1%,
+
+      notch {
+        fill[0].linear-gradient.from: [0%, 50%],
+        fill[0].linear-gradient.stops[4].position: 100%,
+        fill[0].linear-gradient.stops[3].position: 75%,
+        fill[0].linear-gradient.stops[2].position: 50%,
+        fill[0].linear-gradient.stops[1].position: 25%,
+        fill[0].linear-gradient.stops[0].position: 0%,
+        fill[0].linear-gradient.to: [100%, 50%],
+        fill[0].linear-gradient.stops[4].color: rgb(38.82%, 40%, 41.5686%),
+        fill[0].linear-gradient.stops[3].color: rgb(69.41%, 70.98%, 72.549%),
+        fill[0].linear-gradient.stops[2].color: rgb(61.5686%, 63.5294%, 66.27%),
+        fill[0].linear-gradient.stops[1].color: rgb(69.41%, 70.98%, 72.549%),
+        fill[0].linear-gradient.stops[0].color: rgb(38.82%, 40%, 41.5686%),
+        width: 182px,
+        height: 8px
+      }
+
+      shadow[0].drop-shadow.offset: [0px, 10px],
+      fill[0].linear-gradient.to: [100%, 50%],
+      fill[0].linear-gradient.stops[8].color: rgb(41.5686%, 43.1373%, 45.88%),
+      fill[0].linear-gradient.stops[7].color: rgb(93.33%, 93.7255%, 94.9%),
+      fill[0].linear-gradient.stops[6].color: rgb(58.82%, 60%, 61.5686%),
+      fill[0].linear-gradient.stops[5].color: rgb(81.96%, 82.7451%, 84.7059%),
+      fill[0].linear-gradient.stops[4].color: rgb(92.94%, 93.33%, 94.1176%),
+      fill[0].linear-gradient.stops[3].color: rgb(81.96%, 83.1373%, 84.7059%),
+      fill[0].linear-gradient.stops[2].color: rgb(59.2157%, 60.39%, 62.35%),
+      fill[0].linear-gradient.stops[1].color: rgb(92.1569%, 92.94%, 94.1176%),
+      fill[0].linear-gradient.stops[0].color: rgb(38.82%, 40%, 41.5686%),
+      shadow[0].drop-shadow.blur-radius: 14px,
+      shadow[0].drop-shadow.spread: -4px,
+      bottom: -19px,
+      height: 20px,
+      corner-radius: [2px, 2px, 17px, 17px]
+    }
+
+    display {
+      picture {
+        fill[0].image.ref: rb1,
+        height: 598px
+      }
+
+      width: 1040px,
+      height: 598px,
+      corner-radius: 3px
+    }
+
+    shadow[0].drop-shadow.offset: [0px, 34px],
+    shadow[0].drop-shadow.blur-radius: 64px,
+    border[0].width: 2px,
+    corner-radius: [23px, 23px, 0px, 0px],
+    padding-top: 19px,
+    padding-left: 16px,
+    padding-bottom: 24px,
+    padding-right: 16px
+  }
+}
+
+export handset = frame : d.phone {
+  left: 1550px,
+  top: 240px,
+  corner-radius: 42px,
+  padding-top: 48px,
+  padding-left: 12px,
+  padding-bottom: 48px,
+  padding-right: 12px,
+  border[0].color: .black,
+  border[0].linear-gradient.from: [12.84%, 16.54%],
+  border[0].linear-gradient.stops[0].color: rgb(92.1569%, 92.94%, 95.6863%),
+  border[0].linear-gradient.stops[0].position: 0%,
+  border[0].linear-gradient.stops[1].color: rgb(40%, 40.78%, 44.7059%),
+  border[0].linear-gradient.stops[1].position: 25%,
+  border[0].linear-gradient.stops[2].color: rgb(14.1176%, 15.6863%, 19.2157%),
+  border[0].linear-gradient.stops[2].position: 50%,
+  border[0].linear-gradient.stops[3].color: rgb(65.88%, 67.45%, 70.5882%),
+  border[0].linear-gradient.stops[3].position: 75%,
+  border[0].linear-gradient.stops[4].color: rgb(21.5686%, 22.35%, 25.49%),
+  border[0].linear-gradient.stops[4].position: 100%,
+  border[0].linear-gradient.to: [87.1572%, 83.4565%],
+  border[0].width: 3px,
+  fill[0].color: rgb(5.098%, 5.49%, 6.6667%),
+  overrides: [
+    insert(button, after = .nil),
+    insert(lens, after = button),
+    insert(ear, after = lens)
+  ],
+  shadow[0].drop-shadow.blur-radius: 50px,
+  shadow[0].drop-shadow.color: rgb(1.1765%, 7.0588%, 17.6471%, 25.098%),
+  shadow[0].drop-shadow.offset: [0px, 32px],
+  shadow[0].drop-shadow.spread: -9px,
+  shadow[1].drop-shadow.blur-radius: 12px,
+  shadow[1].drop-shadow.color: rgb(1.1765%, 7.0588%, 17.6471%, 30.1961%),
+  shadow[1].drop-shadow.offset: [0px, 8px],
+  shadow[1].drop-shadow.spread: -5px,
+
+  display {
+    picture {
+      fill[0].image.ref: rb27
+    }
+
+    corner-radius: 2px
+  }
+
+  ear = frame {
+    left: 42%,
+    top: 22px,
+    width: 16%,
+    height: 5px,
+    ignore-stack: .true,
+    fill: rgb(16.0784%, 16.86%, 19.2157%),
+    corner-radius: 5px
+  }
+
+  lens = frame {
+    left: 35%,
+    top: 21px,
+    width: 7px,
+    height: 7px,
+    ignore-stack: .true,
+    fill: rgb(12.549%, 14.9%, 20.39%),
+    corner-radius: 4px
+  }
+
+  button = frame {
+    left: 45%,
+    bottom: 7px,
+    width: 33px,
+    height: 33px,
+    ignore-stack: .true,
+    fill: rgb(3.5294%, 3.92%, 4.7059%),
+    border: {color: rgb(22.35%, 23.5294%, 27.0588%), width: 1.5px},
+    corner-radius: 17px
+  }
+}
+
+export openLink = frame {
+  left: 0px,
+  top: 1090px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  children: [label, go],
+
+  label = text {
+    fill: .white,
+    contents: "Visit website",
+    font-size: 16,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: 1.35,
+    underline: .single
+  }
+
+  go = asset {
+    width: 20px,
+    height: 20px,
+    fill: .white,
+    contents: arrow
+  }
+}
+
+export finish = frame {
+  left: 0px,
+  top: 1300px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 132px}},
+  fill: c.colors.color-neutral-900,
+  padding: [120px, 0px, 0px],
+  children: [pager, footer],
+
+  pager = frame : p.prevNext {
+    overrides: [remove(p.prevNext.previous)],
+
+    next {
+      label {
+        kicker {
+          fill[0].color: c.colors.color-neutral-300
+        }
+
+        title {
+          contents: "Auto Raum Zeit Salzburg"
+        }
+      }
+
+      width: 100%,
+      border[0].sides: .nil
+    }
+  }
+
+  footer = frame : f.footer {
+    height: 660px,
+
+    links {
+      linkRss {
+        label {
+          fill[0].color: c.colors.color-neutral-200
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-300
+        }
+      }
+
+      linkLinkedin {
+        label {
+          fill[0].color: c.colors.color-neutral-200
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-300
+        }
+      }
+
+      linkTwitter {
+        label {
+          fill[0].color: c.colors.color-neutral-200
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-300
+        }
+      }
+
+      linkInstagram {
+        label {
+          fill[0].color: c.colors.color-neutral-200
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-300
+        }
+      }
+
+      linkGithub {
+        label {
+          fill[0].color: c.colors.color-neutral-200
+        }
+
+        glyph {
+          fill[0].color: c.colors.color-neutral-300
+        }
+      }
+    }
+
+    bigText {
+      word {
+        fill[0].color: c.colors.color-neutral-500,
+        font-size: 425
+      }
+
+      top: 296px,
+      overflow: .visible
+    }
+  }
+}

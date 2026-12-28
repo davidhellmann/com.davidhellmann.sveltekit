@@ -1,0 +1,66 @@
+import "tokens/colors.elyx" as c
+import "tokens/typography.elyx" as t
+import "tokens/sizes.elyx" as s
+
+// Presets h1-h6 of Headline.svelte. The component allows four families; serif is the default here.
+// Change family: set font-family, font-style, the matching sizes.text* and leading* group together.
+@variants(headlineH2, headlineH3, headlineH4, headlineH5, headlineH6)
+export headlineH1 = text {
+  meta: {code: "src/lib/components/text/Headline.svelte"},
+  left: 0px,
+  top: 0px,
+  fill: c.colors.color-neutral-50,
+  contents: "Headline 1",
+  font-size: s.textSerifBold.text-4xl,
+  font-family: t.families.font-serif,
+  font-style: t.weights.font-weight-extrabold,
+  line-height: t.leadingSerifBold.leading-none
+}
+
+headlineH2 = text : headlineH1 {
+  top: 140px,
+  contents: "Headline 2",
+  font-size: s.textSerifBold.text-3xl,
+  line-height: t.leadingSerifBold.leading-tight
+}
+
+headlineH3 = text : headlineH1 {
+  top: 260px,
+  contents: "Headline 3",
+  font-size: s.textSerifBold.text-2xl,
+  line-height: t.leadingSerifBold.leading-tight
+}
+
+headlineH4 = text : headlineH1 {
+  top: 360px,
+  contents: "Headline 4",
+  font-size: s.textSerifBold.text-xl,
+  line-height: t.leadingSerifBold.leading-tight
+}
+
+headlineH5 = text : headlineH1 {
+  top: 440px,
+  contents: "Headline 5",
+  font-size: s.textSerifBold.text-lg,
+  line-height: t.leadingSerifBold.leading-normal
+}
+
+headlineH6 = text : headlineH1 {
+  top: 520px,
+  contents: "Headline 6",
+  font-size: s.textSerifBold.text-base,
+  line-height: t.leadingSerifBold.leading-relaxed
+}
+
+// Page title as on /work ("Work hard. Play hard.")
+export pageTitle = text {
+  meta: {code: "src/lib/components/text/Headline.svelte"},
+  left: 0px,
+  top: 620px,
+  fill: c.colors.color-neon-pink,
+  contents: "Work hard.\nPlay hard.",
+  font-size: s.textDecorative.text-7xl,
+  font-family: t.families.font-decorative,
+  font-style: t.weights.decorative-extrabold,
+  line-height: t.leadingDecorative.leading-sm
+}

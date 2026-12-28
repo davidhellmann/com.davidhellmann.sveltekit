@@ -1,0 +1,812 @@
+import "./projects.elyx" as p
+import "./kit.elyx" as k
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as image08
+import "./edge-slant-up.svg" as slantUp
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as image02
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as image03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as image04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as image07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as image09
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as image10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-11.jpg" as image11
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as image14
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as image15
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as image16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as image18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as image19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-22.jpg" as image22
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as image23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-25.jpg" as image25
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as image27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as image29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as image30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as image31
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as image35
+
+export state1 = frame {
+  title: "1. Die Fläche",
+  caption: "Alle Seiten liegen da. Eine leuchtet auf, der Rahmen legt sich um sie.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.leipzig.main,
+  overflow: .clip,
+  children: [lane1, lane2, lane3, lane4, lane5, lane6, gapBehind, device, mast],
+
+  lane1 = frame {
+    left: -48px,
+    top: 90px,
+    width: 236px,
+    height: 1080px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 859.8px,
+        fill: {image: {ref: image07}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 540px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 738.1px,
+        fill: {image: {ref: image14}}
+      }
+    }
+  }
+
+  lane2 = frame {
+    left: 208px,
+    top: 180px,
+    width: 236px,
+    height: 1235.7px,
+    opacity: 0.3,
+    children: [page1, page2, page3],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 786.3px,
+        fill: {image: {ref: image04}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 540px,
+      width: 236px,
+      height: 135.7px,
+      fill: {image: {ref: image10}}
+    }
+
+    page3 = frame {
+      left: 0px,
+      top: 695.7px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 801px,
+        fill: {image: {ref: image16}}
+      }
+    }
+  }
+
+  lane3 = frame {
+    left: 464px,
+    top: 140px,
+    width: 236px,
+    height: 1283.3px,
+    opacity: 0.3,
+    children: [page1, page2, page3],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 236px,
+      height: 240.5px,
+      fill: {image: {ref: image09}}
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 260.5px,
+      width: 236px,
+      height: 468.7px,
+      fill: {image: {ref: image02}}
+    }
+
+    page3 = frame {
+      left: 0px,
+      top: 749.2px,
+      width: 236px,
+      height: 514.1px,
+      fill: {image: {ref: image22}}
+    }
+  }
+
+  lane4 = frame {
+    left: 720px,
+    top: 190px,
+    width: 236px,
+    height: 1080px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 636.4px,
+        fill: {image: {ref: image08}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 540px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 965.8px,
+        fill: {image: {ref: image19}}
+      }
+    }
+  }
+
+  lane5 = frame {
+    left: 976px,
+    top: 60px,
+    width: 236px,
+    height: 1132px,
+    opacity: 0.3,
+    children: [page1, page2, page3],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 236px,
+      height: 416.3px,
+      fill: {image: {ref: image03}}
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 436.3px,
+      width: 236px,
+      height: 135.7px,
+      fill: {image: {ref: image11}}
+    }
+
+    page3 = frame {
+      left: 0px,
+      top: 592px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 1258.3px,
+        fill: {image: {ref: image15}}
+      }
+    }
+  }
+
+  lane6 = frame {
+    left: 1232px,
+    top: 160px,
+    width: 236px,
+    height: 1080px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 920.6px,
+        fill: {image: {ref: image25}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 540px,
+      width: 236px,
+      height: 520px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 236px,
+        height: 1099.6px,
+        fill: {image: {ref: image18}}
+      }
+    }
+  }
+
+  gapBehind = frame {
+    left: 444px,
+    top: 330px,
+    width: 524px,
+    height: 344px,
+    fill: p.leipzig.main
+  }
+
+  device = frame : k.stageFrame {
+    left: 450px,
+    top: 336px,
+
+    display {
+      picture {
+        fill[0].image.ref: image02,
+        width: 484px,
+        height: 961.1px
+      }
+
+      width: 484px,
+      height: 304px
+    }
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px
+  }
+}
+
+export state2 = frame {
+  title: "2. Der Rahmen wächst",
+  caption: "Er zieht auf, die Nachbarn weichen zur Seite. Die Seite reicht unten aus ihm heraus.",
+  left: 1740px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.leipzig.main,
+  overflow: .clip,
+  children: [lane1, lane2, lane3, lane4, litPage, device, mast],
+
+  lane1 = frame {
+    left: -154px,
+    top: 60px,
+    width: 220px,
+    height: 1200px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 220px,
+      height: 440px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 801.5px,
+        fill: {image: {ref: image07}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 460px,
+      width: 220px,
+      height: 600px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 688px,
+        fill: {image: {ref: image14}}
+      }
+    }
+  }
+
+  lane2 = frame {
+    left: 86px,
+    top: 120px,
+    width: 220px,
+    height: 1200px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 220px,
+      height: 440px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 733px,
+        fill: {image: {ref: image04}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 460px,
+      width: 220px,
+      height: 600px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 915.6px,
+        fill: {image: {ref: image23}}
+      }
+    }
+  }
+
+  lane3 = frame {
+    left: 1134px,
+    top: 90px,
+    width: 220px,
+    height: 1200px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 220px,
+      height: 440px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 593.3px,
+        fill: {image: {ref: image08}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 460px,
+      width: 220px,
+      height: 600px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 900.4px,
+        fill: {image: {ref: image19}}
+      }
+    }
+  }
+
+  lane4 = frame {
+    left: 1374px,
+    top: 40px,
+    width: 220px,
+    height: 1200px,
+    opacity: 0.3,
+    children: [page1, page2],
+
+    page1 = frame {
+      left: 0px,
+      top: 0px,
+      width: 220px,
+      height: 440px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 746.7px,
+        fill: {image: {ref: image16}}
+      }
+    }
+
+    page2 = frame {
+      left: 0px,
+      top: 460px,
+      width: 220px,
+      height: 600px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 220px,
+        height: 1173px,
+        fill: {image: {ref: image15}}
+      }
+    }
+  }
+
+  litPage = frame {
+    left: 340px,
+    top: 172px,
+    width: 760px,
+    height: 1509.2px,
+    opacity: 0.3,
+    fill: {image: {ref: image02}}
+  }
+
+  device = frame : k.stageFrame {
+    left: 326px,
+    top: 158px,
+
+    display {
+      picture {
+        fill[0].image.ref: image02,
+        width: 760px,
+        height: 1509.2px
+      }
+
+      width: 760px,
+      height: 475px
+    }
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px
+  }
+}
+
+export state3 = frame {
+  title: "3. Der Rahmen steht",
+  caption: "Ab hier bewegt er sich nicht mehr. Die ganze Seite läuft hinter ihm durch.",
+  left: 3480px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.leipzig.main,
+  overflow: .clip,
+  children: [track, device, mast],
+
+  track = frame {
+    left: 200px,
+    top: 0px,
+    width: 1040px,
+    height: 900px,
+    opacity: 0.3,
+    overflow: .clip,
+    children: pageLit,
+
+    pageLit = frame {
+      left: 0px,
+      top: 172px,
+      width: 1040px,
+      height: 2804.5px,
+      fill: {image: {ref: image08}}
+    }
+  }
+
+  device = frame : k.stageFrame {
+    left: 186px,
+    top: 158px
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px
+  }
+}
+
+export state4 = frame {
+  title: "4. Die Farbe wechselt",
+  caption: "Die Kante wandert hinter dem Rahmen nach oben und nimmt das Rot mit.",
+  left: 5220px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.leipzig.main,
+  overflow: .clip,
+  children: [floor, edge, track, device, mast],
+
+  floor = frame {
+    left: 0px,
+    top: 430px,
+    width: 1440px,
+    height: 470px,
+    fill: p.leipzig.accent
+  }
+
+  edge = asset {
+    left: 0px,
+    top: 320px,
+    width: 1440px,
+    height: 111px,
+    fill: p.leipzig.accent,
+    contents: slantUp
+  }
+
+  track = frame {
+    left: 200px,
+    top: 0px,
+    width: 1040px,
+    height: 900px,
+    opacity: 0.3,
+    overflow: .clip,
+    children: pageLit,
+
+    pageLit = frame {
+      left: 0px,
+      top: -1078px,
+      width: 1040px,
+      height: 2804.5px,
+      fill: {image: {ref: image08}}
+    }
+  }
+
+  device = frame : k.stageFrame {
+    left: 186px,
+    top: 158px,
+
+    display {
+      picture {
+        top: -1250px
+      }
+    }
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px
+  }
+}
+
+export state5 = frame {
+  title: "5. Aus einer Seite werden drei",
+  caption: "Derselbe Rahmen, gleiche Höhe. Statt der Seite liegen jetzt Handy-Bilder darin.",
+  left: 6960px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.leipzig.accent,
+  overflow: .clip,
+  children: [phone1, phone2, phone3, phone4, phone5, device, mast],
+
+  phone1 = frame {
+    left: -209.6px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image29}}
+  }
+
+  phone2 = frame {
+    left: 163.8px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image27}}
+  }
+
+  phone3 = frame {
+    left: 537.3px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image31}}
+  }
+
+  phone4 = frame {
+    left: 910.7px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image30}}
+  }
+
+  phone5 = frame {
+    left: 1284.2px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image35}}
+  }
+
+  device = frame {
+    left: 186px,
+    top: 158px,
+    width: 1068px,
+    height: 678px,
+    fill: p.leipzig.frame,
+    corner-radius: 18px,
+    children: display,
+
+    display = frame {
+      left: 14px,
+      top: 14px,
+      width: 1040px,
+      height: 650px,
+      fill: p.leipzig.accent,
+      corner-radius: 6px,
+      overflow: .clip,
+      children: [screen1, screen2, screen3],
+
+      screen1 = frame {
+        left: -36.2px,
+        top: 0px,
+        width: 365.4px,
+        height: 650px,
+        fill: {image: {ref: image27}}
+      }
+
+      screen2 = frame {
+        left: 337.3px,
+        top: 0px,
+        width: 365.4px,
+        height: 650px,
+        fill: {image: {ref: image31}}
+      }
+
+      screen3 = frame {
+        left: 710.7px,
+        top: 0px,
+        width: 365.4px,
+        height: 650px,
+        fill: {image: {ref: image30}}
+      }
+    }
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px
+  }
+}
+
+export state6 = frame {
+  title: "6. Der Rahmen schließt sich",
+  caption: "Nur die Breite ändert sich. Übrig bleibt ein Bild im Handy-Format.",
+  left: 8700px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: p.leipzig.accent,
+  overflow: .clip,
+  children: [phone1, phone2, phone4, phone5, device, mast],
+
+  phone1 = frame {
+    left: -261.6px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image29}}
+  }
+
+  phone2 = frame {
+    left: 137.8px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image27}}
+  }
+
+  phone4 = frame {
+    left: 936.7px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image30}}
+  }
+
+  phone5 = frame {
+    left: 1336.2px,
+    top: 172px,
+    width: 365.4px,
+    height: 650px,
+    opacity: 0.35,
+    fill: {image: {ref: image35}}
+  }
+
+  device = frame : k.stageFrame {
+    left: 523.3px,
+    top: 158px,
+
+    display {
+      picture {
+        fill[0].image.ref: image31,
+        width: 365.4px,
+        height: 650px
+      }
+
+      width: 365.4px
+    }
+  }
+
+  mast = frame : k.mastLeipzig {
+    left: 0px,
+    top: 0px
+  }
+}

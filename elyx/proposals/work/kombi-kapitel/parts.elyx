@@ -1,0 +1,29 @@
+import "./palette.elyx" as p
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot2
+import "tokens/lengths.elyx" as l
+
+export window = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {}},
+  fill: p.rb.rim,
+  corner-radius: l.radii.radius-xl,
+  padding: 12px,
+  children: view,
+
+  view = frame {
+    width: 1000px,
+    height: 575px,
+    corner-radius: l.radii.radius-sm,
+    overflow: .clip,
+    children: sheet,
+
+    sheet = frame {
+      left: 0px,
+      top: 0px,
+      width: 1000px,
+      height: 1985.83px,
+      fill: {image: {ref: shot2}}
+    }
+  }
+}

@@ -1,0 +1,229 @@
+import "./profile.elyx" as base
+import "tokens/typography.elyx" as t
+import "./parts.elyx" as kit
+import "./cut.svg" as cut
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as rb8
+
+export profile = frame : base.player {
+  title: "Player profile",
+  caption: "Das Profil bleibt unter der Navigation stehen.",
+  left: 0px,
+  top: 0px
+}
+
+export social = frame : base.player {
+  title: "Social media",
+  caption: "Das Bild läuft bis zu den Social-Media-Fotos.",
+  left: 1740px,
+  top: 0px,
+
+  window {
+    picture {
+      top: -335px
+    }
+  }
+
+  field {
+    top: 1013px
+  }
+
+  topic {
+    contents: "Willi Orban   /   Social media"
+  }
+}
+
+export edge = frame : base.player {
+  title: "Farbwechsel",
+  caption: "Die Schräge im Bild läuft auf beiden Seiten ins Seitenrot weiter.",
+  left: 3480px,
+  top: 0px,
+
+  full {
+    go {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+
+    label {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+  }
+
+  topic {
+    fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+    contents: "Willi Orban   /   Stats"
+  }
+
+  window {
+    picture {
+      top: -807px
+    }
+  }
+
+  field {
+    top: 541px
+  }
+}
+
+export stats = frame : base.player {
+  title: "Stats",
+  caption: "Die rote Fläche erreicht den oberen Rand des Fensters.",
+  left: 5220px,
+  top: 0px,
+
+  full {
+    go {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+
+    label {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+  }
+
+  topic {
+    fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+    contents: "Willi Orban   /   Stats"
+  }
+
+  window {
+    picture {
+      top: -1190px
+    }
+  }
+
+  field {
+    top: 158px
+  }
+}
+
+export squad = frame : base.player {
+  title: "Squad",
+  caption: "Die Mannschaft erscheint. Das Fenster löst sich aus der Fixierung.",
+  left: 6960px,
+  top: 0px,
+
+  full {
+    go {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+
+    label {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+  }
+
+  topic {
+    fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+    contents: "Willi Orban   /   Squad"
+  }
+
+  window {
+    picture {
+      top: -1646px
+    }
+  }
+
+  field {
+    top: -298px
+  }
+}
+
+export still = frame {
+  title: "Reduced motion",
+  caption: "Zwei feste Ausschnitte im Lesefluss. Das ganze Profil öffnet sich auf Wunsch.",
+  left: 8700px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: rgb(1.1765%, 7.0588%, 17.6471%),
+  overflow: .clip,
+  children: [field, portrait, statsView, topic, full, mast],
+
+  field = asset {
+    left: 0px,
+    top: 389px,
+    width: 1440px,
+    height: 1200px,
+    contents: cut
+  }
+
+  portrait = frame {
+    left: 100px,
+    top: 214px,
+    width: 774px,
+    height: 503px,
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 29.0196%),
+        offset: point(0px, 10px),
+        blur-radius: 25px
+      }
+    },
+    corner-radius: 10px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 774px,
+      height: 2087.22px,
+      fill: {image: {ref: rb8}}
+    }
+  }
+
+  statsView = frame {
+    left: 900px,
+    top: 214px,
+    width: 440px,
+    height: 503px,
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 29.0196%),
+        offset: point(0px, 10px),
+        blur-radius: 25px
+      }
+    },
+    corner-radius: 10px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: -40px,
+      top: -658px,
+      width: 520px,
+      height: 1402.27px,
+      fill: {image: {ref: rb8}}
+    }
+  }
+
+  topic = text {
+    left: 100px,
+    top: 765px,
+    fill: rgb(1.1765%, 7.0588%, 17.6471%),
+    contents: "Willi Orban   /   Player profile",
+    font-size: 16,
+    font-family: t.families.font-mono,
+    font-style: t.weights.font-weight-semibold,
+    line-height: 1.35
+  }
+
+  full = frame : kit.openLink {
+    left: 1173px,
+    top: 765px,
+
+    go {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%)
+    }
+
+    label {
+      fill[0].color: rgb(1.1765%, 7.0588%, 17.6471%),
+      contents: "View full page"
+    }
+  }
+
+  mast = frame : kit.mast {
+    left: 0px,
+    top: 0px
+  }
+}

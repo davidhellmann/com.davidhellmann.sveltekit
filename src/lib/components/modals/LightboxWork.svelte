@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BrowserBar from "#lib/components/media/BrowserBar.svelte";
   import Image from "#lib/components/media/Image.svelte";
   import type { ComponentProps } from "svelte";
   import { cx } from "#lib/utils/classNames.js";
@@ -30,11 +31,7 @@
     <Grid columns="work-gallery" gap="fluid">
       {#each images as image, i (image?.id)}
         <div class="card" data-portrait={isPortrait(image) ? "" : undefined}>
-          <span class="browser">
-            <span class="dot dot-close"></span>
-            <span class="dot dot-min"></span>
-            <span class="dot dot-max"></span>
-          </span>
+          <BrowserBar />
           <Image
             className={cx("work-image", isPortrait(image) ? undefined : ratio)}
             index={i}
@@ -79,13 +76,13 @@
           0 25px 50px -12px var(--color-black);
         translate: 0 calc(var(--spacing) * -0.5);
 
-        & .dot-close {
+        & :global(.dot-close) {
           background-color: red;
         }
-        & .dot-min {
+        & :global(.dot-min) {
           background-color: orange;
         }
-        & .dot-max {
+        & :global(.dot-max) {
           background-color: green;
         }
       }
@@ -102,27 +99,6 @@
     .card :global(.work-image) {
       inline-size: 100%;
       block-size: 100%;
-    }
-
-    .browser {
-      background-color: var(--color-neutral-900);
-      border-top-left-radius: var(--radius-lg);
-      border-top-right-radius: var(--radius-lg);
-      block-size: calc(var(--spacing) * 8);
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: var(--spacing);
-      padding-inline-start: calc(var(--spacing) * 4);
-    }
-
-    .dot {
-      display: block;
-      border-radius: var(--radius-full);
-      inline-size: calc(var(--spacing) * 2);
-      block-size: calc(var(--spacing) * 2);
-      background-color: var(--color-neutral-700);
-      transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
     }
   }
 </style>

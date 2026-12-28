@@ -1,0 +1,273 @@
+import "tokens/colors.elyx" as c
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as shotPage
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as shotPhone
+
+// Laptop of the stage. Hugs "display"; the foot is 52px wider on each side and hangs below the lid.
+export stageLaptop = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {direction: .column}},
+  children: [floor, lid],
+
+  floor = frame {
+    left: -20px,
+    right: -20px,
+    bottom: -44px,
+    height: 40px,
+    ignore-stack: .true,
+    fill: c.colors.color-black,
+    filter: {type: .gaussian-blur, radius: 18px},
+    corner-radius: 20px
+  }
+
+  lid = frame {
+    layout: {stack: {direction: .column}},
+    fill: rgb(2%, 2%, 2%),
+    border: {color: c.colors.color-neutral-600, width: 1.5px},
+    corner-radius: [18px, 18px, 4px, 4px],
+    padding: [18px, 11px, 16px],
+    children: [camera, display, hinge, foot],
+
+    camera = frame {
+      left: 50%,
+      top: 7px,
+      width: 5px,
+      height: 5px,
+      ignore-stack: .true,
+      fill: c.colors.color-neutral-700,
+      corner-radius: 3px
+    }
+
+    display = frame {
+      width: 720px,
+      height: 450px,
+      fill: c.colors.color-neutral-900,
+      corner-radius: 5px,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 2623.2px,
+        fill: {image: {ref: shotPage}}
+      }
+    }
+
+    hinge = frame {
+      left: 0px,
+      right: 0px,
+      bottom: 0px,
+      height: 5px,
+      ignore-stack: .true,
+      fill: c.colors.color-neutral-800
+    }
+
+    foot = frame {
+      left: -52px,
+      right: -52px,
+      bottom: -17px,
+      height: 17px,
+      ignore-stack: .true,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, c.colors.color-neutral-500),
+            stop(12%, c.colors.color-neutral-600),
+            stop(45%, c.colors.color-neutral-700),
+            stop(100%, c.colors.color-neutral-900)
+          ]
+        }
+      },
+      corner-radius: [3px, 3px, 16px, 16px],
+      children: notch,
+
+      notch = frame {
+        left: 43%,
+        top: 0px,
+        right: 43%,
+        height: 7px,
+        fill: c.colors.color-neutral-800,
+        corner-radius: [0px, 0px, 7px, 7px]
+      }
+    }
+  }
+}
+
+// Phone of the stage, 9:16 like the screenshots. Hugs "display".
+export stagePhone = frame {
+  left: 1200px,
+  top: 0px,
+  layout: {stack: {direction: .column}},
+  fill: rgb(2%, 2%, 2%),
+  border: {color: c.colors.color-neutral-500, width: 2px},
+  shadow: {
+    drop-shadow: {
+      color: c.colors.color-black,
+      offset: point(0px, 24px),
+      blur-radius: 60px,
+      spread: 0px
+    }
+  },
+  corner-radius: 36px,
+  padding: 12px,
+  children: [display, power, volumeUp, volumeDown],
+
+  display = frame {
+    width: 320px,
+    height: 569.2px,
+    fill: c.colors.color-neutral-900,
+    corner-radius: 24px,
+    overflow: .clip,
+    children: picture,
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 569.2px,
+      fill: {image: {ref: shotPhone}}
+    }
+  }
+
+  power = frame {
+    top: 150px,
+    right: -4px,
+    width: 3px,
+    height: 64px,
+    ignore-stack: .true,
+    fill: c.colors.color-neutral-600,
+    corner-radius: 2px
+  }
+
+  volumeUp = frame {
+    left: -4px,
+    top: 130px,
+    width: 3px,
+    height: 44px,
+    ignore-stack: .true,
+    fill: c.colors.color-neutral-600,
+    corner-radius: 2px
+  }
+
+  volumeDown = frame {
+    left: -4px,
+    top: 184px,
+    width: 3px,
+    height: 44px,
+    ignore-stack: .true,
+    fill: c.colors.color-neutral-600,
+    corner-radius: 2px
+  }
+}
+
+// Light on the stage: a blurred copy of the picture that is on the display.
+export stageLight = frame {
+  left: 0px,
+  top: 900px,
+  width: 900px,
+  height: 560px,
+  opacity: 0.5,
+  fill: {image: {ref: shotPage}},
+  filter: {type: .gaussian-blur, radius: 90px},
+  corner-radius: 200px
+}
+
+// The whole page behind the device, dimmed, faded out at both ends.
+// In sync with the display when: trail picture top = display top inside the trail + display picture top.
+export stageTrail = frame {
+  left: 1700px,
+  top: 0px,
+  width: 720px,
+  height: 1200px,
+  overflow: .clip,
+  children: [picture, fadeTop, fadeBottom],
+
+  picture = frame {
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 2623.2px,
+    opacity: 0.32,
+    fill: {image: {ref: shotPage}}
+  }
+
+  fadeTop = frame {
+    left: 0px,
+    top: 0px,
+    right: 0px,
+    height: 220px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, c.colors.color-neutral-950),
+          stop(100%, rgb(4.6959%, 3.9356%, 3.55%, 0%))
+        ]
+      }
+    }
+  }
+
+  fadeBottom = frame {
+    left: 0px,
+    right: 0px,
+    bottom: 0px,
+    height: 260px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(4.6959%, 3.9356%, 3.55%, 0%)),
+          stop(100%, c.colors.color-neutral-950)
+        ]
+      }
+    }
+  }
+}
+
+// Drag handle between two designs in one display.
+export compareHandle = frame {
+  left: 2600px,
+  top: 0px,
+  width: 44px,
+  height: 550px,
+  children: [line, knob],
+
+  line = frame {
+    left: 21px,
+    top: 0px,
+    bottom: 0px,
+    width: 2px,
+    fill: c.colors.color-white
+  }
+
+  knob = frame {
+    left: 0px,
+    top: 50%,
+    width: 44px,
+    height: 44px,
+    transform: [1, 0, 0, 0, 1, -22],
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 4px}
+    },
+    fill: c.colors.color-white,
+    corner-radius: 22px,
+    children: [gripLeft, gripRight],
+
+    gripLeft = frame {
+      width: 2px,
+      height: 14px,
+      fill: c.colors.color-neutral-900,
+      corner-radius: 1px
+    }
+
+    gripRight = frame {
+      width: 2px,
+      height: 14px,
+      fill: c.colors.color-neutral-900,
+      corner-radius: 1px
+    }
+  }
+}

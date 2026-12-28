@@ -1,0 +1,76 @@
+import "proposals/work/opus/rb-leipzig-desktop.elyx" as desk
+import "proposals/work/opus/rb-leipzig-mobile.elyx" as mob
+import "proposals/work/opus/best-website-gallery-desktop.elyx" as bwg
+import "proposals/work/opus/scroll-sequence.elyx" as seq
+
+state1 = frame : seq.state1 {
+  title: "1. Auftritt",
+  caption: "Der Laptop fährt unter dem Titel hoch. Sein Bild ist die einzige Lichtquelle.",
+  left: 0px,
+  top: 0px
+}
+
+state2 = frame : seq.state2 {
+  title: "2. Zwei Entwürfe",
+  caption: "Der Laptop steht. Beim Scrollen schiebt sich Design v2 über v1, der Griff geht auch von Hand.",
+  left: 1740px,
+  top: 0px
+}
+
+state3 = frame : seq.state3 {
+  title: "3. Seite läuft durch",
+  caption: "Der Laptop ist nach rechts gerückt und steht. Die Mannschaftsseite läuft hinter ihm durch, hell ist nur das Display.",
+  left: 3480px,
+  top: 0px
+}
+
+state4 = frame : seq.state4 {
+  title: "4. Nächste Seite",
+  caption: "Gleicher Platz, neue Seite. Die Liste links springt mit, das Licht wechselt die Farbe.",
+  left: 5220px,
+  top: 0px
+}
+
+state5 = frame : seq.state5 {
+  title: "5. Laptop wird Phone",
+  caption: "Das Display wird schmaler wie ein Browserfenster, der Fuß klappt weg. Am Umbruch springt das Bild auf die Handy-Ansicht.",
+  left: 6960px,
+  top: 0px
+}
+
+state6 = frame : seq.state6 {
+  title: "6. Quer durchs Phone",
+  caption: "Jetzt läuft das Material quer: ein Handy-Bild nach dem anderen durch das stehende Phone.",
+  left: 8700px,
+  top: 0px
+}
+
+reducedMotion = frame : seq.reducedMotion {
+  title: "Mit prefers-reduced-motion",
+  caption: "Nichts steht fest, nichts läuft. Die fünf Seiten der Szene liegen ganz und hell nebeneinander.",
+  left: 10440px,
+  top: 0px
+}
+
+rbDesktop = frame : desk.rbDesktop {
+  title: "RB Leipzig, Desktop 1440",
+  caption: "Jede Szene in einem Ruhezustand",
+  left: 0px,
+  top: 1900px
+}
+
+// Contextual variant, so the mobile tokens hold on this desktop board.
+@context(viewport="mobile")
+export rbMobile = frame : mob.rbMobile {
+  title: "RB Leipzig, Mobile 390",
+  caption: "Handy-Bilder ohne Rahmen",
+  left: 1740px,
+  top: 1900px
+}
+
+bwgDesktop = frame : bwg.bwgDesktop {
+  title: "Best Website Gallery, Desktop 1440",
+  caption: "Drei Bilder, gleiche Bausteine",
+  left: 2430px,
+  top: 1900px
+}
