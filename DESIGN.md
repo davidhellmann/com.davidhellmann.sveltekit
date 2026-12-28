@@ -20,7 +20,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 - Everything you can press uses the global class `.raised`: hover lifts it by 2 px, pressing lays it flat. Its colour and shape never change, and it never turns dark.
 - Photos in a gallery and in the lightbox have a small radius (`--radius-image`), so nothing of the picture is lost.
-- The lightbox is frosted glass: white at 94 %, the blurred page shimmers through. Camera values stand there in JetBrains Mono.
+- The lightbox is frosted glass: white at 84 % (`--color-milk`), the blurred page shimmers through. A strip of small pictures at the left leads to the others, camera values stand at the right in JetBrains Mono.
 - Corners are squircles (`corner-shape: var(--corner)`). Browsers without them get smaller round radii from the tokens, so always use the radius tokens together with `--corner`.
 - A shape close to the edge of another follows its corner: inner radius = outer radius − distance × `--corner-inset` (see `ExifCard`).
 - Icon buttons are round and 44 px in size (`RoundButton`).

@@ -5,6 +5,7 @@ import styles from "./Lightbox.module.css";
 ---
 
 <template data-lightbox-panel>
+  <div class={styles.strip} role="group" aria-label="All images" data-lightbox-strip></div>
   <div class={styles.panel}>
     <RoundButton icon="close" label="Close" class={styles.close} data-lightbox="close" />
     <p class={styles.caption}>

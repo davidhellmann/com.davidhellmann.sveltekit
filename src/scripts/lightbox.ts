@@ -43,13 +43,47 @@ const getVisibleImage = ({ element }: SlideData) => {
     });
 };
 
+/** Small pictures of all slides at the left edge. The open one always stands in the middle. */
+function fillStrip(strip: HTMLElement, lightbox: PhotoSwipe, slides: readonly SlideData[]) {
+  if (slides.length < 2) return strip.remove();
+
+  const buttons = slides.map(({ srcset, msrc, src }, i) => {
+    const button = document.createElement("button");
+    const image = new Image();
+    button.type = "button";
+    button.ariaLabel = `Image ${i + 1}`;
+    button.addEventListener("click", () => lightbox.goTo(i));
+    Object.assign(image, { loading: "lazy", alt: "", sizes: "56px", srcset: srcset ?? "", src: msrc || src });
+    button.append(image);
+    return button;
+  });
+  strip.append(...buttons);
+  // Scrolling and dragging here must not move the large picture.
+  for (const type of ["wheel", "pointerdown"]) strip.addEventListener(type, (event) => event.stopPropagation());
+
+  let current: HTMLButtonElement | undefined;
+  const update = (behavior: ScrollBehavior) => {
+    const next = buttons[lightbox.currIndex];
+    if (!next || next === current) return;
+    current = next;
+    for (const button of buttons) {
+      button.ariaCurrent = button === next ? "true" : null;
+      button.tabIndex = button === next ? 0 : -1;
+    }
+    strip.scrollTo({ top: next.offsetTop - (strip.clientHeight - next.offsetHeight) / 2, behavior });
+  };
+  lightbox.on("change", () => update(motion.matches ? "smooth" : "instant"));
+  requestAnimationFrame(() => update("instant"));
+}
+
 /** Opens an image large, together with all others of the page. */
 export function openLightbox(link: HTMLAnchorElement) {
   const links = getLinks(link);
+  const slides = links.map(toSlide);
   const panel = find<HTMLTemplateElement>("template[data-lightbox-panel]");
 
   const lightbox = new PhotoSwipe({
-    dataSource: links.map(toSlide),
+    dataSource: slides,
     index: links.indexOf(link),
     bgOpacity: 1,
     // Without the strip of the scrollbar, which the window counts as its own.
@@ -95,6 +129,9 @@ export function openLightbox(link: HTMLAnchorElement) {
       onInit: (element) => {
         if (!panel) return;
         element.append(panel.content.cloneNode(true));
+
+        const strip = find("[data-lightbox-strip]", element);
+        if (strip) fillStrip(strip, lightbox, slides);
 
         const caption = find("[data-lightbox-caption]", element);
         const count = find("[data-lightbox-count]", element);
