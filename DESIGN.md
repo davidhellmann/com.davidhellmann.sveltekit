@@ -14,7 +14,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - The page is at most 1380 px wide with a margin of at least 5 %, on phones 24 px. Use `.wrap`.
 - Cards lie 12 px apart. Rows of photos run to the edge of the window, everything else keeps to the page.
 - Main pages open with one large sentence (`Sentence`), the important part in `<b>`. Blog posts open with a large headline.
-- Breakpoints: 790 px for phones, 1000 px for the project cards on the home page. Design the largest window first.
+- Breakpoints: 790 px for phones, 1000 px for the project cards on the home page, 1180 px for the outline of a post, which becomes a bar when there is no room next to the text. The menu of the blog takes away a column at 1400 px and again at 1000 px. Design the largest window first.
 
 ## Surfaces
 
@@ -57,14 +57,14 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Movement is opt-in. By default the tokens for movement (`--time-slow`, `--time-medium`, `--travel`, `--lift`) are zero, `prefers-reduced-motion: no-preference` at the end of `tokens.css` switches them on. Scripts ask `motion` from `src/scripts/env.ts`. Build new movement on these, then the calm version comes for free.
 - The calm version is slow and little, not dead: things still fade, rows of pictures run at 30 % of their speed, nothing travels, and logo and stroke simply stand there.
 - `--ease` with 500 to 900 ms for movement, 200 ms for colour, 60 ms for pressing. Hover never moves the layout.
-- `data-reveal` lets an element fade in when it scrolls into view, its pictures settle from 105 to 100 %. Nothing rises. What stands in the first window is never hidden.
+- `data-reveal` lets an element fade in when it scrolls into view, its pictures from Craft settle from 105 to 100 %. The site’s own pictures are crops inside devices and windows, they only fade. Nothing rises. What stands in the first window is never hidden, not even at its lower edge.
 - Pictures from Craft (`Asset`) are a light grey area (`--color-blank`) until they have loaded, then gain contrast out of it (`pictures.ts`). Pictures in the first window (`isFirst`) load at once and are just there, no script touches them.
-- Pages change the same way everywhere (`transitions.css`): the old page steps back to 97 % and fades, the new one comes forward from there, the header stands still. `--time-leave` stays short, because people wait for it. Only two things travel on their own: the picture of a project into its page, and the menu of blog categories.
+- Pages change the same way everywhere (`transitions.css`): the old page steps back to 97 % and fades, the new one comes forward from there, the header stands still. `--time-leave` stays short, because people wait for it. Only two things travel on their own: the picture of a project into its page (`hero.ts`, only the one that belongs to the next page), and the menu of blog categories.
 - A link to the page that is already open leads to its top and does not load it again (`same-page.ts`).
-- Rows of pictures: `Belt` (Embla) with one `BeltToggle` per page state. They pause under the pointer, with focus and outside the window.
-- The logo jumps like a bad signal (`glitch.ts`): on the first visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.
+- Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window.
+- The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.
 - The stroke in the navigation is drawn, not scaled: its mask is the middle line, which runs along in 220 ms.
-- Pages stay usable without JavaScript.
+- Pages stay usable without JavaScript. Controls that need it are hidden (`base.css`), and what they would open is open: `@media (scripting: none)` at the end of a module.
 
 ## CSS
 

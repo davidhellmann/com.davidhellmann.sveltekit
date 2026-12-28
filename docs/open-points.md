@@ -26,7 +26,8 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 - [ ] Open the photo pages 5 to 8 with the live Craft. The local one answered with errors after many requests in a row.
 - [ ] Create all AVIF sizes in Craft once (`imager-x/generate`). Craft makes missing ones while it answers, so the first visit of a page with many pictures can take minutes.
 - [ ] Look at every kind of page with content from the live Craft, including `/legal-notice` and `/privacy-policy`.
-- [ ] PageSpeed and Lighthouse.
+- [ ] PageSpeed with the public address. In the lab all pages reach 95 or more, `/work` was measured before its thumbnails became smaller.
+- [ ] nginx compresses `text/javascript` and `application/rss+xml`.
 - [ ] Safari and Firefox. So far only Chromium has been checked.
 - [ ] Scroll windows with a real wheel and trackpad.
 - [ ] Server: Node 22.23.4 or newer, Astro needs it. `deploy.sh` stops with an older one.
@@ -34,4 +35,5 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 
 ## Housekeeping
 
+- [ ] `pnpm dev:demo` and `pnpm preview:demo` read the content of the old site and stop working when it goes. They need a few stored contents, or have to go as well.
 - [ ] `.pi/alias-usage.txt` is left over from the old site. Keep or delete?
