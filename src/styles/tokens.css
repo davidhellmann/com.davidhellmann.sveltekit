@@ -99,9 +99,11 @@
     --header-height: 100px;
     --control-size: 44px;
 
-    /* Corners. Browsers with corner-shape get the squircle values below. */
+    /* Corners. Browsers with corner-shape get the squircle values below.
+       A shape inside another: its radius = outer radius - distance * --corner-inset. */
     --corner: round;
-    --radius-image: 4px;
+    --corner-inset: 1;
+    --radius-image: 10px;
     --radius-small: 8px;
     --radius-photo: 12px;
     --radius-window: 16px;
@@ -213,7 +215,8 @@
     /* A squircle looks smaller than a circle of the same radius, so its numbers are larger. */
     :root {
       --corner: superellipse(2.1);
-      --radius-image: 7px;
+      --corner-inset: 1.97;
+      --radius-image: 18px;
       --radius-small: 13px;
       --radius-photo: 20px;
       --radius-window: 28px;
