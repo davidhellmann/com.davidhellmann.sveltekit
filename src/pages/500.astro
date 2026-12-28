@@ -28,7 +28,7 @@ if (isBusy) Astro.response.headers.set("Refresh", "5");
       )}
     </Sentence>
     <div class={styles.links}>
-      <Button href={Astro.url.pathname} size="large">
+      <Button href={Astro.url.pathname} size="large" data-reload>
         Try again
       </Button>
     </div>

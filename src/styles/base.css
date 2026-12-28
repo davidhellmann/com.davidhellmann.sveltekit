@@ -1,7 +1,10 @@
 @layer base {
   html {
-    /* The footer colour, so overscrolling never shows a light edge below the page. */
-    background: var(--color-dark);
+    /*
+     * Overscrolling shows the colour of the footer, so there is never a light edge below the page. The strip behind the
+     * scrollbar shows the paper above it: a page that shrinks while it changes brings that strip into view.
+     */
+    background: linear-gradient(var(--color-paper) 0 0) var(--color-dark);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scrollbar-gutter: stable;
