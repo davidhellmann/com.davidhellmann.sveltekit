@@ -1,7 +1,7 @@
 ---
 import { getImages } from "#lib/content/images.js";
 import { splitStory } from "#lib/content/work.js";
-import { getAbout } from "#lib/graphql/cms-content.js";
+import { getAbout, getWorkArchivePage } from "#lib/graphql/cms-content.js";
 import Career from "../components/about/Career.astro";
 import Prints from "../components/about/Prints.astro";
 import Picture from "../components/Picture.astro";
@@ -10,7 +10,10 @@ import Sheet from "../components/Sheet.astro";
 import Page from "../layouts/Page.astro";
 import styles from "../views/AboutPage.module.css";
 
-const entry = await getAbout(Astro.locals.preview);
+const [entry, { workEntries }] = await Promise.all([
+  getAbout(Astro.locals.preview),
+  getWorkArchivePage(undefined, Astro.locals.preview)
+]);
 if (!entry) return new Response(null, { status: 404 });
 
 const { intro, rest } = splitStory(entry.aboutMeRichText);
@@ -81,7 +84,7 @@ const first = sections.find(({ title, images }) => title && images.length > 0);
   {entry.curriculumVitae && (
     <section class:list={["wrap", styles.career]} aria-labelledby="career">
       <h2 id="career">Working experience</h2>
-      <Career jobs={entry.curriculumVitae} />
+      <Career jobs={entry.curriculumVitae} work={workEntries} />
     </section>
   )}
 </Page>

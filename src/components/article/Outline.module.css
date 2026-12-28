@@ -34,8 +34,8 @@
   top: calc(var(--middle) + 11px);
   bottom: calc(11px - var(--middle));
   left: 7px;
-  width: 1.5px;
-  background: var(--color-branch);
+  width: 1px;
+  background: var(--color-line);
 }
 
 .list a {
@@ -102,8 +102,8 @@
   left: -17px;
   width: 13px;
   height: calc(2 * var(--middle) - 11px);
-  border: solid var(--color-branch);
-  border-width: 0 0 1.5px 1.5px;
+  border: solid var(--color-line);
+  border-width: 0 0 1px 1px;
   border-bottom-left-radius: 6px;
 }
 
@@ -113,8 +113,8 @@
   top: 0;
   bottom: 0;
   left: -17px;
-  width: 1.5px;
-  background: var(--color-branch);
+  width: 1px;
+  background: var(--color-line);
 }
 
 @media (hover: hover) {

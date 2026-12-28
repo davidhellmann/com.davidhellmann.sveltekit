@@ -20,9 +20,7 @@
     --color-print: oklch(93% 0.005 256);
     --color-blank: oklch(92.8% 0.005 250);
     --color-tab: oklch(92% 0.005 248);
-    --color-pencil: oklch(83% 0.012 252);
     --color-dot: oklch(82.83% 0.0095 258.34);
-    --color-branch: oklch(80% 0.008 255);
     --color-dark: oklch(26.35% 0.0103 260.7);
     --color-dark-mark: oklch(33.18% 0.0135 261.72);
     --color-milk: oklch(100% 0 0 / 0.84);

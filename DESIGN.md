@@ -45,6 +45,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
 - The menu of the blog (`BlogMenu`) shows categories as large cells and stays open there. On the page of a tag it shows the tags with five posts or more as small running words, closed at first.
 - The headline of a category always has the same size. A long word runs out of the window at the right, without a scrollbar.
+- There is one line for the whole site: 1 px in `--color-line`. It separates posts and stops, and it is the line of an outline and of the career list, where every move leaves it in a curve.
 - An outline is one line from icon to icon, every item has one. The active item is bolder, its room is reserved, and only its icon takes the accent colour.
 - Meta information is never larger than the title it belongs to.
 

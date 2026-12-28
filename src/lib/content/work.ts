@@ -26,6 +26,10 @@ export const getYearRange = (entries: readonly WorkCardEntry[], separator = " â€
   return [...new Set([years[0], years.at(-1)])].join(separator);
 };
 
+/** Projects made at a company, as it is called in the career list. */
+export const getWorkAt = (entries: readonly WorkCardEntry[], company: string | undefined) =>
+  company ? entries.filter(({ agency }) => agency?.[0]?.title === company) : [];
+
 export interface WorkGroup {
   name: string;
   years: string;
