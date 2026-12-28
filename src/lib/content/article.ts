@@ -3,10 +3,13 @@ import { highlightCode } from "#lib/server/shiki.js";
 import type { ContentBlock, ImageAsset } from "#lib/types/content.js";
 import { readBlocks, type Block } from "./blocks.js";
 
+/** Images in a row are equally high. `share` is the part of the width that an image takes, from 0 to 1. */
+export type RowImage = { image: ImageAsset; share: number };
+
 export type ArticleBlock =
   | { type: "text"; html: string }
   | { type: "code"; id: string; title: string; language?: string; html: string; description?: string }
-  | { type: "images"; images: ImageAsset[]; columns: number }
+  | { type: "images"; rows: RowImage[][] }
   | Extract<Block, { type: "quote" | "cta" }>;
 
 export type OutlineItem = { id: string; label: string; type: "heading" | "code"; children: OutlineItem[] };
@@ -49,6 +52,19 @@ const createIds = () => {
 const getColumns = (viewMode: string | undefined, count: number) => {
   const columns = Number(viewMode?.match(/\d/)?.[0] ?? (viewMode === "gallery" ? 2 : 1));
   return Math.min(columns, count);
+};
+
+/** Puts images into rows and keeps their order. A single one left over joins the row before it. */
+export const toRows = (images: readonly ImageAsset[], columns: number): RowImage[][] => {
+  const rows: ImageAsset[][] = [];
+  for (let start = 0; start < images.length; start += columns) rows.push(images.slice(start, start + columns));
+  if (columns > 1 && rows.length > 1 && rows.at(-1)?.length === 1) rows.at(-2)?.push(...(rows.pop() ?? []));
+
+  return rows.map((row) => {
+    const ratios = row.map(({ width, height }) => (width && height ? width / height : 1));
+    const sum = ratios.reduce((total, ratio) => total + ratio, 0);
+    return row.map((image, index) => ({ image, share: (ratios[index] ?? 1) / sum }));
+  });
 };
 
 /** Turns the blocks of an entry into what the page renders, and collects the headings and code files on the way. */
@@ -96,7 +112,7 @@ export const toArticle = (source: readonly (ContentBlock | undefined)[] | null |
       }
       case "images": {
         const { images, viewMode } = block;
-        blocks.push({ type: "images", images, columns: getColumns(viewMode, images.length) });
+        blocks.push({ type: "images", rows: toRows(images, getColumns(viewMode, images.length)) });
         break;
       }
       default:

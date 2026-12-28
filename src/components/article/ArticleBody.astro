@@ -13,8 +13,7 @@ interface Props {
 const { blocks } = Astro.props;
 const hasCode = blocks.some(({ type }) => type === "code");
 const isExternal = (url: string) => /^https?:/.test(url) && !url.includes("//davidhellmann.com");
-const getSizes = (columns: number) =>
-  `(width <= 790px) ${Math.round(100 / Math.min(columns, 2))}vw, (width <= 1180px) ${Math.round(90 / columns)}vw, ${Math.round(1050 / columns)}px`;
+const getSizes = (share: number) => `(width <= 1180px) ${Math.ceil(95 * share)}vw, ${Math.ceil(1050 * share)}px`;
 ---
 
 {hasCode && <script is:inline>
@@ -38,9 +37,17 @@ const getSizes = (columns: number) =>
         return <CodeBlock {...block} />;
       case "images":
         return (
-          <div class={styles.images} style={`--columns:${block.columns}`} data-count={block.images.length} data-reveal>
-            {block.images.map((image) => (
-              <ZoomImage class={styles.image} image={image} sizes={getSizes(block.columns)} caption={image.caption} />
+          <div class={styles.images}>
+            {block.rows.map((row) => (
+              <div
+                class={styles.row}
+                style={`grid-template-columns:${row.map(({ share }) => `${(share * 100).toFixed(3)}fr`).join(" ")}`}
+                data-reveal
+              >
+                {row.map(({ image, share }) => (
+                  <ZoomImage class={styles.image} image={image} sizes={getSizes(share)} caption={image.caption} />
+                ))}
+              </div>
             ))}
           </div>
         );

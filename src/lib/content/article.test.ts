@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ContentBlock } from "#lib/types/content.js";
-import { detectLanguage, toArticle } from "./article.js";
+import { detectLanguage, toArticle, toRows } from "./article.js";
 
 const text = (richText: string) => ({ __typename: "block_text_Entry", id: "t", richText }) as ContentBlock;
 const code = (codeSnippetName: string | undefined, value = "a {}") =>
@@ -46,5 +46,24 @@ describe("detectLanguage", () => {
   it("tells German from English", () => {
     expect(detectLanguage([{ type: "text", html: "<p>Das ist ein Test und ich mag es nicht.</p>" }])).toBe("de");
     expect(detectLanguage([{ type: "text", html: "<p>This is the end of it.</p>" }])).toBe("en");
+  });
+});
+
+describe("toRows", () => {
+  const tall = { width: 1000, height: 1500 };
+  const wide = { width: 1500, height: 1000 };
+  const rows = (images: object[], columns: number) => toRows(images as Parameters<typeof toRows>[0], columns);
+
+  it("shares the width by format, so a row is equally high", () => {
+    const [row = []] = rows([tall, wide], 2);
+    const heights = row.map(({ image, share }) => (share * (image.height ?? 0)) / (image.width ?? 1));
+
+    expect(heights[0]).toBeCloseTo(heights[1] ?? 0);
+    expect(row.reduce((sum, { share }) => sum + share, 0)).toBeCloseTo(1);
+  });
+
+  it("puts a single last image into the row before", () => {
+    expect(rows([wide, wide, wide, wide, tall], 2).map((row) => row.length)).toEqual([2, 3]);
+    expect(rows([wide, wide, wide], 1).map((row) => row.length)).toEqual([1, 1, 1]);
   });
 });

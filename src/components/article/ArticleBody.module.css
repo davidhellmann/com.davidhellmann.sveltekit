@@ -83,10 +83,15 @@
   font-size: 0.9em;
 }
 
-.images {
+/* Images in a row share the width by their format, so they are equally high and nothing is cut off. */
+.images,
+.row {
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: var(--gap-card);
+}
+
+.row > * {
+  min-width: 0;
 }
 
 .image,
@@ -163,10 +168,6 @@
 
   .prose > * + h2 {
     margin-top: var(--space-48);
-  }
-
-  .images {
-    grid-template-columns: repeat(min(var(--columns), 2), minmax(0, 1fr));
   }
 
   .quote blockquote {
