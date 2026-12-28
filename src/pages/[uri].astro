@@ -25,7 +25,9 @@ const language = detectLanguage(blocks, title);
     <Headline text={title} lang={language} />
     <article class={styles.article}>
       <aside class={styles.aside}>{outline.length > 1 && <Outline items={outline} />}</aside>
-      <div class={styles.content} lang={language}><ArticleBody blocks={blocks} /></div>
+      <div class={styles.content} lang={language}>
+        <ArticleBody blocks={blocks} />
+      </div>
     </article>
   </div>
   <Lightbox />

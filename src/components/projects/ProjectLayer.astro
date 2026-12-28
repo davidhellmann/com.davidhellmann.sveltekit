@@ -1,0 +1,30 @@
+---
+/* One layer of a project tile: a picture, or a device or window that holds more layers. */
+import type { Box, Layer } from "#lib/data/showcases.js";
+import Picture from "../Picture.astro";
+import styles from "./ProjectLayer.module.css";
+
+type Props = Layer & { priority?: boolean; class?: string };
+
+const { wide, phone = wide, frame, picture, inside = [], priority, class: className } = Astro.props;
+
+const toStyle = ([x, y, width, height, radius = 0]: Box, names: string) =>
+  [x, y, width, height, radius].map((value, i) => `--${names[i]}:${value}`).join(";");
+const style = `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`;
+---
+
+{picture ? (
+  <Picture
+    class:list={[styles.layer, className]}
+    name={picture}
+    sizes={`(width <= 790px) ${Math.round(phone[2] * 1.15)}px, ${Math.round(wide[2])}px`}
+    priority={priority}
+    style={style}
+  />
+) : (
+  <i class:list={[styles.layer, frame && styles[frame], className]} style={style}>
+    {inside.map((layer) => (
+      <Astro.self {...layer} priority={priority} />
+    ))}
+  </i>
+)}

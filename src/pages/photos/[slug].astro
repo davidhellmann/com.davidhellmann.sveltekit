@@ -19,10 +19,8 @@ if (!list && !gallery) return new Response(null, { status: 404 });
 ---
 
 {list && <PhotosPage {...list} />}
-{
-  gallery && (
-    <Page title={getGalleryTitle(gallery.title)} seo={gallery.seomatic}>
-      <PhotoGallery gallery={gallery} />
-    </Page>
-  )
-}
+{gallery && (
+  <Page title={getGalleryTitle(gallery.title)} seo={gallery.seomatic}>
+    <PhotoGallery gallery={gallery} />
+  </Page>
+)}

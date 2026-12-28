@@ -19,31 +19,29 @@ interface Props {
 const { label, prev, next } = Astro.props;
 ---
 
-{
-  (prev || next) && (
-    <nav class:list={["wrap", styles.nav]} aria-label={label} data-reveal>
-      {prev && (
-        <a class={styles.prev} href={prev.href} rel="prev">
-          <i class:list={[styles.arrow, "raised"]}>
-            <Icon name="arrow-left" />
-          </i>
-          <span>
-            <b>{prev.title}</b>
-            <small>{prev.meta}</small>
-          </span>
-        </a>
-      )}
-      {next && (
-        <a class={styles.next} href={next.href} rel="next">
-          <span>
-            <b>{next.title}</b>
-            <small>{next.meta}</small>
-          </span>
-          <i class:list={[styles.arrow, "raised"]}>
-            <Icon name="arrow-right" />
-          </i>
-        </a>
-      )}
-    </nav>
-  )
-}
+{(prev || next) && (
+  <nav class:list={["wrap", styles.nav]} aria-label={label} data-reveal>
+    {prev && (
+      <a class={styles.prev} href={prev.href} rel="prev">
+        <i class:list={[styles.arrow, "raised"]}>
+          <Icon name="arrow-left" />
+        </i>
+        <span>
+          <b>{prev.title}</b>
+          <small>{prev.meta}</small>
+        </span>
+      </a>
+    )}
+    {next && (
+      <a class={styles.next} href={next.href} rel="next">
+        <span>
+          <b>{next.title}</b>
+          <small>{next.meta}</small>
+        </span>
+        <i class:list={[styles.arrow, "raised"]}>
+          <Icon name="arrow-right" />
+        </i>
+      </a>
+    )}
+  </nav>
+)}

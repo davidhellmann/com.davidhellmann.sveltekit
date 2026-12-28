@@ -69,26 +69,24 @@ const toNeighbour = (entry: PhotoSingleEntry["prev"]) =>
       class={styles.photos}
       style={`--h3:${round(wide.height)};--r3:${round(wide.rows)};--h2:${round(medium.height)};--r2:${round(medium.rows)}`}
     >
-      {
-        images.map((image, i) => {
-          const data = readExif(image);
-          return (
-            <div class={styles.photo} style={getPlace(i)} data-reveal={i > 2 ? "" : undefined}>
-              <ZoomImage
-                class={styles.zoom}
-                image={image}
-                sizes="(width <= 790px) 92vw, (width <= 1000px) 45vw, min(30vw, 445px)"
-                priority={i === 0}
-                caption={[data.focal, data.aperture, data.shutter, data.iso && `ISO ${data.iso}`]
-                  .filter(Boolean)
-                  .join("\n")}
-              >
-                <ExifCard data={data} />
-              </ZoomImage>
-            </div>
-          );
-        })
-      }
+      {images.map((image, i) => {
+        const data = readExif(image);
+        return (
+          <div class={styles.photo} style={getPlace(i)} data-reveal={i > 2 ? "" : undefined}>
+            <ZoomImage
+              class={styles.zoom}
+              image={image}
+              sizes="(width <= 790px) 92vw, (width <= 1000px) 45vw, min(30vw, 445px)"
+              priority={i === 0}
+              caption={[data.focal, data.aperture, data.shutter, data.iso && `ISO ${data.iso}`]
+                .filter(Boolean)
+                .join("\n")}
+            >
+              <ExifCard data={data} />
+            </ZoomImage>
+          </div>
+        );
+      })}
     </div>
   </div>
 </div>

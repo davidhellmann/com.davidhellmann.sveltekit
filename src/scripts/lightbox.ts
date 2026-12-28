@@ -76,6 +76,11 @@ export function openLightbox(link: HTMLAnchorElement) {
 
   lightbox.addFilter("thumbEl", (_, slide) => getVisibleImage(slide) as HTMLElement);
 
+  // A website begins at its top, not in the middle.
+  lightbox.on("initialZoomPan", ({ slide }) => {
+    if (isTall(slide.data)) slide.pan.y = slide.bounds.min.y;
+  });
+
   lightbox.on("uiRegister", () => {
     lightbox.ui?.registerElement({
       name: "panel",

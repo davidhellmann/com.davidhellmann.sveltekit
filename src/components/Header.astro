@@ -14,7 +14,11 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
     <Logo class={styles.mark} variant="mark" />
   </a>
   <nav class={styles.nav} aria-label="Main">
-    {pages.slice(1).map(({ name, href }) => <a href={href} aria-current={current(href)}>{name}</a>)}
+    {pages.slice(1).map(({ name, href }) => (
+      <a href={href} aria-current={current(href)}>
+        {name}
+      </a>
+    ))}
   </nav>
   <button class={styles.toggle} type="button" aria-haspopup="dialog" data-menu-open>
     Menu<i class={styles.lines}></i>
@@ -23,16 +27,24 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
 
 <dialog class={styles.menu} aria-label="Menu" data-menu>
   <div class:list={["wrap", styles.bar]}>
-    <a class={styles.logo} href="/"><Logo variant="mark" class={styles.mark} /></a>
+    <a class={styles.logo} href="/">
+      <Logo variant="mark" class={styles.mark} />
+    </a>
     <button class={styles.toggle} type="button" autofocus data-menu-close>
       Close<i class={styles.lines}></i>
     </button>
   </div>
   <nav class:list={["wrap", styles.pages]} aria-label="Main">
-    {pages.map(({ name, href }) => <a href={href} aria-current={current(href)}>{name}</a>)}
+    {pages.map(({ name, href }) => (
+      <a href={href} aria-current={current(href)}>
+        {name}
+      </a>
+    ))}
   </nav>
   <nav class:list={["wrap", styles.social]} aria-label="Social">
-    {social.map(({ name, href }) => <a href={href}>{name}</a>)}
+    {social.map(({ name, href }) => (
+      <a href={href}>{name}</a>
+    ))}
   </nav>
 </dialog>
 

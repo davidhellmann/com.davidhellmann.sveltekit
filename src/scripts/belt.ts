@@ -60,12 +60,16 @@ class Belt {
     this.#root.toggleAttribute("data-running", false);
 
     const slides = [...this.#track.children] as HTMLElement[];
-    const length = slides.reduce((sum, slide) => sum + slide.offsetWidth + parseFloat(getComputedStyle(slide).marginRight), 0);
+    const length = slides.reduce(
+      (sum, slide) => sum + slide.offsetWidth + parseFloat(getComputedStyle(slide).marginRight),
+      0
+    );
     const view = this.#root.clientWidth;
     if (!slides.length || length <= view) return;
 
     const widest = Math.max(...slides.map(({ offsetWidth }) => offsetWidth));
-    for (let total = length; total < view + widest + MARGIN; total += length) this.#track.append(...slides.map(toClone));
+    for (let total = length; total < view + widest + MARGIN; total += length)
+      this.#track.append(...slides.map(toClone));
 
     this.#root.toggleAttribute("data-running", true);
     this.#scroll = AutoScroll({ speed: 0, startDelay: 0, defaultInteraction: false });
@@ -153,8 +157,11 @@ class Belt {
     const engine = this.#embla?.internalEngine();
     const [wide = 0, phone = 0] = (this.#root.dataset.from ?? "").split(",").map(Number);
     if (!engine) return;
+    const from = innerWidth > 790 ? wide : phone;
+    // Embla counts to the left, and wraps around once per round.
+    const start = from > engine.limit.max ? from - engine.contentSize : from;
     for (const place of [engine.location, engine.previousLocation, engine.offsetLocation, engine.target]) {
-      place.set(innerWidth > 790 ? wide : phone);
+      place.set(start);
     }
     engine.slideLooper.loop();
     engine.translate.to(engine.location);

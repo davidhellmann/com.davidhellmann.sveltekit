@@ -23,5 +23,6 @@ const attributes = disabled ? { "aria-hidden": "true" as const } : href ? { href
   {...attributes}
   {...rest}
 >
-  <Icon name={icon} /><slot />
+  <Icon name={icon} />
+  <slot />
 </Tag>

@@ -13,11 +13,6 @@ interface Props {
 const { subject, class: className } = Astro.props;
 ---
 
-<RoundButton
-  icon="pause"
-  label={`Pause ${subject}`}
-  class:list={[styles.toggle, className]}
-  data-belt-toggle={subject}
->
+<RoundButton icon="pause" label={`Pause ${subject}`} class:list={[styles.toggle, className]} data-belt-toggle={subject}>
   <Icon name="play" />
 </RoundButton>

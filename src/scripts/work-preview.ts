@@ -106,7 +106,16 @@ export function initWorkPreview() {
         const read = (name: string) => Number(place.style.getPropertyValue(name));
         const { x, y } = getGoal(place.getBoundingClientRect());
         const rest = { x: read("--x"), y: read("--y"), scale: read("--s") };
-        flights.set(link, { link, place, view: place.firstElementChild as HTMLElement, image, rest, progress: 0, x, y });
+        flights.set(link, {
+          link,
+          place,
+          view: place.firstElementChild as HTMLElement,
+          image,
+          rest,
+          progress: 0,
+          x,
+          y
+        });
       }
     }
 

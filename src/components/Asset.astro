@@ -9,9 +9,11 @@ interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" |
   sizes: string;
   /** For the one image that is seen first: loads at once and with priority. */
   priority?: boolean;
+  /** For images that are laid out larger than they are shown: `sizes` counts, not the layout. */
+  isScaled?: boolean;
 }
 
-const { image, sizes, alt = image.alt ?? "", priority = false, style, ...rest } = Astro.props;
+const { image, sizes, alt = image.alt ?? "", priority = false, isScaled = false, style, ...rest } = Astro.props;
 const [x = 0.5, y = 0.5] = (image.focalPoint ?? []) as number[];
 const position = x === 0.5 && y === 0.5 ? undefined : `object-position:${x * 100}% ${y * 100}%`;
 ---
@@ -19,7 +21,7 @@ const position = x === 0.5 && y === 0.5 ? undefined : `object-position:${x * 100
 <img
   src={image.url}
   srcset={image.srcset}
-  sizes={priority ? sizes : `auto, ${sizes}`}
+  sizes={priority || isScaled ? sizes : `auto, ${sizes}`}
   width={image.width}
   height={image.height}
   alt={alt}

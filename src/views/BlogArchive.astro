@@ -30,34 +30,30 @@ const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
 ---
 
 <div class="wrap">
-  {
-    word ? (
-      <h1 class:list={[styles.word, isNudged && styles.nudged]} style={`--letters:${longest}`}>
-        {word}
-      </h1>
-    ) : (
-      <Sentence class={styles.sentence}>
-        <slot />
-      </Sentence>
-    )
-  }
+  {word ? (
+    <h1 class:list={[styles.word, isNudged && styles.nudged]} style={`--letters:${longest}`}>
+      {word}
+    </h1>
+  ) : (
+    <Sentence class={styles.sentence}>
+      <slot />
+    </Sentence>
+  )}
   <CategoryMenu categories={categories} total={postCount}>
     {lead && <p class={styles.lead}>{lead}</p>}
   </CategoryMenu>
 
   <div class={styles.list}>
-    {
-      years.map(({ name, entries }) => (
-        <section class={styles.year}>
-          <h2>{name}</h2>
-          <ul>
-            {entries.map((post) => (
-              <PostRow post={post} showCategory={showCategory} />
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    {years.map(({ name, entries }) => (
+      <section class={styles.year}>
+        <h2>{name}</h2>
+        <ul>
+          {entries.map((post) => (
+            <PostRow post={post} showCategory={showCategory} />
+          ))}
+        </ul>
+      </section>
+    ))}
     <Pagination {...position} pageSize={PAGE_SIZE} unit="posts" />
   </div>
 </div>

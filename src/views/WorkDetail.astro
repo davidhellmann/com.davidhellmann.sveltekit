@@ -68,37 +68,29 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
     <b>{note.lead ?? title}</b>
     {note.text ?? `${client && client !== title ? `for ${client}, ` : ""}${year}.`}
   </Sentence>
-  {
-    hero && (
-      <div class={styles.hero}>
-        <ScreenWindow image={hero} host={host} name={getName(hero) ?? title} caption={getName(hero)} />
-      </div>
-    )
-  }
+  {hero && (
+    <div class={styles.hero}>
+      <ScreenWindow image={hero} host={host} name={getName(hero) ?? title} caption={getName(hero)} />
+    </div>
+  )}
   {colours.length > 0 && <Colours colours={colours} />}
   <Facts facts={facts} />
-  {
-    intro && (
-      <section class={styles.story} lang={language} data-reveal>
-        <Fragment set:html={intro} />
-        {rest && <div class={styles.columns} set:html={rest} />}
-      </section>
-    )
-  }
-  {
-    entry.clientWords && (
-      <figure class:list={[styles.story, styles.words]} data-reveal>
-        <blockquote lang={language} set:html={entry.clientWords} />
-        <figcaption>{client ?? title}</figcaption>
-      </figure>
-    )
-  }
+  {intro && (
+    <section class={styles.story} lang={language} data-reveal>
+      <Fragment set:html={intro} />
+      {rest && <div class={styles.columns} set:html={rest} />}
+    </section>
+  )}
+  {entry.clientWords && (
+    <figure class:list={[styles.story, styles.words]} data-reveal>
+      <blockquote lang={language} set:html={entry.clientWords} />
+      <figcaption>{client ?? title}</figcaption>
+    </figure>
+  )}
   {others.length > 0 && <ScreenWall pages={others} getName={getName} />}
 </div>
-{
-  screens.phones.length > 0 && (
-    <PhoneScreens screens={screens.phones} host={host} bar={note.phoneBar} order={pages.length} />
-  )
-}
+{screens.phones.length > 0 && (
+  <PhoneScreens screens={screens.phones} host={host} bar={note.phoneBar} order={pages.length} />
+)}
 <EntryNav label="More projects" prev={toNeighbour(entry.prev)} next={toNeighbour(entry.next)} />
 <Lightbox />

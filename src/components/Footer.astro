@@ -13,14 +13,20 @@ import Logo from "./Logo.astro";
         <span>Linz, Austria</span>
       </div>
       <nav aria-label="Pages">
-        {pages.map(({ name, href }) => <a href={href}>{name}</a>)}
+        {pages.map(({ name, href }) => (
+          <a href={href}>{name}</a>
+        ))}
       </nav>
       <nav aria-label="Social">
-        {social.map(({ name, href }) => <a href={href}>{name}</a>)}
+        {social.map(({ name, href }) => (
+          <a href={href}>{name}</a>
+        ))}
       </nav>
     </div>
     <div class={styles.legal}>
-      {legal.map(({ name, href }) => <a href={href}>{name}</a>)}
+      {legal.map(({ name, href }) => (
+        <a href={href}>{name}</a>
+      ))}
     </div>
   </div>
 </footer>

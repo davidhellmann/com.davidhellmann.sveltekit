@@ -21,7 +21,9 @@ const { image, host, name, caption } = Astro.props;
 
 <div class={styles.window} data-zoom-area>
   <div class={styles.bar}>
-    <i></i><i></i><i></i>
+    <i></i>
+    <i></i>
+    <i></i>
     <span class={styles.host}>{host}</span>
     <a
       class={styles.enlarge}
@@ -51,7 +53,10 @@ const { image, host, name, caption } = Astro.props;
       <path d="M12 5v14m0 0-6-6m6 6 6-6"></path>
     </svg>
   </i>
-  <span><b class={styles.before}>Activate scroll</b><b class={styles.after}>Scroll</b></span>
+  <span>
+    <b class={styles.before}>Activate scroll</b>
+    <b class={styles.after}>Scroll</b>
+  </span>
 </div>
 <script>
   import { initScrollWindow } from "../../scripts/scroll-window.js";

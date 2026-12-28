@@ -7,9 +7,13 @@ import styles from "../views/Notice.module.css";
 
 <Page title="Something went wrong">
   <div class:list={["wrap", styles.notice]}>
-    <Sentence><b>Something went wrong.</b> It is not your fault. Please try again in a minute.</Sentence>
+    <Sentence>
+      <b>Something went wrong.</b> It is not your fault. Please try again in a minute.
+    </Sentence>
     <div class={styles.links}>
-      <Button href={Astro.url.pathname} size="large">Try again</Button>
+      <Button href={Astro.url.pathname} size="large">
+        Try again
+      </Button>
     </div>
   </div>
 </Page>

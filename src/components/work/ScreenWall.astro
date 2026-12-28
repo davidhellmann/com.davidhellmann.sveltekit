@@ -23,23 +23,21 @@ const columns = toWall(pages);
   <div class={styles.wall} data-wall>
     <div class={styles.cut} id="wall" tabindex="-1">
       <div class={styles.columns} data-count={columns.length}>
-        {
-          columns.map((column) => (
-            <div>
-              {column.map(({ image, index }) => (
-                <ZoomImage
-                  class={styles.sheet}
-                  image={image}
-                  sizes="(width <= 790px) 44vw, 410px"
-                  isTall
-                  order={index + 1}
-                  caption={getName(image)}
-                  label={`Enlarge ${getName(image) ?? `page ${index + 2}`}`}
-                />
-              ))}
-            </div>
-          ))
-        }
+        {columns.map((column) => (
+          <div>
+            {column.map(({ image, index }) => (
+              <ZoomImage
+                class={styles.sheet}
+                image={image}
+                sizes="(width <= 790px) 44vw, 410px"
+                isTall
+                order={index + 1}
+                caption={getName(image)}
+                label={`Enlarge ${getName(image) ?? `page ${index + 2}`}`}
+              />
+            ))}
+          </div>
+        ))}
       </div>
     </div>
     <Button size="large" icon="chevron-down" class={styles.more} aria-controls="wall" data-wall-more>

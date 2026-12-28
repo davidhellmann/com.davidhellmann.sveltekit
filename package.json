@@ -21,7 +21,8 @@
     "verify:quick": "pnpm lint && pnpm check && pnpm test --run && node scripts/verify-guardrails.mjs",
     "verify": "pnpm verify:quick && pnpm build && node scripts/verify-guardrails.mjs --bundle",
     "gql:schema": "node --env-file=.env scripts/gql-schema.mjs",
-    "gql:turbo": "gql.tada generate output && gql.tada generate turbo"
+    "gql:turbo": "gql.tada generate output && gql.tada generate turbo",
+    "images": "node scripts/build-images.mjs"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
@@ -40,8 +41,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@fontsource-variable/figtree": "^6.0.0",
-    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@types/node": "^22.20.8",
     "devalue": "^6.0.4",
     "eslint": "^10.17.0",
@@ -50,6 +49,7 @@
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "sharp": "0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"

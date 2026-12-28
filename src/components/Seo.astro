@@ -16,8 +16,14 @@ const toScript = (item: unknown) => JSON.stringify(item).replaceAll("<", "\\u003
 ---
 
 <title>{seoTitle || title}</title>
-{meta.map((item) => <meta {...item} />)}
-{links.map((item) => <link {...item} />)}
+{meta.map((item) => (
+  <meta {...item} />
+))}
+{links.map((item) => (
+  <link {...item} />
+))}
 {!seo && <meta name="robots" content="noindex" />}
 {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
-{jsonLd.map((item) => <script is:inline type="application/ld+json" set:html={toScript(item)} />)}
+{jsonLd.map((item) => (
+  <script is:inline type="application/ld+json" set:html={toScript(item)} />
+))}

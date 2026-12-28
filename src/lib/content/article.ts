@@ -143,7 +143,10 @@ const ENGLISH = /\b(the|and|is|of|to|a|in|that|it|for|with|you|this)\b/gi;
 
 /** Posts are German or English and Craft does not say which. Browsers need to know it to read and hyphenate them. */
 export const detectLanguage = (blocks: readonly ArticleBlock[], title = ""): "de" | "en" => {
-  const text = `${title} ${blocks.map((block) => (block.type === "text" ? block.html : "")).join(" ")}`.replace(/<[^>]+>/g, " ");
+  const text = `${title} ${blocks.map((block) => (block.type === "text" ? block.html : "")).join(" ")}`.replace(
+    /<[^>]+>/g,
+    " "
+  );
   const count = (words: RegExp) => text.match(words)?.length ?? 0;
   return count(GERMAN) > count(ENGLISH) ? "de" : "en";
 };

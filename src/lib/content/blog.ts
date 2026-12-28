@@ -22,7 +22,10 @@ export const getBlogCategories = (index: readonly BlogIndexEntry[]): BlogCategor
 };
 
 /** The first three pictures of a post, for the list. */
-export const getPostImages = ({ image, previewBlocks }: Pick<BlogCardEntry, "image" | "previewBlocks">): ImageAsset[] => {
+export const getPostImages = ({
+  image,
+  previewBlocks
+}: Pick<BlogCardEntry, "image" | "previewBlocks">): ImageAsset[] => {
   const images = [
     ...getImages(image),
     ...(previewBlocks ?? []).flatMap((block) => {

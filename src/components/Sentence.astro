@@ -7,4 +7,6 @@ interface Props {
 }
 ---
 
-<h1 class:list={[styles.sentence, Astro.props.class]}><slot /></h1>
+<h1 class:list={[styles.sentence, Astro.props.class]}>
+  <slot />
+</h1>

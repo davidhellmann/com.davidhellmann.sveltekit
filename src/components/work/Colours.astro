@@ -8,28 +8,26 @@ interface Props {
 ---
 
 <ul class={styles.colours} aria-label="Project colours">
-  {
-    Astro.props.colours.map((colour) => {
-      const code = colour.toUpperCase();
-      return (
-        <li>
-          <button
-            class:list={[styles.chip, "raised"]}
-            type="button"
-            aria-label={`Copy ${code}`}
-            data-copy-colour={code}
-            style={`--colour:${colour}`}
-          >
-            <i />
-            <span>
-              <u>{code}</u>
-              <em aria-hidden="true">Copied</em>
-            </span>
-          </button>
-        </li>
-      );
-    })
-  }
+  {Astro.props.colours.map((colour) => {
+    const code = colour.toUpperCase();
+    return (
+      <li>
+        <button
+          class:list={[styles.chip, "raised"]}
+          type="button"
+          aria-label={`Copy ${code}`}
+          data-copy-colour={code}
+          style={`--colour:${colour}`}
+        >
+          <i />
+          <span>
+            <u>{code}</u>
+            <em aria-hidden="true">Copied</em>
+          </span>
+        </button>
+      </li>
+    );
+  })}
 </ul>
 <script>
   import { findAll } from "../../scripts/env.js";

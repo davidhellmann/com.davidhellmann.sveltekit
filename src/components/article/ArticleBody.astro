@@ -17,48 +17,46 @@ const getSizes = (columns: number) =>
 ---
 
 <div class={styles.body}>
-  {
-    blocks.map((block) => {
-      switch (block.type) {
-        case "text":
-          return <div class={styles.prose} set:html={block.html} />;
-        case "code": {
-          const { type, ...code } = block;
-          return <CodeBlock {...code} />;
-        }
-        case "images":
-          return (
-            <div class={styles.images} style={`--columns:${block.columns}`} data-count={block.images.length} data-reveal>
-              {block.images.map((image) => (
-                <ZoomImage class={styles.image} image={image} sizes={getSizes(block.columns)} caption={image.caption} />
+  {blocks.map((block) => {
+    switch (block.type) {
+      case "text":
+        return <div class={styles.prose} set:html={block.html} />;
+      case "code": {
+        const { type, ...code } = block;
+        return <CodeBlock {...code} />;
+      }
+      case "images":
+        return (
+          <div class={styles.images} style={`--columns:${block.columns}`} data-count={block.images.length} data-reveal>
+            {block.images.map((image) => (
+              <ZoomImage class={styles.image} image={image} sizes={getSizes(block.columns)} caption={image.caption} />
+            ))}
+          </div>
+        );
+      case "quote":
+        return (
+          <figure class={styles.quote} data-reveal>
+            <blockquote>{block.quote}</blockquote>
+            {block.source && (
+              <figcaption>{block.url ? <a href={block.url}>{block.source}</a> : block.source}</figcaption>
+            )}
+          </figure>
+        );
+      case "cta":
+        return (
+          <div class={styles.cta} data-reveal>
+            {block.headline && <h2>{block.headline}</h2>}
+            {block.description && <Fragment set:html={block.description} />}
+            <div class={styles.links}>
+              {block.links.map(({ url, text }) => (
+                <Button href={url} size="large" icon={isExternal(url) ? "arrow-out" : "arrow-right"}>
+                  {text?.trim() || url}
+                </Button>
               ))}
             </div>
-          );
-        case "quote":
-          return (
-            <figure class={styles.quote} data-reveal>
-              <blockquote>{block.quote}</blockquote>
-              {block.source && (
-                <figcaption>{block.url ? <a href={block.url}>{block.source}</a> : block.source}</figcaption>
-              )}
-            </figure>
-          );
-        case "cta":
-          return (
-            <div class={styles.cta} data-reveal>
-              {block.headline && <h2>{block.headline}</h2>}
-              {block.description && <Fragment set:html={block.description} />}
-              <div class={styles.links}>
-                {block.links.map(({ url, text }) => (
-                  <Button href={url} size="large" icon={isExternal(url) ? "arrow-out" : "arrow-right"}>
-                    {text?.trim() || url}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          );
-      }
-    })
-  }
+          </div>
+        );
+    }
+  })}
   <slot />
 </div>

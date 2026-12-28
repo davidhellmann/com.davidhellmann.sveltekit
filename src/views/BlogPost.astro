@@ -51,42 +51,39 @@ const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
       {outline.length > 1 && <Outline items={outline} />}
       <div class={styles.space} style={`--rows:${outline.length > 1 ? outlineRows : 0}`}>
         <div class={styles.facts}>
-          <p><Icon name="calendar" size={16} /><time datetime={date.iso}>{date.text}</time></p>
-          {
-            category && (
-              <p>
-                <Icon name="folder" size={16} />
-                <a href={`/blog/c/${category.slug}`}>{category.title}</a>
-              </p>
-            )
-          }
-          {
-            topics.length > 0 && (
-              <p>
-                <Icon name="tag" size={16} />
-                <span class={styles.topics}>
-                  {topics.map((topic) => (
-                    <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
-                  ))}
-                </span>
-              </p>
-            )
-          }
+          <p>
+            <Icon name="calendar" size={16} />
+            <time datetime={date.iso}>{date.text}</time>
+          </p>
+          {category && (
+            <p>
+              <Icon name="folder" size={16} />
+              <a href={`/blog/c/${category.slug}`}>{category.title}</a>
+            </p>
+          )}
+          {topics.length > 0 && (
+            <p>
+              <Icon name="tag" size={16} />
+              <span class={styles.topics}>
+                {topics.map((topic) => (
+                  <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
+                ))}
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </aside>
     <div class={styles.content} lang={language}>
       <ArticleBody blocks={blocks}>
-        {
-          topics.length > 0 && (
-            <p class:list={[styles.topics, styles.below]} lang="en">
-              <span>Topics</span>
-              {topics.map((topic) => (
-                <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
-              ))}
-            </p>
-          )
-        }
+        {topics.length > 0 && (
+          <p class:list={[styles.topics, styles.below]} lang="en">
+            <span>Topics</span>
+            {topics.map((topic) => (
+              <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
+            ))}
+          </p>
+        )}
       </ArticleBody>
     </div>
   </article>

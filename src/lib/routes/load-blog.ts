@@ -1,11 +1,6 @@
 import { getBlogCategories } from "#lib/content/blog.js";
 import type { PreviewTokens } from "#lib/graphql/client.server.js";
-import {
-  getBlogArchivePage,
-  getBlogCategoryPage,
-  getBlogIndex,
-  getBlogTopicPage
-} from "#lib/graphql/cms-content.js";
+import { getBlogArchivePage, getBlogCategoryPage, getBlogIndex, getBlogTopicPage } from "#lib/graphql/cms-content.js";
 import { loadArchive } from "./load-archive.js";
 
 /** What every list of posts needs beside its own posts: the menu with all categories. */

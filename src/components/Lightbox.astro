@@ -7,7 +7,10 @@ import styles from "./Lightbox.module.css";
 <template data-lightbox-panel>
   <div class={styles.panel}>
     <RoundButton icon="close" label="Close" class={styles.close} data-lightbox="close" />
-    <p class={styles.caption}><span data-lightbox-caption></span><span data-lightbox-count></span></p>
+    <p class={styles.caption}>
+      <span data-lightbox-caption></span>
+      <span data-lightbox-count></span>
+    </p>
     <RoundButton icon="arrow-left" label="Previous image" data-lightbox="prev" />
     <RoundButton icon="arrow-right" label="Next image" data-lightbox="next" />
   </div>

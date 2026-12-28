@@ -13,7 +13,9 @@ const { id, title, language, html, description } = Astro.props;
     <b>{title}</b>
     {language && <small>{language}</small>}
     <button type="button" aria-label={`Copy ${title}`} data-copy>
-      <Icon name="copy" /><Icon name="check" /><span>Copy</span>
+      <Icon name="copy" />
+      <Icon name="check" />
+      <span>Copy</span>
     </button>
   </figcaption>
   <Fragment set:html={html} />

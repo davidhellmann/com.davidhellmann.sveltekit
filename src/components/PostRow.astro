@@ -25,14 +25,12 @@ const category = showCategory && post.category?.[0]?.title;
         {category && <span>{category}</span>}
       </span>
     </span>
-    {
-      images.length > 0 && (
-        <span class={styles.images}>
-          {images.map((image) => (
-            <Asset image={image} sizes="105px" alt="" />
-          ))}
-        </span>
-      )
-    }
+    {images.length > 0 && (
+      <span class={styles.images}>
+        {images.map((image) => (
+          <Asset image={image} sizes="105px" alt="" />
+        ))}
+      </span>
+    )}
   </a>
 </li>

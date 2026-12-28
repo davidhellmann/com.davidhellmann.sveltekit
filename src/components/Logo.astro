@@ -19,6 +19,8 @@ const { variant = "full", label = "David Hellmann", class: className } = Astro.p
   aria-hidden={label ? undefined : "true"}
   data-glitch
 >
-  <g data-mark><use href="#brand-mark"></use></g>
+  <g data-mark>
+    <use href="#brand-mark"></use>
+  </g>
   {variant === "full" && <use href="#brand-letters" />}
 </svg>

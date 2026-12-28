@@ -26,7 +26,9 @@ const { label, speed, from = [0, 0], class: className } = Astro.props;
   data-from={from.join()}
   style={`--from:${from[0]}px;--from-phone:${from[1]}px`}
 >
-  <ul class={styles.track}><slot /></ul>
+  <ul class={styles.track}>
+    <slot />
+  </ul>
 </div>
 <script>
   import { findAll } from "../scripts/env.js";

@@ -29,6 +29,9 @@ describe("archive routes", () => {
     expect(getArchiveRedirect({ ...archive, param: "9", page: 9 })).toBeUndefined();
     expect(getArchiveRedirect({ ...archive, param: "1", page: 1 })).toEqual(["/blog", 301]);
     expect(getArchiveRedirect({ ...archive, param: "10", page: 10 })).toEqual(["/blog/9", 307]);
-    expect(getArchiveRedirect({ total: 5, path: "/blog/c/design", param: "2", page: 2 })).toEqual(["/blog/c/design", 307]);
+    expect(getArchiveRedirect({ total: 5, path: "/blog/c/design", param: "2", page: 2 })).toEqual([
+      "/blog/c/design",
+      307
+    ]);
   });
 });

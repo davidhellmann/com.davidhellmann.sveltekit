@@ -1,0 +1,23 @@
+---
+/* A picture that belongs to the site itself, from src/assets/images. */
+import { getPicture } from "#lib/content/pictures.js";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" | "height"> {
+  name: string;
+  sizes: string;
+  alt?: string;
+  priority?: boolean;
+}
+
+const { name, alt = "", priority = false, ...rest } = Astro.props;
+---
+
+<img
+  {...getPicture(name)}
+  alt={alt}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+  decoding="async"
+  {...rest}
+/>

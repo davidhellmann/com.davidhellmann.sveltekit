@@ -21,7 +21,12 @@ type ArchiveRequest = {
 };
 
 /** `/blog/1` belongs to `/blog`, and a page behind the last one leads to the last one. */
-export const getArchiveRedirect = ({ param, page, total, path }: ArchiveRequest): [path: string, status: 301 | 307] | undefined => {
+export const getArchiveRedirect = ({
+  param,
+  page,
+  total,
+  path
+}: ArchiveRequest): [path: string, status: 301 | 307] | undefined => {
   if (page === 1 && param !== undefined) return [path, 301];
 
   const totalPages = getTotalPages(total);

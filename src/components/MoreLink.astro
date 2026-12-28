@@ -8,4 +8,7 @@ type Props = HTMLAttributes<"a">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<a class:list={[styles.link, className]} {...rest}><slot /><Icon name="arrow-right" /></a>
+<a class:list={[styles.link, className]} {...rest}>
+  <slot />
+  <Icon name="arrow-right" />
+</a>

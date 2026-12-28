@@ -4,7 +4,12 @@ import { detectLanguage, toArticle } from "./article.js";
 
 const text = (richText: string) => ({ __typename: "block_text_Entry", id: "t", richText }) as ContentBlock;
 const code = (codeSnippetName: string | undefined, value = "a {}") =>
-  ({ __typename: "block_code_Entry", id: "c", codeSnippetName, codeSnippet: { language: "css", value } }) as ContentBlock;
+  ({
+    __typename: "block_code_Entry",
+    id: "c",
+    codeSnippetName,
+    codeSnippet: { language: "css", value }
+  }) as ContentBlock;
 
 describe("toArticle", () => {
   it("gives headings an id and puts code files below the heading before them", () => {
@@ -21,7 +26,7 @@ describe("toArticle", () => {
       ["grosse", []],
       ["grosse-2", ["second.css"]]
     ]);
-    expect(blocks[0]).toEqual({ type: "text", html: '<p data-opening>Hello</p>' });
+    expect(blocks[0]).toEqual({ type: "text", html: "<p data-opening>Hello</p>" });
     expect(blocks[2]).toMatchObject({ html: expect.stringContaining('<h2 id="grosse"') });
     expect(blocks[4]).toMatchObject({ type: "code", title: "CSS", language: undefined });
   });

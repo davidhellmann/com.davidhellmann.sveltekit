@@ -25,7 +25,9 @@
     translate: var(--from) 0;
   }
 
+  /* Embla takes the width of the track as the width of the window. */
   .belt[data-running] .track {
+    width: 100%;
     translate: none;
     cursor: grab;
   }

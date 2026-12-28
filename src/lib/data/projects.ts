@@ -1,36 +1,35 @@
 import type { ImageAsset, ProjectCardEntry } from "#lib/types/content.js";
+import { showcases, type Showcase } from "./showcases.js";
 
-const devices = ["phone", "tablet", "screen"] as const;
-
-export type ProjectDevice = (typeof devices)[number];
-
-export type Project = {
-  slug: string;
-  title: string;
+export type Project = Omit<Showcase, "tiles" | "label" | "text"> & {
   label?: string;
   text?: string;
-  url: string;
-  device: ProjectDevice;
-  image: ImageAsset;
+  /** Crops made for this project. A new project shows its picture from Craft instead. */
+  tiles?: Showcase["tiles"];
+  image?: ImageAsset;
 };
 
-/** Turns Craft entries into bento cards. Entries without a title, link or image are left out. */
-export const toProjects = (entries: readonly ProjectCardEntry[]): Project[] =>
-  entries.flatMap(({ slug, title, label, descriptionPlain, device, image, hyperLink }) => {
+/** Texts, links and order come from Craft, the look from showcases.ts. Entries without title or link are left out. */
+export function toProjects(entries: readonly ProjectCardEntry[]): Project[] {
+  const projects = entries.flatMap(({ slug, title, label, descriptionPlain, image, hyperLink }): Project[] => {
     const url = hyperLink?.[0]?.linkUrl;
-    const asset = image?.[0];
-
-    if (!slug || !title || !url || !asset) return [];
+    const showcase = showcases.find((item) => item.slug === slug);
+    if (!slug || !title || !url || (!showcase && !image?.[0])) return [];
 
     return [
       {
+        action: "Visit website",
+        fill: "--fill-gallery",
+        image: image?.[0],
+        ...showcase,
         slug,
         title,
-        label: label ?? undefined,
-        text: descriptionPlain?.trim() || undefined,
         url,
-        device: devices.find((name) => name === device) ?? "screen",
-        image: asset
+        label: label || showcase?.label,
+        text: descriptionPlain?.trim() || showcase?.text
       }
     ];
   });
+
+  return projects.length ? projects : [...showcases];
+}

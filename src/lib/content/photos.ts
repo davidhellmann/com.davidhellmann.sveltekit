@@ -120,7 +120,13 @@ export const toMasonry = (images: readonly Pick<ImageAsset, "width" | "height">[
 
   const tiles = where.map((column, i): Tile => {
     const [ratio = 1, all = 1, before = { index: 0, height: 0 }] = [ratios[i], totals[column], above[column]];
-    const tile = { column, index: before.index, count: counts[column] ?? 1, share: ratio / all, offset: before.height / all };
+    const tile = {
+      column,
+      index: before.index,
+      count: counts[column] ?? 1,
+      share: ratio / all,
+      offset: before.height / all
+    };
     before.index += 1;
     before.height += ratio;
     return tile;

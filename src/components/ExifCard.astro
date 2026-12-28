@@ -16,15 +16,13 @@ const values = [
 ].filter(([, value]) => value);
 ---
 
-{
-  values.length === 4 && (
-    <span class={styles.card} data-exif>
-      {values.map(([name, value]) => (
-        <span>
-          <small>{name}</small>
-          <b>{value}</b>
-        </span>
-      ))}
-    </span>
-  )
-}
+{values.length === 4 && (
+  <span class={styles.card} data-exif>
+    {values.map(([name, value]) => (
+      <span>
+        <small>{name}</small>
+        <b>{value}</b>
+      </span>
+    ))}
+  </span>
+)}

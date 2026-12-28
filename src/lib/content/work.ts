@@ -53,11 +53,16 @@ export function getScreens({ image, images }: Pick<WorkSingleEntry, "image" | "i
 
 /** The file name without folder and ending, the key for everything that is noted per screenshot. */
 export const getFileKey = ({ url }: Pick<ImageAsset, "url">) =>
-  (url ?? "").split("/").at(-1)?.replace(/\.\w+$/, "") ?? "";
+  (url ?? "")
+    .split("/")
+    .at(-1)
+    ?.replace(/\.\w+$/, "") ?? "";
 
 /** The first paragraph introduces the story and stands larger than the rest. */
 export function splitStory(html: string | null | undefined) {
-  const paragraphs = parse(html ?? "").childNodes.map(String).filter((part) => part.trim());
+  const paragraphs = parse(html ?? "")
+    .childNodes.map(String)
+    .filter((part) => part.trim());
   const [intro, ...rest] = paragraphs;
   return { intro, rest: rest.join("") };
 }

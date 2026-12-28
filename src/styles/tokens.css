@@ -134,9 +134,9 @@
       0 0 0 1px oklch(var(--shade) / 0.07), 0 1px 1px oklch(var(--shade) / 0.22), inset 0 1px oklch(var(--shine));
     --shadow-window: var(--shadow-contact), var(--shadow-deep);
     --shadow-card:
-      var(--shadow-contact), 0 12px 24px -8px oklch(var(--shade) / 0.055), 0 22px 36px -14px oklch(var(--shade) / 0.055),
-      inset 0 1px oklch(var(--shine)), inset 0 -1px 1px oklch(var(--shade) / 0.039),
-      inset 0 0 0 1px oklch(var(--shine) / 0.5);
+      var(--shadow-contact), 0 12px 24px -8px oklch(var(--shade) / 0.055),
+      0 22px 36px -14px oklch(var(--shade) / 0.055), inset 0 1px oklch(var(--shine)),
+      inset 0 -1px 1px oklch(var(--shade) / 0.039), inset 0 0 0 1px oklch(var(--shine) / 0.5);
     --shadow-card-hover:
       0 0 0 1px oklch(var(--shade) / 0.04), 0 1px 2px -0.5px oklch(var(--shade) / 0.1),
       0 4px 8px -1.5px oklch(var(--shade) / 0.1), 0 10px 18px -3px oklch(var(--shade) / 0.09),
@@ -149,6 +149,7 @@
       inset 0 1px oklch(var(--shine)), inset 0 8px 16px -4px oklch(var(--shine) / 0.45),
       inset 0 -1px 1px oklch(var(--shade) / 0.043), inset 0 -8px 16px -6px oklch(var(--shade) / 0.031),
       inset 0 0 0 1px oklch(var(--shine) / 0.5);
+    --shadow-tile: 0 -2px 8px -2px oklch(var(--shade) / 0.063), var(--shadow-window), var(--light-stage);
     --light-dark:
       inset 0 1px oklch(var(--shine) / 0.27), inset 0 8px 18px -6px oklch(var(--shine) / 0.08),
       inset 0 -1px 1px oklch(0% 0 0 / 0.3);

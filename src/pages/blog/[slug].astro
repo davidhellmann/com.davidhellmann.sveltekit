@@ -18,10 +18,8 @@ if (!list && !post) return new Response(null, { status: 404 });
 ---
 
 {list && <BlogPage {...list} />}
-{
-  post && (
-    <Page title={post.title ?? ""} seo={post.seomatic}>
-      <BlogPost post={post} />
-    </Page>
-  )
-}
+{post && (
+  <Page title={post.title ?? ""} seo={post.seomatic}>
+    <BlogPost post={post} />
+  </Page>
+)}

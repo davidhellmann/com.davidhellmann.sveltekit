@@ -64,6 +64,10 @@ describe("toMasonry", () => {
   });
 
   it("starts with the first photos next to each other", () => {
-    expect(toMasonry(images, 3).tiles.slice(0, 3).map(({ column }) => column)).toEqual([0, 1, 2]);
+    expect(
+      toMasonry(images, 3)
+        .tiles.slice(0, 3)
+        .map(({ column }) => column)
+    ).toEqual([0, 1, 2]);
   });
 });

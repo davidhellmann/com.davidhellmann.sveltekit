@@ -10,7 +10,11 @@ const post = (postDate: string, title: string) => ({
 
 describe("getBlogCategories", () => {
   it("counts posts and remembers the first year", () => {
-    const index = [post("1/2/2021, 9:00 AM", "Biking"), post("1/2/2020, 9:00 AM", "Design"), post("1/2/2011, 9:00 AM", "Design")];
+    const index = [
+      post("1/2/2021, 9:00 AM", "Biking"),
+      post("1/2/2020, 9:00 AM", "Design"),
+      post("1/2/2011, 9:00 AM", "Design")
+    ];
     expect(getBlogCategories(index)).toEqual([
       { title: "Design", href: "/blog/c/design", count: 2, since: "2011" },
       { title: "Biking", href: "/blog/c/biking", count: 1, since: "2021" }

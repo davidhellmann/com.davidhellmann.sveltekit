@@ -62,5 +62,12 @@ const isSolid = name in solid;
   aria-hidden="true"
 >
   {/* The plus has two strokes, so the upright one can turn when something opens. */}
-  {name === "plus" ? <><path d="M6 12h12" /><path data-upright d="M12 6v12" /></> : <path d={isSolid ? solid[name as keyof typeof solid] : icons[name as keyof typeof icons]} />}
+  {name === "plus" ? (
+    <>
+      <path d="M6 12h12" />
+      <path data-upright d="M12 6v12" />
+    </>
+  ) : (
+    <path d={isSolid ? solid[name as keyof typeof solid] : icons[name as keyof typeof icons]} />
+  )}
 </svg>

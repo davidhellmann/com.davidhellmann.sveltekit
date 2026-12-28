@@ -1,0 +1,35 @@
+---
+import Picture from "../Picture.astro";
+import type { PictureName } from "#lib/content/pictures.js";
+import styles from "./ProjectIcon.module.css";
+
+interface Props {
+  slug: string;
+  class?: string;
+}
+
+const drawings = import.meta.glob<string>("../../assets/icons/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default"
+});
+const photos: Record<string, PictureName> = {
+  fieldbook: "icon-fieldbook",
+  sunny16: "icon-sunny16",
+  "best-website-gallery": "icon-best-website-gallery"
+};
+
+const { slug, class: className } = Astro.props;
+const drawing = drawings[`../../assets/icons/icon-${slug}.svg`];
+const photo = photos[slug];
+---
+
+{(drawing || photo) && (
+  <i class:list={[styles.icon, className]}>
+    {photo ? (
+      <Picture name={photo} sizes="64px" loading="eager" />
+    ) : (
+      <img src={drawing} width="64" height="64" alt="" decoding="async" />
+    )}
+  </i>
+)}

@@ -52,7 +52,10 @@ describe("getScreens", () => {
 
 describe("splitStory", () => {
   it("takes the first paragraph as introduction", () => {
-    expect(splitStory("<p>One</p>\n<p>Two</p><p>Three</p>")).toEqual({ intro: "<p>One</p>", rest: "<p>Two</p><p>Three</p>" });
+    expect(splitStory("<p>One</p>\n<p>Two</p><p>Three</p>")).toEqual({
+      intro: "<p>One</p>",
+      rest: "<p>Two</p><p>Three</p>"
+    });
     expect(splitStory(undefined)).toEqual({ intro: undefined, rest: "" });
   });
 });

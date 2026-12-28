@@ -1,2 +1,59 @@
 ---
+import { toProjects } from "#lib/data/projects.js";
+import { getProjectsPage } from "#lib/graphql/cms-content.js";
+import Asset from "../components/Asset.astro";
+import Button from "../components/Button.astro";
+import ProjectIcon from "../components/projects/ProjectIcon.astro";
+import ProjectLayer from "../components/projects/ProjectLayer.astro";
+import Sentence from "../components/Sentence.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/ProjectsPage.module.css";
+
+const { projectsEntry, projectEntries } = await getProjectsPage(Astro.locals.preview);
+const projects = toProjects(projectEntries);
 ---
+
+<Page title="Projects" seo={projectsEntry?.seomatic}>
+  <div class="wrap">
+    <Sentence>
+      <b>Projects I build</b> on the side: apps, websites and plugins.
+    </Sentence>
+    <div class={styles.list}>
+      {projects.map(({ slug, title, label, text, url, action, fill, tiles, image }, index) => (
+        <section
+          class:list={[styles.project, index % 2 === 1 && styles.flipped]}
+          id={slug}
+          aria-labelledby={`${slug}-title`}
+          style={`--fill:var(${fill})`}
+        >
+          <div class={styles.names}>
+            <ProjectIcon slug={slug} class={styles.icon} />
+            <div class={styles.title}>
+              <h2 id={`${slug}-title`}>{title}</h2>
+              <span>{label}</span>
+            </div>
+            <p>{text}</p>
+          </div>
+          <Button href={url} icon="arrow-out" class={styles.action} aria-label={`${action}: ${title}`}>
+            {action}
+          </Button>
+          {/* The pictures lead to the same place as the button, so they stay out of the way of the keyboard. */}
+          <div class:list={[styles.bento, !tiles && styles.single]} data-reveal>
+            {tiles?.map(({ isDark, layers }) => (
+              <a class={styles.tile} href={url} data-dark={isDark} tabindex="-1" aria-hidden="true">
+                {layers.map((layer) => (
+                  <ProjectLayer {...layer} />
+                ))}
+              </a>
+            ))}
+            {!tiles && image && (
+              <a class={styles.tile} href={url} tabindex="-1" aria-hidden="true">
+                <Asset image={image} sizes="(width <= 790px) 92vw, min(90vw, 1380px)" alt="" />
+              </a>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Page>

@@ -14,7 +14,7 @@ let ids = 0;
 function bands(shift: number) {
   let markup = "";
 
-  for (let y = BOX.top; y < BOX.bottom; ) {
+  for (let y = BOX.top; y < BOX.bottom;) {
     const height = 5 + Math.random() * 12;
     const id = `glitch-${ids++}`;
     const x = Math.random() < 0.3 ? 0 : (Math.random() - 0.5) * 2 * shift;

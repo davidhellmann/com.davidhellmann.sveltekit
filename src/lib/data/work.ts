@@ -68,7 +68,8 @@ export const workNotes: Record<string, WorkNote> = {
     text: "in Salzburg needed a website that works on every screen. I built it in 2016 at Red Bull Creative."
   },
   "hospitality-die-roten-bullen": {
-    text: "is a small one-page site about VIP tickets and events at RB Leipzig. I designed and built it in 2016."
+    text: "is a small one-page site about VIP tickets and events at RB Leipzig. I designed and built it in 2016.",
+    phoneBar: ["#0b1e46", "#ffffff"]
   },
   fanatic: {
     text: "relaunched its website for surfers in 2016. I worked on design and frontend at Fork Unstable Media."
@@ -116,6 +117,7 @@ export interface WorkThumb {
 const fallback: WorkThumb = { width: 120, x: -107, y: -42, scale: 0.5371, phone: [-123, -45, 0.5371] };
 
 const thumbs: Record<string, WorkThumb> = {
+  "zahnarzt-wernitz": { width: 120, x: 0, y: -33, scale: 0.5371, phone: [-8, -33, 0.5371] },
   "rb-leipzig": { width: 150, x: -82, y: -42, scale: 0.5371, phone: [-113, -45, 0.5371] },
   "red-bull-world": { width: 88, x: -29, y: -23, scale: 0.4726, phone: [-29, -26, 0.4726] },
   "hospitality-die-roten-bullen": { width: 72, x: -54, y: -28, scale: 0.2903, phone: [-49.5, -33.5, 0.3016] },

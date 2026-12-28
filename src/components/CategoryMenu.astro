@@ -32,17 +32,15 @@ const isCurrent = (href: string) =>
       <i class={styles.surface}></i>
       <nav class={styles.cells} aria-label="Categories" data-cells>
         <i class={styles.glide} data-glide></i>
-        {
-          cells.map(({ title, href, count }) => (
-            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-              {isCurrent(href) && <i class={styles.mark} />}
-              <b>{title}</b>
-              <small>
-                {count} {count === 1 ? "post" : "posts"}
-              </small>
-            </a>
-          ))
-        }
+        {cells.map(({ title, href, count }) => (
+          <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+            {isCurrent(href) && <i class={styles.mark} />}
+            <b>{title}</b>
+            <small>
+              {count} {count === 1 ? "post" : "posts"}
+            </small>
+          </a>
+        ))}
       </nav>
     </div>
   </div>

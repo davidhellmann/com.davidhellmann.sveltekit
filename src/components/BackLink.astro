@@ -9,5 +9,7 @@ interface Props {
 ---
 
 <div class={styles.row}>
-  <Button href={Astro.props.href} size="small" icon="arrow-left" iconSide="start"><slot /></Button>
+  <Button href={Astro.props.href} size="small" icon="arrow-left" iconSide="start">
+    <slot />
+  </Button>
 </div>
