@@ -49,11 +49,11 @@ const speculation = {
     </div>
     <Footer />
     <script>
-      import { initLogoLinks } from "../scripts/glitch.js";
+      import { initLogo } from "../scripts/glitch.js";
       import { initReveal } from "../scripts/reveal.js";
 
       initReveal();
-      initLogoLinks();
+      initLogo();
     </script>
     {import.meta.env.PROD && (
       <script is:inline defer fetchpriority="low" src="https://helge.davidhellmann.com/hello.js" />

@@ -1,0 +1,26 @@
+.row {
+  position: absolute;
+  inset: 0;
+}
+
+/* A phone that leaves makes room on the spot, the next one slides over it. */
+.phone {
+  --place: calc(var(--i) - var(--step, 0));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(291 * var(--u));
+  height: calc(607 * var(--u));
+  translate: calc(max(var(--place), -0.1) * 317 * var(--u));
+  scale: clamp(0.94, 1 + var(--place), 1);
+  opacity: clamp(0, 1 + var(--place), 1);
+  transition:
+    translate var(--time-slow) var(--ease),
+    scale var(--time-slow) var(--ease),
+    opacity var(--time-quick);
+}
+
+.row[data-jump] .phone {
+  transition: none;
+}

@@ -2,12 +2,12 @@
   /* Waypoints, see src/scripts/reveal.ts */
   [data-reveal="waiting"] {
     opacity: 0;
-    translate: 0 28px;
+    translate: 0 calc(28px * var(--travel));
   }
 
   [data-reveal="shown"] {
     transition:
-      opacity var(--time-slow) var(--ease) var(--reveal-delay, 0ms),
+      opacity var(--time-appear) var(--ease) var(--reveal-delay, 0ms),
       translate var(--time-slow) var(--ease) var(--reveal-delay, 0ms);
   }
 
@@ -18,13 +18,13 @@
     }
   }
 
-  /* Page changes: a short, quiet cross-fade. Elements with a view-transition-name travel on their own. */
+  /* Page changes: a short, quiet cross-fade. Elements with a view-transition-name travel, if motion is welcome. */
   @view-transition {
     navigation: auto;
   }
 
   ::view-transition-group(*) {
-    animation-duration: 0.7s;
+    animation-duration: calc(0.7s * var(--travel));
     animation-timing-function: var(--ease);
   }
 
@@ -32,36 +32,5 @@
   ::view-transition-new(root) {
     animation-duration: 0.28s;
     animation-timing-function: ease-out;
-  }
-
-  @keyframes leave {
-    to {
-      opacity: 0;
-      transform: translateY(var(--shift, 0));
-    }
-  }
-
-  @keyframes arrive {
-    from {
-      opacity: 0;
-      transform: translateY(var(--shift, 0));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    @view-transition {
-      navigation: none;
-    }
-
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      transition-delay: 0ms !important;
-      animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-    }
   }
 }

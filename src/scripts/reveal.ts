@@ -1,12 +1,10 @@
-import { calm, findAll } from "./env.js";
+import { findAll } from "./env.js";
 
 /*
- * Waypoints: elements with data-reveal rise softly when they scroll into view.
+ * Waypoints: elements with data-reveal rise softly, or only fade in, when they scroll into view.
  * Only what starts below the window waits for its entrance. The first screen is never touched, so it paints at once.
  */
 export function initReveal() {
-  if (calm.matches) return;
-
   const observer = new IntersectionObserver(
     (entries) => {
       let order = 0;

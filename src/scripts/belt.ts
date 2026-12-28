@@ -1,14 +1,16 @@
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import AutoScroll, { type AutoScrollType } from "embla-carousel-auto-scroll";
-import { calm, clamp, findAll } from "./env.js";
+import { clamp, findAll, motion } from "./env.js";
 
 /* How lazily a row reaches its speed, in ms. */
 const INERTIA = 260;
+/* Share of the speed for visitors who asked for less movement. */
+const CALM = 0.3;
 /* The space a focused slide keeps to the edge. */
 const MARGIN = 24;
 
 const belts = new Set<Belt>();
-let isPaused = calm.matches;
+let isPaused = false;
 
 class Belt {
   readonly #root: HTMLElement;
@@ -101,8 +103,8 @@ class Belt {
   /** Moves on by one slide, in the direction the row is running. */
   step(direction: 1 | -1) {
     this.#hold();
-    if (direction * this.#speed > 0) this.#embla?.goToNext(calm.matches);
-    else this.#embla?.goToPrev(calm.matches);
+    if (direction * this.#speed > 0) this.#embla?.goToNext(!motion.matches);
+    else this.#embla?.goToPrev(!motion.matches);
   }
 
   /** Eases to the speed that fits the current state. */
@@ -114,7 +116,8 @@ class Belt {
   }
 
   get #goal() {
-    return isPaused || !this.#isVisible || this.#isHovered || this.#isFocused ? 0 : this.#speed;
+    if (isPaused || !this.#isVisible || this.#isHovered || this.#isFocused) return 0;
+    return motion.matches ? this.#speed : this.#speed * CALM;
   }
 
   #ease = (now: number) => {
@@ -201,7 +204,7 @@ for (const [name, direction] of [
     button.addEventListener("click", () => belts.forEach((belt) => belt.step(direction)));
   }
 }
-calm.addEventListener("change", ({ matches }) => pause(matches));
+motion.addEventListener("change", () => belts.forEach((belt) => belt.update()));
 drawToggles();
 
 let width = innerWidth;

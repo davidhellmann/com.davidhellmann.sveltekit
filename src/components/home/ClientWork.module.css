@@ -99,7 +99,7 @@
   transform: translateY(-6px) scale(0.98);
   transition:
     opacity 220ms,
-    transform 220ms;
+    transform var(--time-medium);
 }
 
 [data-open="true"] .case {

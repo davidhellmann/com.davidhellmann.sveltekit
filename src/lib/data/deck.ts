@@ -1,7 +1,8 @@
 /*
  * The project cards on the home page. Texts come from Craft, this is what the cards show and how they are operated.
  *
- * Sizes are pixels of the design, for a card of 1296 px on wide screens and for the small tiles below 1000 px (`phone`).
+ * Sizes are pixels of the design. The stage for the pictures is 736 × 496 px, at the right and lower edge of a card
+ * of 1296 × 560 px. Devices and windows are larger than that and run out of the card.
  */
 import type { Layer } from "./showcases.js";
 
@@ -10,19 +11,18 @@ export interface DeckView {
   name: string;
   /** Read out for the whole picture. */
   alt: string;
-  size: readonly [width: number, height: number];
-  /** Distance to the right edge of the card. */
-  right: number;
-  /** Distance to the top. Without it the view is centred. */
-  top?: number;
+  /** Screens of an iPhone. They stand in a row that moves on by one phone per step. */
+  phones?: readonly string[];
+  /** What the phones are called, if the card says so. */
+  names?: readonly string[];
+  /** Everything that is not a row of phones. */
+  layers?: readonly Layer[];
+  /** How many pictures a layer has to leaf through. */
+  frames?: number;
   /** Fades out towards the text and fills the full height. */
   isFaded?: boolean;
-  /** How many pictures there are to leaf through, and what they are called. */
-  frames?: number;
-  frameNames?: readonly string[];
-  /** The one view a tile shows. */
-  tile?: { size: readonly [width: number, height: number]; isLeft?: boolean };
-  layers: readonly Layer[];
+  /** The one view a small tile shows. */
+  isTile?: boolean;
 }
 
 export interface DeckCard {
@@ -33,75 +33,44 @@ export interface DeckCard {
   isExternal?: boolean;
   hasNoLabel?: boolean;
   isDark?: boolean;
+  /** The light behind the devices, a token. */
+  glow?: string;
   /** One pixel of the design in the small tile. */
   tileScale: number;
-  /** A switch chooses between the views, arrows leaf through pictures. `all` leafs through the views as well. */
+  /** A switch chooses between the views, arrows leaf through the open one. */
   switchLabel?: string;
-  arrows?: { subject: string; range: "view" | "all" };
-  /** The view that is open at first. */
-  start?: number;
+  arrows?: string;
   views: readonly DeckView[];
 }
 
-const phone = (
-  x: number,
-  pictures: readonly string[],
-  tile?: Pick<Layer, "phone"> & { inside: Layer["phone"] }
-): Layer => ({
-  frame: "device",
-  wide: [x, 0, 221, 464, 32],
-  phone: tile?.phone,
-  isWideOnly: !tile,
-  inside: [{ picture: pictures, wide: [7, 7, 207, 450, 26], phone: tile?.inside }]
-});
-
 const shots = (...names: string[]) => names.map((name) => `fieldbook-screen${name}`);
-const looks = ["paper-sky", "top-plate", "iris", "postcards"];
-
-const look = (step: number, label: string, wide: Layer["wide"], crop: Layer["wide"]): Layer => ({
-  opens: { step, label: `Show ${label}` },
-  wide,
-  inside: [{ picture: `sunny16-${looks[step - 1]}-main`, wide: crop }]
-});
 
 export const deck: readonly DeckCard[] = [
   {
     slug: "fieldbook",
     action: "More about Fieldbook",
-    tileScale: 1.2,
+    tileScale: 0.76,
     switchLabel: "Device",
-    arrows: { subject: "Fieldbook screenshot", range: "view" },
-    start: 1,
+    arrows: "Fieldbook screenshot",
     views: [
       {
         name: "iPhone",
         alt: "Fieldbook on iPhone",
-        size: [466, 464],
-        right: 120,
-        frames: 5,
-        tile: { size: [206, 430] },
-        layers: [
-          phone(0, shots("Filter", "Gear", "Select", "Camera", "Review"), {
-            phone: [0, 0, 206, 430, 27.5],
-            inside: [5.8, 5.8, 194.4, 418.4, 22.5]
-          }),
-          phone(245, shots("Photo", "Stats", "Share", "Activity", "Year"))
-        ]
+        isTile: true,
+        phones: shots("Filter", "Photo", "Gear", "Stats", "Select", "Share", "Camera", "Activity", "Review", "Year")
       },
       {
         name: "iPad",
         alt: "Fieldbook on iPad",
-        size: [652, 464],
-        right: 48,
         frames: 4,
         layers: [
           {
-            frame: "device",
-            wide: [0, 0, 652, 464, 26],
+            frame: "tablet",
+            wide: [40, 0, 895, 636, 36],
             inside: [
               {
                 picture: ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
-                wide: [14, 14, 624, 436, 13]
+                wide: [17.5, 17.5, 860, 601, 18]
               }
             ]
           }
@@ -112,40 +81,16 @@ export const deck: readonly DeckCard[] = [
   {
     slug: "sunny16",
     action: "View project",
-    tileScale: 0.62,
-    arrows: { subject: "Sunny16 look", range: "all" },
+    glow: "--glow-sunny",
+    tileScale: 0.42,
+    arrows: "Sunny16 look",
     views: [
       {
-        name: "Four looks",
-        alt: "The four looks of Sunny16",
-        size: [645, 464],
-        right: 48,
-        layers: [
-          look(1, "Paper Sky", [0, 0, 295, 464], [-1, -34, 297, 646]),
-          look(2, "Top Plate", [303, 1, 342, 218], [0, -91, 342, 745]),
-          look(3, "Iris", [303, 227, 166, 235], [-65, -94, 296, 644]),
-          look(4, "Postcards", [477, 227, 166, 235], [-124, -146, 387, 841])
-        ]
-      },
-      {
         name: "Looks",
-        alt: "Sunny16 on iPhone, with its settings",
-        size: [466, 464],
-        right: 120,
-        frames: 4,
-        frameNames: ["Paper Sky", "Top Plate", "Iris", "Postcards"],
-        tile: { size: [206, 430] },
-        layers: [
-          phone(
-            0,
-            looks.map((name) => `sunny16-${name}-main`),
-            { phone: [0, 0, 206, 430, 35], inside: [6.5, 6.5, 193, 417, 29] }
-          ),
-          phone(
-            245,
-            looks.map((name) => `sunny16-${name}-settings`)
-          )
-        ]
+        alt: "The four looks of Sunny16 on iPhone",
+        isTile: true,
+        phones: ["paper-sky", "top-plate", "iris", "postcards"].map((look) => `sunny16-${look}-main`),
+        names: ["Paper Sky", "Top Plate", "Iris", "Postcards"]
       }
     ]
   },
@@ -153,67 +98,70 @@ export const deck: readonly DeckCard[] = [
     slug: "orrery",
     action: "View project",
     isDark: true,
+    glow: "--glow-orrery",
     tileScale: 0.6,
     switchLabel: "Orrery view",
     views: [
       {
         name: "Graph",
         alt: "Orrery, the content model as a graph",
-        size: [748, 560],
-        right: 0,
-        top: 0,
         isFaded: true,
-        tile: { size: [440, 560] },
-        layers: [{ picture: "orrery-banner-16x10", wide: [-726, -200, 1613, 1008], phone: [-872, -300, 1613, 1008] }]
+        isTile: true,
+        layers: [{ picture: "orrery-banner-16x10", wide: [-726, -200, 1613, 1008], phone: [-940, -300, 1613, 1008] }]
       },
       {
         name: "Layout",
         alt: "Orrery, the fields of an entry",
-        size: [748, 560],
-        right: 0,
-        top: 0,
-        isFaded: true,
-        layers: [{ picture: "orrery-screenshot-layout", wide: [-254, -46, 1400, 875] }]
+        layers: [
+          {
+            frame: "window",
+            wide: [40, 0, 1040, 650, 18],
+            inside: [{ picture: "orrery-screenshot-layout", wide: [0, 0, 1040, 650] }]
+          }
+        ]
       }
     ]
   },
   {
     slug: "primer",
     action: "View project",
+    glow: "--glow-primer",
     tileScale: 0.62,
     switchLabel: "Primer view",
     views: [
       {
         name: "Presets",
         alt: "Primer, a list of presets",
-        size: [650, 422],
-        right: 48,
-        tile: { size: [419, 370], isLeft: true },
+        isTile: true,
         layers: [
           {
             frame: "window",
-            wide: [0, 0, 632, 337, 16],
+            wide: [0, -8, 960, 600, 18],
             isWideOnly: true,
-            inside: [{ picture: "primer-1-index", wide: [-177, -83, 1131, 707] }]
+            inside: [{ picture: "primer-1-index", wide: [0, 0, 960, 600] }]
           },
           {
             frame: "window",
-            wide: [231, 52, 419, 370, 16],
+            wide: [240, 88, 640, 520, 18],
             phone: [0, 0, 419, 370, 16],
-            inside: [{ picture: "primer-3-preset-slideout", wide: [-573, 0, 1273, 795] }]
+            inside: [
+              {
+                picture: "primer-3-preset-slideout",
+                wide: [-677, 0, 1500, 937.5],
+                phone: [-573, 0, 1273, 795]
+              }
+            ]
           }
         ]
       },
       {
         name: "New entry",
         alt: "Primer, a new entry with its defaults",
-        size: [650, 422],
-        right: 48,
         layers: [
           {
             frame: "window",
-            wide: [0, 0, 650, 422, 16],
-            inside: [{ picture: "primer-2-new-entry-filled", wide: [-160, -36, 1069, 668] }]
+            wide: [40, 0, 960, 600, 18],
+            inside: [{ picture: "primer-2-new-entry-filled", wide: [0, 0, 960, 600] }]
           }
         ]
       }
@@ -229,16 +177,13 @@ export const deck: readonly DeckCard[] = [
       {
         name: "Website",
         alt: "Best Website Gallery, start page",
-        size: [648, 560],
-        right: 48,
-        top: 48,
-        tile: { size: [302, 400] },
+        isTile: true,
         layers: [
           {
             frame: "window",
-            wide: [0, 0, 648, 680, 16],
-            phone: [0, 0, 302, 480, 17],
-            inside: [{ picture: "best-website-gallery-home", wide: [0, 0, 648, 608], phone: [-63, 0, 428, 401] }]
+            wide: [40, 0, 780, 732, 18],
+            phone: [0, 0, 428, 480, 17],
+            inside: [{ picture: "best-website-gallery-home", wide: [0, 0, 780, 731], phone: [0, 0, 428, 401] }]
           }
         ]
       }

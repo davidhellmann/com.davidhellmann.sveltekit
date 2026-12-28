@@ -18,6 +18,11 @@
   overflow: visible;
 }
 
+/* On the first visit the logo starts with the mark alone, see src/scripts/glitch.ts */
+:global([data-logo-intro]) .full [data-name] {
+  visibility: hidden;
+}
+
 .nav {
   display: flex;
   gap: var(--space-32);
@@ -31,7 +36,37 @@
 
 .nav a[aria-current],
 .pages a[aria-current] {
+  position: relative;
   color: var(--color-ink);
+}
+
+/* The felt-tip stroke of the open page, see Stroke.astro */
+.stroke {
+  position: absolute;
+  top: calc(100% - 0.16em);
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+}
+
+/* A quick pull of the pen. Where the stroke goes there and back, the second pull follows the first. */
+@media (prefers-reduced-motion: no-preference) {
+  .stroke mask path {
+    stroke-dasharray: 1 2;
+    animation: draw 220ms calc(120ms + var(--i) * 190ms) both cubic-bezier(0.45, 0.05, 0.4, 1);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .toggle {
@@ -100,13 +135,17 @@
 
 .pages {
   display: grid;
-  gap: var(--space-12);
+  gap: var(--space-16);
   justify-items: start;
   padding-top: var(--space-48);
   font-size: var(--text-4xl);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
+}
+
+.pages .stroke {
+  top: calc(100% - 0.24em);
 }
 
 .social {
@@ -144,19 +183,17 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .menu[open] .pages a,
-  .menu[open] .social {
-    animation: rise var(--time-slow) calc(sibling-index() * 30ms) both var(--ease);
-  }
+.menu[open] .pages a,
+.menu[open] .social {
+  animation: rise var(--time-slow) calc(sibling-index() * 30ms * var(--travel)) both var(--ease);
+}
 
-  .menu[open] .lines::before {
-    animation: cross-top 0.4s both var(--ease);
-  }
+.menu[open] .lines::before {
+  animation: cross-top var(--time-medium) both var(--ease);
+}
 
-  .menu[open] .lines::after {
-    animation: cross-bottom 0.4s both var(--ease);
-  }
+.menu[open] .lines::after {
+  animation: cross-bottom var(--time-medium) both var(--ease);
 }
 
 @keyframes rise {

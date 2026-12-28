@@ -61,7 +61,7 @@
   grid-area: 1 / 1;
   transition:
     opacity 150ms,
-    scale 250ms var(--ease);
+    scale var(--time-medium) var(--ease);
 }
 
 .head svg + svg,

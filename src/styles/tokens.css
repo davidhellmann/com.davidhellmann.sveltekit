@@ -18,8 +18,6 @@
     --color-dark: oklch(26.35% 0.0103 260.7);
     --color-dark-mark: oklch(33.18% 0.0135 261.72);
     --color-dim: oklch(81.25% 0.0125 259.82);
-    --color-device: oklch(19.89% 0.0051 248.08);
-    --color-device-edge: oklch(57.08% 0.0123 256.73);
 
     /* Colour: code, the light side of Synthwave '84 */
     --code-text: oklch(53% 0.21 345);
@@ -48,6 +46,21 @@
     --fill-gallery: linear-gradient(oklch(94.51% 0.0034 247.86), oklch(91.44% 0.0052 247.88));
     --fill-primer: linear-gradient(var(--color-white), oklch(97% 0.0029 264.54));
     --fill-orrery: linear-gradient(oklch(32.01% 0.0098 260.71), oklch(25.99% 0.008 264.43));
+
+    --fill-metal: linear-gradient(
+      115deg,
+      oklch(78% 0.008 255),
+      oklch(45% 0.01 258) 18%,
+      oklch(62% 0.01 256) 50%,
+      oklch(36% 0.01 258) 82%,
+      oklch(66% 0.009 255)
+    );
+
+    /* Colour: light behind the devices on the project cards */
+    --glow-white: oklch(100% 0 0 / 0.8);
+    --glow-sunny: oklch(88% 0.09 85 / 0.6);
+    --glow-orrery: oklch(62% 0.03 260 / 0.55);
+    --glow-primer: oklch(88% 0.05 255 / 0.7);
 
     /* Space: ten steps, everything else is a name for one of them */
     --space-4: 4px;
@@ -113,13 +126,15 @@
     --tracking-snug: -0.025em;
     --tracking-text: -0.015em;
 
-    /* Motion */
+    /* Motion. Fades always run. Whatever travels takes no time here, it is switched on at the end of this file. */
     --ease: cubic-bezier(0.19, 1, 0.22, 1);
-    --time-slow: 900ms;
-    --time-medium: 500ms;
+    --time-slow: 0s;
+    --time-medium: 0s;
+    --time-appear: 600ms;
     --time-quick: 200ms;
     --time-press: 60ms;
-    --lift: 0 -2px;
+    --travel: 0;
+    --lift: 0 0;
 
     /* Light and shadow */
     --shadow-contact:
@@ -133,6 +148,9 @@
     --shadow-pressed:
       0 0 0 1px oklch(var(--shade) / 0.07), 0 1px 1px oklch(var(--shade) / 0.22), inset 0 1px oklch(var(--shine));
     --shadow-window: var(--shadow-contact), var(--shadow-deep);
+    --shadow-device:
+      0 2px 4px -1px oklch(var(--shade) / 0.1), 0 10px 20px -6px oklch(var(--shade) / 0.1),
+      0 28px 56px -14px oklch(var(--shade) / 0.14), 0 56px 96px -24px oklch(var(--shade) / 0.12);
     --shadow-card:
       var(--shadow-contact), 0 12px 24px -8px oklch(var(--shade) / 0.055),
       0 22px 36px -14px oklch(var(--shade) / 0.055), inset 0 1px oklch(var(--shine)),
@@ -183,6 +201,17 @@
       --gap-entry: var(--space-48);
       --gap-section: var(--space-96);
       --pad-stage: var(--space-24);
+    }
+  }
+
+  /* Movement, only for visitors who did not ask for less of it */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      --time-slow: 900ms;
+      --time-medium: 500ms;
+      --time-appear: 900ms;
+      --travel: 1;
+      --lift: 0 -2px;
     }
   }
 }

@@ -46,7 +46,7 @@ const columns = toWall(pages);
   </div>
 </section>
 <script>
-  import { calm, EASE, find, findAll } from "../../scripts/env.js";
+  import { EASE, find, findAll, motion } from "../../scripts/env.js";
 
   const wall = find("[data-wall]");
   const cut = wall?.firstElementChild as HTMLElement;
@@ -65,7 +65,7 @@ const columns = toWall(pages);
       for (const sheet of sheets) sheet.inert = false;
       wall.toggleAttribute("data-open", true);
       cut.focus({ preventScroll: true });
-      if (calm.matches) return;
+      if (!motion.matches) return;
       const to = Math.min(cut.scrollHeight, from + innerHeight);
       cut.animate({ height: [`${from}px`, `${to}px`] }, { duration: 900, easing: EASE });
     });

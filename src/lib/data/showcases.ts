@@ -11,13 +11,11 @@ export interface Layer {
   wide: Box;
   phone?: Box;
   /** A frame holds other layers, a picture is a file from src/assets/images. Of several pictures one shows at a time. */
-  frame?: "device" | "window" | "pale";
+  frame?: "phone" | "tablet" | "window" | "pale";
   picture?: string | readonly string[];
   inside?: readonly Layer[];
   /** Left out on small screens. */
   isWideOnly?: boolean;
-  /** Makes the layer a button that opens a picture of the card (home page only). */
-  opens?: { step: number; label: string };
 }
 
 export interface Tile {
@@ -52,7 +50,7 @@ export const showcases: readonly Showcase[] = [
       {
         layers: [
           {
-            frame: "device",
+            frame: "tablet",
             wide: [64, 64, 996, 707, 36],
             phone: [24, 32, 492, 350, 36],
             inside: [{ picture: "fieldbook-ipad", wide: [18, 18, 960, 671, 18], phone: [11, 11, 470, 328, 18] }]
@@ -62,7 +60,7 @@ export const showcases: readonly Showcase[] = [
       {
         layers: [
           {
-            frame: "device",
+            frame: "phone",
             wide: [106, 40, 240, 497, 44],
             phone: [20, 24, 125, 257, 24],
             inside: [{ picture: "fieldbook-screenPhoto", wide: [10, 10, 220, 477, 34], phone: [6, 6, 113, 245, 18] }]
@@ -72,7 +70,7 @@ export const showcases: readonly Showcase[] = [
       {
         layers: [
           {
-            frame: "device",
+            frame: "phone",
             wide: [106, 40, 240, 497, 44],
             phone: [20, 24, 125, 257, 24],
             inside: [{ picture: "fieldbook-screenYear", wide: [10, 10, 220, 477, 34], phone: [6, 6, 113, 245, 18] }]
@@ -93,19 +91,19 @@ export const showcases: readonly Showcase[] = [
       {
         layers: [
           {
-            frame: "device",
+            frame: "phone",
             wide: [53, 70, 246, 511, 44],
             phone: [-72, 64, 152, 315.5, 29],
             inside: [{ picture: "sunny16-paper-sky-main", wide: [10, 10, 226, 491, 34], phone: [6, 6, 140, 303.5, 23] }]
           },
           {
-            frame: "device",
+            frame: "phone",
             wide: [617, 70, 246, 511, 44],
             phone: [262, 64, 152, 315.5, 29],
             inside: [{ picture: "sunny16-iris-main", wide: [10, 10, 226, 491, 34], phone: [6, 6, 140, 303.5, 23] }]
           },
           {
-            frame: "device",
+            frame: "phone",
             wide: [335, 70, 246, 511, 44],
             phone: [95, 32, 152, 315.5, 29],
             inside: [{ picture: "sunny16-postcards-main", wide: [10, 10, 226, 491, 34], phone: [6, 6, 140, 303.5, 23] }]

@@ -1,0 +1,33 @@
+# Open points
+
+What the new site still needs. Remove a point when it is done, add new ones as they come up.
+
+## Content
+
+- [ ] Role in three projects is missing: Auto Raum Zeit Salzburg, Red Bull World, Hospitality — Die Roten Bullen.
+- [ ] Proofread the opening sentences and the alt texts. They were written from the pictures and the old texts.
+- [ ] Alt texts for the pictures in galleries.
+- [ ] "Informations Architecture" is a typo in Craft.
+- [ ] Some posts contain `{entry:…}` links that Craft does not resolve.
+- [ ] Photos by Vortex have white borders in the file itself.
+
+## Content that should come from Craft
+
+- [ ] Intro texts of Home and About. They are in the code now.
+- [ ] Fields for client work: opening sentence, team, names of the screens.
+
+## Pictures
+
+- [ ] More screenshots of Best Website Gallery. The project shows one page in several crops.
+
+## Before going live
+
+- [ ] Look at every kind of page with content from the live Craft, including `/legal-notice` and `/privacy-policy`.
+- [ ] PageSpeed and Lighthouse.
+- [ ] Safari and Firefox. So far only Chromium has been checked.
+- [ ] Scroll windows with a real wheel and trackpad.
+- [ ] Push, pull request and deployment, see [forge-node-deployment.md](forge-node-deployment.md).
+
+## Housekeeping
+
+- [ ] `.pi/alias-usage.txt` is left over from the old site. Keep or delete?

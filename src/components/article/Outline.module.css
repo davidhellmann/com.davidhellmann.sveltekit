@@ -116,7 +116,7 @@
 
   .toggle svg {
     flex: none;
-    transition: rotate 250ms var(--ease);
+    transition: rotate var(--time-medium) var(--ease);
   }
 
   .toggle[aria-expanded="true"] svg {

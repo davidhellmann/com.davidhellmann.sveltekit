@@ -1,4 +1,4 @@
-import { calm, clamp, find, findAll } from "./env.js";
+import { clamp, find, findAll, motion } from "./env.js";
 
 /*
  * Pointing at a project: the others fade, its picture detaches, grows and follows the mouse. Afterwards it returns to
@@ -41,7 +41,7 @@ export function initWorkPreview() {
   const getGoal = (place: DOMRect) => {
     const width = Math.min(WIDTH, innerWidth - 2 * EDGE, ((innerHeight - 2 * EDGE) * WIDTH) / HEIGHT);
     const height = (width * HEIGHT) / WIDTH;
-    const isStill = byKeyboard || calm.matches;
+    const isStill = byKeyboard || !motion.matches;
     const x = isStill ? place.left : mouse.x + GAP;
     const y = isStill ? place.top + place.height / 2 : mouse.y;
     return {
@@ -62,7 +62,7 @@ export function initWorkPreview() {
 
   const step = (now: number) => {
     const elapsed = Math.min(50, now - last);
-    const approach = (inertia: number) => (calm.matches ? 1 : 1 - Math.exp(-elapsed / inertia));
+    const approach = (inertia: number) => (motion.matches ? 1 - Math.exp(-elapsed / inertia) : 1);
     last = now;
 
     for (const [link, flight] of flights) {

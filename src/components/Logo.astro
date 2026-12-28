@@ -20,5 +20,9 @@ const { variant = "full", label = "David Hellmann", class: className } = Astro.p
   data-glitch
 >
   <use href="#brand-mark"></use>
-  {variant === "full" && <use href="#brand-letters" />}
+  {variant === "full" && (
+    <g data-name>
+      <use href="#brand-letters"></use>
+    </g>
+  )}
 </svg>

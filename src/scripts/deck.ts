@@ -1,4 +1,4 @@
-import { calm, clamp, find, findAll, wrap } from "./env.js";
+import { clamp, find, findAll, motion, wrap } from "./env.js";
 
 /* From here on a card counts as covered: its tab takes over and its content rests. */
 const COVERED = 0.78;
@@ -48,7 +48,7 @@ function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
     for (const [i, part] of parts.entries()) {
       const [top = 0, next] = [tops[i], tops[i + 1]];
       const share = !wide.matches || next === undefined ? 0 : clamp((top + height - next) / (height - tab), 0, 1);
-      setCovered(part, calm.matches ? Number(share > 0.8) : share);
+      setCovered(part, motion.matches ? share : Number(share > 0.8));
     }
   };
   const schedule = () => {
@@ -62,7 +62,7 @@ function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
     wanted = card;
     scrollTo({
       top: start + index * (card.offsetHeight + readSize("--gap") - readSize("--tab-height")) - sticky,
-      behavior: calm.matches ? "instant" : "smooth"
+      behavior: motion.matches ? "smooth" : "instant"
     });
   };
 
@@ -77,61 +77,84 @@ function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
   addEventListener("wheel", () => (wanted = null), { passive: true });
 }
 
-/** Switch and arrows of one card. The arrows leaf through the open view, or through all views in a row. */
+/** Switch and arrows of one card. The arrows leaf through the view that is open. */
 function initViews(card: HTMLElement) {
   const buttons = findAll("[data-switch] button", card);
+  const arrows = findAll("[data-step]", card);
   const output = find("[data-name]", card);
-  const runsThroughAll = card.dataset.range === "all";
   const views = findAll("[data-view]", card).map((element) => ({
     element,
-    count: Number(element.dataset.frames ?? 1),
+    row: find("[data-row]", element),
+    frames: Number(element.dataset.frames ?? 1),
     names: element.dataset.names?.split("|") ?? [],
     frame: 0
   }));
-  let active = Math.max(
-    0,
-    views.findIndex(({ element }) => !element.inert)
-  );
+  let active = 0;
 
-  const show = (index: number, frame = views[index]?.frame ?? 0) => {
-    const view = views[index];
-    if (!view) return;
-    active = index;
-    view.frame = frame;
-    for (const [i, { element }] of views.entries()) element.inert = i !== index;
-    for (const [i, button] of buttons.entries()) button.ariaPressed = String(i === index);
-    if (output) output.textContent = view.names[frame] ?? "";
-    void showFrame(view.element, frame, view.count);
-  };
-
-  /** Steps count through all views: the four looks are step 0, the single looks follow. */
-  const goTo = (step: number) => {
-    let rest = step;
-    for (const [i, { count }] of views.entries()) {
-      if (rest < count) return show(i, rest);
-      rest -= count;
-    }
-  };
-
-  const move = (direction: number) => {
-    const view = views[active];
-    if (!view) return;
-    if (!runsThroughAll) return show(active, wrap(view.frame + direction, view.count));
-    const total = views.reduce((sum, { count }) => sum + count, 0);
-    const before = views.slice(0, active).reduce((sum, { count }) => sum + count, 0);
-    goTo(wrap(before + view.frame + direction, total));
-  };
-
-  for (const [i, button] of buttons.entries()) button.addEventListener("click", () => show(i));
-  for (const button of findAll("[data-step]", card)) {
-    button.addEventListener("click", () => move(Number(button.dataset.step)));
-  }
-  for (const button of findAll("[data-open]", card)) {
+  for (const [i, button] of buttons.entries()) {
     button.addEventListener("click", () => {
-      goTo(Number(button.dataset.open));
-      find('[data-step="1"]', card)?.focus({ preventScroll: true });
+      active = i;
+      for (const [k, { element }] of views.entries()) element.inert = k !== i;
+      for (const [k, other] of buttons.entries()) other.ariaPressed = String(k === i);
     });
   }
+
+  for (const arrow of arrows) {
+    // The next pictures are on their way before the first click.
+    for (const type of ["pointerenter", "focus"]) {
+      arrow.addEventListener(type, () => {
+        const row = views[active]?.row;
+        if (row) loadPhones(row);
+      });
+    }
+    arrow.addEventListener("click", () => {
+      const view = views[active];
+      if (!view) return;
+      const direction = Number(arrow.dataset.step);
+      const { element, row, frames, names } = view;
+      if (row) {
+        view.frame = moveRow(row, direction);
+      } else {
+        view.frame = wrap(view.frame + direction, frames);
+        void showFrame(element, view.frame, frames);
+      }
+      if (output) output.textContent = names[view.frame] ?? "";
+    });
+  }
+}
+
+const readStep = (row: HTMLElement) => Number(row.style.getPropertyValue("--step"));
+
+/** The phones around the open ones. Those of the last step wait at the other end of the row. */
+function loadPhones(row: HTMLElement) {
+  const count = Number(row.dataset.row);
+  const step = readStep(row);
+  const images = findAll<HTMLImageElement>("img", row);
+  for (const [i, image] of images.entries()) {
+    if (wrap(i - step + 1, count) < 6) image.loading = "eager";
+  }
+}
+
+/** Moves on by one phone and returns the one that stands first now. */
+function moveRow(row: HTMLElement, direction: number) {
+  const count = Number(row.dataset.row);
+  let step = readStep(row);
+
+  // Both ends show the same phones. Changing from one to the other cannot be seen.
+  const isAtEnd = direction > 0 ? step === count : step === 0;
+  if (isAtEnd) {
+    step = direction > 0 ? 0 : count;
+    row.toggleAttribute("data-jump", true);
+    row.style.setProperty("--step", String(step));
+    void row.offsetWidth;
+    row.toggleAttribute("data-jump", false);
+  }
+
+  step += direction;
+  row.style.setProperty("--step", String(step));
+  loadPhones(row);
+  if (!motion.matches) row.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 400 });
+  return wrap(step, count);
 }
 
 /** Loads the picture first and then fades it in. The neighbours follow, so the next step is instant. */
@@ -148,7 +171,7 @@ async function showFrame(view: HTMLElement, frame: number, count: number) {
 
   for (const image of images) image.hidden = Number(image.dataset.frame) !== frame;
   for (const image of next) {
-    if (!calm.matches) image.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 240 });
+    image.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 240 });
   }
   for (const image of [...at(frame + 1), ...at(frame - 1)]) image.loading = "eager";
 }

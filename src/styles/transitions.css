@@ -1,39 +1,5 @@
 /* Named parts that move on their own while a page changes. */
 @layer motion {
-  ::view-transition-old(headline),
-  ::view-transition-new(headline),
-  ::view-transition-old(lead),
-  ::view-transition-new(lead),
-  ::view-transition-old(list),
-  ::view-transition-new(list) {
-    width: auto;
-    height: auto;
-    mix-blend-mode: normal;
-    object-fit: none;
-    object-position: 0 0;
-  }
-
-  ::view-transition-old(headline),
-  ::view-transition-old(lead),
-  ::view-transition-old(list) {
-    animation: leave 0.18s both ease-in;
-  }
-
-  ::view-transition-new(headline) {
-    --shift: 40px;
-    animation: arrive 0.7s 0.12s both var(--ease);
-  }
-
-  ::view-transition-new(lead) {
-    --shift: 16px;
-    animation: arrive 0.7s 0.18s both var(--ease);
-  }
-
-  ::view-transition-new(list) {
-    --shift: 24px;
-    animation: arrive 0.7s 0.2s both var(--ease);
-  }
-
   /* A small picture grows into the large window of the next page. */
   ::view-transition-group(hero) {
     z-index: 5;
@@ -67,13 +33,20 @@
     z-index: 4;
   }
 
-  ::view-transition-old(categories-cells),
-  ::view-transition-old(categories-toggle) {
+  /* From one category to the next they stand still. Coming from another page they fade in with everything else. */
+  ::view-transition-old(categories-cells):not(:only-child),
+  ::view-transition-old(categories-toggle):not(:only-child) {
     display: none;
   }
 
-  ::view-transition-new(categories-cells),
-  ::view-transition-new(categories-toggle) {
+  ::view-transition-new(categories-cells):not(:only-child),
+  ::view-transition-new(categories-toggle):not(:only-child) {
     animation: none;
+  }
+
+  ::view-transition-old(categories-toggle):only-child,
+  ::view-transition-new(categories-toggle):only-child {
+    animation-duration: 0.28s;
+    animation-timing-function: ease-out;
   }
 }

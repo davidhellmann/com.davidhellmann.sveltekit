@@ -10,19 +10,13 @@ type Props = Layer & {
   tileScale?: number;
 };
 
-const { wide, phone = wide, frame, picture, inside = [], isWideOnly, opens, priority, tileScale } = Astro.props;
+const { wide, phone = wide, frame, picture, inside = [], isWideOnly, priority, tileScale } = Astro.props;
 
 const toStyle = ([x, y, width, height, radius = 0]: Box, names: string) =>
   [x, y, width, height, radius].map((value, i) => `--${names[i]}:${value}`).join(";");
 
 const attributes = {
-  class: [
-    styles.layer,
-    frame && styles[frame],
-    opens && styles.opens,
-    tileScale ? styles.early : styles.late,
-    isWideOnly && styles.wideOnly
-  ]
+  class: [styles.layer, frame && styles[frame], tileScale ? styles.early : styles.late, isWideOnly && styles.wideOnly]
     .filter(Boolean)
     .join(" "),
   style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`
@@ -30,7 +24,6 @@ const attributes = {
 
 const pictures = picture ? [picture].flat() : [];
 const sizes = `(width <= ${tileScale ? 1000 : 790}px) ${Math.round(phone[2] * (tileScale ?? 1.15))}px, ${Math.round(wide[2])}px`;
-const Frame = opens ? "button" : "i";
 ---
 
 {pictures.map((name, i) => (
@@ -44,9 +37,9 @@ const Frame = opens ? "button" : "i";
   />
 ))}
 {!picture && (
-  <Frame {...attributes} {...(opens && { type: "button", "aria-label": opens.label, "data-open": opens.step })}>
+  <i {...attributes}>
     {inside.map((layer) => (
       <Astro.self {...layer} priority={priority} tileScale={tileScale} />
     ))}
-  </Frame>
+  </i>
 )}

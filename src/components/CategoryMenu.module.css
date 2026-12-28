@@ -147,8 +147,8 @@
   background: var(--color-mist);
   opacity: 0;
   transition:
-    translate 450ms var(--ease),
-    width 450ms var(--ease),
+    translate var(--time-medium) var(--ease),
+    width var(--time-medium) var(--ease),
     opacity 250ms;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .fold[data-categories="kept"] .glide {
-  transition-duration: 450ms, 450ms, 250ms;
+  transition-duration: var(--time-medium), var(--time-medium), 250ms;
 }
 
 .mark {

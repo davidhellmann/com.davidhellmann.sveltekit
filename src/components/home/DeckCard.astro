@@ -1,8 +1,9 @@
 ---
-import type { DeckCard, DeckView } from "#lib/data/deck.js";
+import type { DeckCard } from "#lib/data/deck.js";
 import type { Project } from "#lib/data/projects.js";
 import Icon from "../Icon.astro";
 import MoreLink from "../MoreLink.astro";
+import PhoneRow from "./PhoneRow.astro";
 import ProjectIcon from "../projects/ProjectIcon.astro";
 import ProjectLayer from "../projects/ProjectLayer.astro";
 import RoundButton from "../RoundButton.astro";
@@ -17,27 +18,17 @@ interface Props {
 
 const { card, project, index } = Astro.props;
 const { slug, title, label, text, url, fill } = project;
-const { views, start = 0, arrows, switchLabel } = card;
+const { views, arrows, switchLabel, tileScale } = card;
 const id = `deck-${slug}`;
 const href = card.isExternal ? url : `/projects#${slug}`;
-
-const toStyle = ({ size, right, top, tile }: DeckView) =>
-  [
-    `--width:${size[0]};--height:${size[1]};--right:${right}`,
-    top !== undefined && `--view-top:calc(${top}*var(--u))`,
-    tile && `--tile-width:${tile.size[0]};--tile-height:${tile.size[1]}`
-  ]
-    .filter(Boolean)
-    .join(";");
 ---
 
 <article
   class:list={[styles.card, index === 0 && styles.large]}
-  style={`--index:${index};--fill:var(${fill});--tile-scale:${card.tileScale}`}
+  style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}`}
   aria-labelledby={id}
   data-card
   data-dark={card.isDark}
-  data-range={arrows?.range}
 >
   <button class={styles.tab} type="button" data-tab inert>
     <ProjectIcon slug={slug} class={styles.tabIcon} />
@@ -65,12 +56,12 @@ const toStyle = ({ size, right, top, tile }: DeckView) =>
     </MoreLink>
     {(switchLabel || arrows) && (
       <div class={styles.controls}>
-        {switchLabel && <Switch label={switchLabel} options={views.map(({ name }) => name)} active={start} />}
-        {arrows?.range === "all" && <output data-name>{views[start]?.name}</output>}
+        {switchLabel && <Switch label={switchLabel} options={views.map(({ name }) => name)} />}
+        {!switchLabel && <output data-name>{views[0]?.names?.[0]}</output>}
         {arrows && (
           <div class={styles.arrows}>
-            <RoundButton icon="chevron-left" label={`Previous ${arrows.subject}`} data-step="-1" />
-            <RoundButton icon="chevron-right" label={`Next ${arrows.subject}`} data-step="1" />
+            <RoundButton icon="chevron-left" label={`Previous ${arrows}`} data-step="-1" />
+            <RoundButton icon="chevron-right" label={`Next ${arrows}`} data-step="1" />
           </div>
         )}
       </div>
@@ -78,18 +69,18 @@ const toStyle = ({ size, right, top, tile }: DeckView) =>
     <div class={styles.media}>
       {views.map((view, i) => (
         <div
-          class:list={[styles.view, view.isFaded && styles.faded, view.tile?.isLeft && styles.left]}
-          style={toStyle(view)}
+          class:list={[styles.view, view.isFaded && styles.faded]}
           role="group"
           aria-label={view.alt}
-          inert={i !== start}
+          inert={i > 0}
           data-view
-          data-tile={Boolean(view.tile)}
+          data-tile={view.isTile}
           data-frames={view.frames}
-          data-names={view.frameNames ? view.frameNames.join("|") : view.name}
+          data-names={view.names?.join("|")}
         >
-          {view.layers.map((layer) => (
-            <ProjectLayer {...layer} tileScale={card.tileScale} />
+          {view.phones && <PhoneRow screens={view.phones} tileScale={tileScale} />}
+          {view.layers?.map((layer) => (
+            <ProjectLayer {...layer} tileScale={tileScale} />
           ))}
         </div>
       ))}

@@ -1,4 +1,4 @@
-import { calm, find } from "./env.js";
+import { find, motion } from "./env.js";
 
 /*
  * A page inside of the page must not catch the scroll wheel. So it only scrolls after the mouse has stood still on it
@@ -49,7 +49,7 @@ export function initScrollWindow() {
   };
 
   const nudge = () => {
-    if (wasNudged || calm.matches || port.scrollTop) return;
+    if (wasNudged || !motion.matches || port.scrollTop) return;
     wasNudged = isNudging = true;
     port.toggleAttribute("data-peek", true);
     const distance = Math.min(port.clientHeight * 0.15, port.scrollHeight - port.clientHeight);

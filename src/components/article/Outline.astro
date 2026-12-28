@@ -41,7 +41,7 @@ const { items } = Astro.props;
   </ul>
 </nav>
 <script>
-  import { calm, find, findAll } from "../../scripts/env.js";
+  import { find, findAll, motion } from "../../scripts/env.js";
 
   const outline = find("[data-outline]");
   const toggle = find("[data-outline-toggle]");
@@ -95,7 +95,7 @@ const { items } = Astro.props;
       mark(index);
       quietUntil = performance.now() + 900;
       history.replaceState(null, "", links[index]?.hash);
-      target.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+      target.scrollIntoView({ behavior: motion.matches ? "smooth" : "auto" });
       target.focus({ preventScroll: true });
       if (!target.matches("figure")) return;
       target.dataset.hit = "";

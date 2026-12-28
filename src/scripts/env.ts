@@ -1,5 +1,6 @@
 /** Shared by all client scripts: what the visitor prefers and small typed helpers. */
-export const calm = matchMedia("(prefers-reduced-motion: reduce)");
+/** Movement is something a visitor welcomes, not the default. Without it things fade, or move a little and slowly. */
+export const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 export const EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
 
 export const find = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) =>

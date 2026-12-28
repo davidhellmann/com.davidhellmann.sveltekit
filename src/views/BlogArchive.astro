@@ -35,7 +35,7 @@ const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
       {word}
     </h1>
   ) : (
-    <Sentence class={styles.sentence}>
+    <Sentence>
       <slot />
     </Sentence>
   )}

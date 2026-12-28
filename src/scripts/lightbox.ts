@@ -1,7 +1,7 @@
 import PhotoSwipe, { type SlideData } from "photoswipe";
 import "photoswipe/style.css";
 import "../styles/lightbox.css";
-import { calm, EASE, find, findAll } from "./env.js";
+import { EASE, find, findAll, motion } from "./env.js";
 
 const isNarrow = () => innerWidth <= 790;
 const isTall = ({ element }: SlideData) => element?.closest<HTMLElement>("[data-zoom]")?.dataset.zoom === "width";
@@ -55,7 +55,7 @@ export function openLightbox(link: HTMLAnchorElement) {
     // Without the strip of the scrollbar, which the window counts as its own.
     getViewportSizeFn: () => ({ x: document.documentElement.clientWidth, y: innerHeight }),
     easing: EASE,
-    showHideAnimationType: calm.matches ? "none" : "zoom",
+    showHideAnimationType: motion.matches ? "zoom" : "fade",
     showAnimationDuration: 600,
     hideAnimationDuration: 450,
     wheelToZoom: false,
