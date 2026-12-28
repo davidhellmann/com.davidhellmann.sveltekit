@@ -1,4 +1,4 @@
-/* Four fields, divided by engraved lines: a dark one and a light one side by side. */
+/* Frosted glass like the lightbox. Four fields, divided by engraved lines: a dark one and a light one side by side. */
 .card {
   --distance: 6px;
 
@@ -9,16 +9,15 @@
   overflow: clip;
   border-radius: calc(var(--radius-image) - var(--distance) * var(--corner-inset));
   corner-shape: var(--corner);
-  background: linear-gradient(oklch(98.6% 0.002 264), oklch(95% 0.0045 262));
+  background: var(--color-milk);
+  backdrop-filter: var(--blur-milk);
   box-shadow:
-    0 0 0 1px oklch(var(--shade) / 0.1),
-    0 1px 2px oklch(var(--shade) / 0.14),
-    0 4px 8px -2px oklch(var(--shade) / 0.12),
-    0 12px 24px -8px oklch(var(--shade) / 0.14),
-    inset 0 0 0 1px oklch(var(--shine)),
-    inset 0 5px 6px -4px oklch(var(--shine) / 0.9),
-    inset 0 -5px 6px -4px oklch(var(--shine) / 0.9);
+    0 1px 2px oklch(var(--shade) / 0.12),
+    0 8px 20px -8px oklch(var(--shade) / 0.16),
+    inset 0 0 0 1px oklch(var(--shine) / 0.5);
   color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
   opacity: 0;
   pointer-events: none;
   translate: 0 4px;
@@ -31,14 +30,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 34px;
+  height: 30px;
   padding: 0 var(--space-12);
   box-shadow:
-    -1px 0 oklch(var(--shine)),
-    -2px 0 oklch(var(--shade) / 0.11),
-    0 -1px oklch(var(--shine)),
-    0 -2px oklch(var(--shade) / 0.11);
-  font-size: var(--text-2xs);
+    -1px 0 oklch(var(--shine) / 0.6),
+    -2px 0 oklch(var(--shade) / 0.09),
+    0 -1px oklch(var(--shine) / 0.6),
+    0 -2px oklch(var(--shade) / 0.09);
 }
 
 .card small {

@@ -9,7 +9,7 @@
 
 /* Frosted glass: the page behind shows through a little. */
 .pswp__bg {
-  backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: var(--blur-milk);
 }
 
 /* The preview is a small picture that PhotoSwipe scales up, --scale takes that out of its corners. */

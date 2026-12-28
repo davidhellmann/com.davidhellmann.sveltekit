@@ -20,6 +20,7 @@
     --color-dark: oklch(26.35% 0.0103 260.7);
     --color-dark-mark: oklch(33.18% 0.0135 261.72);
     --color-milk: oklch(100% 0 0 / 0.84);
+    --blur-milk: blur(28px) saturate(1.6);
     --color-dim: oklch(81.25% 0.0125 259.82);
 
     /* Colour: code, the light side of Synthwave '84 */
@@ -117,6 +118,7 @@
     /* Type */
     --font-sans: "Figtree", "Figtree Fallback", sans-serif;
     --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+    --text-3xs: 12px;
     --text-2xs: 14px;
     --text-xs: 15px;
     --text-sm: 16px;
