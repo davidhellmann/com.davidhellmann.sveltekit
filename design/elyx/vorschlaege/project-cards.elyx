@@ -1,0 +1,616 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/surfaces.elyx" as surface
+import "design/website/home/parts/project-cards.elyx" as home
+import "resources/images/projects/best-website-gallery-home.png" as best
+import "resources/images/apps/sunny16-paper-sky-main.jpg" as sky
+import "resources/images/apps/sunny16-top-plate-main.jpg" as plate
+import "resources/images/apps/sunny16-iris-main.jpg" as iris
+import "resources/images/apps/sunny16-postcards-main.jpg" as cards
+import "resources/images/apps/primer-1-index.png" as index
+import "resources/images/apps/primer-3-preset-slideout.png" as preset
+import "design/website/home/parts/project-fieldbook.elyx" as field
+import "resources/images/projects/fieldbook-ipad.jpg" as ipad
+import "resources/images/apps/fieldbook-screenFilter.png" as filter
+import "resources/images/apps/fieldbook-screenPhoto.png" as photo
+import "./project-cards/devices.elyx" as devices
+import "resources/images/apps/fieldbook-screenGear.png" as gearP
+import "resources/images/apps/orrery-screenshot-layout.png" as layoutS
+import "resources/images/apps/primer-2-new-entry-filled.png" as entry
+
+fieldbookPhone = frame : field.fieldPhone {
+  doc: "Fieldbook · iPhone",
+  left: 0px,
+  top: 0px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(phoneA, after = glow),
+    insert(phoneB, after = phoneA),
+    insert(phoneC, after = phoneB),
+    remove(field.fieldPhone.phones)
+  ],
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1000px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(100%, 0, 0deg, 80%)),
+          stop(100%, oklch(100%, 0, 0deg, 0%))
+        ]
+      }
+    }
+  }
+
+  phoneA = frame : devices.phone {
+    left: 560px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: filter
+        }
+      }
+    }
+  }
+
+  phoneB = frame : devices.phone {
+    left: 877px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: photo
+        }
+      }
+    }
+  }
+
+  phoneC = frame : devices.phone {
+    left: 1194px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: gearP
+        }
+      }
+    }
+  }
+}
+
+fieldbookPad = frame : field.fieldPad {
+  doc: "Fieldbook · iPad",
+  left: 1716px,
+  top: 0px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(pad, after = glow),
+    remove(field.fieldPad.tablet)
+  ],
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1100px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(100%, 0, 0deg, 80%)),
+          stop(100%, oklch(100%, 0, 0deg, 0%))
+        ]
+      }
+    }
+  }
+
+  pad = frame : devices.tablet {
+    left: 600px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: ipad
+        }
+      }
+    }
+  }
+}
+
+sunnyLooks = frame : home.sunny {
+  doc: "Sunny16 · Paper Sky",
+  left: 0px,
+  top: 700px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(phoneA, after = glow),
+    insert(phoneB, after = phoneA),
+    insert(phoneC, after = phoneB),
+    remove(home.sunny.fourLooks)
+  ],
+
+  controls {
+    views {
+      name {
+        contents: "Paper Sky"
+      }
+    }
+  }
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1000px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+          stop(100%, oklch(88%, 0.09, 85deg, 0%))
+        ]
+      }
+    }
+  }
+
+  phoneA = frame : devices.phone {
+    left: 560px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: sky
+        }
+      }
+    }
+  }
+
+  phoneB = frame : devices.phone {
+    left: 877px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: plate
+        }
+      }
+    }
+  }
+
+  phoneC = frame : devices.phone {
+    left: 1194px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: iris
+        }
+      }
+    }
+  }
+}
+
+sunnyNext = frame : home.sunny {
+  doc: "Sunny16 · einmal weiter: die Reihe rückt um ein Gerät nach links",
+  left: 1716px,
+  top: 700px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(phoneA, after = glow),
+    insert(phoneB, after = phoneA),
+    insert(phoneC, after = phoneB),
+    remove(home.sunny.fourLooks)
+  ],
+
+  controls {
+    views {
+      name {
+        contents: "Top Plate"
+      }
+    }
+  }
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1000px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+          stop(100%, oklch(88%, 0.09, 85deg, 0%))
+        ]
+      }
+    }
+  }
+
+  phoneA = frame : devices.phone {
+    left: 560px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: plate
+        }
+      }
+    }
+  }
+
+  phoneB = frame : devices.phone {
+    left: 877px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: iris
+        }
+      }
+    }
+  }
+
+  phoneC = frame : devices.phone {
+    left: 1194px,
+    top: 64px,
+
+    bezel {
+      display {
+        picture {
+          fill[0].image.ref: cards
+        }
+      }
+    }
+  }
+}
+
+orreryGraph = frame : home.orrery {
+  doc: "Orrery · Graph",
+  left: 0px,
+  top: 1400px
+}
+
+orreryLayout = frame : home.orrery {
+  doc: "Orrery · Layout",
+  left: 1716px,
+  top: 1400px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(app, after = glow),
+    remove(home.orrery.model)
+  ],
+
+  controls {
+    switcher {
+      view1 {
+        fill[0].color: c.t.white,
+
+        label {
+          fill[0].color: c.t.ink
+        }
+      }
+
+      view0 {
+        fill[0].color: oklch(100%, 0, 0deg, 0%),
+
+        label {
+          fill[0].color: c.t.white
+        }
+      }
+    }
+  }
+
+  glow = frame {
+    left: 500px,
+    top: -200px,
+    width: 1100px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(62%, 0.03, 260deg, 55%)),
+          stop(100%, oklch(62%, 0.03, 260deg, 0%))
+        ]
+      }
+    }
+  }
+
+  app = frame : surface.window {
+    left: 600px,
+    top: 64px,
+    width: 1040px,
+    height: 650px,
+    corner-radius: 18px,
+    overflow: .clip,
+    border[0].color: oklch(100%, 0, 0deg, 26%),
+    fill[0].color: c.t.black,
+    overrides: [insert(image, after = .nil)],
+    shadow[0].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 5%),
+    shadow[1].drop-shadow.blur-radius: 4px,
+    shadow[1].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[1].drop-shadow.offset: [0px, 2px],
+    shadow[1].drop-shadow.spread: -1px,
+    shadow[2].drop-shadow.blur-radius: 20px,
+    shadow[2].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[2].drop-shadow.offset: [0px, 10px],
+    shadow[2].drop-shadow.spread: -6px,
+    shadow[3].drop-shadow.blur-radius: 56px,
+    shadow[3].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+    shadow[3].drop-shadow.offset: [0px, 28px],
+    shadow[3].drop-shadow.spread: -14px,
+    shadow[4].drop-shadow.blur-radius: 96px,
+    shadow[4].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+    shadow[4].drop-shadow.offset: [0px, 56px],
+    shadow[4].drop-shadow.spread: -24px,
+    shadow[5]: .nil,
+
+    image = frame {
+      left: 0px,
+      top: 0px,
+      width: 1040px,
+      height: 650px,
+      fill: {image: {ref: layoutS}}
+    }
+  }
+}
+
+primerPresets = frame : home.primer {
+  doc: "Primer · Presets",
+  left: 0px,
+  top: 2100px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(list, after = glow),
+    insert(drawer, after = list),
+    remove(home.primer.drawer),
+    remove(home.primer.index)
+  ],
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1100px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(88%, 0.05, 255deg, 70%)),
+          stop(100%, oklch(88%, 0.05, 255deg, 0%))
+        ]
+      }
+    }
+  }
+
+  list = frame : surface.window {
+    left: 560px,
+    top: 56px,
+    width: 960px,
+    height: 600px,
+    corner-radius: 18px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+    shadow[0].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 5%),
+    shadow[1].drop-shadow.blur-radius: 4px,
+    shadow[1].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[1].drop-shadow.offset: [0px, 2px],
+    shadow[1].drop-shadow.spread: -1px,
+    shadow[2].drop-shadow.blur-radius: 20px,
+    shadow[2].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[2].drop-shadow.offset: [0px, 10px],
+    shadow[2].drop-shadow.spread: -6px,
+    shadow[3].drop-shadow.blur-radius: 56px,
+    shadow[3].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+    shadow[3].drop-shadow.offset: [0px, 28px],
+    shadow[3].drop-shadow.spread: -14px,
+    shadow[4].drop-shadow.blur-radius: 96px,
+    shadow[4].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+    shadow[4].drop-shadow.offset: [0px, 56px],
+    shadow[4].drop-shadow.spread: -24px,
+    shadow[5]: .nil,
+
+    image = frame {
+      left: 0px,
+      top: 0px,
+      width: 960px,
+      height: 600px,
+      fill: {image: {ref: index}}
+    }
+  }
+
+  drawer = frame : surface.window {
+    left: 800px,
+    top: 152px,
+    width: 640px,
+    height: 520px,
+    corner-radius: 18px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+    shadow[0].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 5%),
+    shadow[1].drop-shadow.blur-radius: 4px,
+    shadow[1].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[1].drop-shadow.offset: [0px, 2px],
+    shadow[1].drop-shadow.spread: -1px,
+    shadow[2].drop-shadow.blur-radius: 20px,
+    shadow[2].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[2].drop-shadow.offset: [0px, 10px],
+    shadow[2].drop-shadow.spread: -6px,
+    shadow[3].drop-shadow.blur-radius: 56px,
+    shadow[3].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+    shadow[3].drop-shadow.offset: [0px, 28px],
+    shadow[3].drop-shadow.spread: -14px,
+    shadow[4].drop-shadow.blur-radius: 96px,
+    shadow[4].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+    shadow[4].drop-shadow.offset: [0px, 56px],
+    shadow[4].drop-shadow.spread: -24px,
+    shadow[5]: .nil,
+
+    image = frame {
+      left: -677px,
+      top: 0px,
+      width: 1500px,
+      height: 937.5px,
+      fill: {image: {ref: preset}}
+    }
+  }
+}
+
+primerEntry = frame : home.primer {
+  doc: "Primer · New entry",
+  left: 1716px,
+  top: 2100px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(app, after = glow),
+    remove(home.primer.drawer),
+    remove(home.primer.index)
+  ],
+
+  controls {
+    switcher {
+      view1 {
+        fill[0].color: c.t.pill-bottom,
+
+        label {
+          fill[0].color: c.t.white
+        }
+      }
+
+      view0 {
+        fill[0].color: oklch(100%, 0, 0deg, 0%),
+        shadow[4]: .nil,
+        shadow[3]: .nil,
+        shadow[2]: .nil,
+        shadow[0]: .nil,
+        shadow[1]: .nil,
+
+        label {
+          fill[0].color: c.t.ink
+        }
+      }
+    }
+  }
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1100px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(88%, 0.05, 255deg, 70%)),
+          stop(100%, oklch(88%, 0.05, 255deg, 0%))
+        ]
+      }
+    }
+  }
+
+  app = frame : surface.window {
+    left: 600px,
+    top: 64px,
+    width: 960px,
+    height: 600px,
+    corner-radius: 18px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+    shadow[0].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 5%),
+    shadow[1].drop-shadow.blur-radius: 4px,
+    shadow[1].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[1].drop-shadow.offset: [0px, 2px],
+    shadow[1].drop-shadow.spread: -1px,
+    shadow[2].drop-shadow.blur-radius: 20px,
+    shadow[2].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[2].drop-shadow.offset: [0px, 10px],
+    shadow[2].drop-shadow.spread: -6px,
+    shadow[3].drop-shadow.blur-radius: 56px,
+    shadow[3].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+    shadow[3].drop-shadow.offset: [0px, 28px],
+    shadow[3].drop-shadow.spread: -14px,
+    shadow[4].drop-shadow.blur-radius: 96px,
+    shadow[4].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+    shadow[4].drop-shadow.offset: [0px, 56px],
+    shadow[4].drop-shadow.spread: -24px,
+    shadow[5]: .nil,
+
+    image = frame {
+      left: 0px,
+      top: 0px,
+      width: 960px,
+      height: 600px,
+      fill: {image: {ref: entry}}
+    }
+  }
+}
+
+gallery = frame : home.gallery {
+  doc: "Best Website Gallery",
+  left: 0px,
+  top: 2800px,
+  overrides: [
+    insert(glow, after = .nil),
+    insert(site, after = glow),
+    remove(home.gallery.website)
+  ],
+
+  glow = frame {
+    left: 480px,
+    top: -160px,
+    width: 1100px,
+    height: 900px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, oklch(100%, 0, 0deg, 80%)),
+          stop(100%, oklch(100%, 0, 0deg, 0%))
+        ]
+      }
+    }
+  }
+
+  site = frame : surface.window {
+    left: 600px,
+    top: 64px,
+    width: 780px,
+    height: 732px,
+    corner-radius: 18px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+    shadow[0].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 5%),
+    shadow[1].drop-shadow.blur-radius: 4px,
+    shadow[1].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[1].drop-shadow.offset: [0px, 2px],
+    shadow[1].drop-shadow.spread: -1px,
+    shadow[2].drop-shadow.blur-radius: 20px,
+    shadow[2].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[2].drop-shadow.offset: [0px, 10px],
+    shadow[2].drop-shadow.spread: -6px,
+    shadow[3].drop-shadow.blur-radius: 56px,
+    shadow[3].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+    shadow[3].drop-shadow.offset: [0px, 28px],
+    shadow[3].drop-shadow.spread: -14px,
+    shadow[4].drop-shadow.blur-radius: 96px,
+    shadow[4].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+    shadow[4].drop-shadow.offset: [0px, 56px],
+    shadow[4].drop-shadow.spread: -24px,
+    shadow[5]: .nil,
+
+    image = frame {
+      left: 0px,
+      top: 0px,
+      width: 780px,
+      height: 731.25px,
+      fill: {image: {ref: best}}
+    }
+  }
+}

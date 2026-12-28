@@ -1,0 +1,19 @@
+{
+  "git": {
+    "flow": "relaxed"
+  },
+  "assets": {
+    "include": [
+      "resources/images",
+      "resources/icons"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "resources/fonts"
+    ]
+  },
+  "color": {
+    "encoding": "oklch"
+  }
+}

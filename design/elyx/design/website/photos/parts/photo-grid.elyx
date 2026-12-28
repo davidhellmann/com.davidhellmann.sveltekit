@@ -1,0 +1,1137 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/website/photos/parts/exposure.elyx" as exif
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008237.jpg" as image8237
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008238.jpg" as image8238
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008240.jpg" as image8240
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008242.jpg" as image8242
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008243.jpg" as image8243
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008244.jpg" as image8244
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008247.jpg" as image8247
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008248.jpg" as image8248
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008252.jpg" as image8252
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008254.jpg" as image8254
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008256.jpg" as image8256
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008257.jpg" as image8257
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008259.jpg" as image8259
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008260.jpg" as image8260
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008261.jpg" as image8261
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008262.jpg" as image8262
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008263.jpg" as image8263
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008264.jpg" as image8264
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008265.jpg" as image8265
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008266.jpg" as image8266
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008272.jpg" as image8272
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008275.jpg" as image8275
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008276.jpg" as image8276
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008277.jpg" as image8277
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008278.jpg" as image8278
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008280.jpg" as image8280
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008281.jpg" as image8281
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008282.jpg" as image8282
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008284.jpg" as image8284
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008285.jpg" as image8285
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008287.jpg" as image8287
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008290.jpg" as image8290
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008291.jpg" as image8291
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008292.jpg" as image8292
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008298.jpg" as image8298
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008299.jpg" as image8299
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008300.jpg" as image8300
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008302.jpg" as image8302
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008303.jpg" as image8303
+
+export photoGrid = frame {
+  doc: "Masonry: drei gleich breite Spalten, 24 px Abstand, Fotos in ihrem eigenen Format. Jedes Foto kommt in die kürzeste Spalte. Die letzten neun werden so verteilt, dass die Spalten unten bündig enden. Klick öffnet das Foto groß.",
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  height: 5662.25px,
+  children: [
+    shot8237,
+    shot8238,
+    shot8240,
+    shot8242,
+    shot8243,
+    shot8244,
+    shot8247,
+    shot8248,
+    shot8252,
+    shot8254,
+    shot8256,
+    shot8257,
+    shot8259,
+    shot8260,
+    shot8261,
+    shot8262,
+    shot8263,
+    shot8264,
+    shot8265,
+    shot8266,
+    shot8272,
+    shot8275,
+    shot8276,
+    shot8277,
+    shot8278,
+    shot8280,
+    shot8281,
+    shot8282,
+    shot8284,
+    shot8285,
+    shot8287,
+    shot8290,
+    shot8291,
+    shot8292,
+    shot8298,
+    shot8299,
+    shot8300,
+    shot8302,
+    shot8303,
+    details
+  ],
+
+  shot8237 = frame {
+    left: 0px,
+    top: 0px,
+    width: 444px,
+    height: 679.98px,
+    fill: {image: {ref: image8237}}
+  }
+
+  shot8238 = frame {
+    left: 468px,
+    top: 0px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8238}}
+  }
+
+  shot8240 = frame {
+    left: 936px,
+    top: 0px,
+    width: 444px,
+    height: 292.69px,
+    fill: {image: {ref: image8240}}
+  }
+
+  shot8242 = frame {
+    left: 468px,
+    top: 316.52px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8242}}
+  }
+
+  shot8243 = frame {
+    left: 936px,
+    top: 316.69px,
+    width: 444px,
+    height: 659.37px,
+    fill: {image: {ref: image8243}}
+  }
+
+  shot8244 = frame {
+    left: 468px,
+    top: 633.03px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8244}}
+  }
+
+  shot8247 = frame {
+    left: 0px,
+    top: 703.98px,
+    width: 444px,
+    height: 301.83px,
+    fill: {image: {ref: image8247}}
+  }
+
+  shot8248 = frame {
+    left: 468px,
+    top: 949.55px,
+    width: 444px,
+    height: 658.98px,
+    fill: {image: {ref: image8248}}
+  }
+
+  shot8252 = frame {
+    left: 0px,
+    top: 1029.81px,
+    width: 444px,
+    height: 301.83px,
+    fill: {image: {ref: image8252}}
+  }
+
+  shot8254 = frame {
+    left: 936px,
+    top: 1000.06px,
+    width: 444px,
+    height: 292.69px,
+    fill: {image: {ref: image8254}}
+  }
+
+  shot8256 = frame {
+    left: 0px,
+    top: 1355.64px,
+    width: 444px,
+    height: 301.83px,
+    fill: {image: {ref: image8256}}
+  }
+
+  shot8257 = frame {
+    left: 936px,
+    top: 1316.75px,
+    width: 444px,
+    height: 292.69px,
+    fill: {image: {ref: image8257}}
+  }
+
+  shot8259 = frame {
+    left: 0px,
+    top: 1681.48px,
+    width: 444px,
+    height: 301.83px,
+    fill: {image: {ref: image8259}}
+  }
+
+  shot8260 = frame {
+    left: 468px,
+    top: 1632.53px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8260}}
+  }
+
+  shot8261 = frame {
+    left: 936px,
+    top: 1633.44px,
+    width: 444px,
+    height: 659.37px,
+    fill: {image: {ref: image8261}}
+  }
+
+  shot8262 = frame {
+    left: 0px,
+    top: 2007.31px,
+    width: 444px,
+    height: 300.7px,
+    fill: {image: {ref: image8262}}
+  }
+
+  shot8263 = frame {
+    left: 468px,
+    top: 1949.04px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8263}}
+  }
+
+  shot8264 = frame {
+    left: 0px,
+    top: 2332.01px,
+    width: 444px,
+    height: 301.83px,
+    fill: {image: {ref: image8264}}
+  }
+
+  shot8265 = frame {
+    left: 468px,
+    top: 2265.56px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8265}}
+  }
+
+  shot8266 = frame {
+    left: 936px,
+    top: 2316.81px,
+    width: 444px,
+    height: 292.69px,
+    fill: {image: {ref: image8266}}
+  }
+
+  shot8272 = frame {
+    left: 0px,
+    top: 2657.84px,
+    width: 444px,
+    height: 679.98px,
+    fill: {image: {ref: image8272}}
+  }
+
+  shot8275 = frame {
+    left: 468px,
+    top: 2582.07px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8275}}
+  }
+
+  shot8276 = frame {
+    left: 936px,
+    top: 2633.5px,
+    width: 444px,
+    height: 292.69px,
+    fill: {image: {ref: image8276}}
+  }
+
+  shot8277 = frame {
+    left: 468px,
+    top: 2898.59px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8277}}
+  }
+
+  shot8278 = frame {
+    left: 936px,
+    top: 2950.19px,
+    width: 444px,
+    height: 661.94px,
+    fill: {image: {ref: image8278}}
+  }
+
+  shot8280 = frame {
+    left: 468px,
+    top: 3215.1px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8280}}
+  }
+
+  shot8281 = frame {
+    left: 0px,
+    top: 3361.82px,
+    width: 444px,
+    height: 566.65px,
+    fill: {image: {ref: image8281}}
+  }
+
+  shot8282 = frame {
+    left: 468px,
+    top: 3531.62px,
+    width: 444px,
+    height: 549.15px,
+    fill: {image: {ref: image8282}}
+  }
+
+  shot8284 = frame {
+    left: 936px,
+    top: 3636.13px,
+    width: 444px,
+    height: 659.37px,
+    fill: {image: {ref: image8284}}
+  }
+
+  shot8285 = frame {
+    left: 0px,
+    top: 3952.47px,
+    width: 444px,
+    height: 301.83px,
+    fill: {image: {ref: image8285}}
+  }
+
+  shot8287 = frame {
+    left: 0px,
+    top: 4278.3px,
+    width: 444px,
+    height: 679.98px,
+    fill: {image: {ref: image8287}}
+  }
+
+  shot8290 = frame {
+    left: 0px,
+    top: 4982.27px,
+    width: 444px,
+    height: 679.98px,
+    fill: {image: {ref: image8290}}
+  }
+
+  shot8291 = frame {
+    left: 468px,
+    top: 4104.77px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8291}}
+  }
+
+  shot8292 = frame {
+    left: 468px,
+    top: 4421.29px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8292}}
+  }
+
+  shot8298 = frame {
+    left: 468px,
+    top: 4737.8px,
+    width: 444px,
+    height: 291.42px,
+    fill: {image: {ref: image8298}}
+  }
+
+  shot8299 = frame {
+    left: 468px,
+    top: 5053.22px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8299}}
+  }
+
+  shot8300 = frame {
+    left: 936px,
+    top: 4319.5px,
+    width: 444px,
+    height: 659.37px,
+    fill: {image: {ref: image8300}}
+  }
+
+  shot8302 = frame {
+    left: 936px,
+    top: 5002.88px,
+    width: 444px,
+    height: 659.37px,
+    fill: {image: {ref: image8302}}
+  }
+
+  shot8303 = frame {
+    left: 468px,
+    top: 5369.73px,
+    width: 444px,
+    height: 292.52px,
+    fill: {image: {ref: image8303}}
+  }
+
+  details = frame : exif.exposure {
+    left: 948px,
+    top: 210.69px,
+    width: 280px
+  }
+}
+
+export photoGridLaptop = frame {
+  left: 0px,
+  top: 9000px,
+  width: 1296px,
+  height: 5323.33px,
+  children: [
+    shot8237,
+    shot8238,
+    shot8240,
+    shot8242,
+    shot8243,
+    shot8244,
+    shot8247,
+    shot8248,
+    shot8252,
+    shot8254,
+    shot8256,
+    shot8257,
+    shot8259,
+    shot8260,
+    shot8261,
+    shot8262,
+    shot8263,
+    shot8264,
+    shot8265,
+    shot8266,
+    shot8272,
+    shot8275,
+    shot8276,
+    shot8277,
+    shot8278,
+    shot8280,
+    shot8281,
+    shot8282,
+    shot8284,
+    shot8285,
+    shot8287,
+    shot8290,
+    shot8291,
+    shot8292,
+    shot8298,
+    shot8299,
+    shot8300,
+    shot8302,
+    shot8303,
+    details
+  ],
+
+  shot8237 = frame {
+    left: 0px,
+    top: 0px,
+    width: 416px,
+    height: 637.28px,
+    fill: {image: {ref: image8237}}
+  }
+
+  shot8238 = frame {
+    left: 440px,
+    top: 0px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8238}}
+  }
+
+  shot8240 = frame {
+    left: 880px,
+    top: 0px,
+    width: 416px,
+    height: 274.39px,
+    fill: {image: {ref: image8240}}
+  }
+
+  shot8242 = frame {
+    left: 440px,
+    top: 297.82px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8242}}
+  }
+
+  shot8243 = frame {
+    left: 880px,
+    top: 298.39px,
+    width: 416px,
+    height: 618.16px,
+    fill: {image: {ref: image8243}}
+  }
+
+  shot8244 = frame {
+    left: 440px,
+    top: 595.64px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8244}}
+  }
+
+  shot8247 = frame {
+    left: 0px,
+    top: 661.28px,
+    width: 416px,
+    height: 282.88px,
+    fill: {image: {ref: image8247}}
+  }
+
+  shot8248 = frame {
+    left: 440px,
+    top: 893.45px,
+    width: 416px,
+    height: 616.86px,
+    fill: {image: {ref: image8248}}
+  }
+
+  shot8252 = frame {
+    left: 0px,
+    top: 968.17px,
+    width: 416px,
+    height: 282.88px,
+    fill: {image: {ref: image8252}}
+  }
+
+  shot8254 = frame {
+    left: 880px,
+    top: 940.55px,
+    width: 416px,
+    height: 274.39px,
+    fill: {image: {ref: image8254}}
+  }
+
+  shot8256 = frame {
+    left: 0px,
+    top: 1275.05px,
+    width: 416px,
+    height: 282.88px,
+    fill: {image: {ref: image8256}}
+  }
+
+  shot8257 = frame {
+    left: 880px,
+    top: 1238.95px,
+    width: 416px,
+    height: 274.39px,
+    fill: {image: {ref: image8257}}
+  }
+
+  shot8259 = frame {
+    left: 0px,
+    top: 1581.94px,
+    width: 416px,
+    height: 282.88px,
+    fill: {image: {ref: image8259}}
+  }
+
+  shot8260 = frame {
+    left: 440px,
+    top: 1534.31px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8260}}
+  }
+
+  shot8261 = frame {
+    left: 880px,
+    top: 1537.34px,
+    width: 416px,
+    height: 618.16px,
+    fill: {image: {ref: image8261}}
+  }
+
+  shot8262 = frame {
+    left: 0px,
+    top: 1888.82px,
+    width: 416px,
+    height: 281.82px,
+    fill: {image: {ref: image8262}}
+  }
+
+  shot8263 = frame {
+    left: 440px,
+    top: 1832.13px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8263}}
+  }
+
+  shot8264 = frame {
+    left: 0px,
+    top: 2194.64px,
+    width: 416px,
+    height: 282.88px,
+    fill: {image: {ref: image8264}}
+  }
+
+  shot8265 = frame {
+    left: 440px,
+    top: 2129.95px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8265}}
+  }
+
+  shot8266 = frame {
+    left: 880px,
+    top: 2179.5px,
+    width: 416px,
+    height: 274.39px,
+    fill: {image: {ref: image8266}}
+  }
+
+  shot8272 = frame {
+    left: 0px,
+    top: 2501.52px,
+    width: 416px,
+    height: 637.28px,
+    fill: {image: {ref: image8272}}
+  }
+
+  shot8275 = frame {
+    left: 440px,
+    top: 2427.77px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8275}}
+  }
+
+  shot8276 = frame {
+    left: 880px,
+    top: 2477.9px,
+    width: 416px,
+    height: 274.39px,
+    fill: {image: {ref: image8276}}
+  }
+
+  shot8277 = frame {
+    left: 440px,
+    top: 2725.59px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8277}}
+  }
+
+  shot8278 = frame {
+    left: 880px,
+    top: 2776.29px,
+    width: 416px,
+    height: 620.56px,
+    fill: {image: {ref: image8278}}
+  }
+
+  shot8280 = frame {
+    left: 440px,
+    top: 3023.4px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8280}}
+  }
+
+  shot8281 = frame {
+    left: 0px,
+    top: 3162.81px,
+    width: 416px,
+    height: 531.07px,
+    fill: {image: {ref: image8281}}
+  }
+
+  shot8282 = frame {
+    left: 440px,
+    top: 3321.22px,
+    width: 416px,
+    height: 514.05px,
+    fill: {image: {ref: image8282}}
+  }
+
+  shot8284 = frame {
+    left: 880px,
+    top: 3420.85px,
+    width: 416px,
+    height: 618.16px,
+    fill: {image: {ref: image8284}}
+  }
+
+  shot8285 = frame {
+    left: 0px,
+    top: 3717.88px,
+    width: 416px,
+    height: 282.88px,
+    fill: {image: {ref: image8285}}
+  }
+
+  shot8287 = frame {
+    left: 0px,
+    top: 4024.76px,
+    width: 416px,
+    height: 637.28px,
+    fill: {image: {ref: image8287}}
+  }
+
+  shot8290 = frame {
+    left: 0px,
+    top: 4686.05px,
+    width: 416px,
+    height: 637.28px,
+    fill: {image: {ref: image8290}}
+  }
+
+  shot8291 = frame {
+    left: 440px,
+    top: 3859.27px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8291}}
+  }
+
+  shot8292 = frame {
+    left: 440px,
+    top: 4157.09px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8292}}
+  }
+
+  shot8298 = frame {
+    left: 440px,
+    top: 4454.91px,
+    width: 416px,
+    height: 272.79px,
+    fill: {image: {ref: image8298}}
+  }
+
+  shot8299 = frame {
+    left: 440px,
+    top: 4751.7px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8299}}
+  }
+
+  shot8300 = frame {
+    left: 880px,
+    top: 4063.01px,
+    width: 416px,
+    height: 618.16px,
+    fill: {image: {ref: image8300}}
+  }
+
+  shot8302 = frame {
+    left: 880px,
+    top: 4705.17px,
+    width: 416px,
+    height: 618.16px,
+    fill: {image: {ref: image8302}}
+  }
+
+  shot8303 = frame {
+    left: 440px,
+    top: 5049.52px,
+    width: 416px,
+    height: 273.82px,
+    fill: {image: {ref: image8303}}
+  }
+
+  details = frame : exif.exposure {
+    left: 892px,
+    top: 192.39px,
+    width: 280px
+  }
+}
+
+export photoGridPhone = frame {
+  left: 0px,
+  top: 18000px,
+  width: 342px,
+  height: 12874.88px,
+  children: [
+    shot8237,
+    shot8238,
+    shot8240,
+    shot8242,
+    shot8243,
+    shot8244,
+    shot8247,
+    shot8248,
+    shot8252,
+    shot8254,
+    shot8256,
+    shot8257,
+    shot8259,
+    shot8260,
+    shot8261,
+    shot8262,
+    shot8263,
+    shot8264,
+    shot8265,
+    shot8266,
+    shot8272,
+    shot8275,
+    shot8276,
+    shot8277,
+    shot8278,
+    shot8280,
+    shot8281,
+    shot8282,
+    shot8284,
+    shot8285,
+    shot8287,
+    shot8290,
+    shot8291,
+    shot8292,
+    shot8298,
+    shot8299,
+    shot8300,
+    shot8302,
+    shot8303
+  ],
+
+  shot8237 = frame {
+    left: 0px,
+    top: 0px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8237}}
+  }
+
+  shot8238 = frame {
+    left: 0px,
+    top: 525px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8238}}
+  }
+
+  shot8240 = frame {
+    left: 0px,
+    top: 764.72px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8240}}
+  }
+
+  shot8242 = frame {
+    left: 0px,
+    top: 1004.43px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8242}}
+  }
+
+  shot8243 = frame {
+    left: 0px,
+    top: 1244.14px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8243}}
+  }
+
+  shot8244 = frame {
+    left: 0px,
+    top: 1769.14px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8244}}
+  }
+
+  shot8247 = frame {
+    left: 0px,
+    top: 2008.86px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8247}}
+  }
+
+  shot8248 = frame {
+    left: 0px,
+    top: 2248.57px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8248}}
+  }
+
+  shot8252 = frame {
+    left: 0px,
+    top: 2773.57px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8252}}
+  }
+
+  shot8254 = frame {
+    left: 0px,
+    top: 3013.29px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8254}}
+  }
+
+  shot8256 = frame {
+    left: 0px,
+    top: 3253.01px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8256}}
+  }
+
+  shot8257 = frame {
+    left: 0px,
+    top: 3492.72px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8257}}
+  }
+
+  shot8259 = frame {
+    left: 0px,
+    top: 3732.44px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8259}}
+  }
+
+  shot8260 = frame {
+    left: 0px,
+    top: 3972.15px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8260}}
+  }
+
+  shot8261 = frame {
+    left: 0px,
+    top: 4211.87px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8261}}
+  }
+
+  shot8262 = frame {
+    left: 0px,
+    top: 4736.87px,
+    width: 342px,
+    height: 226.86px,
+    fill: {image: {ref: image8262}}
+  }
+
+  shot8263 = frame {
+    left: 0px,
+    top: 4975.73px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8263}}
+  }
+
+  shot8264 = frame {
+    left: 0px,
+    top: 5215.44px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8264}}
+  }
+
+  shot8265 = frame {
+    left: 0px,
+    top: 5455.16px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8265}}
+  }
+
+  shot8266 = frame {
+    left: 0px,
+    top: 5694.87px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8266}}
+  }
+
+  shot8272 = frame {
+    left: 0px,
+    top: 5934.59px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8272}}
+  }
+
+  shot8275 = frame {
+    left: 0px,
+    top: 6459.59px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8275}}
+  }
+
+  shot8276 = frame {
+    left: 0px,
+    top: 6699.3px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8276}}
+  }
+
+  shot8277 = frame {
+    left: 0px,
+    top: 6939.02px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8277}}
+  }
+
+  shot8278 = frame {
+    left: 0px,
+    top: 7178.73px,
+    width: 342px,
+    height: 515px,
+    fill: {image: {ref: image8278}}
+  }
+
+  shot8280 = frame {
+    left: 0px,
+    top: 7705.73px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8280}}
+  }
+
+  shot8281 = frame {
+    left: 0px,
+    top: 7945.44px,
+    width: 342px,
+    height: 427.5px,
+    fill: {image: {ref: image8281}}
+  }
+
+  shot8282 = frame {
+    left: 0px,
+    top: 8384.94px,
+    width: 342px,
+    height: 427.5px,
+    fill: {image: {ref: image8282}}
+  }
+
+  shot8284 = frame {
+    left: 0px,
+    top: 8824.44px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8284}}
+  }
+
+  shot8285 = frame {
+    left: 0px,
+    top: 9349.44px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8285}}
+  }
+
+  shot8287 = frame {
+    left: 0px,
+    top: 9589.16px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8287}}
+  }
+
+  shot8290 = frame {
+    left: 0px,
+    top: 10114.16px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8290}}
+  }
+
+  shot8291 = frame {
+    left: 0px,
+    top: 10639.16px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8291}}
+  }
+
+  shot8292 = frame {
+    left: 0px,
+    top: 10878.87px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8292}}
+  }
+
+  shot8298 = frame {
+    left: 0px,
+    top: 11118.59px,
+    width: 342px,
+    height: 226.86px,
+    fill: {image: {ref: image8298}}
+  }
+
+  shot8299 = frame {
+    left: 0px,
+    top: 11357.45px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8299}}
+  }
+
+  shot8300 = frame {
+    left: 0px,
+    top: 11597.16px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8300}}
+  }
+
+  shot8302 = frame {
+    left: 0px,
+    top: 12122.16px,
+    width: 342px,
+    height: 513px,
+    fill: {image: {ref: image8302}}
+  }
+
+  shot8303 = frame {
+    left: 0px,
+    top: 12647.16px,
+    width: 342px,
+    height: 227.72px,
+    fill: {image: {ref: image8303}}
+  }
+}

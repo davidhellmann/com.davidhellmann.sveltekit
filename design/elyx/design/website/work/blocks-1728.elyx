@@ -1,0 +1,570 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "./parts/viewer.elyx" as view
+import "resources/images/covers/rb-leipzig.jpg" as cover
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as page2Shot
+import "./parts/story.elyx" as texts
+import "./parts/blocks.elyx" as blocks
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as page3Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as page4Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as page5Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as page6Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as page7Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as page8Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as page9Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-13.jpg" as page13Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-14.jpg" as page14Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-15.jpg" as page15Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as page16Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-17.jpg" as page17Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as page18Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as page19Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-20.jpg" as page20Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-21.jpg" as page21Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-22.jpg" as page22Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as page23Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-25.jpg" as page25Shot
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as page26Shot
+
+images = frame {
+  doc: "Feld images, fest oben auf jeder Seite. Ein Bild: ohne Leiste und Pfeile. Leeres Feld: image. Adresse aus projectLink.",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : view.viewer {
+      width: 100%,
+
+      window {
+        viewport {
+          picture {
+            fill[0].image.ref: cover,
+            height: 793.5px
+          }
+        }
+
+        bar {
+          address {
+            contents: "rbleipzig.com"
+          }
+        }
+      }
+
+      strip {
+        minis {
+          overrides: [
+            insert(page0, after = .nil),
+            insert(page1, after = page0),
+            insert(page2, after = page1),
+            insert(page3, after = page2),
+            insert(page4, after = page3),
+            insert(page5, after = page4),
+            insert(page6, after = page5),
+            insert(page7, after = page6),
+            insert(page8, after = page7),
+            insert(page9, after = page8),
+            insert(page10, after = page9),
+            insert(page11, after = page10),
+            insert(page12, after = page11),
+            insert(page13, after = page12),
+            insert(page14, after = page13),
+            insert(page15, after = page14),
+            insert(page16, after = page15),
+            insert(page17, after = page16),
+            insert(page18, after = page17),
+            insert(page19, after = page18),
+            insert(page20, after = page19),
+            insert(page21, after = page20)
+          ]
+        }
+      }
+
+      page0 = frame : view.miniActive {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: cover,
+            height: 56px
+          }
+        }
+      }
+
+      page1 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page2Shot,
+            height: 79px
+          }
+        }
+      }
+
+      page2 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page3Shot,
+            height: 71px
+          }
+        }
+      }
+
+      page3 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page4Shot,
+            height: 133px
+          }
+        }
+      }
+
+      page4 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page5Shot,
+            height: 122px
+          }
+        }
+      }
+
+      page5 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page6Shot,
+            height: 56px
+          }
+        }
+      }
+
+      page6 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page7Shot,
+            height: 146px
+          }
+        }
+      }
+
+      page7 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page8Shot,
+            height: 108px
+          }
+        }
+      }
+
+      page8 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page9Shot,
+            height: 56px
+          }
+        }
+      }
+
+      page9 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page13Shot,
+            height: 72px
+          }
+        }
+      }
+
+      page10 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page14Shot,
+            height: 125px
+          }
+        }
+      }
+
+      page11 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page15Shot,
+            height: 213px
+          }
+        }
+      }
+
+      page12 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page16Shot,
+            height: 136px
+          }
+        }
+      }
+
+      page13 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page17Shot,
+            height: 56px
+          }
+        }
+      }
+
+      page14 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page18Shot,
+            height: 186px
+          }
+        }
+      }
+
+      page15 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page19Shot,
+            height: 164px
+          }
+        }
+      }
+
+      page16 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page20Shot,
+            height: 80px
+          }
+        }
+      }
+
+      page17 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page21Shot,
+            height: 68px
+          }
+        }
+      }
+
+      page18 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page22Shot,
+            height: 87px
+          }
+        }
+      }
+
+      page19 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page23Shot,
+            height: 166px
+          }
+        }
+      }
+
+      page20 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page25Shot,
+            height: 156px
+          }
+        }
+      }
+
+      page21 = frame : view.mini {
+        width: 40px,
+        height: 56px,
+
+        crop {
+          shot {
+            fill[0].image.ref: page26Shot,
+            height: 122px
+          }
+        }
+      }
+    }
+  }
+}
+
+images_with_phones = frame {
+  doc: "images mit Handybildern: Bis 500 px Breite kommt der Handyrahmen und oben der Schalter, automatisch.",
+  left: 0px,
+  top: 1280px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : view.viewerPhones {
+      doc: "So sieht der Eintrag RB Leipzig von heute aus. Alle 37 Bilder liegen dort in images.",
+      width: 100%
+    }
+  }
+}
+
+block_image_wide = frame {
+  doc: "block_image: image, imageWidth = wide, imageRatio = auto, showCaption aus.",
+  left: 0px,
+  top: 2190px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockImageWide {
+      width: 100%
+    }
+  }
+}
+
+block_image_content = frame {
+  doc: "block_image: imageWidth = content, showCaption an. Text aus caption am Bild. full wird wie wide gezeigt.",
+  left: 0px,
+  top: 3300px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockImageContent {
+      width: 100%
+    }
+  }
+}
+
+block_images_two_columns = frame {
+  doc: "block_images: images, imagesViewMode = grid-cols-2, imageRatio, showCaption.",
+  left: 0px,
+  top: 4130px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockImagesGrid2 {
+      width: 100%
+    }
+  }
+}
+
+block_images_three_columns = frame {
+  doc: "block_images: imagesViewMode = grid-cols-3.",
+  left: 0px,
+  top: 5260px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockImagesGrid3 {
+      width: 100%
+    }
+  }
+}
+
+block_images_slider = frame {
+  doc: "block_images: imagesViewMode = slider, headline (neu, optional). Handyrahmen automatisch.",
+  left: 0px,
+  top: 5860px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockImagesPhones {
+      width: 100%
+    }
+  }
+}
+
+block_images_comparison = frame {
+  doc: "block_images: imagesViewMode = comparison (neuer Wert), zwei oder drei lange Bilder, headline, caption.",
+  left: 0px,
+  top: 6770px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockImagesComparison {
+      doc: "Ein Fenster scrollen, alle laufen mit.",
+      width: 100%
+    }
+  }
+}
+
+block_text = frame {
+  doc: "block_text: richText. Gibt es im Blog schon, für Work neu erlaubt. Text hier: Platzhalter.",
+  left: 0px,
+  top: 7820px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : blocks.blockText {
+      width: 100%
+    }
+  }
+}
+
+client_words = frame {
+  doc: "Feld clientWords, fest unter dem Projekttext. Leer: fällt weg. Text hier: Platzhalter.",
+  left: 0px,
+  top: 8180px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  padding: [space.step.s-64, 0px],
+  children: content,
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    children: sample,
+
+    sample = frame : texts.clientWords {
+      doc: "",
+      width: 820px
+    }
+  }
+}

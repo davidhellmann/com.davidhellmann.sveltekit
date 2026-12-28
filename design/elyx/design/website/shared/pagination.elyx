@@ -1,0 +1,563 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "../../system/surfaces.elyx" as surface
+import "resources/icons/chevron-left-outline.svg" as prev
+import "resources/icons/chevron-right-outline.svg" as next
+import "resources/icons/chevron-double-left-outline.svg" as start
+import "resources/icons/chevron-double-right-outline.svg" as end
+import "resources/icons/arrow-left-outline.svg" as toLeft
+import "resources/icons/arrow-right-outline.svg" as toRight
+
+// Zwei Paginationen, immer mittig. Später eine Komponente mit einem Prop: full (Standard am Desktop) und simple (Standard auf kleinen Bildschirmen).
+export paginationFull = frame {
+  doc: "Erste, zurück, Seiten, weiter, letzte. Darunter steht, welche Beiträge man gerade sieht.",
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-16}
+  },
+  children: [controls, range],
+
+  range = text {
+    fill: c.t.muted,
+    contents: "1–24 of 208 posts",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  controls = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [first, newer, pages, older, last],
+
+    first = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      opacity: 0.45,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: start
+      }
+    }
+
+    newer = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      opacity: 0.45,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: prev
+      }
+    }
+
+    pages = frame {
+      layout: {stack: {}},
+      children: [page1, page2, page3, gap3, page9],
+
+      page1 = frame : surface.pill {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page2 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "2",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page3 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "3",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      gap3 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page9 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "9",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    older = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+
+    last = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: end
+      }
+    }
+  }
+}
+
+export paginationFullMiddle = frame {
+  doc: "Mitten in den Seiten: Nachbarn sichtbar, der Rest als Auslassung.",
+  left: 0px,
+  top: 130px,
+  width: 1380px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-16}
+  },
+  children: [controls, range],
+
+  range = text {
+    fill: c.t.muted,
+    contents: "97–120 of 208 posts",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  controls = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [first, newer, pages, older, last],
+
+    first = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: start
+      }
+    }
+
+    newer = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: prev
+      }
+    }
+
+    pages = frame {
+      layout: {stack: {}},
+      children: [page1, gap1, page4, page5, page6, gap5, page9],
+
+      page1 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      gap1 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page4 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "4",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page5 = frame : surface.pill {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "5",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page6 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "6",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      gap5 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      page9 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "9",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    older = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+
+    last = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: end
+      }
+    }
+  }
+}
+
+export paginationSimple = frame {
+  doc: "Nur vor und zurück.",
+  left: 0px,
+  top: 260px,
+  width: 1380px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: space.step.s-24
+    }
+  },
+  children: [newer, position, older],
+
+  newer = frame : surface.button {
+    width: .auto,
+    height: 44px,
+    opacity: 0.45,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Newer",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: toLeft
+    }
+  }
+
+  position = text {
+    fill: c.t.muted,
+    contents: "Page 1 of 9",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  older = frame : surface.button {
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(label, after = .nil), insert(sign, after = label)],
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Older",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: toRight
+    }
+  }
+}
+
+export paginationPhone = frame {
+  doc: "Nur vor und zurück.",
+  left: 0px,
+  top: 360px,
+  width: 342px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: space.step.s-16
+    }
+  },
+  children: [newer, position, older],
+
+  newer = frame : surface.button {
+    width: .auto,
+    height: 44px,
+    opacity: 0.45,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Newer",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: toLeft
+    }
+  }
+
+  position = text {
+    fill: c.t.muted,
+    contents: "Page 1 of 9",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  older = frame : surface.button {
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(label, after = .nil), insert(sign, after = label)],
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Older",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: toRight
+    }
+  }
+}

@@ -1,0 +1,1610 @@
+import "./tokens/colors.elyx" as c
+import "./tokens/radius.elyx" as rad
+
+// Schatten gehen in Elyx nicht als Token. Deshalb gibt es jede Oberfläche genau einmal hier.
+// Benutzen: frame : surface.card { overrides: [insert(inhalt, after = .nil)] }
+export stageFieldbook = frame {
+  left: 0px,
+  top: 300px,
+  width: 360px,
+  height: 160px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.fieldbook-top), stop(100%, c.t.fieldbook-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.0588%),
+        offset: point(0px, 24px),
+        blur-radius: 48px,
+        spread: -12px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1
+}
+
+export stageSunny = frame {
+  left: 660px,
+  top: 300px,
+  width: 360px,
+  height: 160px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.sunny-top), stop(100%, c.t.sunny-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.0588%),
+        offset: point(0px, 24px),
+        blur-radius: 48px,
+        spread: -12px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1
+}
+
+export stageGallery = frame {
+  left: 1320px,
+  top: 300px,
+  width: 360px,
+  height: 160px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.gallery-top), stop(100%, c.t.gallery-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.0588%),
+        offset: point(0px, 24px),
+        blur-radius: 48px,
+        spread: -12px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1
+}
+
+export stagePrimer = frame {
+  left: 1980px,
+  top: 300px,
+  width: 360px,
+  height: 160px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.primer-top), stop(100%, c.t.primer-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.0588%),
+        offset: point(0px, 24px),
+        blur-radius: 48px,
+        spread: -12px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1
+}
+
+export stageOrrery = frame {
+  left: 2640px,
+  top: 300px,
+  width: 360px,
+  height: 160px,
+  fill: c.t.black,
+  border: oklch(100%, 0, 0deg, 14.1176%),
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.0588%),
+        offset: point(0px, 24px),
+        blur-radius: 48px,
+        spread: -12px
+      }
+    }
+  ],
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1
+}
+
+export tabFieldbook = frame {
+  left: 0px,
+  top: 600px,
+  width: 360px,
+  height: 90px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.fieldbook-top), stop(100%, c.t.fieldbook-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.tab,
+  corner-smoothing: 1
+}
+
+export tabSunny = frame {
+  left: 660px,
+  top: 600px,
+  width: 360px,
+  height: 90px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.sunny-top), stop(100%, c.t.sunny-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.tab,
+  corner-smoothing: 1
+}
+
+export tabGallery = frame {
+  left: 1320px,
+  top: 600px,
+  width: 360px,
+  height: 90px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.gallery-top), stop(100%, c.t.gallery-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.tab,
+  corner-smoothing: 1
+}
+
+export tabPrimer = frame {
+  left: 1980px,
+  top: 600px,
+  width: 360px,
+  height: 90px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.primer-top), stop(100%, c.t.primer-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 45.098%),
+        offset: point(0px, 8px),
+        blur-radius: 16px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 4.3137%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -8px),
+        blur-radius: 16px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.tab,
+  corner-smoothing: 1
+}
+
+export tabOrrery = frame {
+  left: 2640px,
+  top: 600px,
+  width: 360px,
+  height: 90px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.orrery-top), stop(100%, c.t.orrery-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, -2px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 27.0588%),
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 7.8431%),
+        offset: point(0px, 8px),
+        blur-radius: 18px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(0%, 0, 0deg, 29.8039%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    }
+  ],
+  corner-radius: rad.r.tab,
+  corner-smoothing: 1
+}
+
+export card = frame {
+  left: 0px,
+  top: 900px,
+  width: 344px,
+  height: 192px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.card-top), stop(100%, c.t.card-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -8px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 22px),
+        blur-radius: 36px,
+        spread: -14px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.9216%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 1.9608%),
+        offset: point(0px, -6px),
+        blur-radius: 12px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 50.1961%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    }
+  ],
+  corner-radius: rad.r.card,
+  corner-smoothing: 1
+}
+
+export cardOnPhoto = frame {
+  doc: "Karte auf einem Foto, wie die Karten im Slider auf der Home. Auf dem Foto fehlt der helle Grund, deshalb ist der Verlauf etwas kräftiger und die weiße Kante leuchtet oben und unten nach innen.",
+  left: 800px,
+  top: 900px,
+  width: 412px,
+  height: 98px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, oklch(98.6%, 0.002, 264.0003deg)),
+        stop(100%, oklch(95%, 0.0045, 261.9998deg))
+      ]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+        offset: point(0px, 4px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -8px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+        offset: point(0px, 22px),
+        blur-radius: 36px,
+        spread: -14px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 2px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 90%),
+        offset: point(0px, 6px),
+        blur-radius: 7px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 90%),
+        offset: point(0px, -6px),
+        blur-radius: 7px,
+        spread: -4px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    }
+  ],
+  corner-radius: rad.r.card,
+  corner-smoothing: 1
+}
+
+export window = frame {
+  left: 0px,
+  top: 1200px,
+  width: 360px,
+  height: 192px,
+  fill: c.t.white,
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 12px),
+        blur-radius: 24px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.0588%),
+        offset: point(0px, 24px),
+        blur-radius: 48px,
+        spread: -12px
+      }
+    }
+  ],
+  corner-radius: rad.r.window,
+  corner-smoothing: 1
+}
+
+export thumbnail = frame {
+  left: 660px,
+  top: 1200px,
+  width: 90px,
+  height: 53px,
+  fill: c.t.mist,
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7.8431%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10.9804%),
+        offset: point(0px, 4px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    }
+  ],
+  corner-radius: rad.r.small,
+  corner-smoothing: 1
+}
+
+export button = frame {
+  left: 0px,
+  top: 1500px,
+  width: 44px,
+  height: 44px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.button-top), stop(100%, c.t.button-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.8824%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 6.2745%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.4902%),
+        offset: point(0px, 6px),
+        blur-radius: 12px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.9216%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -5px),
+        blur-radius: 8px,
+        spread: -4px
+      }
+    }
+  ],
+  corner-radius: rad.r.round,
+  corner-smoothing: 1
+}
+
+export buttonHover = frame {
+  doc: "Hover: hebt sich 2 px, der Schatten wird tiefer. 500 ms.",
+  left: 120px,
+  top: 1500px,
+  width: 44px,
+  height: 44px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.button-top), stop(100%, c.t.button-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: -0.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: -1.5px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 10px),
+        blur-radius: 18px,
+        spread: -3px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.9216%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 3.1373%),
+        offset: point(0px, -5px),
+        blur-radius: 8px,
+        spread: -4px
+      }
+    }
+  ],
+  corner-radius: rad.r.round,
+  corner-smoothing: 1
+}
+
+export buttonPressed = frame {
+  doc: "Gedrückt: Form und Fläche bleiben gleich. Der Knopf liegt fast flach auf, der weiche Schatten wird zu einer scharfen Kante. Runter in 60 ms, zurück weich in 500 ms. Gilt für alle hellen Knöpfe.",
+  left: 240px,
+  top: 1500px,
+  width: 44px,
+  height: 44px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.button-top), stop(100%, c.t.button-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 7%),
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 22%),
+        offset: point(0px, 1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: .white,
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    }
+  ],
+  corner-radius: rad.r.round,
+  corner-smoothing: 1
+}
+
+export well = frame {
+  left: 0px,
+  top: 1800px,
+  width: 180px,
+  height: 44px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.well-top), stop(100%, c.t.well-bottom)]
+    }
+  },
+  shadow: [
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12.1569%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 5.098%),
+        offset: point(0px, 3px),
+        blur-radius: 6px,
+        spread: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(100%, 0, 0deg, 80%),
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    }
+  ],
+  corner-radius: rad.r.round,
+  corner-smoothing: 1
+}
+
+// Dieselbe Rille für Schalter und Filter direkt auf dem Seitengrund, neutral statt bläulich.
+export wellPaper = frame : well {
+  top: 1860px,
+  fill[0].linear-gradient.stops[0].color: c.t.well-paper-top,
+  fill[0].linear-gradient.stops[1].color: c.t.well-paper-bottom
+}
+
+export wellDark = frame {
+  left: 480px,
+  top: 1800px,
+  width: 180px,
+  height: 44px,
+  fill: c.t.well-dark,
+  shadow: [
+    {
+      inner-shadow: {
+        color: oklch(0%, 0, 0deg, 50.1961%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(100%, 0, 0deg, 12.1569%),
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    }
+  ],
+  corner-radius: rad.r.round,
+  corner-smoothing: 1
+}
+
+export pill = frame {
+  left: 960px,
+  top: 1800px,
+  width: 83px,
+  height: 36px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [stop(0%, c.t.pill-top), stop(100%, c.t.pill-bottom)]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 16.0784%),
+        offset: point(0px, 1px),
+        blur-radius: 2px,
+        spread: 0px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 18.0392%),
+        offset: point(0px, 4px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 27.0588%),
+        offset: point(0px, 1px),
+        blur-radius: 0px,
+        spread: 0px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(100%, 0, 0deg, 7.8431%),
+        offset: point(0px, 8px),
+        blur-radius: 18px,
+        spread: -6px
+      }
+    },
+    {
+      inner-shadow: {
+        color: oklch(0%, 0, 0deg, 29.8039%),
+        offset: point(0px, -1px),
+        blur-radius: 1px,
+        spread: 0px
+      }
+    }
+  ],
+  corner-radius: rad.r.round,
+  corner-smoothing: 1
+}

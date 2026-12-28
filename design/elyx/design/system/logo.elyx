@@ -1,0 +1,57 @@
+import "./tokens/colors.elyx" as c
+import "resources/images/brand/set/signet.svg" as signetSvg
+import "resources/images/brand/set/zweizeilig.svg" as zweizeiligSvg
+
+export logoFull = frame {
+  doc: "Desktop-Header, 34 px hoch. Kleinste Größe 28 px.",
+  left: 0px,
+  top: 0px,
+  width: 105.5px,
+  height: 34px,
+  children: artwork,
+
+  artwork = asset {
+    left: 0px,
+    top: 0px,
+    width: 105.5px,
+    height: 34px,
+    fill: c.t.ink,
+    contents: zweizeiligSvg
+  }
+}
+
+export logoFooter = frame {
+  doc: "Footer auf allen Breiten, invertiert.",
+  left: 405px,
+  top: 0px,
+  width: 124.1px,
+  height: 40px,
+  children: artwork,
+
+  artwork = asset {
+    left: 0px,
+    top: 0px,
+    width: 124.1px,
+    height: 40px,
+    fill: .white,
+    contents: zweizeiligSvg
+  }
+}
+
+export logoMark = frame {
+  doc: "Handy-Header. Als Link auf die Startseite beschriften: David Hellmann.",
+  left: 830px,
+  top: 0px,
+  width: 32.7px,
+  height: 34px,
+  children: artwork,
+
+  artwork = asset {
+    left: 0px,
+    top: 0px,
+    width: 32.7px,
+    height: 34px,
+    fill: c.t.ink,
+    contents: signetSvg
+  }
+}

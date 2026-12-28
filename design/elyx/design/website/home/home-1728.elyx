@@ -1,0 +1,190 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "resources/images/ink/david-glasses.png" as davidInk
+import "resources/icons/arrow-right-outline.svg" as next
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/radius.elyx" as rad
+import "../../system/tokens/type.elyx" as font
+import "./parts/intro-blog.elyx" as blocks
+import "./parts/photos.elyx" as strip
+import "../shared/footer.elyx" as chrome
+import "../shared/header.elyx" as bar
+import "./parts/project-stacks.elyx" as decks
+import "./parts/client-work.elyx" as clients
+
+export Home = frame {
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.gap.section
+      }
+    },
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.stage, rad.r.stage],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: [opening, work, photos, profile, blog],
+
+    opening = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: space.step.s-48
+        }
+      },
+      children: [header, intro, ownProjects],
+
+      header = frame : bar.header {
+        width: 90%,
+        max-width: space.page.max
+      }
+
+      intro = frame : blocks.intro {
+        width: 100%
+      }
+
+      ownProjects = frame : decks.flow {
+        width: 90%,
+        max-width: space.page.max
+      }
+    }
+
+    work = frame {
+      width: 90%,
+      max-width: space.page.max,
+      layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+      children: [heading, list],
+
+      heading = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between, align-items: .center}},
+        children: [title, more],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Client work",
+          font-size: font.size.x3,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        more = frame {
+          layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+          children: [label, arrow],
+
+          label = text {
+            fill: c.t.ink,
+            contents: "All work",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          arrow = asset {
+            width: 20px,
+            height: 20px,
+            fill: c.t.ink,
+            contents: next
+          }
+        }
+      }
+
+      list = frame : clients.clientList {
+        width: 100%
+      }
+    }
+
+    photos = frame : strip.photos {
+      doc: "Zwei Reihen laufen langsam gegeneinander. Hover, Fokus und Pause halten beide an. Die Pfeile schieben jede Reihe um eine Karte. Jede Karte öffnet ihre Galerie.",
+      width: 100%
+    }
+
+    profile = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-64}},
+      children: [portrait, about],
+
+      portrait = frame {
+        width: 232px,
+        height: 272px,
+        fill: {image: {ref: davidInk}}
+      }
+
+      about = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [intro, job, more],
+
+        intro = text {
+          width: 590px,
+          fill: c.t.ink,
+          contents: "I’m a self-taught designer and\ndeveloper from Germany with over\n20 years of experience.",
+          font-size: font.size.x3,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        job = text {
+          width: 605px,
+          fill: c.t.muted,
+          contents: "I work at Dynatrace as a Senior Web Developer & Design Manager. Before that I was at Fredmansky, Red Bull Creative, Fork and nexum.",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        more = frame {
+          layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+          children: [label, arrow],
+
+          label = text {
+            fill: c.t.ink,
+            contents: "About me",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          arrow = asset {
+            width: 20px,
+            height: 20px,
+            fill: c.t.ink,
+            contents: next
+          }
+        }
+      }
+    }
+
+    blog = frame : blocks.blog {
+      width: 90%,
+      max-width: space.page.max
+    }
+  }
+
+  footer = frame : chrome.footer {
+    width: 100%
+  }
+}

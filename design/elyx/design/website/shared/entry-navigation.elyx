@@ -1,0 +1,257 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/icons/arrow-left-outline.svg" as prev
+
+export entryNavigation = frame {
+  doc: "Eine Navigation für Beiträge, Galerien und Projekte: Linie wie auf der Home, außen der runde Pfeilknopf aus der Pagination, mittig zu Titel und Angaben. Nie mit Bildern oder Beschriftung, für Screenreader steht „Newer post“ usw. im aria-label. Die ganze Hälfte ist klickbar.",
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-96}},
+  children: [rule, pair],
+
+  rule = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  pair = frame {
+    width: 100%,
+    layout: {stack: {}},
+    children: [newer, older],
+
+    newer = frame {
+      width: 50%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+      children: [go, words],
+
+      go = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(sign, after = .nil)],
+
+        sign = asset {
+          width: 18px,
+          height: 18px,
+          fill: c.t.ink,
+          contents: prev
+        }
+      }
+
+      words = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+        children: [title, date],
+
+        title = text {
+          width: 620px,
+          fill: c.t.ink,
+          contents: "TailwindCSS: Fluid Type Plugin",
+          font-size: font.size.x3,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        date = text {
+          width: 620px,
+          fill: c.t.muted,
+          contents: "19 Sep 2021  ·  Development",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    older = frame {
+      width: 50%,
+      layout: {
+        stack: {
+          justify-content: .end,
+          align-items: .center,
+          item-gap: space.step.s-24
+        }
+      },
+      children: [words, go],
+
+      go = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(sign, after = .nil)],
+
+        sign = asset {
+          width: 18px,
+          height: 18px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+
+      words = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+        children: [title, date],
+
+        title = text {
+          width: 620px,
+          fill: c.t.ink,
+          contents: "CraftCMS: Smarter Translation Files",
+          font-size: font.size.x3,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight,
+          align: .right
+        }
+
+        date = text {
+          width: 620px,
+          fill: c.t.muted,
+          contents: "20 Dec 2020  ·  Development",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text,
+          align: .right
+        }
+      }
+    }
+  }
+}
+
+export entryNavigationPhone = frame {
+  left: 0px,
+  top: 400px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [rule, pair],
+
+  rule = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  pair = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [newer, older],
+
+    newer = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+      children: [go, words],
+
+      go = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(sign, after = .nil)],
+
+        sign = asset {
+          width: 18px,
+          height: 18px,
+          fill: c.t.ink,
+          contents: prev
+        }
+      }
+
+      words = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+        children: [title, date],
+
+        title = text {
+          width: 282px,
+          fill: c.t.ink,
+          contents: "TailwindCSS: Fluid Type Plugin",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        date = text {
+          width: 282px,
+          fill: c.t.muted,
+          contents: "19 Sep 2021  ·  Development",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    older = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          justify-content: .end,
+          align-items: .center,
+          item-gap: space.step.s-16
+        }
+      },
+      children: [words, go],
+
+      go = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(sign, after = .nil)],
+
+        sign = asset {
+          width: 18px,
+          height: 18px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+
+      words = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+        children: [title, date],
+
+        title = text {
+          width: 282px,
+          fill: c.t.ink,
+          contents: "CraftCMS: Smarter Translation Files",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight,
+          align: .right
+        }
+
+        date = text {
+          width: 282px,
+          fill: c.t.muted,
+          contents: "20 Dec 2020  ·  Development",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text,
+          align: .right
+        }
+      }
+    }
+  }
+}

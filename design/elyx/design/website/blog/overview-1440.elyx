@@ -1,0 +1,19 @@
+use "resources/fonts/Inter-var.ttf"
+
+import "../../system/tokens/type.elyx" as font
+import "./overview-1728.elyx" as large
+
+BlogOverviewLaptop = frame : large.BlogOverview {
+  doc: "Dieselbe Seite auf 1440. Der Inhalt nimmt 90 % der Breite.",
+  width: 1440px,
+
+  page {
+    opening {
+      pageTitle {
+        title {
+          font-size: font.size.sentence-laptop
+        }
+      }
+    }
+  }
+}

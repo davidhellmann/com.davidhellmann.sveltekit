@@ -1,0 +1,267 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/surfaces.elyx" as surface
+import "resources/icons/arrow-left-outline.svg" as back
+import "resources/icons/arrow-right-outline.svg" as forward
+import "./close.svg" as cross
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008252.jpg" as img9
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008254.jpg" as img10
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008256.jpg" as img11
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008257.jpg" as img12
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008259.jpg" as img13
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008260.jpg" as img14
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008261.jpg" as img15
+
+export previous = frame : surface.pill {
+  left: 0px,
+  top: 0px,
+  width: space.page.control-size,
+  height: space.page.control-size,
+  layout.stack.align-items: .center,
+  layout.stack.justify-content: .center,
+  overrides: [insert(glyph, after = .nil)],
+
+  glyph = asset {
+    width: 20px,
+    height: 20px,
+    fill: c.t.white,
+    contents: back
+  }
+}
+
+export following = frame : previous {
+  left: 120px,
+  top: 0px,
+
+  glyph {
+    contents: forward
+  }
+}
+
+export close = frame : previous {
+  left: 240px,
+  top: 0px,
+
+  glyph {
+    contents: cross
+  }
+}
+
+export counter = text {
+  left: 380px,
+  top: 0px,
+  fill: c.t.dim,
+  contents: "12 / 39",
+  font-size: font.size.base,
+  font-family: "Figtree",
+  font-style: "Medium",
+  line-height: font.leading.text,
+  letter-spacing: font.tracking.text
+}
+
+export exposure = text {
+  left: 550px,
+  top: 0px,
+  fill: c.t.dim,
+  contents: "50 mm    f/2.8    1/1250 s    ISO 64",
+  font-size: font.size.sm,
+  font-family: "Figtree",
+  font-style: "Medium",
+  line-height: font.leading.text,
+  letter-spacing: font.tracking.text
+}
+
+@variants(withExposure)
+export resting = frame {
+  left: 0px,
+  top: 180px,
+  width: 477px,
+  height: 317.603px,
+  fill: {image: {ref: img12, sizing: .fit}}
+}
+
+withExposure = frame : resting {
+  doc: "Hover und Tastaturfokus zeigen die Aufnahmedaten. Tippen öffnet das Foto mit denselben Daten. Beim Schließen kehrt es an seinen Platz zurück.",
+  left: 820px,
+  top: 180px,
+  overrides: [insert(readout, after = .nil)],
+
+  readout = frame {
+    left: space.step.s-16,
+    bottom: space.step.s-16,
+    layout: {stack: {}},
+    fill: opacity(c.t.device, 90%),
+    corner-radius: rad.r.round,
+    padding: [space.step.s-8, space.step.s-16],
+    children: settings,
+
+    settings = text : exposure {
+      font-size: font.size.xs,
+      fill[0].color: c.t.white
+    }
+  }
+}
+
+export strip = frame {
+  doc: "Das aktive Bild bleibt in der Mitte. Klick, Wischen oder Pfeiltasten wechseln Bild und Daten.",
+  left: 0px,
+  top: 650px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+  children: [
+    shot8252,
+    shot8254,
+    shot8256,
+    shot8257,
+    shot8259,
+    shot8260,
+    shot8261
+  ],
+
+  shot8252 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img9, sizing: .fit}}
+    }
+  }
+
+  shot8254 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img10, sizing: .fit}}
+    }
+  }
+
+  shot8256 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img11, sizing: .fit}}
+    }
+  }
+
+  shot8257 = frame {
+    layout: {stack: {}},
+    border: {color: c.t.white, width: 2px},
+    padding: space.step.s-4,
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img12, sizing: .fit}}
+    }
+  }
+
+  shot8259 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img13, sizing: .fit}}
+    }
+  }
+
+  shot8260 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img14, sizing: .fit}}
+    }
+  }
+
+  shot8261 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 84px,
+      height: 56px,
+      fill: {image: {ref: img15, sizing: .fit}}
+    }
+  }
+}
+
+export stripPhone = frame {
+  doc: "Das aktive Bild bleibt in der Mitte. Klick, Wischen oder Pfeiltasten wechseln Bild und Daten.",
+  left: 0px,
+  top: 860px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+  children: [shot8254, shot8256, shot8257, shot8259, shot8260],
+
+  shot8254 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 60px,
+      height: 40px,
+      fill: {image: {ref: img10, sizing: .fit}}
+    }
+  }
+
+  shot8256 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 60px,
+      height: 40px,
+      fill: {image: {ref: img11, sizing: .fit}}
+    }
+  }
+
+  shot8257 = frame {
+    layout: {stack: {}},
+    border: {color: c.t.white, width: 2px},
+    padding: space.step.s-4,
+    children: image,
+
+    image = frame {
+      width: 60px,
+      height: 40px,
+      fill: {image: {ref: img12, sizing: .fit}}
+    }
+  }
+
+  shot8259 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 60px,
+      height: 40px,
+      fill: {image: {ref: img13, sizing: .fit}}
+    }
+  }
+
+  shot8260 = frame {
+    layout: {stack: {}},
+    children: image,
+
+    image = frame {
+      width: 60px,
+      height: 40px,
+      fill: {image: {ref: img14, sizing: .fit}}
+    }
+  }
+}

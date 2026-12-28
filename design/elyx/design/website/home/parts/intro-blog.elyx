@@ -1,0 +1,366 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/ink/david.png" as david
+
+export intro = frame {
+  left: 0px,
+  top: 0px,
+  width: 1296px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-16}
+  },
+  children: [portrait, roles, byline],
+
+  portrait = frame {
+    width: 92px,
+    height: 108px,
+    fill: {image: {ref: david}}
+  }
+
+  roles = text {
+    fill: c.t.ink,
+    contents: "Designer. Developer. Cyclist.",
+    font-size: font.size.sentence,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.sentence,
+    letter-spacing: font.tracking.hero,
+    align: .center
+  }
+
+  byline = text {
+    fill: c.t.muted,
+    contents: "I’m David Hellmann. I live in Linz, Austria, and work at Dynatrace.\nThese are the apps, websites and plugins I build on the side.",
+    font-size: font.size.xl,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text,
+    align: .center
+  }
+}
+
+export introPhone = frame {
+  left: 0px,
+  top: 1070px,
+  width: 342px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-16}
+  },
+  children: [portrait, roles, byline],
+
+  portrait = frame {
+    width: 66px,
+    height: 77px,
+    fill: {image: {ref: david}}
+  }
+
+  roles = text {
+    fill: c.t.ink,
+    contents: "Designer.\nDeveloper.\nCyclist.",
+    font-size: font.size.x5,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.hero,
+    letter-spacing: font.tracking.hero,
+    align: .center
+  }
+
+  byline = text {
+    fill: c.t.muted,
+    contents: "I’m David Hellmann. I live in Linz,\nAustria, and work at Dynatrace.\nHere’s what I build on the side.",
+    font-size: font.size.lg,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text,
+    align: .center
+  }
+}
+
+export blog = frame {
+  left: 0px,
+  top: 1600px,
+  width: 1296px,
+  layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+  children: [heading, entries],
+
+  heading = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, more],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Blog",
+      font-size: font.size.x3,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    more = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "All posts",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  entries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [post0, hairline1, post1, hairline2, post2],
+
+    post0 = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [title, date],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "2021 - Ein komisches Jahr und Conn-Syndrom",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      date = text {
+        fill: c.t.muted,
+        contents: "30 December 2021",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    post1 = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [title, date],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "TailwindCSS: Fluid Type Plugin",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      date = text {
+        fill: c.t.muted,
+        contents: "19 September 2021",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    post2 = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [title, date],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "TailwindCSS: Fluid typography with CSS Clamp",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      date = text {
+        fill: c.t.muted,
+        contents: "7 May 2021",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export blogPhone = frame {
+  left: 0px,
+  top: 2870px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+  children: [heading, entries],
+
+  heading = frame {
+    width: 342px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, more],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Blog",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    more = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "All posts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  entries = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+    children: [post0, hairline1, post1, hairline2, post2],
+
+    post0 = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [title, date],
+
+      title = text {
+        width: 342px,
+        fill: c.t.ink,
+        contents: "2021 - Ein komisches Jahr\nund Conn-Syndrom",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      date = text {
+        fill: c.t.muted,
+        contents: "30 December 2021",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    hairline1 = frame {
+      width: 342px,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    post1 = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [title, date],
+
+      title = text {
+        width: 342px,
+        fill: c.t.ink,
+        contents: "TailwindCSS: Fluid Type Plugin",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      date = text {
+        fill: c.t.muted,
+        contents: "19 September 2021",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    hairline2 = frame {
+      width: 342px,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    post2 = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [title, date],
+
+      title = text {
+        width: 342px,
+        fill: c.t.ink,
+        contents: "TailwindCSS: Fluid typography\nwith CSS Clamp",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      date = text {
+        fill: c.t.muted,
+        contents: "7 May 2021",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}

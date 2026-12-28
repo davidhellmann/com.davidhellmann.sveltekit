@@ -1,0 +1,31 @@
+import "./post-1728.elyx" as large
+import "../../system/tokens/type.elyx" as font
+
+BlogPostLaptop = frame : large.BlogPost {
+  doc: "Derselbe Beitrag auf 1440. Inhalt links, Text und Code etwas schmaler.",
+  width: 1440px,
+
+  page {
+    content {
+      article {
+        posted {
+          top: 288px
+        }
+
+        picture {
+          height: 679px
+        }
+
+        padding-left: 288px
+      }
+
+      opening {
+        heading {
+          title {
+            font-size: font.size.headline-laptop
+          }
+        }
+      }
+    }
+  }
+}

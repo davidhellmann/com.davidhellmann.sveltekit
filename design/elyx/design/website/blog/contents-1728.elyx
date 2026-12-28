@@ -1,0 +1,160 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "./parts/contents-list.elyx" as lists
+
+ContentsVariants = frame {
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  layout: {stack: {justify-content: .center, item-gap: space.step.s-48}},
+  fill: c.t.paper,
+  padding: [space.step.s-96, 0px],
+  children: [headings, code, mixed, long],
+
+  headings = frame {
+    width: 300px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+    children: [caption, list],
+
+    caption = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [name, note],
+
+      name = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Nur Überschriften",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      note = text {
+        width: 100%,
+        fill: c.t.muted,
+        contents: "Ohne Symbole. Es gibt nichts zu unterscheiden.",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    list = frame : lists.contentsHeadings {}
+  }
+
+  code = frame {
+    width: 300px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+    children: [caption, list],
+
+    caption = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [name, note],
+
+      name = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Nur Code",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      note = text {
+        width: 100%,
+        fill: c.t.muted,
+        contents: "Jeder Eintrag hat das Editorfenster. Man landet bei einem Codeblock.",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    list = frame : lists.contentsCode {}
+  }
+
+  mixed = frame {
+    width: 300px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+    children: [caption, list],
+
+    caption = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [name, note],
+
+      name = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Gemischt",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      note = text {
+        width: 100%,
+        fill: c.t.muted,
+        contents: "H für Überschriften, Editor für Code. Was dazugehört, hängt daran.",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    list = frame : lists.contentsMixed {}
+  }
+
+  long = frame {
+    width: 300px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+    children: [caption, list],
+
+    caption = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [name, note],
+
+      name = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Verschachtelt",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      note = text {
+        width: 100%,
+        fill: c.t.muted,
+        contents: "Platzhalter. Der Weg zur aktuellen Stelle wird dunkel.",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    list = frame : lists.contentsLong {}
+  }
+}

@@ -1,0 +1,185 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "./tokens.elyx" as read
+import "./icons/copy.svg" as copySign
+
+export codeBlock = frame : surface.card {
+  left: 0px,
+  top: 0px,
+  width: 1050px,
+  height: .auto,
+  layout.stack.direction: .column,
+  overrides: [
+    insert(heading, after = .nil),
+    insert(divider, after = heading),
+    insert(body, after = divider)
+  ],
+
+  heading = frame {
+    width: 100%,
+    height: 60px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding-left: space.step.s-24,
+    padding-right: space.step.s-24,
+    children: [file, copy],
+
+    file = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [name, language],
+
+      name = text {
+        fill: c.t.ink,
+        contents: "file.js",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      language = text {
+        fill: c.t.muted,
+        contents: "JavaScript",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    copy = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [sign, label],
+
+      sign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.muted,
+        contents: copySign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Copy",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  divider = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: space.step.s-24,
+    children: source,
+
+    source = text {
+      width: 100%,
+      fill: c.t.ink,
+      contents: "const a = 1",
+      font-size: font.size.sm,
+      font-family: "JetBrains Mono",
+      font-style: "Regular",
+      line-height: read.leading.code
+    }
+  }
+}
+
+export codeBlockPhone = frame : surface.card {
+  left: 1300px,
+  top: 0px,
+  width: 342px,
+  height: .auto,
+  layout.stack.direction: .column,
+  overrides: [
+    insert(heading, after = .nil),
+    insert(divider, after = heading),
+    insert(body, after = divider)
+  ],
+
+  heading = frame {
+    width: 100%,
+    height: 60px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    children: [file, copy],
+
+    file = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [name, language],
+
+      name = text {
+        fill: c.t.ink,
+        contents: "file.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      language = text {
+        display: .none,
+        fill: c.t.muted,
+        contents: "JavaScript",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    copy = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: sign,
+
+      sign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.muted,
+        contents: copySign
+      }
+    }
+  }
+
+  divider = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: space.step.s-16,
+    children: source,
+
+    source = text {
+      width: 100%,
+      fill: c.t.ink,
+      contents: "const a = 1",
+      font-size: 14,
+      font-family: "JetBrains Mono",
+      font-style: "Regular",
+      line-height: read.leading.code
+    }
+  }
+}

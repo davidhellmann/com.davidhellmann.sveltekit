@@ -1,0 +1,78 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/surfaces.elyx" as surface
+import "./stations.elyx" as names
+import "resources/images/covers/red-bull-world.jpg" as redBullWorldPage
+
+export overviewHover = frame {
+  doc: "Maus oder Tastatur auf Red Bull World: Die anderen Namen werden blass, das kleine Bild wächst von seinem Platz zum Anfang der Website. Es liegt über dem Text, nichts verschiebt sich.",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  height: 1160px,
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [list, preview],
+
+  list = frame : names.stations {
+    left: 174px,
+    top: 96px,
+
+    redBullCreative {
+      place {
+        opacity: 0.18
+      }
+
+      rbLeipzig {
+        opacity: 0.18
+      }
+
+      hospitality {
+        opacity: 0.18
+      }
+
+      redBullWorld {
+        detail {
+          opacity: 0
+        }
+      }
+    }
+
+    clients {
+      opacity: 0.18
+    }
+
+    fork {
+      opacity: 0.18
+    }
+
+    nexum {
+      opacity: 0.18
+    }
+
+    onTheSide {
+      opacity: 0.18
+    }
+  }
+
+  preview = frame : surface.window {
+    left: 716px,
+    top: 239px,
+    width: 620px,
+    height: 388px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [insert(picture, after = .nil)],
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 620px,
+      height: 868px,
+      ignore-stack: .true,
+      fill: {image: {ref: redBullWorldPage}}
+    }
+  }
+}

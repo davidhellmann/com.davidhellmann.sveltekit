@@ -1,0 +1,406 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/surfaces.elyx" as surface
+import "design/website/shared/header.elyx" as bar
+import "design/website/shared/page.elyx" as titles
+import "design/website/shared/footer.elyx" as chrome
+import "design/website/shared/entry-navigation.elyx" as turn
+import "design/website/work/parts/window.elyx" as win
+import "resources/icons/plus.svg" as plus
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as p02
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as p03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as p05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as p06
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as p07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as p08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as p28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as p29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as p31
+import "design/website/work/parts/project-facts.elyx" as about
+import "design/website/work/parts/phone.elyx" as handy
+import "design/website/shared/pause-button.elyx" as halt
+
+@with-context(viewport="mobile")
+file {}
+
+export WorkDetailPhone = frame {
+  doc: "Projektseite am Handy. Die Wand hat zwei Spalten, die Handys zieht man seitlich.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.gap.section
+      }
+    },
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.tab, rad.r.tab],
+    corner-smoothing: 1,
+    overflow: .clip,
+    padding-bottom: space.gap.section,
+    children: [opening, story, pages, phones, next],
+
+    opening = frame {
+      width: 342px,
+      layout: {stack: {direction: .column}},
+      children: [header, opener, stage],
+
+      header = frame : bar.headerPhone {}
+
+      opener = frame : titles.pageSentencePhone {
+        title {
+          subrange[0].range: [0, 10],
+          contents: "RB Leipzig relaunched its website in 2017. I worked on design and frontend at Red Bull Creative."
+        }
+      }
+
+      stage = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        padding-top: space.step.s-32,
+        children: [hero, facts],
+
+        hero = frame : win.browser {
+          width: 342px,
+
+          viewport {
+            picture {
+              fill[0].image.ref: p02,
+              top: 0px,
+              height: 679.2px
+            }
+
+            thumb {
+              top: 5px,
+              height: 128.1px,
+              opacity: 0
+            }
+
+            height: 300px
+          }
+        }
+
+        facts = frame : about.factsLeipzigPhone {}
+      }
+    }
+
+    story = frame {
+      width: 342px,
+      layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+      children: [lead, a, b, d],
+
+      lead = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "ER BE EL! Oder auch RB Leipzig. Ein Projekt wo ich jetzt schon seit einiger Zeit darauf gewartet habe, dass es endlich online geht. Nun ist es passiert. Pünktlich zum Trainingsauftakt 2017. Als wir im Sommer 2016 das go bekommen haben der Website einen neuen Anstrich zu verpassen war das schon recht cool. Das die damals aktuelle Seite die Messlatte schon sehr hoch gelegt hatte, machte das ganze aber nicht einfacher.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.snug
+      }
+
+      a = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Unserer Aufgabe war es den Look & Feel der alten Seite weiterzuentwickeln und nicht die Welt neu zu erfinden. Fußball Fans sind schwierig. Sie mögen was sie kennen und neues ist nicht immer gern gesehen.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+
+      b = text {
+        width: 100%,
+        fill: c.t.ink,
+        subrange: [
+          {range: [25, 33], underline: .single},
+          {range: [35, 41], underline: .single},
+          {range: [43, 49], underline: .single}
+        ],
+        contents: "Ein Job für Team Online! Matthias, Stefan, Roland und Ich hatten ab jetzt lustige Monate vor uns. Anfangs hatten wir etwas Probleme um eine Richtung einzuschlagen doch irgendwann machte es klick und wir hatten ein Konzept sowie den Stil gefunden worauf wir dann aufbauen, und uns durch alle Unterseiten hangeln konnten.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+
+      d = text {
+        width: 100%,
+        fill: c.t.ink,
+        subrange: {range: [72, 93], underline: .single},
+        contents: "Frontendseitig basiert das ganze Projekt auf einer früheren Version vom Baukasten Boilerplate was mich ziemlich freut. Neben dem Designpart war ich auch für das Grundgerüst im Frontend verantwortlich. Leider konnte ich das Projekt nicht mit bis zum Ende begleiten, da ich RBC September 2016 verlassen habe. Das Kommando im Frontend hat dann Stefan übernommen. Alles in allem finde ich die Website sehr gelungen. Für mich neben der ManCity Website nach wie vor (auch schon die alte Website) ein Benchmark im Bereich Fußball.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    pages = frame {
+      width: 342px,
+      layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+      children: [heading, wall],
+
+      heading = frame {
+        layout: {stack: {align-items: .end, item-gap: space.step.s-12}},
+        children: [title, count],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "More pages",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "24",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      wall = frame {
+        doc: "Alle Seiten in voller Länge, versetzt. Der Knopf klappt die Wand ganz auf. Passt alles hinein, entfällt er. Eine Seite kommt immer in die kürzeste Spalte. Klick öffnet die Lightbox. In der Wand scrollt nichts für sich.",
+        width: 342px,
+        height: 640px,
+        fill: c.t.mist,
+        corner-radius: rad.r.tab,
+        corner-smoothing: 1,
+        overflow: .clip,
+        children: [page07, page03, page06, page08, page05, action],
+
+        page07 = frame : surface.window {
+          left: 16px,
+          top: 16px,
+          width: 149px,
+          height: 542.9px,
+          corner-radius: 8px,
+          overflow: .clip,
+          overrides: [insert(shot, after = .nil)],
+
+          shot = frame {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            height: 100%,
+            fill: {image: {ref: p07}}
+          }
+        }
+
+        page03 = frame : surface.window {
+          left: 177px,
+          top: 48px,
+          width: 149px,
+          height: 262.9px,
+          corner-radius: 8px,
+          overflow: .clip,
+          overrides: [insert(shot, after = .nil)],
+
+          shot = frame {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            height: 100%,
+            fill: {image: {ref: p03}}
+          }
+        }
+
+        page06 = frame : surface.window {
+          left: 177px,
+          top: 322.9px,
+          width: 149px,
+          height: 183.4px,
+          corner-radius: 8px,
+          overflow: .clip,
+          overrides: [insert(shot, after = .nil)],
+
+          shot = frame {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            height: 100%,
+            fill: {image: {ref: p06}}
+          }
+        }
+
+        page08 = frame : surface.window {
+          left: 177px,
+          top: 518.3px,
+          width: 149px,
+          height: 401.8px,
+          corner-radius: 8px,
+          overflow: .clip,
+          overrides: [insert(shot, after = .nil)],
+
+          shot = frame {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            height: 100%,
+            fill: {image: {ref: p08}}
+          }
+        }
+
+        page05 = frame : surface.window {
+          left: 16px,
+          top: 570.9px,
+          width: 149px,
+          height: 453.6px,
+          corner-radius: 8px,
+          overflow: .clip,
+          overrides: [insert(shot, after = .nil)],
+
+          shot = frame {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            height: 100%,
+            fill: {image: {ref: p05}}
+          }
+        }
+
+        action = frame {
+          left: 0px,
+          top: 568px,
+          width: 100%,
+          layout: {stack: {justify-content: .center}},
+          children: button,
+
+          button = frame : surface.button {
+            width: .auto,
+            height: 52px,
+            corner-radius: 26px,
+            padding-left: space.step.s-24,
+            padding-right: space.step.s-24,
+            layout.stack.align-items: .center,
+            layout.stack.item-gap: space.step.s-12,
+            overrides: [
+              insert(label, after = .nil),
+              insert(sign, after = label)
+            ],
+
+            label = text {
+              fill: c.t.ink,
+              contents: "View all 24 pages",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            sign = asset {
+              width: 16px,
+              height: 16px,
+              fill: c.t.ink,
+              contents: plus
+            }
+          }
+        }
+      }
+    }
+
+    phones = frame {
+      doc: "Handys ohne Fläche: Die Reihe läuft langsam von selbst und über beide Ränder. Zeigen hält sie an, Ziehen bewegt sie, der Knopf pausiert dauerhaft. Passen alle nebeneinander, stehen sie still und mittig, ohne Knopf. Klick öffnet die Lightbox.",
+      width: 390px,
+      height: 680px,
+      overflow: .clip,
+      children: [strip, button],
+
+      strip = frame {
+        left: -200.2px,
+        top: 24px,
+        layout: {stack: {item-gap: 24px}},
+        children: [ph28, ph29, ph31],
+
+        ph28 = frame : handy.workPhoneSmall {
+          screen {
+            picture {
+              fill[0].image.ref: p28
+            }
+          }
+        }
+
+        ph29 = frame : handy.workPhoneSmall {
+          screen {
+            picture {
+              fill[0].image.ref: p29
+            }
+          }
+        }
+
+        ph31 = frame : handy.workPhoneSmall {
+          screen {
+            picture {
+              fill[0].image.ref: p31
+            }
+          }
+        }
+      }
+
+      button = frame : halt.pauseButton {
+        left: 173px,
+        top: 622px
+      }
+    }
+
+    next = frame : turn.entryNavigationPhone {
+      left: 0px,
+      top: 0px,
+      width: 342px,
+
+      pair {
+        newer {
+          words {
+            title {
+              contents: "Best Website Gallery"
+            }
+
+            date {
+              contents: "2015  ·  Private"
+            }
+          }
+        }
+
+        older {
+          words {
+            title {
+              contents: "Red Bull World"
+            }
+
+            date {
+              contents: "2016  ·  Red Bull"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : chrome.footerPhone {}
+}

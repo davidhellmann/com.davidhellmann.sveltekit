@@ -1,0 +1,17 @@
+import "../../system/tokens/type.elyx" as font
+import "./home-1728.elyx" as large
+
+HomeLaptop = frame : large.Home {
+  doc: "Dieselbe Seite auf 1440. Der Inhalt nimmt 90 % der Breite.",
+  width: 1440px,
+
+  page {
+    opening {
+      intro {
+        roles {
+          font-size: font.size.sentence-laptop
+        }
+      }
+    }
+  }
+}

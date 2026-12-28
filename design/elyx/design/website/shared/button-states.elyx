@@ -1,0 +1,104 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "resources/icons/arrow-left-outline.svg" as prev
+
+ButtonStates = frame {
+  doc: "Knopf in Ruhe, bei Hover und gedrückt.",
+  left: 0px,
+  top: 0px,
+  width: 640px,
+  height: 172px,
+  fill: c.t.paper,
+  children: [rest, over, down],
+
+  rest = frame : surface.button {
+    left: 64px,
+    top: 64px,
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: prev
+    }
+
+    label = text {
+      fill: c.t.ink,
+      contents: "All posts",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  over = frame : surface.buttonHover {
+    left: 260px,
+    top: 62px,
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: prev
+    }
+
+    label = text {
+      fill: c.t.ink,
+      contents: "All posts",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  down = frame : surface.buttonPressed {
+    left: 456px,
+    top: 64px,
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-16,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      fill: c.t.ink,
+      contents: prev
+    }
+
+    label = text {
+      fill: c.t.ink,
+      contents: "All posts",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}

@@ -1,0 +1,374 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/radius.elyx" as rad
+import "../../system/tokens/type.elyx" as font
+import "../shared/header.elyx" as bar
+import "../shared/page.elyx" as titles
+import "../shared/footer.elyx" as chrome
+import "./parts/prose.elyx" as prose
+import "./parts/post-code.elyx" as snippets
+import "./parts/contents-list.elyx" as lists
+import "./parts/post-date.elyx" as dates
+import "design/website/shared/entry-navigation.elyx" as more
+import "resources/images/blog/tailwindcss-font-size-clamp.png" as clampShot
+
+export BlogPost = frame {
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-96
+      }
+    },
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.stage, rad.r.stage],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: [content, postNavigation],
+
+    content = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, align-items: .center}},
+      children: [opening, article],
+
+      opening = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, align-items: .center}},
+        children: [header, heading],
+
+        header = frame : bar.headerBlog {
+          top: 0px,
+          width: 90%,
+          max-width: space.page.max
+        }
+
+        heading = frame : titles.pageHeading {
+          width: 90%,
+          max-width: space.page.max,
+
+          meta {
+            display: .none,
+            contents: "7 May 2021  ·  Development"
+          }
+
+          title {
+            contents: "TailwindCSS: Fluid\ntypography with CSS Clamp"
+          }
+        }
+      }
+
+      article = frame {
+        width: 90%,
+        max-width: space.page.max,
+        layout: {stack: {direction: .column, item-gap: space.step.s-64}},
+        padding-left: 330px,
+        children: [
+          contents,
+          posted,
+          picture,
+          intro,
+          clamp,
+          settings,
+          screens,
+          fontSizes,
+          config,
+          output,
+          topics
+        ],
+
+        contents = frame : lists.contentsList {
+          left: 0px,
+          top: 0px,
+          ignore-stack: .true
+        }
+
+        posted = frame : dates.postDate {
+          left: 0px,
+          top: 456px,
+          ignore-stack: .true
+        }
+
+        picture = frame {
+          width: 100%,
+          height: 707px,
+          fill: {image: {ref: clampShot}},
+          corner-radius: rad.r.window,
+          corner-smoothing: 1
+        }
+
+        intro = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: words,
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: [paragraph1, paragraph2, paragraph3],
+
+            paragraph1 = text : prose.lead {
+              contents: "Wait, a Tailwind CSS article? Of course, I just had to jump on the hype train. But seriously. I was skeptical for a long time and still am partly. But after a few weeks, I've been playing around with it a bit more, and I plan to use it more intensively in the future. But that should not be the topic now so quickly back to the headline: Fluid Typography with CSS Clamp.",
+              subrange[0].range: [8, 20],
+              subrange[0].underline: .single
+            }
+
+            paragraph2 = text : prose.paragraph {
+              contents: "One point that bothers me about TailwindCSS is how to handle font sizes. In sum, there are just too many jumps that I have to remember, and that a team has to remember. Here, you quickly get a problem with consistency. Is the breakpoint set? Is the breakpoint correct? Are the sizes right? There are many sources of error."
+            }
+
+            paragraph3 = text : prose.paragraph {
+              contents: "Fortunately, there are ways to simplify the whole thing significantly. Since IE11 support is becoming a less and less common requirement for projects, you can use CSS features like Clamp (Can I use), a pretty powerful CSS property that fits perfectly for this purpose.",
+              subrange[0].range: [181, 198],
+              subrange[0].underline: .single
+            }
+          }
+        }
+
+        clamp = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: [code, words],
+
+          code = frame : snippets.clamp {
+            width: 100%
+          }
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: paragraph1,
+
+            paragraph1 = text : prose.paragraph {
+              contents: "Integrating the whole thing into Tailwind CSS is a bit more complicated. The FLUID_VALUE calculation is a more complex calculation that requires more values from the TailwindCSS config. Let's have a look at the whole thing in detail.",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [77, 88]
+            }
+          }
+        }
+
+        settings = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: [code, words],
+
+          code = frame : snippets.settings {
+            width: 100%
+          }
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: paragraph1,
+
+            paragraph1 = text : prose.paragraph {
+              contents: "This is a part of my Tailwind CSS Config, where I store some global stuff. In our case the typography and screens stuff is relevant."
+            }
+          }
+        }
+
+        screens = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: [code, words],
+
+          code = frame : snippets.screens {
+            width: 100%
+          }
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: paragraph1,
+
+            paragraph1 = text : prose.paragraph {
+              contents: "Here I get my breakpoint values from the tailwind.settings.js file, which are stored there, without unit, as REM values and then convert them to pixels, since I use the breakpoints within TailwindCSS with pixel values.",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [41, 61]
+            }
+          }
+        }
+
+        fontSizes = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: [code, words],
+
+          code = frame : snippets.fontSizes {
+            width: 100%
+          }
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: [paragraph1, paragraph2, paragraph3],
+
+            paragraph1 = text : prose.paragraph {
+              contents: "Let's move on to the most exciting config file. In the tailwind.settings.fontSizes.js file, we assemble our clamp property. First, we get some settings from tailwind.config.js, and then there are two helper functions.",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [51, 85],
+              subrange[1].font-style: "SemiBold",
+              subrange[1].range: [157, 176]
+            }
+
+            paragraph2 = text : prose.paragraph {
+              contents: "One is calcMulti, where we simply calculate the minimum and maximum font sizes depending on our multiplier. The whole thing happens without units and in REM.",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [7, 78]
+            }
+
+            paragraph3 = text : prose.paragraph {
+              contents: "The second helper function clamp assembles our clamp property. Details about this calculation can be found here: Fluid-responsive font-size calculator, where everything is explained quite well.",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [27, 32],
+              subrange[1].range: [113, 151],
+              subrange[1].underline: .single
+            }
+          }
+        }
+
+        config = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: [code, words],
+
+          code = frame : snippets.config {
+            width: 100%
+          }
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: paragraph1,
+
+            paragraph1 = text : prose.paragraph {
+              contents: "Our tailwind.config.js then looks like this (shortened version)."
+            }
+          }
+        }
+
+        output = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+          children: [words, code],
+
+          words = frame {
+            width: 100%,
+            layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+            children: [heading, paragraph1, paragraph2],
+
+            heading = text : prose.heading2 {
+              contents: "Final output"
+            }
+
+            paragraph1 = text : prose.paragraph {
+              contents: "If we look at the whole thing in the DEV tools in the browser, we see the following line of code for our body font (.text-base). This means nothing else than that our body font has a minimum value of: 1.125rem (18px) and a maximum value of 1.25rem (20px). Everything in between is fluid. The minimum value in our example starts at 20rem (320px), and the maximum value is reached at 96rem (1536px). That means the middle value controls everything in between. No more breakpoints are needed. Love it!",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [117, 126],
+              subrange[1].font-style: "SemiBold",
+              subrange[1].range: [183, 216],
+              subrange[2].font-style: "SemiBold",
+              subrange[2].range: [223, 254],
+              subrange[3].font-style: "SemiBold",
+              subrange[3].range: [321, 345],
+              subrange[4].font-style: "SemiBold",
+              subrange[4].range: [371, 396]
+            }
+
+            paragraph2 = text : prose.paragraph {
+              contents: "The example .text-5xl shows the whole thing with the multiplier 6. In this case, this is my H1.",
+              subrange[0].font-style: "SemiBold",
+              subrange[0].range: [12, 21],
+              subrange[1].font-style: "SemiBold",
+              subrange[1].range: [92, 94]
+            }
+          }
+
+          code = frame : snippets.typography {
+            width: 100%
+          }
+        }
+
+        topics = frame {
+          display: .none,
+          layout: {stack: {item-gap: space.step.s-16}},
+          children: [label, tailwind, tailwindcss, css, utilityfirst],
+
+          label = text {
+            fill: c.t.muted,
+            contents: "Topics",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          tailwind = text {
+            fill: c.t.ink,
+            contents: "tailwind",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text,
+            underline: .single
+          }
+
+          tailwindcss = text {
+            fill: c.t.ink,
+            contents: "tailwindcss",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text,
+            underline: .single
+          }
+
+          css = text {
+            fill: c.t.ink,
+            contents: "css",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text,
+            underline: .single
+          }
+
+          utilityfirst = text {
+            fill: c.t.ink,
+            contents: "utility-first",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text,
+            underline: .single
+          }
+        }
+      }
+    }
+
+    postNavigation = frame : more.entryNavigation {
+      width: 90%,
+      max-width: space.page.max
+    }
+  }
+
+  footer = frame : chrome.footer {
+    width: 100%
+  }
+}

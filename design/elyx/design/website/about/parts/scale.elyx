@@ -1,0 +1,61 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+
+export profile = frame {
+  left: 0px,
+  top: 0px,
+  width: space.page.max,
+  layout: {stack: {direction: .column, item-gap: space.step.s-64}},
+  children: [statement, details],
+
+  statement = text {
+    width: 1000px,
+    fill: c.t.ink,
+    contents: "I create and build websites that convey a sense of joy and comfort, inviting the user to return. One part here is the graphical work, but more interesting is the tech stack and its implementation.",
+    font-size: font.size.x2,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.snug
+  }
+
+  details = frame {
+    width: 100%,
+    layout: {stack: {item-gap: space.step.s-64}},
+    children: [stackText, galleryText],
+
+    stackText = text {
+      width: 560px,
+      fill: c.t.ink,
+      subrange: [
+        {range: [53, 65], underline: .single},
+        {range: [67, 72], underline: .single},
+        {range: [74, 80], underline: .single},
+        {range: [82, 92], underline: .single},
+        {range: [98, 103], underline: .single},
+        {range: [144, 153], underline: .single}
+      ],
+      contents: "My current tech stack resembles the following: HTML, Tailwind CSS, React, Svelte, TypeScript, and Astro. As a backend system, I have been using Craft CMS for years now. It's pretty awesome and flexible, and a joy to work with. The development part is essential because I constantly improve my skills and stay up-to-date with new methods and technology. Moreover, it presents an excellent change to the design part.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.loose,
+      letter-spacing: font.tracking.text
+    }
+
+    galleryText = text {
+      width: 290px,
+      fill: c.t.ink,
+      subrange: {range: [30, 50], underline: .single},
+      contents: "I'm also managing the website Best Website Gallery, a gallery showcasing the best websites the internet has to offer.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.loose,
+      letter-spacing: font.tracking.text
+    }
+  }
+}

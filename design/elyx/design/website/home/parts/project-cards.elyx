@@ -1,0 +1,690 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/icons/arrow-left-outline.svg" as prev
+import "../../../system/icons.elyx" as ui
+import "resources/images/projects/best-website-gallery-home.png" as best
+import "resources/images/apps/sunny16-paper-sky-main.jpg" as sky
+import "resources/images/apps/sunny16-top-plate-main.jpg" as meter
+import "resources/images/apps/sunny16-iris-main.jpg" as lens
+import "resources/images/apps/sunny16-postcards-main.jpg" as house
+import "resources/images/apps/primer-1-index.png" as indexShot
+import "resources/images/apps/primer-3-preset-slideout.png" as presetShot
+import "resources/images/apps/orrery-banner-16x10.png" as graph
+
+export sunny = frame : surface.stageSunny {
+  left: 0px,
+  top: 0px,
+  width: 1296px,
+  height: space.page.stage-height,
+  overflow: .clip,
+  overrides: [
+    insert(fourLooks, after = .nil),
+    insert(details, after = fourLooks),
+    insert(controls, after = details)
+  ],
+
+  fourLooks = frame {
+    top: space.gap.pad-stage,
+    right: space.gap.pad-stage,
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [paperSky, details],
+
+    paperSky = frame {
+      width: 295px,
+      height: 464px,
+      corner-radius: rad.r.photo,
+      corner-smoothing: 1,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -1px,
+        top: -34px,
+        width: 297px,
+        height: 646px,
+        fill: {image: {ref: sky}}
+      }
+    }
+
+    details = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [topPlate, pair],
+
+      topPlate = frame {
+        width: 342px,
+        height: 218px,
+        corner-radius: rad.r.photo,
+        corner-smoothing: 1,
+        overflow: .clip,
+        children: image,
+
+        image = frame {
+          left: 0px,
+          top: -91px,
+          width: 342px,
+          height: 745px,
+          fill: {image: {ref: meter}}
+        }
+      }
+
+      pair = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [iris, postcards],
+
+        iris = frame {
+          width: 166px,
+          height: 235px,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          overflow: .clip,
+          children: image,
+
+          image = frame {
+            left: -65px,
+            top: -94px,
+            width: 296px,
+            height: 644px,
+            fill: {image: {ref: lens}}
+          }
+        }
+
+        postcards = frame {
+          width: 166px,
+          height: 235px,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          overflow: .clip,
+          children: image,
+
+          image = frame {
+            left: -124px,
+            top: -146px,
+            width: 387px,
+            height: 841px,
+            fill: {image: {ref: house}}
+          }
+        }
+      }
+    }
+  }
+
+  details = frame {
+    left: space.gap.pad-stage,
+    top: space.gap.pad-stage,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [app, copy, detail],
+
+    app = frame : ui.sunny {}
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [nameAndStatus, summary],
+
+      nameAndStatus = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [title, status],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Sunny16",
+          font-size: font.size.x4,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        status = text {
+          fill: c.t.muted,
+          contents: "Coming in January",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      summary = text {
+        width: 345px,
+        fill: c.t.ink,
+        contents: "A trusty old photo rule\nin your pocket.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    detail = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "View project",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 19px,
+        height: 19px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  controls = frame {
+    left: space.gap.pad-stage,
+    bottom: space.gap.pad-stage,
+    width: 364px,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [views, arrows],
+
+    views = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: name,
+
+      name = text {
+        fill: c.t.ink,
+        contents: "Four looks",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    arrows = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [previous, nextView],
+
+      previous = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: prev
+        }
+      }
+
+      nextView = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+}
+
+export gallery = frame : surface.stageGallery {
+  left: 0px,
+  top: 760px,
+  width: 1296px,
+  height: space.page.stage-height,
+  overflow: .clip,
+  overrides: [
+    insert(website, after = .nil),
+    insert(details, after = website),
+    insert(controls, after = details)
+  ],
+
+  website = frame : surface.window {
+    top: space.gap.pad-stage,
+    right: space.gap.pad-stage,
+    width: 648px,
+    height: 537px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+
+    image = frame {
+      left: 0px,
+      top: 0px,
+      width: 648px,
+      height: 608px,
+      fill: {image: {ref: best}}
+    }
+  }
+
+  details = frame {
+    left: space.gap.pad-stage,
+    top: space.gap.pad-stage,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [app, copy],
+
+    app = frame : ui.gallery {}
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [nameAndStatus, summary],
+
+      nameAndStatus = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: title,
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Best Website Gallery",
+          font-size: font.size.x4,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+      }
+
+      summary = text {
+        width: 345px,
+        fill: c.t.ink,
+        contents: "Hand-picked web design inspiration since 2008.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+  }
+
+  controls = frame {
+    left: space.gap.pad-stage,
+    bottom: space.gap.pad-stage,
+    width: 364px,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: visit,
+
+    visit = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "Visit website",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+}
+
+export orrery = frame : surface.stageOrrery {
+  left: 0px,
+  top: 1520px,
+  width: 1296px,
+  height: space.page.stage-height,
+  overflow: .clip,
+  overrides: [
+    insert(model, after = .nil),
+    insert(details, after = model),
+    insert(controls, after = details)
+  ],
+
+  model = frame {
+    top: 0px,
+    right: 0px,
+    width: 748px,
+    height: 560px,
+    overflow: .clip,
+    children: image,
+
+    image = frame {
+      left: -726px,
+      top: -200px,
+      width: 1613px,
+      height: 1008px,
+      fill: {image: {ref: graph}}
+    }
+  }
+
+  details = frame {
+    left: space.gap.pad-stage,
+    top: space.gap.pad-stage,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [app, copy, detail],
+
+    app = frame : ui.orrery {
+      border[0].color: oklch(100%, 0, 0deg, 16.8627%)
+    }
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [nameAndStatus, summary],
+
+      nameAndStatus = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [title, status],
+
+        title = text {
+          fill: c.t.white,
+          contents: "Orrery",
+          font-size: font.size.x4,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        status = text {
+          fill: c.t.dot,
+          contents: "Craft CMS plugin",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      summary = text {
+        width: 345px,
+        fill: c.t.white,
+        contents: "A live map of your Craft CMS content model.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    detail = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.white,
+        contents: "View project",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 19px,
+        height: 19px,
+        fill: c.t.white,
+        contents: next
+      }
+    }
+  }
+
+  controls = frame {
+    left: space.gap.pad-stage,
+    bottom: space.gap.pad-stage,
+    width: 364px,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: switcher,
+
+    switcher = frame : surface.wellDark {
+      width: .auto,
+      height: .auto,
+      padding-top: space.step.s-4,
+      padding-left: space.step.s-4,
+      padding-bottom: space.step.s-4,
+      padding-right: space.step.s-4,
+      layout.stack.align-items: .center,
+      overrides: [insert(view0, after = .nil), insert(view1, after = view0)],
+
+      view0 = frame {
+        height: 36px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: c.t.white,
+        corner-radius: 22px,
+        padding: [0px, space.step.s-16],
+        children: label,
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Graph",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      view1 = frame {
+        height: 36px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: 22px,
+        padding: [0px, space.step.s-16],
+        children: label,
+
+        label = text {
+          fill: c.t.white,
+          contents: "Layout",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export primer = frame : surface.stagePrimer {
+  left: 0px,
+  top: 2280px,
+  width: 1296px,
+  height: space.page.stage-height,
+  overflow: .clip,
+  overrides: [
+    insert(index, after = .nil),
+    insert(drawer, after = index),
+    insert(details, after = drawer),
+    insert(controls, after = details)
+  ],
+
+  index = frame : surface.window {
+    top: 71px,
+    right: 66px,
+    width: 632px,
+    height: 337px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+
+    image = frame {
+      left: -177px,
+      top: -83px,
+      width: 1131px,
+      height: 707px,
+      fill: {image: {ref: indexShot}}
+    }
+  }
+
+  drawer = frame : surface.window {
+    top: 123px,
+    right: space.gap.pad-stage,
+    width: 419px,
+    height: 370px,
+    overflow: .clip,
+    overrides: [insert(image, after = .nil)],
+
+    image = frame {
+      left: -573px,
+      top: 0px,
+      width: 1273px,
+      height: 795px,
+      fill: {image: {ref: presetShot}}
+    }
+  }
+
+  details = frame {
+    left: space.gap.pad-stage,
+    top: space.gap.pad-stage,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [app, copy, detail],
+
+    app = frame : ui.primer {}
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [nameAndStatus, summary],
+
+      nameAndStatus = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [title, status],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Primer",
+          font-size: font.size.x4,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        status = text {
+          fill: c.t.muted,
+          contents: "Craft CMS plugin",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      summary = text {
+        width: 345px,
+        fill: c.t.ink,
+        contents: "Set the right defaults for\nyour entries, if needed.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    detail = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "View project",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 19px,
+        height: 19px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  controls = frame {
+    left: space.gap.pad-stage,
+    bottom: space.gap.pad-stage,
+    width: 364px,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: switcher,
+
+    switcher = frame : surface.well {
+      width: .auto,
+      height: .auto,
+      padding-top: space.step.s-4,
+      padding-left: space.step.s-4,
+      padding-bottom: space.step.s-4,
+      padding-right: space.step.s-4,
+      layout.stack.align-items: .center,
+      overrides: [insert(view0, after = .nil), insert(view1, after = view0)],
+
+      view0 = frame : surface.pill {
+        width: .auto,
+        height: 36px,
+        padding-top: 0px,
+        padding-left: space.step.s-16,
+        padding-bottom: 0px,
+        padding-right: space.step.s-16,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "Presets",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      view1 = frame {
+        height: 36px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: 22px,
+        padding: [0px, space.step.s-16],
+        children: label,
+
+        label = text {
+          fill: c.t.ink,
+          contents: "New entry",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}

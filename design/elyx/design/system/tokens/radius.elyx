@@ -1,0 +1,11 @@
+// Alle Ecken sind Squircles (corner-smoothing: 1). Knöpfe sind rund.
+export r = tokens {
+  small: 8,
+  photo: 12,
+  window: 16,
+  icon: 17,
+  card: 20,
+  tab: 26,
+  stage: 34,
+  round: 22
+}

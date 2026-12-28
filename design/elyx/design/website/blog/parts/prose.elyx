@@ -1,0 +1,123 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/type.elyx" as font
+import "./tokens.elyx" as read
+
+// Der erste Absatz eines Beitrags, automatisch größer.
+export lead = text {
+  left: 0px,
+  top: 420px,
+  width: 1000px,
+  fill: c.t.ink,
+  contents: "Der erste Absatz.",
+  font-size: font.size.x2,
+  font-family: "Figtree",
+  font-style: "Regular",
+  line-height: font.leading.loose,
+  letter-spacing: font.tracking.snug
+}
+
+export leadPhone = text {
+  left: 1000px,
+  top: 420px,
+  width: 342px,
+  fill: c.t.ink,
+  contents: "Der erste Absatz.",
+  font-size: font.size.xl,
+  font-family: "Figtree",
+  font-style: "Regular",
+  line-height: font.leading.loose,
+  letter-spacing: font.tracking.snug
+}
+
+export paragraph = text {
+  left: 0px,
+  top: 0px,
+  width: 720px,
+  fill: c.t.ink,
+  contents: "Ein Absatz.",
+  font-size: font.size.lg,
+  font-family: "Figtree",
+  font-style: "Regular",
+  line-height: read.leading.body,
+  letter-spacing: font.tracking.text
+}
+
+export paragraphPhone = text {
+  left: 1000px,
+  top: 0px,
+  width: 342px,
+  fill: c.t.ink,
+  contents: "Ein Absatz.",
+  font-size: font.size.base,
+  font-family: "Figtree",
+  font-style: "Regular",
+  line-height: read.leading.body,
+  letter-spacing: font.tracking.text
+}
+
+export heading2 = text {
+  left: 0px,
+  top: 100px,
+  width: 720px,
+  fill: c.t.ink,
+  contents: "Überschrift 2",
+  font-size: font.size.x3,
+  font-family: "Figtree",
+  font-style: "SemiBold",
+  line-height: font.leading.tight,
+  letter-spacing: font.tracking.tight
+}
+
+export heading2Phone = text {
+  left: 1000px,
+  top: 100px,
+  width: 342px,
+  fill: c.t.ink,
+  contents: "Überschrift 2",
+  font-size: font.size.x2,
+  font-family: "Figtree",
+  font-style: "SemiBold",
+  line-height: font.leading.tight,
+  letter-spacing: font.tracking.tight
+}
+
+export heading3 = text {
+  left: 0px,
+  top: 200px,
+  width: 720px,
+  fill: c.t.ink,
+  contents: "Überschrift 3",
+  font-size: font.size.xl,
+  font-family: "Figtree",
+  font-style: "SemiBold",
+  line-height: font.leading.tight,
+  letter-spacing: font.tracking.snug
+}
+
+export heading3Phone = text {
+  left: 1000px,
+  top: 200px,
+  width: 342px,
+  fill: c.t.ink,
+  contents: "Überschrift 3",
+  font-size: font.size.lg,
+  font-family: "Figtree",
+  font-style: "SemiBold",
+  line-height: font.leading.text,
+  letter-spacing: font.tracking.snug
+}
+
+export caption = text {
+  left: 0px,
+  top: 300px,
+  width: 720px,
+  fill: c.t.muted,
+  contents: "Eine Bildunterschrift.",
+  font-size: font.size.sm,
+  font-family: "Figtree",
+  font-style: "Regular",
+  line-height: font.leading.loose,
+  letter-spacing: font.tracking.text
+}

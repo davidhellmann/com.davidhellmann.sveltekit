@@ -1,0 +1,373 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "../../system/surfaces.elyx" as surface
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/icons/arrow-left-outline.svg" as prev
+
+// Einstieg der Hauptseiten: Work, Projects, Blog, Photos, About.
+export pageSentence = frame {
+  doc: "Einstieg der Hauptseiten: ein fetter Satz, der Anfang dunkel, der Rest grau.",
+  left: 0px,
+  top: 1200px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-top: space.step.s-64,
+  children: title,
+
+  title = text {
+    width: 100%,
+    fill: c.t.muted,
+    subrange: {range: [0, 9], fill: c.t.ink},
+    contents: "Page name and one short sentence.",
+    font-size: font.size.sentence,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.sentence,
+    letter-spacing: font.tracking.hero
+  }
+}
+
+export pageSentencePhone = frame {
+  doc: "Einstieg der Hauptseiten: ein fetter Satz, der Anfang dunkel, der Rest grau.",
+  left: 0px,
+  top: 1500px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  padding-top: space.step.s-24,
+  children: title,
+
+  title = text {
+    width: 100%,
+    fill: c.t.muted,
+    subrange: {range: [0, 9], fill: c.t.ink},
+    contents: "Page name and one short sentence.",
+    font-size: font.size.sentence-phone,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.sentence,
+    letter-spacing: font.tracking.hero
+  }
+}
+
+// Einstieg der Kategorieseiten.
+export pageWord = frame {
+  doc: "Einstieg der Kategorien: ein fettes Wort, höchstens 320 px. Lange Wörter werden kleiner, bis sie in die Breite passen.",
+  left: 0px,
+  top: 1800px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-top: space.step.s-24,
+  children: hold,
+
+  hold = frame {
+    width: 100%,
+    height: 288px,
+    children: title,
+
+    title = text {
+      left: 0px,
+      top: 0px,
+      fill: c.t.ink,
+      contents: "Word",
+      font-size: font.size.word,
+      font-family: "Figtree",
+      font-style: "Bold",
+      line-height: font.leading.word,
+      letter-spacing: font.tracking.word
+    }
+  }
+}
+
+export pageWordPhone = frame {
+  doc: "Einstieg der Kategorien: ein fettes Wort, höchstens 320 px. Lange Wörter werden kleiner, bis sie in die Breite passen.",
+  left: 0px,
+  top: 2300px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  padding-top: space.step.s-16,
+  children: hold,
+
+  hold = frame {
+    width: 100%,
+    height: 112px,
+    children: title,
+
+    title = text {
+      left: 0px,
+      top: 0px,
+      fill: c.t.ink,
+      contents: "Word",
+      font-size: 124,
+      font-family: "Figtree",
+      font-style: "Bold",
+      line-height: font.leading.word,
+      letter-spacing: font.tracking.word
+    }
+  }
+}
+
+// Titel der Beiträge.
+export pageHeading = frame {
+  doc: "Titel der Beiträge und Galerien: links, größer als der Satz der Hauptseiten, ganz dunkel. Darunter Datum und Kategorie.",
+  left: 2000px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+  padding-top: space.step.s-32,
+  padding-bottom: space.step.s-64,
+  children: [back, title, meta],
+
+  back = frame {
+    layout: {stack: {}},
+    padding-bottom: space.step.s-16,
+    children: button,
+
+    button = frame : backButton {
+      left: 0px,
+      top: 0px
+    }
+  }
+
+  title = text {
+    width: 100%,
+    fill: c.t.ink,
+    contents: "Page title",
+    font-size: font.size.headline,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.sentence,
+    letter-spacing: font.tracking.hero
+  }
+
+  meta = text {
+    width: 100%,
+    fill: c.t.muted,
+    contents: "7 May 2021  ·  Development",
+    font-size: font.size.lg,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export pageHeadingPhone = frame {
+  doc: "Titel der Beiträge und Galerien: links, so groß wie der Satz der Hauptseiten, ganz dunkel. Darunter Datum und Kategorie.",
+  left: 2000px,
+  top: 500px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  padding-top: space.step.s-24,
+  padding-bottom: space.step.s-32,
+  children: [back, title, meta],
+
+  back = frame {
+    layout: {stack: {}},
+    padding-bottom: space.step.s-8,
+    children: button,
+
+    button = frame : backButton {
+      left: 0px,
+      top: 0px
+    }
+  }
+
+  title = text {
+    width: 100%,
+    fill: c.t.ink,
+    contents: "Page title",
+    font-size: font.size.sentence-phone,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.sentence,
+    letter-spacing: font.tracking.hero
+  }
+
+  meta = text {
+    width: 100%,
+    fill: c.t.muted,
+    contents: "7 May 2021  ·  Development",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+// Alter mittiger Titel, nur noch bei den Galerien.
+export pageTitle = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-16}
+  },
+  padding-top: space.step.s-64,
+  padding-bottom: space.step.s-64,
+  children: [title, lead],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "Page title",
+    font-size: font.size.x6,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.hero,
+    letter-spacing: font.tracking.hero,
+    align: .center
+  }
+
+  lead = text {
+    width: 760px,
+    fill: c.t.muted,
+    contents: "One or two calm lines about this page.",
+    font-size: font.size.xl,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.snug,
+    align: .center
+  }
+}
+
+export pageTitlePhone = frame {
+  left: 0px,
+  top: 400px,
+  width: 342px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-12}
+  },
+  padding-top: space.step.s-32,
+  padding-bottom: space.step.s-48,
+  children: [title, lead],
+
+  title = text {
+    width: 342px,
+    fill: c.t.ink,
+    contents: "Page title",
+    font-size: font.size.x5,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.hero,
+    letter-spacing: font.tracking.hero,
+    align: .center
+  }
+
+  lead = text {
+    width: 320px,
+    fill: c.t.muted,
+    contents: "One or two calm lines about this page.",
+    font-size: font.size.lg,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text,
+    align: .center
+  }
+}
+
+// Überschrift eines Abschnitts mit Link rechts.
+export sectionHeading = frame {
+  left: 0px,
+  top: 800px,
+  width: 1380px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  children: [title, more],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "Section",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  more = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [label, arrow],
+
+    label = text {
+      fill: c.t.ink,
+      contents: "All items",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+}
+
+// Runder Knopf mit Pfeil.
+export arrowLeft = frame : surface.button {
+  left: 0px,
+  top: 1000px,
+  overrides: [insert(arrow, after = .nil)],
+
+  arrow = asset {
+    left: 12px,
+    top: 12px,
+    width: 20px,
+    height: 20px,
+    fill: c.t.ink,
+    contents: prev
+  }
+}
+
+export arrowRight = frame : surface.button {
+  left: 200px,
+  top: 1000px,
+  overrides: [insert(arrow, after = .nil)],
+
+  arrow = asset {
+    left: 12px,
+    top: 12px,
+    width: 20px,
+    height: 20px,
+    fill: c.t.ink,
+    contents: next
+  }
+}
+
+export backButton = frame : surface.button {
+  doc: "Zurück zur Übersicht, an dieselbe Stelle in der Liste.",
+  left: 2000px,
+  top: 900px,
+  width: .auto,
+  height: 44px,
+  padding-left: space.step.s-16,
+  padding-right: space.step.s-16,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: space.step.s-8,
+  overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+  sign = asset {
+    width: 18px,
+    height: 18px,
+    fill: c.t.ink,
+    contents: prev
+  }
+
+  label = text {
+    fill: c.t.ink,
+    contents: "All posts",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}

@@ -1,0 +1,382 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "resources/images/brand/set/signet.svg" as mark
+import "../../system/logo.elyx" as id
+
+export footer = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 400px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.dark,
+  overflow: .clip,
+  padding-top: space.step.s-64,
+  children: [loopMark, content],
+
+  loopMark = asset {
+    top: 14px,
+    right: -68px,
+    width: 503px,
+    height: 522px,
+    ignore-stack: .true,
+    fill: c.t.dark-mark,
+    contents: mark
+  }
+
+  content = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column, item-gap: space.step.s-64}},
+    children: [index, legal],
+
+    index = frame {
+      width: 73%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [identity, pages, social],
+
+      identity = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+        children: [brand, city],
+
+        brand = frame : id.logoFooter {}
+
+        city = text {
+          fill: c.t.dim,
+          contents: "Linz, Austria",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      pages = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [pages0, pages1, pages2, pages3, pages4, pages5],
+
+        pages0 = text {
+          fill: c.t.white,
+          contents: "Home",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages1 = text {
+          fill: c.t.white,
+          contents: "Work",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages2 = text {
+          fill: c.t.white,
+          contents: "Projects",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages3 = text {
+          fill: c.t.white,
+          contents: "Blog",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages4 = text {
+          fill: c.t.white,
+          contents: "Photos",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages5 = text {
+          fill: c.t.white,
+          contents: "About",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      social = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [social0, social1, social2, social3, social4],
+
+        social0 = text {
+          fill: c.t.white,
+          contents: "GitHub",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social1 = text {
+          fill: c.t.white,
+          contents: "Instagram",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social2 = text {
+          fill: c.t.white,
+          contents: "Twitter",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social3 = text {
+          fill: c.t.white,
+          contents: "LinkedIn",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social4 = text {
+          fill: c.t.white,
+          contents: "RSS",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    legal = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+      children: [notice, privacy],
+
+      notice = text {
+        fill: c.t.dim,
+        contents: "Legal notice",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+
+      privacy = text {
+        fill: c.t.dim,
+        contents: "Privacy policy",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export footerPhone = frame {
+  left: 0px,
+  top: 1120px,
+  width: 390px,
+  height: 534px,
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [loopMark, content],
+
+  loopMark = asset {
+    left: 207px,
+    top: 244px,
+    width: 275px,
+    height: 285.5px,
+    fill: c.t.dark-mark,
+    contents: mark
+  }
+
+  content = frame {
+    left: space.step.s-24,
+    top: space.step.s-48,
+    layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+    children: [brand, links, legal],
+
+    brand = frame : id.logoFooter {}
+
+    links = frame {
+      layout: {stack: {item-gap: space.step.s-64}},
+      children: [pages, social],
+
+      pages = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+        children: [pages0, pages1, pages2, pages3, pages4, pages5],
+
+        pages0 = text {
+          fill: c.t.white,
+          contents: "Home",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages1 = text {
+          fill: c.t.white,
+          contents: "Work",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages2 = text {
+          fill: c.t.white,
+          contents: "Projects",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages3 = text {
+          fill: c.t.white,
+          contents: "Blog",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages4 = text {
+          fill: c.t.white,
+          contents: "Photos",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        pages5 = text {
+          fill: c.t.white,
+          contents: "About",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      social = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+        children: [social0, social1, social2, social3, social4],
+
+        social0 = text {
+          fill: c.t.white,
+          contents: "GitHub",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social1 = text {
+          fill: c.t.white,
+          contents: "Instagram",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social2 = text {
+          fill: c.t.white,
+          contents: "Twitter",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social3 = text {
+          fill: c.t.white,
+          contents: "LinkedIn",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+
+        social4 = text {
+          fill: c.t.white,
+          contents: "RSS",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    legal = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+      children: [notice, privacy],
+
+      notice = text {
+        fill: c.t.dim,
+        contents: "Legal notice",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+
+      privacy = text {
+        fill: c.t.dim,
+        contents: "Privacy policy",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}

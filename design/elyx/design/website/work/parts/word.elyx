@@ -1,0 +1,66 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "./detail.elyx" as pictures
+
+// Ein Projekt im Textblock: Name, kleine Angaben, Ausschnitt.
+export word = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+  children: [project, notes, detail],
+
+  project = text {
+    fill: c.t.ink,
+    contents: "Fanatic",
+    font-size: font.size.x6,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.hero,
+    letter-spacing: font.tracking.hero
+  }
+
+  notes = frame {
+    layout: {stack: {direction: .column}},
+    children: [yearAndKind, client, agency],
+
+    yearAndKind = text {
+      fill: c.t.ink,
+      contents: "2016  Agency",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    client = text {
+      fill: c.t.muted,
+      contents: "for Boards & More GmbH",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    agency = text {
+      fill: c.t.muted,
+      contents: "at Fork Unstable Media",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  detail = frame : pictures.detail {
+    width: 120px,
+    height: 68px,
+    corner-radius: rad.r.photo
+  }
+}

@@ -1,0 +1,124 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/space.elyx" as space
+import "../../shared/page.elyx" as titles
+import "./project-tile.elyx" as tiles
+
+export moreWork = frame {
+  doc: "prev und next. Dieselbe Kachel wie in der Übersicht, das Fenster fährt beim Klick in die nächste Projektseite.",
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+  children: [heading, projects],
+
+  heading = frame : titles.sectionHeading {
+    width: 100%,
+
+    title {
+      contents: "More work"
+    }
+
+    more {
+      label {
+        contents: "All work"
+      }
+    }
+  }
+
+  projects = frame {
+    width: 100%,
+    layout: {grid: {columns: [1fr, 1fr], column-gap: space.gap.card}},
+    children: [earlier, later],
+
+    earlier = frame : tiles.projectTile {
+      width: 100%,
+
+      window {
+        viewport {
+          height: 320px
+        }
+      }
+    }
+
+    later = frame : tiles.projectTile {
+      width: 100%,
+
+      window {
+        viewport {
+          height: 320px
+        }
+      }
+    }
+  }
+}
+
+export moreWorkSingle = frame {
+  doc: "Erstes und letztes Projekt haben nur einen Nachbarn. Der bekommt die ganze Breite.",
+  left: 0px,
+  top: 800px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+  children: [heading, later],
+
+  heading = frame : titles.sectionHeading {
+    width: 100%,
+
+    title {
+      contents: "More work"
+    }
+
+    more {
+      label {
+        contents: "All work"
+      }
+    }
+  }
+
+  later = frame : tiles.projectTile {
+    width: 100%,
+
+    window {
+      viewport {
+        height: 420px
+      }
+    }
+  }
+}
+
+export moreWorkPhone = frame {
+  left: 1700px,
+  top: 0px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+  children: [heading, later],
+
+  heading = frame : titles.sectionHeading {
+    width: 100%,
+
+    title {
+      contents: "More work"
+    }
+
+    more {
+      label {
+        contents: "All work"
+      }
+    }
+  }
+
+  later = frame : tiles.projectTilePhone {
+    width: 342px,
+
+    caption {
+      titleLine {
+        kindAndYear {
+          kind {
+            display: .visible,
+            contents: "Next"
+          }
+        }
+      }
+    }
+  }
+}

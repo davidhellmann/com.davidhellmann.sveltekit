@@ -1,0 +1,54 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/website/projects/parts/bentos-phone.elyx" as list
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/radius.elyx" as rad
+import "design/website/shared/header.elyx" as bar
+import "design/website/shared/page.elyx" as titles
+import "design/website/shared/footer.elyx" as chrome
+
+@with-context(viewport="mobile")
+file {}
+
+export ProjectsPhone = frame {
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, align-items: .center}},
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.tab, rad.r.tab],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: [header, opener, gap0, projects],
+
+    header = frame : bar.headerPhone {}
+
+    opener = frame : titles.pageSentencePhone {
+      title {
+        subrange[0].range: [0, 16],
+        subrange[0].fill[0].color: c.t.ink,
+        contents: "Projects I build on the side: apps, websites and plugins."
+      }
+    }
+
+    gap0 = frame {
+      width: 100%,
+      height: 64px
+    }
+
+    projects = frame : list.bentosPhone {
+      left: 0px,
+      top: 0px
+    }
+  }
+
+  footer = frame : chrome.footerPhone {}
+}

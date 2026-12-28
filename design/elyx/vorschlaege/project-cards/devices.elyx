@@ -1,0 +1,184 @@
+import "design/system/tokens/colors.elyx" as c
+import "resources/images/apps/fieldbook-screenFilter.png" as phoneShot
+import "resources/images/projects/fieldbook-ipad.jpg" as tabletShot
+
+export phone = frame {
+  left: 0px,
+  top: 0px,
+  width: 291px,
+  height: 607px,
+  fill: {
+    linear-gradient: {
+      angle: 115deg,
+      stops: [
+        stop(0%, oklch(78%, 0.008, 255deg)),
+        stop(18%, oklch(45%, 0.01, 258deg)),
+        stop(50%, oklch(62%, 0.01, 256.0001deg)),
+        stop(82%, oklch(36%, 0.01, 258deg)),
+        stop(100%, oklch(66%, 0.009, 255deg))
+      ]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 2px),
+        blur-radius: 4px,
+        spread: -1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 10px),
+        blur-radius: 20px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+        offset: point(0px, 28px),
+        blur-radius: 56px,
+        spread: -14px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+        offset: point(0px, 56px),
+        blur-radius: 96px,
+        spread: -24px
+      }
+    }
+  ],
+  corner-radius: 50.5px,
+  corner-smoothing: 0.6,
+  children: bezel,
+
+  bezel = frame {
+    left: 2.5px,
+    top: 2.5px,
+    width: 286px,
+    height: 602px,
+    fill: c.t.black,
+    corner-radius: 48px,
+    corner-smoothing: 0.6,
+    children: display,
+
+    display = frame {
+      left: 8px,
+      top: 8px,
+      width: 270px,
+      height: 586px,
+      corner-radius: 40px,
+      corner-smoothing: 0.6,
+      overflow: .clip,
+      children: [picture, island],
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 270px,
+        height: 586px,
+        fill: {image: {ref: phoneShot}}
+      }
+
+      island = frame {
+        left: 97px,
+        top: 10px,
+        width: 76px,
+        height: 22px,
+        fill: c.t.black,
+        corner-radius: 11px
+      }
+    }
+  }
+}
+
+export tablet = frame {
+  left: 420px,
+  top: 0px,
+  width: 895px,
+  height: 635.7px,
+  fill: {
+    linear-gradient: {
+      angle: 115deg,
+      stops: [
+        stop(0%, oklch(78%, 0.008, 255deg)),
+        stop(18%, oklch(45%, 0.01, 258deg)),
+        stop(50%, oklch(62%, 0.01, 256.0001deg)),
+        stop(82%, oklch(36%, 0.01, 258deg)),
+        stop(100%, oklch(66%, 0.009, 255deg))
+      ]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 2px),
+        blur-radius: 4px,
+        spread: -1px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+        offset: point(0px, 10px),
+        blur-radius: 20px,
+        spread: -6px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 14%),
+        offset: point(0px, 28px),
+        blur-radius: 56px,
+        spread: -14px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+        offset: point(0px, 56px),
+        blur-radius: 96px,
+        spread: -24px
+      }
+    }
+  ],
+  corner-radius: 35.5px,
+  corner-smoothing: 0.6,
+  children: bezel,
+
+  bezel = frame {
+    left: 2.5px,
+    top: 2.5px,
+    width: 890px,
+    height: 630.7px,
+    fill: c.t.black,
+    corner-radius: 33px,
+    corner-smoothing: 0.6,
+    children: display,
+
+    display = frame {
+      left: 15px,
+      top: 15px,
+      width: 860px,
+      height: 600.7px,
+      corner-radius: 18px,
+      corner-smoothing: 0.6,
+      overflow: .clip,
+      children: picture,
+
+      picture = frame {
+        left: 0px,
+        top: 0px,
+        width: 860px,
+        height: 600.7px,
+        fill: {image: {ref: tabletShot}}
+      }
+    }
+  }
+}

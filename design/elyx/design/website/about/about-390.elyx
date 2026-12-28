@@ -1,0 +1,1017 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "resources/images/ink/david-glasses.png" as ink
+import "resources/images/about/LEICA-Q3-43_L1003217.jpg" as picLEICAQ343L1003217
+import "resources/images/about/LEICA-Q3-43_L1003219.jpg" as picLEICAQ343L1003219
+import "resources/images/about/LEICA-Q3-43_L1003283.jpg" as picLEICAQ343L1003283
+import "resources/images/about/LEICA-Q3-43_L1003435.jpg" as picLEICAQ343L1003435
+import "resources/images/about/LEICA-Q3-43_L1003195.jpg" as picLEICAQ343L1003195
+import "resources/images/about/LEICA-Q3-43_L1002595.jpg" as picLEICAQ343L1002595
+import "resources/images/about/Budapest-2017-0001.jpg" as picBudapest20170001
+import "resources/images/about/Budapest-2017-0003.jpg" as picBudapest20170003
+import "resources/images/about/Budapest-2017-0004.jpg" as picBudapest20170004
+import "resources/images/about/Budapest-2017-0010.jpg" as picBudapest20170010
+import "resources/images/about/Budapest-2017-0023.jpg" as picBudapest20170023
+import "resources/images/about/Budapest-2017-0032.jpg" as picBudapest20170032
+import "resources/images/about/awwwards_site-of-the-day-2016-05-12.jpg" as picawwwardssiteoftheday20160512
+import "resources/images/about/awwwards_developer-award-2014-09-10.jpg" as picawwwardsdeveloperaward20140910
+import "resources/images/about/awwwards_site-of-the-day-2014-09-10.jpg" as picawwwardssiteoftheday20140910
+import "resources/images/about/davidhellmann_awwwards_goldie.jpg" as picdavidhellmannawwwardsgoldie
+import "resources/images/about/awwwards_site-of-the-day-2009-11-18.jpg" as picawwwardssiteoftheday20091118
+import "design/system/surfaces.elyx" as surface
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/website/shared/header.elyx" as bar
+import "design/website/shared/page.elyx" as titles
+import "design/website/shared/footer.elyx" as chrome
+import "design/website/shared/pause-button.elyx" as halt
+
+@with-context(viewport="mobile")
+file {}
+
+export AboutPhone = frame {
+  doc: "Abzüge laufen langsam wie am Desktop und lassen sich wischen.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, align-items: .center}},
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.tab, rad.r.tab],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: [
+      header,
+      opener,
+      gap0,
+      story,
+      gap1,
+      photography,
+      gap2,
+      interests,
+      gap3,
+      awards,
+      gap4,
+      career
+    ],
+
+    header = frame : bar.headerPhone {}
+
+    opener = frame : titles.pageSentencePhone {
+      title {
+        subrange[0].range: [0, 17],
+        subrange[0].fill[0].color: c.t.ink,
+        contents: "Hello, I’m David! Designer and developer in Linz, Austria, into bikes, cameras, keyboards and my two cats."
+      }
+    }
+
+    gap0 = frame {
+      width: 100%,
+      height: 48px
+    }
+
+    story = frame {
+      width: 342px,
+      layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+      children: [drawing, statement, stackText, galleryText],
+
+      drawing = frame {
+        width: 112px,
+        height: 130px,
+        fill: {image: {ref: ink, sizing: .fit}}
+      }
+
+      statement = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "I create and build websites that convey a sense of joy and comfort, inviting the user to return. One part here is the graphical work, but more interesting is the tech stack and its implementation.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      stackText = text {
+        width: 100%,
+        fill: c.t.ink,
+        subrange: [
+          {range: [53, 65], underline: .single},
+          {range: [67, 72], underline: .single},
+          {range: [74, 80], underline: .single},
+          {range: [82, 92], underline: .single},
+          {range: [98, 103], underline: .single},
+          {range: [144, 153], underline: .single}
+        ],
+        contents: "My current tech stack resembles the following: HTML, Tailwind CSS, React, Svelte, TypeScript, and Astro. As a backend system, I have been using Craft CMS for years now. It's pretty awesome and flexible, and a joy to work with. The development part is essential because I constantly improve my skills and stay up-to-date with new methods and technology. Moreover, it presents an excellent change to the design part.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+
+      galleryText = text {
+        width: 100%,
+        fill: c.t.ink,
+        subrange: {range: [30, 50], underline: .single},
+        contents: "I'm also managing the website Best Website Gallery, a gallery showcasing the best websites the internet has to offer.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    gap1 = frame {
+      width: 100%,
+      height: 96px
+    }
+
+    photography = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: space.step.s-24
+        }
+      },
+      children: [words, prints],
+
+      words = frame {
+        width: 342px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [heading, body],
+
+        heading = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Photography is a hobby,\na passion",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        body = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "I got my first camera when I was about 16. This hobby has been with me ever since and has become a passion over the years. Ultimately, it's about the photography, but I'm also fascinated by the technology, and so I've handled a wide variety of cameras over the years. Most of them were Fuji cameras, which brought me a lot of joy for many years. Recently, I've been shooting with a Leica M11-P, M11 Monochrom, and with a Leica MP. It's different, but great!",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      prints = frame {
+        width: 100%,
+        height: 350px,
+        children: [print0, print1, print2, print3, print4, print5, hold],
+
+        print0 = frame : surface.card {
+          left: 24px,
+          top: 26px,
+          width: 170px,
+          height: 250px,
+          transform: [0.9993, 0.0384, -4.74, -0.0384, 0.9993, 3.35],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 156px,
+            height: 236px,
+            fill: {image: {ref: picLEICAQ343L1003435}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print1 = frame : surface.card {
+          left: 210px,
+          top: 14px,
+          width: 368px,
+          height: 250px,
+          transform: [0.9997, -0.0244, 3.11, 0.0244, 0.9997, -4.45],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 354px,
+            height: 236px,
+            fill: {image: {ref: picLEICAQ343L1003283}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print2 = frame : surface.card {
+          left: 594px,
+          top: 32px,
+          width: 368px,
+          height: 250px,
+          transform: [0.9998, 0.0192, -2.36, -0.0192, 0.9998, 3.56],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 354px,
+            height: 236px,
+            fill: {image: {ref: picLEICAQ343L1003219}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print3 = frame : surface.card {
+          left: 978px,
+          top: 18px,
+          width: 170px,
+          height: 250px,
+          transform: [0.9991, -0.0419, 5.31, 0.0419, 0.9991, -3.45],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 156px,
+            height: 236px,
+            fill: {image: {ref: picLEICAQ343L1003217}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print4 = frame : surface.card {
+          left: 1164px,
+          top: 28px,
+          width: 170px,
+          height: 250px,
+          transform: [0.9995, 0.0314, -3.88, -0.0314, 0.9995, 2.73],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 156px,
+            height: 236px,
+            fill: {image: {ref: picLEICAQ343L1003195}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print5 = frame : surface.card {
+          left: 1350px,
+          top: 16px,
+          width: 368px,
+          height: 250px,
+          transform: [0.9998, -0.0209, 2.65, 0.0209, 0.9998, -3.82],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 354px,
+            height: 236px,
+            fill: {image: {ref: picLEICAQ343L1002595}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        hold = frame {
+          left: 0px,
+          top: 306px,
+          width: 100%,
+          height: 44px,
+          layout: {stack: {justify-content: .center}},
+          children: stop,
+
+          stop = frame : halt.pauseButton {}
+        }
+      }
+    }
+
+    gap2 = frame {
+      width: 100%,
+      height: 96px
+    }
+
+    interests = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: space.step.s-24
+        }
+      },
+      children: [words, prints],
+
+      words = frame {
+        width: 342px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [heading, body],
+
+        heading = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Bikes. Drinks. Coffee.\nCats. Keyboards.",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        body = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "I'm passionate about many things. Besides cycling and tinkering with bikes, these include mechanical keyboards, my two cats, and the occasional good cocktail.",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      prints = frame {
+        width: 100%,
+        height: 350px,
+        children: [print0, print1, print2, print3, print4, print5, hold],
+
+        print0 = frame : surface.card {
+          left: -150px,
+          top: 26px,
+          width: 368px,
+          height: 250px,
+          transform: [0.9993, 0.0384, -4.67, -0.0384, 0.9993, 7.15],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 354px,
+            height: 236px,
+            fill: {image: {ref: picBudapest20170001}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print1 = frame : surface.card {
+          left: 234px,
+          top: 14px,
+          width: 368px,
+          height: 250px,
+          transform: [0.9997, -0.0244, 3.11, 0.0244, 0.9997, -4.45],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 354px,
+            height: 236px,
+            fill: {image: {ref: picBudapest20170003}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print2 = frame : surface.card {
+          left: 618px,
+          top: 32px,
+          width: 170px,
+          height: 250px,
+          transform: [0.9998, 0.0192, -2.38, -0.0192, 0.9998, 1.66],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 156px,
+            height: 236px,
+            fill: {image: {ref: picBudapest20170004}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print3 = frame : surface.card {
+          left: 804px,
+          top: 18px,
+          width: 170px,
+          height: 250px,
+          transform: [0.9991, -0.0419, 5.31, 0.0419, 0.9991, -3.45],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 156px,
+            height: 236px,
+            fill: {image: {ref: picBudapest20170010}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print4 = frame : surface.card {
+          left: 990px,
+          top: 28px,
+          width: 368px,
+          height: 250px,
+          transform: [0.9995, 0.0314, -3.83, -0.0314, 0.9995, 5.84],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 354px,
+            height: 236px,
+            fill: {image: {ref: picBudapest20170023}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print5 = frame : surface.card {
+          left: 1374px,
+          top: 16px,
+          width: 170px,
+          height: 250px,
+          transform: [0.9998, -0.0209, 2.63, 0.0209, 0.9998, -1.75],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 156px,
+            height: 236px,
+            fill: {image: {ref: picBudapest20170032}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        hold = frame {
+          left: 0px,
+          top: 306px,
+          width: 100%,
+          height: 44px,
+          layout: {stack: {justify-content: .center}},
+          children: stop,
+
+          stop = frame : halt.pauseButton {}
+        }
+      }
+    }
+
+    gap3 = frame {
+      width: 100%,
+      height: 96px
+    }
+
+    awards = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: space.step.s-24
+        }
+      },
+      children: [words, prints],
+
+      words = frame {
+        width: 342px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [heading, body],
+
+        heading = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Awards",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        body = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "I'm not a huge fan of earning awards. It's a well-deserved recognition for the project and the team behind it, acknowledging their excellent work. However, it's not my intention when I start a new project to win an award. It's more like the icing on the sweet chocolate cake.",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      prints = frame {
+        width: 100%,
+        height: 350px,
+        children: [print0, print1, print2, print3, print4, hold],
+
+        print0 = frame : surface.card {
+          left: 24px,
+          top: 26px,
+          width: 180px,
+          height: 250px,
+          transform: [0.9993, 0.0384, -4.74, -0.0384, 0.9993, 3.54],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 166px,
+            height: 236px,
+            fill: {image: {ref: picawwwardssiteoftheday20160512}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print1 = frame : surface.card {
+          left: 220px,
+          top: 14px,
+          width: 180px,
+          height: 250px,
+          transform: [0.9997, -0.0244, 3.08, 0.0244, 0.9997, -2.16],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 166px,
+            height: 236px,
+            fill: {image: {ref: picawwwardsdeveloperaward20140910}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print2 = frame : surface.card {
+          left: 416px,
+          top: 32px,
+          width: 180px,
+          height: 250px,
+          transform: [0.9998, 0.0192, -2.38, -0.0192, 0.9998, 1.75],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 166px,
+            height: 236px,
+            fill: {image: {ref: picawwwardssiteoftheday20140910}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print3 = frame : surface.card {
+          left: 612px,
+          top: 18px,
+          width: 180px,
+          height: 250px,
+          transform: [0.9991, -0.0419, 5.32, 0.0419, 0.9991, -3.66],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 166px,
+            height: 236px,
+            fill: {image: {ref: picdavidhellmannawwwardsgoldie}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        print4 = frame : surface.card {
+          left: 808px,
+          top: 28px,
+          width: 180px,
+          height: 250px,
+          transform: [0.9995, 0.0314, -3.88, -0.0314, 0.9995, 2.89],
+          corner-radius: rad.r.card,
+          overrides: [insert(picture, after = .nil)],
+
+          picture = frame {
+            left: 7px,
+            top: 7px,
+            width: 166px,
+            height: 236px,
+            fill: {image: {ref: picawwwardssiteoftheday20091118}},
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+        }
+
+        hold = frame {
+          left: 0px,
+          top: 306px,
+          width: 100%,
+          height: 44px,
+          layout: {stack: {justify-content: .center}},
+          children: stop,
+
+          stop = frame : halt.pauseButton {}
+        }
+      }
+    }
+
+    gap4 = frame {
+      width: 100%,
+      height: 96px
+    }
+
+    career = frame {
+      width: 342px,
+      layout: {stack: {direction: .column}},
+      children: [
+        heading,
+        job0,
+        line1,
+        job1,
+        line2,
+        job2,
+        line3,
+        job3,
+        line4,
+        job4,
+        line5,
+        job5,
+        line6,
+        job6
+      ],
+
+      heading = text {
+        width: 100%,
+        height: .auto,
+        fill: c.t.ink,
+        contents: "Working experience",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      job0 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Senior Web Developer & Design Manager",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "Dynatrace, Linz, Austria",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2024 – present",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      line1 = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      job1 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Fullstack Developer",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "Dynatrace, Linz, Austria",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2022 – 2024",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      line2 = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      job2 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Designer & Developer",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "Fredmansky, Linz, Austria",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2016 – 2022",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      line3 = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      job3 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Art Director & Developer",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "Red Bull Creative, Salzburg, Austria",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2015 – 2016",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      line4 = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      job4 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Art Director & Developer",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "Fork Unstable Media, Cologne, Germany",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2012 – 2015",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      line5 = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      job5 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Designer",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "nexum AG, Cologne, Germany",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2010 – 2012",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      line6 = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      job6 = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, 0px],
+        children: [role, company, years],
+
+        role = text {
+          width: 100%,
+          fill: c.t.ink,
+          contents: "Designer (Apprentice)",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        company = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "nexum AG, Cologne, Germany",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        years = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "2007 – 2010",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+
+  footer = frame : chrome.footerPhone {}
+}

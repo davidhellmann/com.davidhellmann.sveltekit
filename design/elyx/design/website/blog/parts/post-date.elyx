@@ -1,0 +1,97 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "resources/icons/calendar-outline.svg" as calendarSign
+import "resources/icons/folder-open-outline.svg" as folderSign
+import "resources/icons/tag-outline.svg" as tagSign
+
+export postDate = frame {
+  doc: "Klebt ganz unten links am Bildschirmrand (32 px Abstand), solange man im Beitrag ist. Kategorie und jedes Topic sind Links. Beim Öffnen steht es nie im Verzeichnis, sondern darunter. Ist der Bildschirm für beides zu niedrig, steht es über dem Verzeichnis und scrollt mit weg. Unter 1180 px Breite steht es unter dem Titel.",
+  left: 0px,
+  top: 0px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+  children: [date, category, topics],
+
+  date = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [sign, label],
+
+    sign = asset {
+      width: 16px,
+      height: 16px,
+      fill: c.t.muted,
+      contents: calendarSign
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "7 May 2021",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  category = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [sign, label],
+
+    sign = asset {
+      width: 16px,
+      height: 16px,
+      fill: c.t.muted,
+      contents: folderSign
+    }
+
+    label = text {
+      fill: c.t.muted,
+      subrange: {range: [0, 11], underline: .single},
+      contents: "Development",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  topics = frame {
+    layout: {stack: {item-gap: space.step.s-8}},
+    children: [mark, label],
+
+    mark = frame {
+      width: 16px,
+      height: 21px,
+      layout: {stack: {align-items: .center}},
+      children: sign,
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: tagSign
+      }
+    }
+
+    label = text {
+      width: 220px,
+      fill: c.t.muted,
+      subrange: [
+        {range: [0, 8], underline: .single},
+        {range: [10, 21], underline: .single},
+        {range: [23, 26], underline: .single},
+        {range: [28, 41], underline: .single}
+      ],
+      contents: "tailwind, tailwindcss, css,\nutility-first",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}

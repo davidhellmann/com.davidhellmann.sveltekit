@@ -1,0 +1,941 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/devices.elyx" as device
+import "design/system/surfaces.elyx" as surface
+import "design/system/icons.elyx" as ui
+import "resources/images/projects/best-website-gallery-home.png" as best
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/projects/fieldbook-ipad.jpg" as gear
+import "resources/images/apps/fieldbook-screenPhoto.png" as photoView
+import "resources/images/apps/fieldbook-screenYear.png" as yearView
+import "resources/images/apps/sunny16-paper-sky-main.jpg" as paperSky
+import "resources/images/apps/sunny16-iris-main.jpg" as iris
+import "resources/images/apps/sunny16-postcards-main.jpg" as postcards
+import "resources/images/apps/sunny16-top-plate-main.jpg" as topPlate
+import "resources/images/apps/orrery-banner-16x10.png" as graph
+import "resources/images/projects/orrery-layout.png" as layoutView
+import "resources/images/projects/primer-preset.png" as preset
+import "resources/images/apps/primer-2-new-entry-filled.png" as entryView
+
+// Kopf über jedem Bento: Name und Knopf stehen frei auf der Seite, nicht in einer Kachel.
+export intro = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  children: [names, visit],
+
+  names = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+    children: [mark, words],
+
+    mark = frame {
+      width: 64px,
+      height: 64px
+    }
+
+    words = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [titleLine, description],
+
+      titleLine = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [title, status],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Fieldbook",
+          font-size: font.size.x3,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        status = text {
+          fill: c.t.muted,
+          contents: "Public beta",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      description = text {
+        fill: c.t.muted,
+        contents: "Find your photos by camera, lens and place.",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+  }
+
+  visit = frame : surface.button {
+    width: .auto,
+    height: 44px,
+    padding-left: 20px,
+    padding-right: 18px,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(label, after = .nil), insert(arrow, after = label)],
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Join the beta",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+}
+
+export bentos = frame {
+  doc: "Alle fünf Projekte teilen ein Raster: 3 Spalten, 2 Reihen, eine große Kachel und zwei Details. Die große Seite wechselt. Name und Knopf stehen frei darüber.",
+  left: 0px,
+  top: 300px,
+  width: space.page.max,
+  layout: {stack: {direction: .column, item-gap: space.step.s-128}},
+  padding-top: space.step.s-32,
+  children: [fieldbook, sunny, gallery, orrery, primer],
+
+  fieldbook = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [intro, bento],
+
+    intro = frame : ::intro {
+      width: 100%,
+
+      names {
+        mark {
+          overrides: [insert(app, after = .nil)]
+        }
+
+        words {
+          titleLine {
+            title {
+              contents: "Fieldbook"
+            }
+
+            status {
+              contents: "Public beta"
+            }
+          }
+
+          description {
+            contents: "Find your photos by camera, lens and place."
+          }
+        }
+      }
+
+      visit {
+        meta: {href: "https://getfieldbook.app"},
+
+        label {
+          contents: "Join the beta"
+        }
+      }
+
+      app = frame : ui.fieldbook {
+        left: 0px,
+        top: 0px
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [large, details],
+
+      large = frame : surface.stageFieldbook {
+        left: 0px,
+        top: 0px,
+        width: 66.4%,
+        height: 652px,
+        corner-radius: rad.r.stage,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 916px,
+          height: 652px,
+          children: tablet,
+
+          tablet = frame : device.tablet {
+            left: 64px,
+            top: 64px,
+            padding-top: 18px,
+            padding-left: 18px,
+            padding-bottom: 18px,
+            padding-right: 18px,
+
+            display {
+              picture {
+                fill[0].image.ref: gear,
+                width: 960px,
+                height: 671px
+              }
+
+              width: 960px,
+              height: 671px
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 32.7%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [upper, lower],
+
+        upper = frame : surface.stageFieldbook {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          layout.stack.justify-content: .center,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: handset,
+
+            handset = frame : device.phone {
+              left: 106px,
+              top: 40px,
+              corner-radius: 44px,
+              padding-top: 10px,
+              padding-left: 10px,
+              padding-bottom: 10px,
+              padding-right: 10px,
+
+              display {
+                picture {
+                  fill[0].image.ref: photoView,
+                  width: 220px,
+                  height: 477px
+                }
+
+                width: 220px,
+                height: 477px,
+                corner-radius: 34px
+              }
+            }
+          }
+        }
+
+        lower = frame : surface.stageFieldbook {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          layout.stack.justify-content: .center,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: handset,
+
+            handset = frame : device.phone {
+              left: 106px,
+              top: 40px,
+              corner-radius: 44px,
+              padding-top: 10px,
+              padding-left: 10px,
+              padding-bottom: 10px,
+              padding-right: 10px,
+
+              display {
+                picture {
+                  fill[0].image.ref: yearView,
+                  width: 220px,
+                  height: 477px
+                }
+
+                width: 220px,
+                height: 477px,
+                corner-radius: 34px
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  sunny = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [intro, bento],
+
+    intro = frame : ::intro {
+      width: 100%,
+
+      names {
+        mark {
+          overrides: [insert(app, after = .nil)]
+        }
+
+        words {
+          titleLine {
+            title {
+              contents: "Sunny16"
+            }
+
+            status {
+              contents: "Coming in January"
+            }
+          }
+
+          description {
+            contents: "A trusty old photo rule in your pocket."
+          }
+        }
+      }
+
+      visit {
+        meta: {href: "https://getsunny16.app"},
+
+        label {
+          contents: "Visit website"
+        }
+      }
+
+      app = frame : ui.sunny {
+        left: 0px,
+        top: 0px
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [details, large],
+
+      large = frame : surface.stageSunny {
+        left: 0px,
+        top: 0px,
+        width: 66.4%,
+        height: 652px,
+        corner-radius: rad.r.stage,
+        overflow: .clip,
+        layout.stack.justify-content: .center,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 916px,
+          height: 652px,
+          children: [handset0, handset1, handset2],
+
+          handset0 = frame : device.phone {
+            left: 53px,
+            top: 70px,
+            corner-radius: 44px,
+            padding-top: 10px,
+            padding-left: 10px,
+            padding-bottom: 10px,
+            padding-right: 10px,
+
+            display {
+              picture {
+                fill[0].image.ref: paperSky,
+                width: 226px,
+                height: 491px
+              }
+
+              width: 226px,
+              height: 491px,
+              corner-radius: 34px
+            }
+          }
+
+          handset1 = frame : device.phone {
+            left: 335px,
+            top: 70px,
+            corner-radius: 44px,
+            padding-top: 10px,
+            padding-left: 10px,
+            padding-bottom: 10px,
+            padding-right: 10px,
+
+            display {
+              picture {
+                fill[0].image.ref: postcards,
+                width: 226px,
+                height: 491px
+              }
+
+              width: 226px,
+              height: 491px,
+              corner-radius: 34px
+            }
+          }
+
+          handset2 = frame : device.phone {
+            left: 617px,
+            top: 70px,
+            corner-radius: 44px,
+            padding-top: 10px,
+            padding-left: 10px,
+            padding-bottom: 10px,
+            padding-right: 10px,
+
+            display {
+              picture {
+                fill[0].image.ref: iris,
+                width: 226px,
+                height: 491px
+              }
+
+              width: 226px,
+              height: 491px,
+              corner-radius: 34px
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 32.7%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [upper, lower],
+
+        upper = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: shot,
+
+            shot = frame {
+              left: -25.5px,
+              top: -156.7px,
+              width: 503px,
+              height: 1093.5px,
+              fill: {image: {ref: iris}}
+            }
+          }
+        }
+
+        lower = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: shot,
+
+            shot = frame {
+              left: -13.9px,
+              top: -149.5px,
+              width: 479.8px,
+              height: 1043.1px,
+              fill: {image: {ref: topPlate}}
+            }
+          }
+        }
+      }
+    }
+  }
+
+  gallery = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [intro, bento],
+
+    intro = frame : ::intro {
+      width: 100%,
+
+      names {
+        mark {
+          overrides: [insert(app, after = .nil)]
+        }
+
+        words {
+          titleLine {
+            title {
+              contents: "Best Website Gallery"
+            }
+
+            status {
+              contents: "Website"
+            }
+          }
+
+          description {
+            contents: "Hand-picked web design inspiration since 2008."
+          }
+        }
+      }
+
+      visit {
+        meta: {href: "https://bestwebsite.gallery"},
+
+        label {
+          contents: "Visit website"
+        }
+      }
+
+      app = frame : ui.gallery {
+        left: 0px,
+        top: 0px
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [large, details],
+
+      large = frame : surface.stageGallery {
+        left: 0px,
+        top: 0px,
+        width: 66.4%,
+        height: 652px,
+        corner-radius: rad.r.stage,
+        overflow: .clip,
+        layout.stack.justify-content: .center,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 916px,
+          height: 652px,
+          children: page,
+
+          page = frame : surface.window {
+            left: 64px,
+            top: 64px,
+            width: 788px,
+            height: 652px,
+            overflow: .clip,
+            overrides: [insert(shot, after = .nil)],
+
+            shot = frame {
+              left: 0px,
+              top: 0px,
+              width: 788px,
+              height: 739px,
+              fill: {image: {ref: best}}
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 32.7%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [upper, lower],
+
+        upper = frame : surface.stageGallery {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          layout.stack.justify-content: .center,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: [shot, cover, foot],
+
+            shot = frame {
+              left: -226px,
+              top: -50px,
+              width: 904px,
+              height: 847px,
+              fill: {image: {ref: best}}
+            }
+
+            cover = frame {
+              left: 0px,
+              top: 0px,
+              width: 452px,
+              height: 34px,
+              fill: oklch(95.0414%, 0.0042, 236.4984deg)
+            }
+
+            foot = frame {
+              left: 0px,
+              top: 288px,
+              width: 452px,
+              height: 32px,
+              fill: oklch(95.0414%, 0.0042, 236.4984deg)
+            }
+          }
+        }
+
+        lower = frame : surface.stageGallery {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: strip,
+
+            strip = frame : surface.window {
+              left: 40px,
+              top: 116px,
+              width: 620px,
+              height: 88px,
+              corner-radius: rad.r.photo,
+              overflow: .clip,
+              overrides: [insert(shot, after = .nil)],
+
+              shot = frame {
+                left: -849px,
+                top: -30px,
+                width: 1459px,
+                height: 1368px,
+                fill: {image: {ref: best}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  orrery = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [intro, bento],
+
+    intro = frame : ::intro {
+      width: 100%,
+
+      names {
+        mark {
+          overrides: [insert(app, after = .nil)]
+        }
+
+        words {
+          titleLine {
+            title {
+              contents: "Orrery"
+            }
+
+            status {
+              contents: "Craft CMS plugin"
+            }
+          }
+
+          description {
+            contents: "A live map of your Craft CMS content model."
+          }
+        }
+      }
+
+      visit {
+        meta: {href: "https://plugins.craftcms.com/orrery"},
+
+        label {
+          contents: "View in Plugin Store"
+        }
+      }
+
+      app = frame : ui.orrery {
+        left: 0px,
+        top: 0px
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [details, large],
+
+      large = frame : surface.stageOrrery {
+        left: 0px,
+        top: 0px,
+        width: 66.4%,
+        height: 652px,
+        corner-radius: rad.r.stage,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 916px,
+          height: 652px,
+          children: shot,
+
+          shot = frame {
+            left: -640px,
+            top: -155px,
+            width: 1556px,
+            height: 972px,
+            fill: {image: {ref: graph}}
+          }
+        }
+      }
+
+      details = frame {
+        width: 32.7%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [upper, lower],
+
+        upper = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: shot,
+
+            shot = frame {
+              left: 0px,
+              top: -85.7px,
+              width: 1496.3px,
+              height: 1013.1px,
+              fill: {image: {ref: layoutView}}
+            }
+          }
+        }
+
+        lower = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: shot,
+
+            shot = frame {
+              left: -344.6px,
+              top: -118.6px,
+              width: 1084.8px,
+              height: 734.5px,
+              fill: {image: {ref: layoutView}}
+            }
+          }
+        }
+      }
+    }
+  }
+
+  primer = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [intro, bento],
+
+    intro = frame : ::intro {
+      width: 100%,
+
+      names {
+        mark {
+          overrides: [insert(app, after = .nil)]
+        }
+
+        words {
+          titleLine {
+            title {
+              contents: "Primer"
+            }
+
+            status {
+              contents: "Craft CMS plugin"
+            }
+          }
+
+          description {
+            contents: "Set the right defaults for your entries, if needed."
+          }
+        }
+      }
+
+      visit {
+        meta: {href: "https://plugins.craftcms.com/primer"},
+
+        label {
+          contents: "View in Plugin Store"
+        }
+      }
+
+      app = frame : ui.primer {
+        left: 0px,
+        top: 0px
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [large, details],
+
+      large = frame : surface.stagePrimer {
+        left: 0px,
+        top: 0px,
+        width: 66.4%,
+        height: 652px,
+        corner-radius: rad.r.stage,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 916px,
+          height: 652px,
+          children: page,
+
+          page = frame : surface.window {
+            left: 64px,
+            top: 64px,
+            width: 1240px,
+            height: 652px,
+            overflow: .clip,
+            overrides: [insert(shot, after = .nil)],
+
+            shot = frame {
+              left: 0px,
+              top: 0px,
+              width: 1240px,
+              height: 775px,
+              fill: {image: {ref: entryView}}
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 32.7%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+        children: [upper, lower],
+
+        upper = frame : surface.stagePrimer {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          layout.stack.justify-content: .end,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: shot,
+
+            shot = frame {
+              left: -678px,
+              top: -77.5px,
+              width: 1130px,
+              height: 765.2px,
+              fill: {image: {ref: preset}}
+            }
+          }
+        }
+
+        lower = frame : surface.stagePrimer {
+          left: 0px,
+          top: 0px,
+          width: 100%,
+          height: 320px,
+          corner-radius: rad.r.stage,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 452px,
+            height: 320px,
+            children: shot,
+
+            shot = frame {
+              left: 0px,
+              top: -71px,
+              width: 1130px,
+              height: 765.2px,
+              fill: {image: {ref: preset}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

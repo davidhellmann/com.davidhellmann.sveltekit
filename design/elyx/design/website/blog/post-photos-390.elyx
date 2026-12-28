@@ -1,0 +1,403 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/radius.elyx" as rad
+import "../../system/tokens/type.elyx" as font
+import "../shared/header.elyx" as bar
+import "../shared/page.elyx" as titles
+import "../shared/footer.elyx" as chrome
+import "./parts/prose.elyx" as prose
+import "./parts/contents-list.elyx" as lists
+import "design/website/shared/entry-navigation.elyx" as more
+import "resources/images/blog/vortex-new-75-race-3_01.jpg" as shot1
+import "resources/images/blog/vortex-new-75-race-3_02.jpg" as shot2
+import "resources/images/blog/vortex-new-75-race-3_03.jpg" as shot3
+import "resources/images/blog/vortex-new-75-race-3_04.jpg" as shot4
+
+@with-context(viewport="mobile")
+file {}
+
+export BlogPostPhotosPhone = frame {
+  doc: "Beitrag mit Fotos und Zwischenüberschriften, gleiche Vorlage. Ist das erste Bild im Text dasselbe wie das Titelbild, erscheint es nur einmal.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-64
+      }
+    },
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.tab, rad.r.tab],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: [content, postNavigation],
+
+    content = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, align-items: .center}},
+      children: [header, heading, article],
+
+      header = frame : bar.headerPhone {}
+
+      heading = frame : titles.pageHeadingPhone {
+        meta {
+          subrange[0].range: [15, 22],
+          subrange[0].underline: .single,
+          contents: "5 Mar 2019  ·  Gadgets"
+        }
+
+        title {
+          contents: "Vortex New 75 (Race 3) — Mechanical Keyboard"
+        }
+      }
+
+      article = frame {
+        width: 342px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+        children: [
+          picture,
+          contents,
+          words0,
+          words1,
+          words2,
+          photo1,
+          words4,
+          words5,
+          photo3,
+          words7,
+          words8,
+          photo2,
+          words10,
+          topics
+        ],
+
+        contents = frame : lists.contentsPhone {
+          width: 100%
+        }
+
+        picture = frame {
+          width: 100%,
+          height: 216px,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          overflow: .clip,
+          children: shot,
+
+          shot = frame {
+            left: -12.6px,
+            top: -12.4px,
+            width: 366.8px,
+            height: 240.7px,
+            fill: {image: {ref: shot4}}
+          }
+        }
+
+        words0 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: block1,
+
+          block1 = text : prose.leadPhone {
+            contents: "Ach man, sie haben mich angesteckt!!! Es ist passiert. Innerhalb kürzester Zeit ist das zweite Mechanical Keyboard hier eingetroffen. Das ist mir ja fast etwas unangenehm muss ich sagen aber die Jungs, ich sags euch… Die reden gefühlt über nichts anderes im Webdevs Discord Channel. Mir fällt es auch schwer da nicht mitzulesen, hehe.",
+            subrange[0].range: [258, 281],
+            subrange[0].underline: .single
+          }
+        }
+
+        words1 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block2, block3, block4, block5, block6],
+
+          block2 = text : prose.heading2Phone {
+            contents: "OK, was denn diesmal für eine"
+          }
+
+          block3 = text : prose.paragraphPhone {
+            contents: "Es war mal wieder Martin seine schuld. Er schwärmt die ganze Zeit von seiner Vortex. So toll von der Qualität her und so eine nette Größe. Ja zeig mal her hab ich mir gedacht. Es geht um eine Vortex New 75 (Race 3) und mein Fachwissen reicht soweit, dass es ein 75% Layout ist."
+          }
+
+          block4 = text : prose.paragraphPhone {
+            contents: "Was fällt als erstes auf? Richtig, kein Num-Block mehr. Für mich als Fanboy des Num-Blocks wohl mit die größte Umstellung. Dafür hat man wie gesagt aber ein sehr kompaktes Layout was am Ende zu mehr Platz auf dem Tisch führt. Fangen wir aber mal weiter vorne an und zwar bei der Qualität. Als ich die Tastatur bekam, war ich erstmal etwas schockiert wie schwer der Karton war. Ruck zuck war die gute vom Karton befreit und WOW, die Vortex ist klein aber richtig massiv. Das Ding wiegt einige Gramm mehr als die Hexgears X-1. Mal schnell hochheben und woanders hinlegen ist hier gar nicht so einfach. Das mein ich ernst! Aber gefällt mir grundsätzlich gut denn das macht einfach viel aus in Sachen Wertigkeit.",
+            subrange[0].range: [511, 523],
+            subrange[0].underline: .single
+          }
+
+          block5 = text : prose.paragraphPhone {
+            contents: "Die zweite Auffälligkeit neben dem fehlenden Num-Block ist, dass es kein Flat Keyboard ist. Es ist jetzt auch nicht das höchste was man kaufen kann aber schon deutlich höher als ein Apple Keyboard und auch noch einiges höher als das X-1. Die Tasten sind auch nicht komplett Flach und haben eine deutlich kleinere Fläche oben. Das war für mich damals beim Kauf der X-1 super wichtig, dass ich hier recht nah am Apple Keyboard bin. Aber David, warum denn dann jetzt keine Flat Keycaps? Kann man recht einfach beantworten. Was man nicht probiert hat kann man nicht beurteilen. Deswegen war das zum zweiten mal ein Sprung ins Kalte Wasser."
+          }
+
+          block6 = text : prose.paragraphPhone {
+            contents: "Bisher muss ich aber sagen, dass es mich nicht sonderlich stört das ganze. Das ist zwar eine Bewertung nach ein paar wenigen Tagen Nutzung aber es hätte ja auch richtig schlimm kommen können und mir würde es gar nicht taugen. Glück gehabt."
+          }
+        }
+
+        words2 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block7, block8],
+
+          block7 = text : prose.heading2Phone {
+            contents: "Key Caps"
+          }
+
+          block8 = text : prose.paragraphPhone {
+            contents: "Das Keyboard kommt komplett in hellem grau / grau daher. Aber man hat Zusätzlich einen Satz an farbigen Keycaps für Sondertasten und es gibt für Mac User wie mich auch einen Command Taste, toll! Ein Fachmann bin ich nicht aber die Keycaps sind genauso massiv wie das restliche Keyboard. Richtig dickes Plastik was auch hier wieder ein Gefühl von Wertigkeit und Robustheit vermittelt. Martin hat mit seinen Aussagen also nicht enttäuscht. Sonst kann ich nicht viel sagen da mir wie gesagt die Erfahrung fehlt."
+          }
+        }
+
+        photo1 = frame {
+          width: 100%,
+          height: 228px,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          overflow: .clip,
+          children: shot,
+
+          shot = frame {
+            left: -13.1px,
+            top: -13.3px,
+            width: 367.7px,
+            height: 253.5px,
+            fill: {image: {ref: shot1}}
+          }
+        }
+
+        words4 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block10, block11],
+
+          block10 = text : prose.heading2Phone {
+            contents: "Bluetooth"
+          }
+
+          block11 = text : prose.paragraphPhone {
+            contents: "Fehlanzeige. Das Race 3 ist eine rein kabelgebundenes Keyboard. Mich stört das nicht sonderlich das es eh als stationäres Keyboard gedacht ist. Es gibt glaube auch das ein oder andere von Vortex mit Bluetooth. Ob man es am Ende braucht muss jeder für sich selbst entscheiden."
+          }
+        }
+
+        words5 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block12, block13],
+
+          block12 = text : prose.heading2Phone {
+            contents: "Switches"
+          }
+
+          block13 = text : prose.paragraphPhone {
+            contents: "Und noch ein Thema wo ich leider nicht schlau daher reden kann. Diesmal hab ich aber Cherry MX Blue gekauft. Und? Ich bin begeistert. Das Ding hat einfach nen super Sound und auch das Schreibgefühl ist super. Bisher auch so, dass ich nicht sagen kann das es anstrengender ist als mit einem anderen Keyboard. Ob die MX Blue jetzt DIE SWITCHES sind? Weiß ich nicht. Da gibt es sicher aber ganz viele schlaue Artikel da draußen die sich näher damit befassen. Stand jetzt hat mein nächstes (he he he) auch wieder MX Blue."
+          }
+        }
+
+        photo3 = frame {
+          width: 100%,
+          height: 227px,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          overflow: .clip,
+          children: shot,
+
+          shot = frame {
+            left: -12.6px,
+            top: -13.1px,
+            width: 367px,
+            height: 252.8px,
+            fill: {image: {ref: shot3}}
+          }
+        }
+
+        words7 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block15, block16],
+
+          block15 = text : prose.heading2Phone {
+            contents: "US Layout"
+          }
+
+          block16 = text : prose.paragraphPhone {
+            contents: "Natürlich ist auch das Keyboard wieder mit US-Layout gekauft, Wenn man umsteigen will dann muss man das schon konsequent machen. Bisher bin ich zwar immer noch deutlich langsamer als mit einem deutschen QUERTZ Keyboard aber das wird schon noch werden. Sonderzeichen bleiben hier das nervigste Thema aber man gewöhnt sich dran."
+          }
+        }
+
+        words8 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block17, block18],
+
+          block17 = text : prose.heading2Phone {
+            contents: "Programmierbar und RGB"
+          }
+
+          block18 = text : prose.paragraphPhone {
+            contents: "Spielerei muss sein und somit hab ich zur RGB Variante der Race 3 gegriffen. Darf ruhig etwas bunter hier sein auf dem Schreibtisch. Man kann hier wirklich RGB einstellen. Jede Farbe hat 6 Stufen (glaube ich) und somit kann man hier bisschen rumspielen. Heller und dunkler kann man das ganze auch noch stellen und es gibt auch einen Modus wo immer die geklickte Taste kurz aufleuchtet. Dann kann man die Tastatur natürlich auch noch mit mehreren Ebenen betreiben was ich aber aktuell nicht tue. Mal schauen ob das noch kommt aber das ist dann noch mal ein Nerd Level mehr denke ich. Man kann auch noch auf andere Keyboard Layouts umstellen. Colemak finde ich in der Tat spannend aber das geht dann wohl doch zu weit.",
+            subrange[0].range: [641, 648],
+            subrange[0].underline: .single
+          }
+        }
+
+        photo2 = frame {
+          width: 100%,
+          height: 227px,
+          corner-radius: rad.r.photo,
+          corner-smoothing: 1,
+          overflow: .clip,
+          children: shot,
+
+          shot = frame {
+            left: -12.9px,
+            top: -13.1px,
+            width: 367.2px,
+            height: 253.2px,
+            fill: {image: {ref: shot2}}
+          }
+        }
+
+        words10 = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+          children: [block20, block21, block22],
+
+          block20 = text : prose.heading2Phone {
+            contents: "Fazit"
+          }
+
+          block21 = text : prose.paragraphPhone {
+            contents: "Wenn ich mich zwischen der Hexgears X–1 und der Vortex Race 3 entscheiden müsste würde ich aktuell klar zur Race 3 greifen. Sie ist noch mal eine andere Qualität (kostet natürlich auch noch mal paar Euro mehr) und vom schreiben her taugt sie mir auch mehr. Mal schauen ob das so bleibt aber ich denke schon. Das konnte man aber auch nur rausfinden wenn man beides getestet hat. Glaube als erstes mit der Vortex zu starten hätte ich nicht gemacht. Gekauft hab ich meine bei Candykeys und musste ca. drei Wochen warten. Sie scheinen immer nur kleine Mengen zu produzieren bei Vortex.",
+            subrange[0].range: [473, 482],
+            subrange[0].underline: .single
+          }
+
+          block22 = text : prose.paragraphPhone {
+            contents: "Klick Klick Klick"
+          }
+        }
+
+        topics = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [line1, line2],
+
+          line1 = frame {
+            layout: {stack: {item-gap: space.step.s-16}},
+            children: [label, topic_mechanical, topic_keyboard],
+
+            label = text {
+              fill: c.t.muted,
+              contents: "Topics",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            topic_mechanical = text {
+              fill: c.t.ink,
+              contents: "mechanical",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text,
+              underline: .single
+            }
+
+            topic_keyboard = text {
+              fill: c.t.ink,
+              contents: "keyboard",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text,
+              underline: .single
+            }
+          }
+
+          line2 = frame {
+            layout: {stack: {item-gap: space.step.s-16}},
+            children: [topic_vortex, topic_race3, topic_new75],
+
+            topic_vortex = text {
+              fill: c.t.ink,
+              contents: "vortex",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text,
+              underline: .single
+            }
+
+            topic_race3 = text {
+              fill: c.t.ink,
+              contents: "race3",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text,
+              underline: .single
+            }
+
+            topic_new75 = text {
+              fill: c.t.ink,
+              contents: "new75",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text,
+              underline: .single
+            }
+          }
+        }
+      }
+    }
+
+    postNavigation = frame : more.entryNavigationPhone {
+      width: 342px,
+
+      pair {
+        newer {
+          words {
+            title {
+              contents: "Fussball, langsam nervst du!"
+            }
+
+            date {
+              contents: "15 Mar 2019  ·  Blogging"
+            }
+          }
+        }
+
+        older {
+          words {
+            title {
+              contents: "Craft CMS: Active Class Macro"
+            }
+
+            date {
+              contents: "17 Feb 2019  ·  Development"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : chrome.footerPhone {}
+}

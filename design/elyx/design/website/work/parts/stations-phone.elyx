@@ -1,0 +1,911 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/tokens/radius.elyx" as rad
+import "./detail.elyx" as crops
+import "resources/images/covers/fanatic.jpg" as fanaticPage
+import "resources/images/home/rb-leipzig-website-relaunch-2017-image-01.jpg" as rbLeipzigPage
+import "resources/images/covers/auto-raum-zeit-salzburg.jpg" as arzsPage
+import "resources/images/covers/red-bull-world.jpg" as redBullWorldPage
+import "resources/images/covers/hospitality-die-roten-bullen.jpg" as hospitalityPage
+import "resources/images/covers/concept-schwarzkopf.jpg" as schwarzkopfPage
+import "resources/images/covers/best-website-gallery.jpg" as websiteGalleryPage
+import "resources/images/covers/initiative-ich-kann-was.jpg" as ichKannWasPage
+import "resources/images/covers/millhaus.jpg" as millhausPage
+import "resources/images/covers/home-on-earth.jpg" as homeOnEarthPage
+import "resources/images/covers/betterdoc.jpg" as betterDocPage
+import "resources/images/covers/deutsches-obst-und-gemuse.jpg" as obstGemuesePage
+import "resources/images/covers/stempelwiese.jpg" as stempelwiesePage
+
+export stationsPhone = frame {
+  doc: "Handy: die ruhige Liste aus V3, gleiche Gruppen und Reihenfolge wie am Desktop.",
+  left: 0px,
+  top: 0px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [redBullCreative, clients, fork, nexum, onTheSide],
+
+  redBullCreative = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      label,
+      line_rbLeipzig,
+      rbLeipzig,
+      line_redBullWorld,
+      redBullWorld,
+      line_hospitality,
+      hospitality
+    ],
+
+    label = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      padding-bottom: space.step.s-12,
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "At Red Bull Creative",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2016 – 2017",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    line_rbLeipzig = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    rbLeipzig = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "RB Leipzig",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2017",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: rbLeipzigPage,
+          left: -113px,
+          top: -45px,
+          width: 333px,
+          height: 192px
+        }
+      }
+    }
+
+    line_redBullWorld = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    redBullWorld = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Red Bull World",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2016, Red Bull",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: redBullWorldPage,
+          left: -29px,
+          top: -26px,
+          width: 293px,
+          height: 411px
+        }
+      }
+    }
+
+    line_hospitality = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    hospitality = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Hospitality —\nDie Roten Bullen",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2016, RB Leipzig",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: hospitalityPage,
+          left: -49.5px,
+          top: -33.5px,
+          width: 187px,
+          height: 261.8px
+        }
+      }
+    }
+  }
+
+  clients = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      label,
+      line_arzs,
+      arzs,
+      line_homeOnEarth,
+      homeOnEarth,
+      line_betterDoc,
+      betterDoc,
+      line_obstGemuese,
+      obstGemuese,
+      line_stempelwiese,
+      stempelwiese
+    ],
+
+    label = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      padding-bottom: space.step.s-12,
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "For clients directly",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2011 – 2016",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    line_arzs = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    arzs = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Auto Raum Zeit Salzburg",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2016, ARZS",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: arzsPage,
+          left: -123px,
+          top: -357px,
+          width: 333px,
+          height: 467px
+        }
+      }
+    }
+
+    line_homeOnEarth = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    homeOnEarth = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Home on Earth",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2013",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: homeOnEarthPage,
+          left: -145px,
+          top: -63px,
+          width: 300px,
+          height: 420px
+        }
+      }
+    }
+
+    line_betterDoc = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    betterDoc = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "BetterDoc",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2013",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: betterDocPage,
+          left: -83px,
+          top: -92px,
+          width: 333px,
+          height: 467px
+        }
+      }
+    }
+
+    line_obstGemuese = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    obstGemuese = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Deutsches Obst und Gemüse",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2012, BVEO",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: obstGemuesePage,
+          left: -103px,
+          top: -80px,
+          width: 293px,
+          height: 411px
+        }
+      }
+    }
+
+    line_stempelwiese = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    stempelwiese = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Stempelwiese",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2011",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: stempelwiesePage,
+          left: -98.3px,
+          top: -14.8px,
+          width: 187px,
+          height: 261.8px
+        }
+      }
+    }
+  }
+
+  fork = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      label,
+      line_fanatic,
+      fanatic,
+      line_ichKannWas,
+      ichKannWas,
+      line_millhaus,
+      millhaus
+    ],
+
+    label = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      padding-bottom: space.step.s-12,
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "At Fork Unstable Media",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2014 – 2016",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    line_fanatic = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    fanatic = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Fanatic",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2016, Boards & More GmbH",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: fanaticPage,
+          left: -123px,
+          top: -67px,
+          width: 333px,
+          height: 208px
+        }
+      }
+    }
+
+    line_ichKannWas = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    ichKannWas = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Initiative Ich kann was",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2015, Deutsche Telekom AG",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: ichKannWasPage,
+          left: -106px,
+          top: -21px,
+          width: 300px,
+          height: 420px
+        }
+      }
+    }
+
+    line_millhaus = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    millhaus = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Millhaus",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2014",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: millhausPage,
+          left: -123px,
+          top: -44px,
+          width: 333px,
+          height: 467px
+        }
+      }
+    }
+  }
+
+  nexum = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [label, line_schwarzkopf, schwarzkopf],
+
+    label = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      padding-bottom: space.step.s-12,
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "At nexum AG",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2015",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    line_schwarzkopf = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    schwarzkopf = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Concept: Schwarzkopf",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2015, Schwarzkopf",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: schwarzkopfPage,
+          left: -88px,
+          top: -46px,
+          width: 293px,
+          height: 411px
+        }
+      }
+    }
+  }
+
+  onTheSide = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [label, line_websiteGallery, websiteGallery],
+
+    label = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      padding-bottom: space.step.s-12,
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "On the side",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2015",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    line_websiteGallery = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    websiteGallery = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [space.step.s-12, 0px],
+      children: [words, detail],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [project, meta],
+
+        project = text {
+          width: 238px,
+          fill: c.t.ink,
+          contents: "Best Website Gallery",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+
+        meta = text {
+          fill: c.t.muted,
+          contents: "2015, Private",
+          font-size: font.size.xs,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.snug
+        }
+      }
+
+      detail = frame : crops.detail {
+        width: 88px,
+        height: 66px,
+        corner-radius: rad.r.small,
+
+        picture {
+          fill[0].image.ref: websiteGalleryPage,
+          left: -7.9px,
+          top: -60.5px,
+          width: 187px,
+          height: 261.8px
+        }
+      }
+    }
+  }
+}

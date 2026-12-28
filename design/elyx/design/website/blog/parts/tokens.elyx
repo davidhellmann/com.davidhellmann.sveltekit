@@ -1,0 +1,19 @@
+// Nur für den Blog. Lesetext braucht mehr Zeilenabstand als die Oberfläche.
+export leading = tokens {
+  body: 1.6,
+  code: 1.65
+}
+
+// Synthwave ’84 in Hell. Alle Farben über 4.5:1 auf der weißen Karte.
+export syntax = tokens {
+  comment: oklch(52%, 0.09, 280deg),
+  key: oklch(52.0359%, 0.1067, 84.1079deg),
+  func: oklch(50.223%, 0.0856, 195.1289deg),
+  prop: oklch(53%, 0.21, 345deg),
+  string: oklch(54.0229%, 0.1489, 47.1981deg),
+  number: oklch(50.4939%, 0.1126, 238.3987deg),
+  punct: oklch(50%, 0.015, 280deg),
+  mod: oklch(53%, 0.2, 23deg),
+  last: oklch(50.4939%, 0.1126, 238.3987deg),
+  text: oklch(53%, 0.21, 345deg)
+}

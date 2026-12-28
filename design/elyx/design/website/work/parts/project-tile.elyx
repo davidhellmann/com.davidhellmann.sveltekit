@@ -1,0 +1,184 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "./window.elyx" as win
+
+// Ein Projekt in der Übersicht. Bild, Jahr, Kunde, Agentur und Typ kommen aus dem Projekt.
+export projectTile = frame {
+  left: 0px,
+  top: 0px,
+  width: 684px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [window, caption],
+
+  window = frame : win.browser {
+    width: 100%
+  }
+
+  caption = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+    padding: [0px, space.step.s-4],
+    children: [titleLine, facts],
+
+    titleLine = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [project, kindAndYear],
+
+      project = text {
+        fill: c.t.ink,
+        contents: "Auto Raum Zeit Salzburg",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      kindAndYear = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [kind, year],
+
+        kind = text {
+          fill: c.t.muted,
+          contents: "Client",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        year = text {
+          fill: c.t.ink,
+          contents: "2016",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    facts = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+      children: [client, agency],
+
+      client = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [key, value],
+
+        key = text {
+          fill: c.t.muted,
+          contents: "Client",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        value = text {
+          fill: c.t.ink,
+          contents: "ARZS",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      agency = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [key, value],
+
+        key = text {
+          fill: c.t.muted,
+          contents: "Agency",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        value = text {
+          fill: c.t.ink,
+          contents: "Red Bull Creative",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export projectTileHover = frame : projectTile {
+  doc: "Hover und Fokus: Das Fenster hebt sich 2 px, die Seite läuft langsam bis ans Ende. Beim Verlassen fährt sie in 900 ms zurück. Auf dem Handy läuft sie mit dem Scrollen mit.",
+  left: 1000px,
+  padding-bottom: 0px,
+
+  window {
+    shadow[4].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 10%),
+    shadow[5].drop-shadow.color: oklch(19.0959%, 0.0175, 264.0284deg, 12%),
+    shadow[5].drop-shadow.offset: [0px, 30px],
+
+    viewport {
+      picture {
+        top: -300px
+      }
+
+      thumb {
+        top: 138px,
+        opacity: 1
+      }
+    }
+  }
+}
+
+export projectTilePhone = frame : projectTile {
+  left: 2000px,
+  width: 342px,
+  layout.stack.item-gap: space.step.s-12,
+
+  window {
+    viewport {
+      height: 256px,
+
+      picture {
+        height: 479px
+      }
+    }
+  }
+
+  caption {
+    titleLine {
+      kindAndYear {
+        kind {
+          display: .none
+        }
+      }
+
+      project {
+        font-size: font.size.lg
+      }
+    }
+
+    facts {
+      layout.stack.direction: .column,
+      layout.stack.item-gap: space.step.s-4,
+      layout.stack.align-items: .start
+    }
+
+    padding-left: 0px,
+    padding-right: 0px
+  }
+}

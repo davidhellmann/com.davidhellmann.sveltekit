@@ -1,0 +1,29 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../shared/page.elyx" as page
+
+export paging = frame {
+  left: 0px,
+  top: 340px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+  children: [previous, position, following],
+
+  previous = frame : page.arrowLeft {
+    opacity: 0.4
+  }
+
+  position = text {
+    fill: c.t.ink,
+    contents: "1 / 9",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  following = frame : page.arrowRight {}
+}

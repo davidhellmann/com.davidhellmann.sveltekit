@@ -1,0 +1,36 @@
+export size = tokens {
+  x2s: 14,
+  xs: 15,
+  sm: 16,
+  base: 18,
+  lg: 20,
+  xl: 24,
+  x2: 28,
+  x3: 34,
+  x4: 40,
+  x5: 54,
+  x6: 78,
+  headline: 116,
+  headline-laptop: 97,
+  sentence: 88,
+  sentence-laptop: 82,
+  sentence-phone: 42,
+  word: 320
+}
+
+export leading = tokens {
+  hero: 1.06,
+  tight: 1.14,
+  text: 1.3,
+  loose: 1.38,
+  sentence: 1.04,
+  word: 0.9
+}
+
+export tracking = tokens {
+  hero: -0.05,
+  tight: -0.035,
+  snug: -0.025,
+  text: -0.015,
+  word: -0.055
+}

@@ -1,0 +1,102 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "./parts/viewing.elyx" as ui
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008257.jpg" as school
+
+@with-context(viewport="mobile")
+file {}
+
+ViewerPhone = frame {
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .space-between,
+      align-items: .center
+    }
+  },
+  fill: c.t.device,
+  padding: [space.step.s-24, 0px, space.step.s-48],
+  children: [heading, stage, browse],
+
+  heading = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [label, dismiss],
+
+    label = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+      children: title,
+
+      title = text {
+        fill: c.t.white,
+        contents: "Vockla",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    dismiss = frame : ui.close {}
+  }
+
+  stage = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-16
+      }
+    },
+    children: [picture, exif],
+
+    picture = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: photo,
+
+      photo = frame {
+        width: 351px,
+        height: 233.708px,
+        fill: {image: {ref: school, sizing: .fit}}
+      }
+    }
+
+    exif = text : ui.exposure {}
+  }
+
+  browse = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [strip, paging],
+
+    strip = frame : ui.stripPhone {}
+
+    paging = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+      children: [previous, position, following],
+
+      previous = frame : ui.previous {}
+
+      position = text : ui.counter {}
+
+      following = frame : ui.following {}
+    }
+  }
+}

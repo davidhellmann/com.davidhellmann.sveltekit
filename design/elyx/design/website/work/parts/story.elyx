@@ -1,0 +1,521 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/icons/arrow-right-outline.svg" as nextArrow
+
+// Text und Eckdaten. Leere Felder fallen samt Beschriftung weg.
+export story = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {grid: {columns: [1fr, 280px], column-gap: space.step.s-96}},
+  children: [description, facts],
+
+  description = frame {
+    width: 100%,
+    max-width: 820px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}}
+  }
+
+  facts = frame {
+    width: 280px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [client, agency, year, kind, areas, colors, site],
+
+    client = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Client",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "RB Leipzig",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    agency = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Agency",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Red Bull Creative",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    year = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Year",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "2017",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    kind = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Type",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Agency",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    areas = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Areas",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Design, Frontend Development, UX",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    colors = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [key, chips],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Colors",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      chips = frame {
+        width: 100%,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: space.step.s-8,
+            row-gap: space.step.s-8
+          }
+        }
+      }
+    }
+
+    site = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "rbleipzig.com",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: nextArrow
+      }
+    }
+  }
+}
+
+export storySmall = frame {
+  left: 1600px,
+  top: 0px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [description, facts],
+
+  description = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}}
+  }
+
+  facts = frame {
+    width: 280px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [client, agency, year, kind, areas, colors, site],
+
+    client = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Client",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "RB Leipzig",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    agency = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Agency",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Red Bull Creative",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    year = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Year",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "2017",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    kind = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Type",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Agency",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    areas = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [key, value],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Areas",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      value = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Design, Frontend Development, UX",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    colors = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [key, chips],
+
+      key = text {
+        fill: c.t.muted,
+        contents: "Colors",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      chips = frame {
+        width: 100%,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: space.step.s-8,
+            row-gap: space.step.s-8
+          }
+        }
+      }
+    }
+
+    site = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "rbleipzig.com",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: nextArrow
+      }
+    }
+  }
+}
+
+export colorChip = frame {
+  doc: "Ruhe: Farbe und Wert aus colors.",
+  left: 0px,
+  top: 800px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+  children: [color, code],
+
+  color = frame {
+    width: 28px,
+    height: 28px,
+    fill: oklch(63.1086%, 0.2546, 22.8175deg),
+    border: c.t.edge,
+    corner-radius: rad.r.small,
+    corner-smoothing: 1
+  }
+
+  code = text {
+    fill: c.t.ink,
+    contents: "#ff0037",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export colorChipHover = frame {
+  doc: "Hover und Fokus: Die Farbe hebt sich 1 px. Der ganze Eintrag ist ein Knopf.",
+  left: 500px,
+  top: 800px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+  children: [color, code],
+
+  color = frame : surface.thumbnail {
+    width: 28px,
+    height: 28px,
+    fill[0].color: oklch(63.1086%, 0.2546, 22.8175deg)
+  }
+
+  code = text {
+    fill: c.t.ink,
+    contents: "#ff0037",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export colorChipCopied = frame {
+  doc: "Nach dem Klick steht 1,5 Sekunden Copied statt des Werts. Nichts verschiebt sich.",
+  left: 1000px,
+  top: 800px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+  children: [color, code],
+
+  color = frame : surface.thumbnail {
+    width: 28px,
+    height: 28px,
+    fill[0].color: oklch(63.1086%, 0.2546, 22.8175deg)
+  }
+
+  code = text {
+    fill: c.t.ink,
+    contents: "Copied",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export clientWords = frame {
+  doc: "Feld clientWords, darunter client. Bei beiden Projekten leer, deshalb nur hier. Der Text ist ein Platzhalter.",
+  left: 0px,
+  top: 1000px,
+  width: 820px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [quote, source],
+
+  quote = text {
+    width: 100%,
+    fill: c.t.ink,
+    contents: "Platzhalter für den Text aus clientWords.\nEr steht hier unverändert, ohne Anführung und ohne Karte.",
+    font-size: font.size.x2,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.snug
+  }
+
+  source = text {
+    fill: c.t.muted,
+    contents: "RB Leipzig",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}

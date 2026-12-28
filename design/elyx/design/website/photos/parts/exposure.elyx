@@ -1,0 +1,417 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/surfaces.elyx" as surface
+
+export exposureRow = frame : surface.cardOnPhoto {
+  left: 0px,
+  top: 0px,
+  width: 412px,
+  height: .auto,
+  corner-radius: rad.r.window,
+  overflow: .clip,
+  layout.stack.direction: .column,
+  overrides: [insert(row, after = .nil)],
+
+  row = frame {
+    width: 100%,
+    height: 70px,
+    layout: {stack: {align-items: .center}},
+    children: [focal, a, aperture, b, shutter, d, speed],
+
+    focal = frame {
+      width: 24.6%,
+      height: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          justify-content: .center,
+          align-items: .center
+        }
+      },
+      children: [amount, label],
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "50 mm",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Focal",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    aperture = frame {
+      width: 24.6%,
+      height: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          justify-content: .center,
+          align-items: .center
+        }
+      },
+      children: [amount, label],
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "f/11",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Aperture",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    shutter = frame {
+      width: 24.6%,
+      height: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          justify-content: .center,
+          align-items: .center
+        }
+      },
+      children: [amount, label],
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "1/1000 s",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Shutter",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    speed = frame {
+      width: 24.6%,
+      height: 100%,
+      layout: {
+        stack: {
+          direction: .column,
+          justify-content: .center,
+          align-items: .center
+        }
+      },
+      children: [amount, label],
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "250",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "ISO",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    a = frame {
+      width: 2px,
+      height: 100%,
+      layout: {stack: {}},
+      children: [dark, light],
+
+      dark = frame {
+        width: 1px,
+        height: 100%,
+        fill: oklch(19.0959%, 0.0175, 264.0284deg, 9%)
+      }
+
+      light = frame {
+        width: 1px,
+        height: 100%,
+        fill: c.t.card-top
+      }
+    }
+
+    b = frame {
+      width: 2px,
+      height: 100%,
+      layout: {stack: {}},
+      children: [dark, light],
+
+      dark = frame {
+        width: 1px,
+        height: 100%,
+        fill: oklch(19.0959%, 0.0175, 264.0284deg, 9%)
+      }
+
+      light = frame {
+        width: 1px,
+        height: 100%,
+        fill: c.t.card-top
+      }
+    }
+
+    d = frame {
+      width: 2px,
+      height: 100%,
+      layout: {stack: {}},
+      children: [dark, light],
+
+      dark = frame {
+        width: 1px,
+        height: 100%,
+        fill: oklch(19.0959%, 0.0175, 264.0284deg, 9%)
+      }
+
+      light = frame {
+        width: 1px,
+        height: 100%,
+        fill: c.t.card-top
+      }
+    }
+  }
+}
+
+export exposure = frame : surface.cardOnPhoto {
+  doc: "Kameradaten bei Hover und Fokus unten im Foto, 250 ms. Vier gleiche Felder, dazwischen gravierte Linien. Fehlt ein Wert, entfällt sein Feld. Am Handy stehen die Daten nur in der Großansicht.",
+  left: 0px,
+  top: 200px,
+  width: 280px,
+  height: .auto,
+  corner-radius: rad.r.photo,
+  overflow: .clip,
+  layout.stack.direction: .column,
+  overrides: [
+    insert(one, after = .nil),
+    insert(across, after = one),
+    insert(two, after = across)
+  ],
+
+  one = frame {
+    width: 100%,
+    height: 34px,
+    layout: {stack: {align-items: .center}},
+    children: [focal, a, aperture],
+
+    focal = frame {
+      width: 139px,
+      height: 34px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding-left: space.step.s-12,
+      padding-right: space.step.s-12,
+      children: [label, amount],
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Focal",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "50 mm",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    a = frame {
+      width: 2px,
+      height: 100%,
+      layout: {stack: {}},
+      children: [dark, light],
+
+      dark = frame {
+        width: 1px,
+        height: 100%,
+        fill: oklch(19.0959%, 0.0175, 264.0284deg, 9%)
+      }
+
+      light = frame {
+        width: 1px,
+        height: 100%,
+        fill: c.t.card-top
+      }
+    }
+
+    aperture = frame {
+      width: 139px,
+      height: 34px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding-left: space.step.s-12,
+      padding-right: space.step.s-12,
+      children: [label, amount],
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Aperture",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "f/11",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  across = frame {
+    width: 100%,
+    height: 2px,
+    layout: {stack: {direction: .column}},
+    children: [dark, light],
+
+    dark = frame {
+      width: 100%,
+      height: 1px,
+      fill: oklch(19.0959%, 0.0175, 264.0284deg, 9%)
+    }
+
+    light = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.card-top
+    }
+  }
+
+  two = frame {
+    width: 100%,
+    height: 34px,
+    layout: {stack: {align-items: .center}},
+    children: [shutter, b, speed],
+
+    shutter = frame {
+      width: 139px,
+      height: 34px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding-left: space.step.s-12,
+      padding-right: space.step.s-12,
+      children: [label, amount],
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Shutter",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "1/1000 s",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    b = frame {
+      width: 2px,
+      height: 100%,
+      layout: {stack: {}},
+      children: [dark, light],
+
+      dark = frame {
+        width: 1px,
+        height: 100%,
+        fill: oklch(19.0959%, 0.0175, 264.0284deg, 9%)
+      }
+
+      light = frame {
+        width: 1px,
+        height: 100%,
+        fill: c.t.card-top
+      }
+    }
+
+    speed = frame {
+      width: 139px,
+      height: 34px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding-left: space.step.s-12,
+      padding-right: space.step.s-12,
+      children: [label, amount],
+
+      label = text {
+        fill: c.t.muted,
+        contents: "ISO",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      amount = text {
+        fill: c.t.ink,
+        contents: "250",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}

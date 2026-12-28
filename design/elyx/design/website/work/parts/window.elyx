@@ -1,0 +1,166 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/images/covers/auto-raum-zeit-salzburg.jpg" as arzs
+
+// Browserfenster für alle Work-Seiten. Das Bild ist eine ganze lange Seite und beginnt oben.
+export browser = frame : surface.window {
+  left: 0px,
+  top: 0px,
+  width: 684px,
+  height: .auto,
+  overflow: .clip,
+  layout.stack.direction: .column,
+  overrides: [insert(bar, after = .nil), insert(viewport, after = bar)],
+
+  bar = frame {
+    width: 100%,
+    height: 32px,
+    layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+    fill: c.t.mist,
+    padding: [0px, space.step.s-12],
+    children: dots,
+
+    dots = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [leftDot, middleDot, rightDot],
+
+      leftDot = frame {
+        width: 7px,
+        height: 7px,
+        fill: c.t.dot,
+        corner-radius: 3.5px
+      }
+
+      middleDot = frame {
+        width: 7px,
+        height: 7px,
+        fill: c.t.dot,
+        corner-radius: 3.5px
+      }
+
+      rightDot = frame {
+        width: 7px,
+        height: 7px,
+        fill: c.t.dot,
+        corner-radius: 3.5px
+      }
+    }
+  }
+
+  viewport = frame {
+    width: 100%,
+    height: 456px,
+    overflow: .clip,
+    children: [picture, thumb],
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 960px,
+      fill: {image: {ref: arzs}}
+    }
+
+    thumb = frame {
+      top: 5px,
+      right: 5px,
+      width: 5px,
+      height: 210px,
+      opacity: 0,
+      fill: oklch(19.0959%, 0.0175, 264.0284deg, 45%),
+      border: oklch(100%, 0, 0deg, 45%),
+      corner-radius: 3px
+    }
+  }
+}
+
+// Mit Adresse, für die große Ansicht auf der Projektseite.
+export browserWithAddress = frame : surface.window {
+  left: 800px,
+  top: 0px,
+  width: 1076px,
+  height: .auto,
+  overflow: .clip,
+  layout.stack.direction: .column,
+  overrides: [insert(bar, after = .nil), insert(viewport, after = bar)],
+
+  bar = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    fill: c.t.mist,
+    padding: [0px, space.step.s-16],
+    children: [dots, address, balance],
+
+    dots = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+      children: [leftDot, middleDot, rightDot],
+
+      leftDot = frame {
+        width: 7px,
+        height: 7px,
+        fill: c.t.dot,
+        corner-radius: 3.5px
+      }
+
+      middleDot = frame {
+        width: 7px,
+        height: 7px,
+        fill: c.t.dot,
+        corner-radius: 3.5px
+      }
+
+      rightDot = frame {
+        width: 7px,
+        height: 7px,
+        fill: c.t.dot,
+        corner-radius: 3.5px
+      }
+    }
+
+    address = text {
+      fill: c.t.muted,
+      contents: "rbleipzig.com",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    balance = frame {
+      width: 29px,
+      height: 7px
+    }
+  }
+
+  viewport = frame {
+    width: 100%,
+    height: 456px,
+    overflow: .clip,
+    children: [picture, thumb],
+
+    picture = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 960px,
+      fill: {image: {ref: arzs}}
+    }
+
+    thumb = frame {
+      top: 5px,
+      right: 5px,
+      width: 5px,
+      height: 210px,
+      opacity: 0,
+      fill: oklch(19.0959%, 0.0175, 264.0284deg, 45%),
+      border: oklch(100%, 0, 0deg, 45%),
+      corner-radius: 3px
+    }
+  }
+}
