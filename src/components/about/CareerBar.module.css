@@ -28,7 +28,8 @@
   display: grid;
   justify-items: end;
   color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
 }
 
 .notes > * {
@@ -181,7 +182,6 @@
 
   .notes {
     justify-items: start;
-    font-size: var(--text-sm);
   }
 
   .names {

@@ -41,7 +41,8 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 ## Type
 
-- Figtree for everything, JetBrains Mono for code, camera values and the label of a `Dock`. Both are subset files in `src/assets/fonts`.
+- Figtree is the voice of David, JetBrains Mono the voice of the machine. Mono is for code and for small values the site or a camera counts or measures itself: counts in the navigation, camera values, the label of a `Dock`, the note of the career bar. It is always small (14 px at most, code aside) and stands at the edge, once per section. Never for headings, sentences, names on their own, buttons or dates in a text.
+- Both are subset files in `src/assets/fonts`. The digits of JetBrains Mono are a file of their own, so a page that only shows counts does not load the rest.
 - The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
 - Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
 - The menu of the blog (`BlogMenu`) shows categories as large cells and stays open there. On the page of a tag it shows the tags with five posts or more as small running words, closed at first.

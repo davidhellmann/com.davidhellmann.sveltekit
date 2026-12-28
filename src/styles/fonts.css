@@ -33,6 +33,16 @@
   src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
+  unicode-range: U+0000-002F, U+003A-10FFFF;
+}
+
+/* The digits alone, 2.5 KB: the counts in the navigation stand on every page and need nothing else. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-digits.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0030-0039;
 }
 
 @font-face {
