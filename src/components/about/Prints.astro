@@ -1,0 +1,40 @@
+---
+/* Photo prints in a slowly running row, each one a little tilted. */
+import { getFileKey } from "#lib/content/work.js";
+import { pictureNotes } from "#lib/data/about.js";
+import type { ImageAsset } from "#lib/types/content.js";
+import Asset from "../Asset.astro";
+import Belt from "../Belt.astro";
+import BeltToggle from "../BeltToggle.astro";
+import styles from "./Prints.module.css";
+
+interface Props {
+  images: readonly ImageAsset[];
+  label: string;
+  /** What the pause button stops. */
+  subject: string;
+  speed: number;
+  from: readonly [wide: number, phone: number];
+}
+
+const { images, label, subject, speed, from } = Astro.props;
+
+const getRatio = ({ width, height }: ImageAsset) => (width && height ? width / height : 3 / 2);
+---
+
+<Belt label={label} speed={speed} from={from} class={styles.belt}>
+  {images.map((image) => (
+    <li class={styles.slide}>
+      {/* The slide itself belongs to the carousel, so the tilt sits on the print. */}
+      <div class={styles.print} style={`--ratio:${getRatio(image).toFixed(4)}`}>
+        <Asset
+          image={image}
+          sizes={`(width <= 790px) ${Math.round(getRatio(image) * 236)}px, ${Math.round(getRatio(image) * 420)}px`}
+          alt={image.alt || pictureNotes[getFileKey(image)] || ""}
+          draggable="false"
+        />
+      </div>
+    </li>
+  ))}
+</Belt>
+<BeltToggle subject={subject} class={styles.toggle} />

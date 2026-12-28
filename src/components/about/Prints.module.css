@@ -1,0 +1,115 @@
+.belt {
+  --print-height: 420px;
+  --print-border: 10px;
+  --print-radius: 26px;
+  --print-inner-radius: 16px;
+
+  height: 520px;
+  margin-top: var(--space-48);
+}
+
+.slide {
+  margin-right: 28px;
+}
+
+.print {
+  padding: var(--print-border);
+  rotate: var(--tilt);
+  translate: 0 var(--drop);
+  border-radius: var(--print-radius);
+  corner-shape: var(--corner);
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    translate var(--time-slow) var(--ease),
+    box-shadow var(--time-slow) var(--ease);
+}
+
+.print img {
+  width: calc(var(--ratio) * var(--print-height));
+  height: var(--print-height);
+  object-fit: cover;
+  border-radius: var(--print-inner-radius);
+  corner-shape: var(--corner);
+}
+
+/* Six positions that repeat: every print lies a little differently. */
+.slide:nth-child(6n + 1) {
+  --tilt: -2.2deg;
+  --drop: 34px;
+}
+
+.slide:nth-child(6n + 2) {
+  --tilt: 1.4deg;
+  --drop: 20px;
+}
+
+.slide:nth-child(6n + 3) {
+  --tilt: -1.1deg;
+  --drop: 46px;
+}
+
+.slide:nth-child(6n + 4) {
+  --tilt: 2.4deg;
+  --drop: 26px;
+}
+
+.slide:nth-child(6n + 5) {
+  --tilt: -1.8deg;
+  --drop: 42px;
+}
+
+.slide:nth-child(6n) {
+  --tilt: 1.2deg;
+  --drop: 24px;
+}
+
+.toggle {
+  margin: calc(var(--space-8) * -1) auto 0;
+}
+
+@supports (corner-shape: squircle) {
+  /* The inner radius keeps the white border equally wide in the corner. */
+  .belt {
+    --print-radius: 44px;
+    --print-inner-radius: 24px;
+  }
+}
+
+@media (hover: hover) {
+  .print:hover {
+    translate: 0 calc(var(--drop) - 2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@media (width <= 790px) {
+  .belt {
+    --print-height: 236px;
+    --print-border: 7px;
+    --print-radius: 20px;
+    --print-inner-radius: 13px;
+
+    height: 298px;
+    margin-top: var(--space-24);
+  }
+
+  .slide {
+    margin-right: var(--space-16);
+  }
+
+  .print {
+    translate: 0 calc(var(--drop) * 0.7);
+  }
+
+  .toggle {
+    margin-top: var(--space-8);
+  }
+
+  @supports (corner-shape: squircle) {
+    .belt {
+      --print-radius: 34px;
+      --print-inner-radius: 20px;
+    }
+  }
+}

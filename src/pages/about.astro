@@ -1,2 +1,84 @@
 ---
+import { getImages } from "#lib/content/images.js";
+import { splitStory } from "#lib/content/work.js";
+import { getAbout } from "#lib/graphql/cms-content.js";
+import Career from "../components/about/Career.astro";
+import Prints from "../components/about/Prints.astro";
+import Picture from "../components/Picture.astro";
+import Sentence from "../components/Sentence.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/AboutPage.module.css";
+
+const entry = await getAbout(Astro.locals.preview);
+if (!entry) return new Response(null, { status: 404 });
+
+const { intro, rest } = splitStory(entry.aboutMeRichText);
+
+/* The rows run in turns to the left and to the right. */
+const sections = [
+  {
+    id: "photography",
+    title: entry.sliderHeadingI,
+    text: entry.sliderRichTextI,
+    images: getImages(entry.imageSliderI),
+    subject: "photos",
+    speed: 24,
+    from: [-150, 24]
+  },
+  {
+    id: "interests",
+    title: entry.sliderHeadingII,
+    text: entry.sliderRichTextII,
+    images: getImages(entry.imageSliderII),
+    subject: "photos",
+    speed: -24,
+    from: [-330, -150]
+  },
+  {
+    id: "awards",
+    title: entry.sliderHeadingIII,
+    text: entry.sliderRichTextIII,
+    images: getImages(entry.imageSliderIII).toReversed(),
+    subject: "certificates",
+    speed: 24,
+    from: [174, 24]
+  }
+] as const;
 ---
+
+<Page title="About" seo={entry.seomatic}>
+  <div class="wrap">
+    <Sentence>
+      <b>Hello, I’m David!</b> Designer and developer in Linz, Austria, into bikes, cameras, keyboards and my two cats.
+    </Sentence>
+    <div class={styles.story}>
+      <Picture
+        class={styles.portrait}
+        name="david-glasses"
+        sizes="144px"
+        alt="Drawing of David with a beanie and glasses, winking"
+        priority
+      />
+      <div class={styles.statement} set:html={intro} />
+      <div class={styles.details} set:html={rest} />
+    </div>
+  </div>
+  {sections.map(
+    ({ id, title, text, images, ...row }) =>
+      title && (
+        <section class={styles.section} aria-labelledby={id}>
+          <div class:list={["wrap", styles.words]} data-reveal>
+            <h2 id={id}>{title}</h2>
+            <div set:html={text} />
+          </div>
+          {images.length > 0 && <Prints images={images} label={title} {...row} />}
+        </section>
+      )
+  )}
+  {entry.curriculumVitae && (
+    <section class:list={["wrap", styles.section]} aria-labelledby="career">
+      <h2 id="career">Working experience</h2>
+      <Career jobs={entry.curriculumVitae} />
+    </section>
+  )}
+</Page>
