@@ -4,7 +4,7 @@ import { getProjectsPage } from "#lib/graphql/cms-content.js";
 import Asset from "../components/Asset.astro";
 import Button from "../components/Button.astro";
 import ProjectIcon from "../components/projects/ProjectIcon.astro";
-import ProjectLayer from "../components/projects/ProjectLayer.astro";
+import ProjectTile from "../components/projects/ProjectTile.astro";
 import Sentence from "../components/Sentence.astro";
 import Page from "../layouts/Page.astro";
 import styles from "../views/ProjectsPage.module.css";
@@ -39,17 +39,13 @@ const projects = toProjects(projectEntries);
           </Button>
           {/* The pictures lead to the same place as the button, so they stay out of the way of the keyboard. */}
           <div class:list={[styles.bento, !tiles && styles.single]} data-reveal>
-            {tiles?.map(({ isDark, layers }) => (
-              <a class={styles.tile} href={url} data-dark={isDark} tabindex="-1" aria-hidden="true">
-                {layers.map((layer) => (
-                  <ProjectLayer {...layer} />
-                ))}
-              </a>
+            {tiles?.map((tile, i) => (
+              <ProjectTile {...tile} href={url} isLarge={i === 0} />
             ))}
             {!tiles && image && (
-              <a class={styles.tile} href={url} tabindex="-1" aria-hidden="true">
+              <ProjectTile href={url} isWide>
                 <Asset image={image} sizes="(width <= 790px) 92vw, min(90vw, 1380px)" alt="" />
-              </a>
+              </ProjectTile>
             )}
           </div>
         </section>
@@ -57,3 +53,11 @@ const projects = toProjects(projectEntries);
     </div>
   </div>
 </Page>
+<script>
+  import { findAll } from "../scripts/env.js";
+  import { initSunny } from "../scripts/sunny.js";
+  import { initViews } from "../scripts/views.js";
+
+  for (const tile of findAll("[data-tile-root]")) initViews(tile);
+  initSunny();
+</script>

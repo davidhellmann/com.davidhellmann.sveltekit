@@ -45,6 +45,7 @@
 }
 
 [data-dark] .switch {
+  color: var(--color-dim);
   background: var(--fill-well-dark);
   box-shadow: var(--shadow-well-dark);
 }

@@ -10,16 +10,34 @@ type Props = Layer & {
   tileScale?: number;
 };
 
-const { wide, phone = wide, frame, picture, inside = [], isWideOnly, priority, tileScale } = Astro.props;
+const {
+  wide,
+  phone = wide,
+  frame,
+  picture,
+  inside = [],
+  isWideOnly,
+  isDark,
+  address,
+  shift,
+  priority,
+  tileScale
+} = Astro.props;
 
 const toStyle = ([x, y, width, height, radius = 0]: Box, names: string) =>
   [x, y, width, height, radius].map((value, i) => `--${names[i]}:${value}`).join(";");
 
 const attributes = {
-  class: [styles.layer, frame && styles[frame], tileScale ? styles.early : styles.late, isWideOnly && styles.wideOnly]
+  class: [
+    styles.layer,
+    frame && styles[frame],
+    tileScale ? styles.early : styles.late,
+    isWideOnly && styles.wideOnly,
+    isDark && styles.dark
+  ]
     .filter(Boolean)
     .join(" "),
-  style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`
+  style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}${shift ? `;--dx:${shift[0]};--dy:${shift[1]}` : ""}`
 };
 
 const pictures = picture ? [picture].flat() : [];
@@ -38,8 +56,18 @@ const sizes = `(width <= ${tileScale ? 1000 : 790}px) ${Math.round(phone[2] * (t
 ))}
 {!picture && (
   <i {...attributes}>
-    {inside.map((layer) => (
-      <Astro.self {...layer} priority={priority} tileScale={tileScale} />
-    ))}
+    {frame === "browser" && (
+      <span class={styles.bar}>
+        <i></i>
+        <i></i>
+        <i></i>
+        <b>{address}</b>
+      </span>
+    )}
+    <i class={frame === "browser" ? styles.page : styles.inside}>
+      {inside.map((layer) => (
+        <Astro.self {...layer} priority={priority} tileScale={tileScale} />
+      ))}
+    </i>
   </i>
 )}

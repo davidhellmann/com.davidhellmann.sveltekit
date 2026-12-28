@@ -4,21 +4,11 @@
  * Sizes are pixels of the design. The stage for the pictures is 736 × 496 px, at the right and lower edge of a card
  * of 1296 × 560 px. Devices and windows are larger than that and run out of the card.
  */
-import type { Layer } from "./showcases.js";
+import type { View } from "./showcases.js";
 
-export interface DeckView {
-  /** What the switch calls it. */
-  name: string;
-  /** Read out for the whole picture. */
-  alt: string;
-  /** Screens of an iPhone. They stand in a row that moves on by one phone per step. */
+export interface DeckView extends View {
+  /** Screens of an iPhone. They stand in a row that moves on by one phone per step, instead of any layers. */
   phones?: readonly string[];
-  /** What the phones are called, if the card says so. */
-  names?: readonly string[];
-  /** Everything that is not a row of phones. */
-  layers?: readonly Layer[];
-  /** How many pictures a layer has to leaf through. */
-  frames?: number;
   /** Fades out towards the text and fills the full height. */
   isFaded?: boolean;
   /** The one view a small tile shows. */

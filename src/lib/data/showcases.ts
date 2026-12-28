@@ -11,16 +11,40 @@ export interface Layer {
   wide: Box;
   phone?: Box;
   /** A frame holds other layers, a picture is a file from src/assets/images. Of several pictures one shows at a time. */
-  frame?: "phone" | "tablet" | "window" | "pale";
+  frame?: "phone" | "tablet" | "window" | "browser";
+  /** What stands in the address bar of a browser. */
+  address?: string;
+  isDark?: boolean;
+  /** Where the layer glides to while someone points at the tile. */
+  shift?: readonly [x: number, y: number];
   picture?: string | readonly string[];
   inside?: readonly Layer[];
   /** Left out on small screens. */
   isWideOnly?: boolean;
 }
 
+/** One of several looks of a tile or card. */
+export interface View {
+  /** What the switch calls it. */
+  name: string;
+  /** Read out for the whole picture. */
+  alt: string;
+  layers?: readonly Layer[];
+  /** How many pictures a layer has to leaf through, and what they are called. */
+  frames?: number;
+  names?: readonly string[];
+}
+
 export interface Tile {
   isDark?: boolean;
-  layers: readonly Layer[];
+  /** The light behind the devices, a token. */
+  glow?: string;
+  /** A tile that is drawn and reacts, see src/components/projects/Sunny*.astro. */
+  drawing?: "aperture" | "exposure";
+  views?: readonly View[];
+  /** A switch chooses between the views, arrows leaf through the pictures of the open one. */
+  switchLabel?: string;
+  arrows?: string;
 }
 
 export interface Showcase {
@@ -37,6 +61,47 @@ export interface Showcase {
   tiles: readonly Tile[];
 }
 
+const round = (value: number) => Math.round(value * 100) / 100;
+const scale = ([x, y, width, height, radius = 0]: Box, factor: number): Box => [
+  round(x * factor),
+  round(y * factor),
+  round(width * factor),
+  round(height * factor),
+  round(radius * factor)
+];
+
+type Place = readonly [x: number, y: number, width: number];
+type Options = Pick<Layer, "shift" | "isWideOnly">;
+
+/** A device with one screenshot, or several to leaf through. Its place says where and how wide it is. */
+const device =
+  (frame: "phone" | "tablet", outside: Box, screen: Box) =>
+  (picture: Layer["picture"], wide: Place, phone: Place, options: Options = {}): Layer => {
+    const place = ([x, y, width]: Place): Box => {
+      const [, , w, h, radius] = scale(outside, width / outside[2]);
+      return [x, y, w, h, radius];
+    };
+    return {
+      frame,
+      wide: place(wide),
+      phone: place(phone),
+      inside: [{ picture, wide: scale(screen, wide[2] / outside[2]), phone: scale(screen, phone[2] / outside[2]) }],
+      ...options
+    };
+  };
+
+const iPhone = device("phone", [0, 0, 291, 607, 50.5], [10.5, 10.5, 270, 586, 40]);
+const iPad = device("tablet", [0, 0, 895, 636, 36], [17.5, 17.5, 860, 601, 18]);
+
+/** One view without a name, for tiles that have nothing to choose. */
+const still = (...layers: Layer[]): Pick<Tile, "views"> => ({ views: [{ name: "", alt: "", layers }] });
+
+/** Puts another picture first, so devices next to each other never show the same one. */
+const from = (start: number, pictures: readonly string[]) => [...pictures.slice(start), ...pictures.slice(0, start)];
+
+const looks = ["paper-sky", "postcards", "top-plate", "iris"].map((look) => `sunny16-${look}-main`);
+const BWG = "best-website-gallery-home";
+
 export const showcases: readonly Showcase[] = [
   {
     slug: "fieldbook",
@@ -48,35 +113,36 @@ export const showcases: readonly Showcase[] = [
     fill: "--fill-fieldbook",
     tiles: [
       {
-        layers: [
+        arrows: "Fieldbook screenshot",
+        views: [
           {
-            frame: "tablet",
-            wide: [64, 64, 996, 707, 36],
-            phone: [24, 32, 492, 350, 36],
-            inside: [{ picture: "fieldbook-ipad", wide: [18, 18, 960, 671, 18], phone: [11, 11, 470, 328, 18] }]
+            name: "Fieldbook",
+            alt: "Fieldbook on iPad and iPhone",
+            frames: 4,
+            layers: [
+              iPad(
+                ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
+                [176, 56, 960],
+                [72, 24, 460],
+                {
+                  shift: [14, 0]
+                }
+              ),
+              iPhone(
+                ["fieldbook-screenFilter", "fieldbook-screenPhoto", "fieldbook-screenShare", "fieldbook-screenStats"],
+                [56, 150, 268],
+                [20, 84, 132],
+                { shift: [-10, -12] }
+              )
+            ]
           }
         ]
       },
-      {
-        layers: [
-          {
-            frame: "phone",
-            wide: [106, 40, 240, 497, 44],
-            phone: [20, 24, 125, 257, 24],
-            inside: [{ picture: "fieldbook-screenPhoto", wide: [10, 10, 220, 477, 34], phone: [6, 6, 113, 245, 18] }]
-          }
-        ]
-      },
-      {
-        layers: [
-          {
-            frame: "phone",
-            wide: [106, 40, 240, 497, 44],
-            phone: [20, 24, 125, 257, 24],
-            inside: [{ picture: "fieldbook-screenYear", wide: [10, 10, 220, 477, 34], phone: [6, 6, 113, 245, 18] }]
-          }
-        ]
-      }
+      still(
+        iPhone("fieldbook-screenGear", [216, 76, 232], [78, 52, 118], { shift: [12, 0] }),
+        iPhone("fieldbook-screenPhoto", [48, 32, 232], [14, 20, 118], { shift: [-6, -8] })
+      ),
+      still(iPhone("fieldbook-screenStats", [92, 36, 440], [30, 24, 210], { shift: [0, -14] }))
     ]
   },
   {
@@ -89,39 +155,24 @@ export const showcases: readonly Showcase[] = [
     fill: "--fill-sunny",
     tiles: [
       {
-        layers: [
+        glow: "--glow-sunny",
+        arrows: "Sunny16 look",
+        views: [
           {
-            frame: "phone",
-            wide: [53, 70, 246, 511, 44],
-            phone: [-72, 64, 152, 315.5, 29],
-            inside: [{ picture: "sunny16-paper-sky-main", wide: [10, 10, 226, 491, 34], phone: [6, 6, 140, 303.5, 23] }]
-          },
-          {
-            frame: "phone",
-            wide: [617, 70, 246, 511, 44],
-            phone: [262, 64, 152, 315.5, 29],
-            inside: [{ picture: "sunny16-iris-main", wide: [10, 10, 226, 491, 34], phone: [6, 6, 140, 303.5, 23] }]
-          },
-          {
-            frame: "phone",
-            wide: [335, 70, 246, 511, 44],
-            phone: [95, 32, 152, 315.5, 29],
-            inside: [{ picture: "sunny16-postcards-main", wide: [10, 10, 226, 491, 34], phone: [6, 6, 140, 303.5, 23] }]
+            name: "Looks",
+            alt: "The four looks of Sunny16 on iPhone",
+            frames: 4,
+            names: ["Paper Sky", "Postcards", "Top Plate", "Iris"],
+            layers: [
+              iPhone(from(2, looks), [640, 176, 320], [226, 92, 158], { shift: [22, 0] }),
+              iPhone(from(1, looks), [372, 116, 320], [118, 60, 158], { shift: [6, -6] }),
+              iPhone(looks, [104, 56, 320], [10, 28, 158], { shift: [-10, -12] })
+            ]
           }
         ]
       },
-      {
-        isDark: true,
-        layers: [
-          { picture: "sunny16-iris-main", wide: [-25.5, -156.7, 503, 1093.5], phone: [-48.3, -54.7, 261.6, 568.6] }
-        ]
-      },
-      {
-        isDark: true,
-        layers: [
-          { picture: "sunny16-top-plate-main", wide: [-13.9, -149.5, 479.8, 1043.1], phone: [-3.9, -1.4, 172.7, 375.5] }
-        ]
-      }
+      { isDark: true, drawing: "aperture" },
+      { isDark: true, drawing: "exposure" }
     ]
   },
   {
@@ -133,35 +184,36 @@ export const showcases: readonly Showcase[] = [
     action: "Visit website",
     fill: "--fill-gallery",
     tiles: [
-      {
-        layers: [
-          {
-            frame: "window",
-            wide: [64, 64, 788, 652, 16],
-            phone: [24, 32, 400, 400, 16],
-            inside: [{ picture: "best-website-gallery-home", wide: [0, 0, 788, 739], phone: [0, 0, 400, 375] }]
-          }
-        ]
-      },
-      {
-        layers: [
-          { picture: "best-website-gallery-home", wide: [-226, -50, 904, 847], phone: [-91.5, 29.1, 348, 326.1] },
-          { frame: "pale", wide: [0, 0, 452, 34], phone: [0, 0, 165, 62] },
-          { frame: "pale", wide: [0, 288, 452, 32], phone: [0, 159, 165, 61] }
-        ]
-      },
-      {
-        layers: [
-          {
-            frame: "window",
-            wide: [40, 116, 620, 88, 12],
-            phone: [16, 82, 310, 56, 12],
-            inside: [
-              { picture: "best-website-gallery-home", wide: [-849, -30, 1459, 1368], phone: [-424, -10, 730, 684] }
-            ]
-          }
-        ]
-      }
+      still({
+        frame: "browser",
+        address: "bestwebsite.gallery",
+        wide: [64, 64, 960, 700, 18],
+        phone: [24, 28, 400, 340, 14],
+        inside: [{ picture: BWG, wide: [0, 0, 960, 900], phone: [0, 0, 400, 375], shift: [0, -270] }]
+      }),
+      still({
+        frame: "browser",
+        address: "bestwebsite.gallery",
+        wide: [40, 44, 640, 400, 14],
+        phone: [16, 24, 260, 260, 10],
+        inside: [{ picture: BWG, wide: [-224, -90, 860, 806.25], phone: [-77, -26, 303, 284.06], shift: [-16, 0] }]
+      }),
+      still(
+        {
+          frame: "window",
+          wide: [96, 116, 620, 400, 14],
+          phone: [40, 88, 310, 240, 12],
+          shift: [0, -8],
+          inside: [{ picture: BWG, wide: [-27, -556, 1459, 1368], phone: [-14, -278, 730, 684] }]
+        },
+        {
+          frame: "window",
+          wide: [40, 60, 620, 88, 14],
+          phone: [16, 52, 310, 56, 12],
+          shift: [-120, 0],
+          inside: [{ picture: BWG, wide: [-849, -30, 1459, 1368], phone: [-424, -10, 730, 684] }]
+        }
+      )
     ]
   },
   {
@@ -175,15 +227,67 @@ export const showcases: readonly Showcase[] = [
     tiles: [
       {
         isDark: true,
-        layers: [{ picture: "orrery-banner-16x10", wide: [-640, -155, 1556, 972], phone: [-323, -56, 700, 437] }]
+        glow: "--glow-orrery",
+        switchLabel: "Orrery view",
+        views: [
+          {
+            name: "Graph",
+            alt: "Orrery, the content model as a graph",
+            layers: [
+              {
+                frame: "browser",
+                isDark: true,
+                address: "Orrery",
+                wide: [64, 64, 1000, 680, 18],
+                phone: [24, 28, 440, 360, 14],
+                shift: [-8, -8],
+                inside: [
+                  { picture: "orrery-banner-16x10", wide: [-800, -210, 1760, 1100], phone: [-380, -110, 860, 537.5] }
+                ]
+              }
+            ]
+          },
+          {
+            name: "Layout",
+            alt: "Orrery, the fields of an entry",
+            layers: [
+              {
+                frame: "browser",
+                isDark: true,
+                address: "Orrery",
+                wide: [64, 64, 1000, 680, 18],
+                phone: [24, 28, 440, 360, 14],
+                shift: [-8, -8],
+                inside: [{ picture: "orrery-screenshot-layout", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
+              }
+            ]
+          }
+        ]
       },
       {
         isDark: true,
-        layers: [{ picture: "orrery-layout", wide: [0, -85.7, 1496.3, 1013.1], phone: [0, -37.4, 897.8, 607.9] }]
+        glow: "--glow-orrery",
+        ...still({
+          frame: "browser",
+          isDark: true,
+          address: "Orrery",
+          wide: [48, 44, 560, 400, 14],
+          phone: [16, 24, 260, 260, 10],
+          shift: [-6, -8],
+          inside: [{ picture: "orrery-layout", wide: [0, -8, 1240, 839.6], phone: [0, -4, 600, 406.25] }]
+        })
       },
       {
         isDark: true,
-        layers: [{ picture: "orrery-layout", wide: [-344.6, -118.6, 1084.8, 734.5], phone: [-172, -22, 542.4, 367.3] }]
+        glow: "--glow-orrery",
+        ...still({
+          frame: "window",
+          isDark: true,
+          wide: [-60, -40, 440, 312, 16],
+          phone: [-20, -20, 160, 200, 12],
+          shift: [8, 8],
+          inside: [{ picture: "orrery-layout", wide: [-320, -80, 1084.8, 734.5], phone: [-150, -32, 542.4, 367.3] }]
+        })
       }
     ]
   },
@@ -197,17 +301,66 @@ export const showcases: readonly Showcase[] = [
     fill: "--fill-primer",
     tiles: [
       {
-        layers: [
+        glow: "--glow-primer",
+        switchLabel: "Primer view",
+        views: [
           {
-            frame: "window",
-            wide: [64, 64, 1240, 652, 16],
-            phone: [24, 32, 560, 350, 16],
-            inside: [{ picture: "primer-2-new-entry-filled", wide: [0, 0, 1240, 775], phone: [0, 0, 560, 350] }]
+            name: "Presets",
+            alt: "Primer, a list of presets and one of them open",
+            layers: [
+              {
+                frame: "browser",
+                address: "Primer",
+                wide: [64, 56, 1000, 700, 18],
+                phone: [24, 28, 440, 360, 14],
+                shift: [-8, 0],
+                inside: [{ picture: "primer-1-index", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
+              },
+              {
+                frame: "window",
+                wide: [400, 190, 640, 520, 18],
+                phone: [120, 104, 330, 300, 12],
+                shift: [-20, -14],
+                inside: [{ picture: "primer-preset", wide: [0, 0, 768, 520], phone: [0, 0, 443, 300] }]
+              }
+            ]
+          },
+          {
+            name: "New entry",
+            alt: "Primer, a new entry with its defaults",
+            layers: [
+              {
+                frame: "browser",
+                address: "Primer",
+                wide: [64, 56, 1240, 800, 18],
+                phone: [24, 28, 560, 372, 14],
+                shift: [-8, -8],
+                inside: [{ picture: "primer-2-new-entry-filled", wide: [0, 0, 1240, 775], phone: [0, 0, 560, 350] }]
+              }
+            ]
           }
         ]
       },
-      { layers: [{ picture: "primer-preset", wide: [-678, -77.5, 1130, 765.2], phone: [-247.4, -28, 412.4, 279.3] }] },
-      { layers: [{ picture: "primer-preset", wide: [0, -71, 1130, 765.2], phone: [0, -28.6, 678, 459.1] }] }
+      {
+        glow: "--glow-primer",
+        ...still({
+          frame: "window",
+          wide: [-40, -40, 444, 316, 16],
+          phone: [-12, -12, 168, 196, 12],
+          shift: [8, 8],
+          inside: [{ picture: "primer-preset", wide: [-650, -60, 1100, 744.9], phone: [-242, -24, 412.4, 279.3] }]
+        })
+      },
+      {
+        glow: "--glow-primer",
+        ...still({
+          frame: "window",
+          wide: [48, 48, 560, 360, 16],
+          phone: [16, 24, 260, 260, 12],
+          shift: [-6, -8],
+          inside: [{ picture: "primer-preset", wide: [0, -50, 1000, 677.1], phone: [0, -26, 600, 406.3] }]
+        })
+      }
     ]
   }
 ];
