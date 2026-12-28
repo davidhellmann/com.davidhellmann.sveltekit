@@ -4,27 +4,49 @@ import type { Box, Layer } from "#lib/data/showcases.js";
 import Picture from "../Picture.astro";
 import styles from "./ProjectLayer.module.css";
 
-type Props = Layer & { priority?: boolean; class?: string };
+type Props = Layer & {
+  priority?: boolean;
+  /** For the home page: takes over the `phone` box up to 1000 px instead of 790 px, at this scale. */
+  tileScale?: number;
+};
 
-const { wide, phone = wide, frame, picture, inside = [], priority, class: className } = Astro.props;
+const { wide, phone = wide, frame, picture, inside = [], isWideOnly, opens, priority, tileScale } = Astro.props;
 
 const toStyle = ([x, y, width, height, radius = 0]: Box, names: string) =>
   [x, y, width, height, radius].map((value, i) => `--${names[i]}:${value}`).join(";");
-const style = `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`;
+
+const attributes = {
+  class: [
+    styles.layer,
+    frame && styles[frame],
+    opens && styles.opens,
+    tileScale ? styles.early : styles.late,
+    isWideOnly && styles.wideOnly
+  ]
+    .filter(Boolean)
+    .join(" "),
+  style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`
+};
+
+const pictures = picture ? [picture].flat() : [];
+const sizes = `(width <= ${tileScale ? 1000 : 790}px) ${Math.round(phone[2] * (tileScale ?? 1.15))}px, ${Math.round(wide[2])}px`;
+const Frame = opens ? "button" : "i";
 ---
 
-{picture ? (
+{pictures.map((name, i) => (
   <Picture
-    class:list={[styles.layer, className]}
-    name={picture}
-    sizes={`(width <= 790px) ${Math.round(phone[2] * 1.15)}px, ${Math.round(wide[2])}px`}
-    priority={priority}
-    style={style}
+    name={name}
+    sizes={sizes}
+    priority={priority && i === 0}
+    hidden={i > 0}
+    data-frame={pictures.length > 1 ? i : undefined}
+    {...attributes}
   />
-) : (
-  <i class:list={[styles.layer, frame && styles[frame], className]} style={style}>
+))}
+{!picture && (
+  <Frame {...attributes} {...(opens && { type: "button", "aria-label": opens.label, "data-open": opens.step })}>
     {inside.map((layer) => (
-      <Astro.self {...layer} priority={priority} />
+      <Astro.self {...layer} priority={priority} tileScale={tileScale} />
     ))}
-  </i>
+  </Frame>
 )}

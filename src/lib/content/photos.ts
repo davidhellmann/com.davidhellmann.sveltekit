@@ -1,6 +1,7 @@
 import type { ImageAsset } from "#lib/types/content.js";
 
-type WithExif = { exif?: string } | Record<PropertyKey, never> | null | undefined;
+/** Any asset. Only pictures bring EXIF data along. */
+type WithExif = { exif?: string } | { id?: string } | null | undefined;
 
 export type PhotoData = {
   camera?: string;
@@ -32,7 +33,7 @@ const getCamera = (make = "", model = "") => {
 const withSpace = (value: string | undefined, unit: string) => value?.replace(new RegExp(`\\s*${unit}$`), ` ${unit}`);
 
 export const readExif = (image: WithExif): PhotoData => {
-  if (!image?.exif) return {};
+  if (!image || !("exif" in image) || !image.exif) return {};
 
   try {
     const exif = JSON.parse(image.exif);

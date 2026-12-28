@@ -1,2 +1,61 @@
 ---
+import { toProjects } from "#lib/data/projects.js";
+import { getHomePage, getProjectsPage } from "#lib/graphql/cms-content.js";
+import ClientWork from "../components/home/ClientWork.astro";
+import LatestPosts from "../components/home/LatestPosts.astro";
+import PhotoRows from "../components/home/PhotoRows.astro";
+import ProjectDeck from "../components/home/ProjectDeck.astro";
+import SectionHead from "../components/home/SectionHead.astro";
+import MoreLink from "../components/MoreLink.astro";
+import Picture from "../components/Picture.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/HomePage.module.css";
+
+const [home, { projectEntries }] = await Promise.all([
+  getHomePage(Astro.locals.preview),
+  getProjectsPage(Astro.locals.preview)
+]);
+if (!home.entry) return new Response(null, { status: 404 });
+
+const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.title !== "Side Project");
 ---
+
+<Page title="David Hellmann" seo={home.entry.seomatic}>
+  <section class={styles.intro}>
+    <Picture class={styles.portrait} name="david" sizes="92px" priority />
+    <h1>
+      <span>Designer.</span> <span>Developer.</span> <span>Cyclist.</span>
+    </h1>
+    <p>
+      I’m David Hellmann. I live in Linz, Austria, and work at Dynatrace.
+      <span class={styles.long}>These are the apps, websites and plugins I build on the side.</span>
+      <span class={styles.short}>Here’s what I build on the side.</span>
+    </p>
+  </section>
+
+  <ProjectDeck projects={toProjects(projectEntries)} />
+
+  <section class="wrap" aria-label="Client work">
+    <SectionHead title="Client work" href="/work" link="All work" />
+    <ClientWork entries={clientWork} />
+  </section>
+
+  <PhotoRows entries={home.photoEntries} />
+
+  <section class:list={["wrap", styles.about]} data-reveal>
+    <Picture name="david-glasses" sizes="(width <= 790px) 144px, 232px" alt="Ink drawing of David Hellmann" />
+    <div>
+      <h2>I’m a self-taught designer and developer from Germany with over 20 years of experience.</h2>
+      <p>
+        I work at Dynatrace as a Senior Web Developer & Design Manager. Before that I was at Fredmansky, Red Bull
+        Creative, Fork and nexum.
+      </p>
+      <MoreLink href="/about">About me</MoreLink>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Blog">
+    <SectionHead title="Blog" href="/blog" link="All posts" />
+    <LatestPosts posts={home.blogEntries} />
+  </section>
+</Page>

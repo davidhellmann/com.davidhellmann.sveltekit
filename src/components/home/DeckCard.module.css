@@ -1,0 +1,405 @@
+/*
+ * --covered says how far the next card has slid over this one, from 0 to 1. The card gets narrower with it, its
+ * content fades, and once only the top edge is left the tab appears.
+ */
+.card {
+  --copy-width: min(364px, calc(100cqw - 120px - 700 * var(--u)));
+  --shrink: calc(1 - (0.111 - 0.02775 * var(--index)) * var(--covered, 0));
+
+  position: sticky;
+  top: calc(var(--top) + var(--index) * var(--tab-height));
+  width: 100%;
+  height: var(--card-height);
+  /* The space below makes the whole stack leave together at the end. */
+  margin: calc(var(--gap) - (var(--last) + 1 - var(--index)) * var(--tab-height)) 0
+    calc((var(--last) - var(--index)) * var(--tab-height));
+  overflow: hidden;
+  scale: var(--shrink);
+  transform-origin: 50% 0;
+  border-radius: var(--radius-stage);
+  corner-shape: var(--corner);
+  background: var(--fill);
+  box-shadow: var(--shadow-tile);
+  transition: translate var(--time-medium) var(--ease);
+}
+
+.card:first-child {
+  margin-top: 0;
+}
+
+.card[data-dark] {
+  color: var(--color-white);
+  box-shadow: var(--shadow-window), var(--light-dark);
+}
+
+.tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  /* Undoes the scale of the card, so the text keeps its size. */
+  width: calc(100% * var(--shrink));
+  height: var(--tab-height);
+  padding: 0 var(--space-24);
+  scale: calc(1 / var(--shrink));
+  transform-origin: 0 0;
+  opacity: clamp(0, (var(--covered, 0) - 0.76) * 5, 1);
+}
+
+.tab b {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+}
+
+.tab span {
+  margin-left: auto;
+  padding-right: var(--space-8);
+  color: var(--color-muted);
+}
+
+.tab:focus-visible {
+  border-radius: 20px;
+  outline-offset: -6px;
+}
+
+.tabIcon {
+  width: 29px;
+  height: 29px;
+  border-radius: var(--radius-small);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template:
+    "copy" auto
+    "link" 1fr
+    "controls" auto / var(--copy-width);
+  gap: var(--space-24);
+  padding: var(--pad-stage);
+  border-radius: inherit;
+  corner-shape: inherit;
+  opacity: clamp(0, (0.8 - var(--covered, 0)) * 3.3, 1);
+}
+
+.card[data-dark] .stage {
+  background: var(--color-black);
+  box-shadow: inset 0 0 0 1px oklch(var(--shine) / 0.14);
+}
+
+.copy {
+  grid-area: copy;
+}
+
+.icon {
+  margin-bottom: var(--space-24);
+}
+
+.card[data-dark] :is(.icon, .tabIcon)::after {
+  box-shadow: inset 0 0 0 1px oklch(var(--shine) / 0.17);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-16);
+}
+
+.title h2 {
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.title small {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.card[data-dark] :is(small, .tab span) {
+  color: var(--color-dot);
+}
+
+.copy p {
+  margin-top: var(--space-8);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-snug);
+  text-wrap: balance;
+}
+
+.link {
+  grid-area: link;
+  place-self: start;
+}
+
+.controls {
+  position: relative;
+  z-index: 1;
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control-size);
+}
+
+.controls output {
+  font-weight: var(--weight-medium);
+}
+
+.arrows {
+  display: flex;
+  gap: var(--gap-control);
+  margin-left: auto;
+}
+
+.media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(100cqw - var(--copy-width) - 72px);
+}
+
+.view {
+  position: absolute;
+  top: var(--view-top, calc(50% - var(--height) / 2 * var(--u)));
+  right: calc(var(--right) * var(--u));
+  width: calc(var(--width) * var(--u));
+  height: calc(var(--height) * var(--u));
+  transition:
+    opacity 240ms,
+    transform var(--time-slow) var(--ease),
+    visibility 0s;
+}
+
+.view[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity var(--time-quick),
+    transform var(--time-quick),
+    visibility 0s var(--time-quick);
+}
+
+.faded {
+  height: 100%;
+  overflow: hidden;
+  mask: linear-gradient(90deg, transparent, black 12%);
+}
+
+@media (hover: hover) {
+  .card[data-covered]:hover {
+    translate: 0 -4px;
+  }
+}
+
+/* Not enough height for the stack: the cards simply follow each other. */
+@media (width > 1000px) and (height < 760px) {
+  .card {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* ---- Tiles ---- */
+
+@media (width <= 1000px) {
+  .card {
+    --u: calc(var(--tile-scale) * 1px);
+
+    position: relative;
+    top: auto;
+    height: 248px;
+    margin: 0;
+    scale: none;
+    border-radius: var(--radius-card);
+  }
+
+  .tab,
+  .controls {
+    display: none;
+  }
+
+  .stage {
+    grid-template:
+      "copy" auto
+      "media" minmax(0, 1fr) / minmax(0, 1fr);
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-16) 0;
+    opacity: 1;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+  }
+
+  .title {
+    display: block;
+  }
+
+  .title h2 {
+    font-size: var(--text-base);
+    line-height: 23px;
+    letter-spacing: -0.02em;
+  }
+
+  .title small {
+    font-size: var(--text-2xs);
+    line-height: 23px;
+    white-space: nowrap;
+  }
+
+  .copy p {
+    display: none;
+  }
+
+  /* The link covers the whole tile. */
+  .link {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    place-self: stretch;
+    border-radius: inherit;
+    font-size: 0;
+  }
+
+  .link svg {
+    display: none;
+  }
+
+  .link:focus-visible {
+    border-radius: inherit;
+    outline-offset: -4px;
+  }
+
+  .media {
+    position: relative;
+    inset: auto;
+    grid-area: media;
+    width: 100%;
+  }
+
+  .view,
+  .view[inert] {
+    top: 0;
+    right: auto;
+    left: calc(50% - var(--tile-width) / 2 * var(--u));
+    display: none;
+    width: calc(var(--tile-width) * var(--u));
+    height: calc(var(--tile-height) * var(--u));
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .view[data-tile="true"] {
+    display: block;
+  }
+
+  .view.left {
+    left: 0;
+  }
+
+  .view.faded {
+    height: 100%;
+    mask: linear-gradient(transparent, black 24px);
+  }
+
+  /* The first project gets more room, a text and a visible link. */
+  .large {
+    --u: calc(var(--tile-scale) * min(1px, 100cqw / 350));
+
+    grid-column: 1 / -1;
+    height: 480px;
+    border-radius: var(--radius-tab);
+  }
+
+  .large .stage {
+    grid-template:
+      "copy" auto
+      "link" auto
+      "media" minmax(0, 1fr) / minmax(0, 1fr);
+    gap: var(--space-16);
+    padding: var(--space-24) var(--space-24) 0;
+  }
+
+  .large .copy {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: var(--space-16) var(--space-12);
+    align-items: center;
+  }
+
+  .large .icon {
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .large .title {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .large h2 {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .large small {
+    font-size: var(--text-sm);
+    line-height: var(--leading-text);
+  }
+
+  .large .copy p {
+    grid-column: 1 / -1;
+    display: block;
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .large .link {
+    position: static;
+    place-self: start;
+    font-size: inherit;
+    font-weight: var(--weight-semibold);
+  }
+
+  .large .link svg {
+    display: block;
+  }
+
+  .large .media {
+    margin-top: var(--space-8);
+  }
+
+  @supports (corner-shape: squircle) {
+    .icon {
+      border-radius: 16px;
+    }
+
+    .large .icon {
+      border-radius: 21px;
+    }
+  }
+}
+
+@media (600px <= width <= 1000px) {
+  .large {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    height: 508px;
+  }
+}

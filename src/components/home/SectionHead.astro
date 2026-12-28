@@ -1,0 +1,21 @@
+---
+import MoreLink from "../MoreLink.astro";
+import styles from "./SectionHead.module.css";
+
+interface Props {
+  title: string;
+  href: string;
+  link: string;
+  class?: string;
+}
+
+const { title, href, link, class: className } = Astro.props;
+---
+
+<div class:list={[styles.head, className]}>
+  <h2>{title}</h2>
+  <slot />
+  <MoreLink href={href} class={styles.link}>
+    {link}
+  </MoreLink>
+</div>

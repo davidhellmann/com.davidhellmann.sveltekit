@@ -10,6 +10,10 @@
   border-radius: calc(var(--r) * var(--u));
 }
 
+.layer[hidden] {
+  display: none;
+}
+
 img.layer {
   object-fit: cover;
   object-position: top;
@@ -32,12 +36,46 @@ img.layer {
   background: oklch(95.04% 0.0042 236.5);
 }
 
+.opens {
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  corner-shape: var(--corner);
+  transition:
+    translate var(--time-medium) var(--ease),
+    box-shadow var(--time-medium) var(--ease);
+}
+
+.opens:focus-visible {
+  border-radius: var(--radius-photo);
+}
+
+@media (hover: hover) {
+  .opens:hover {
+    translate: var(--lift);
+    box-shadow: 0 12px 24px -10px oklch(var(--shade) / 0.35);
+  }
+}
+
 @media (width <= 790px) {
-  .layer {
+  .late {
     top: calc(var(--Y) * var(--u));
     left: calc(var(--X) * var(--u));
     width: calc(var(--W) * var(--u));
     height: calc(var(--H) * var(--u));
     border-radius: calc(var(--R) * var(--u));
+  }
+}
+
+@media (width <= 1000px) {
+  .early {
+    top: calc(var(--Y) * var(--u));
+    left: calc(var(--X) * var(--u));
+    width: calc(var(--W) * var(--u));
+    height: calc(var(--H) * var(--u));
+    border-radius: calc(var(--R) * var(--u));
+  }
+
+  .early.wideOnly {
+    display: none;
   }
 }

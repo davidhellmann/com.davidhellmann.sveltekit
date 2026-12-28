@@ -1,0 +1,37 @@
+.box {
+  container-type: inline-size;
+  width: var(--page-width);
+  margin-inline: auto;
+}
+
+/* --u is one pixel of the design and shrinks with the box. */
+.deck {
+  --u: min(1px, calc(100cqw / 1296));
+  --card-height: max(470px, calc(560 * var(--u)));
+  --tab-height: 54px;
+  --gap: 64px;
+  --top: clamp(24px, calc((100svh - var(--last) * var(--tab-height) - var(--card-height)) / 2), 120px);
+
+  display: flex;
+  flex-direction: column;
+}
+
+@media (width <= 1000px) {
+  .deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-card);
+  }
+}
+
+@media (600px <= width <= 1000px) {
+  .deck {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+@media (width <= 790px) {
+  .box {
+    width: calc(100% - 40px);
+  }
+}

@@ -10,10 +10,14 @@ export type Box = readonly [x: number, y: number, width: number, height: number,
 export interface Layer {
   wide: Box;
   phone?: Box;
-  /** A frame holds other layers, a picture is a file from src/assets/images. */
+  /** A frame holds other layers, a picture is a file from src/assets/images. Of several pictures one shows at a time. */
   frame?: "device" | "window" | "pale";
-  picture?: string;
+  picture?: string | readonly string[];
   inside?: readonly Layer[];
+  /** Left out on small screens. */
+  isWideOnly?: boolean;
+  /** Makes the layer a button that opens a picture of the card (home page only). */
+  opens?: { step: number; label: string };
 }
 
 export interface Tile {

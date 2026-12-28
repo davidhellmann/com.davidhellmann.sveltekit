@@ -1,0 +1,33 @@
+---
+/*
+ * The project cards. From 1001 px on they stick to the top and each one slides over the last, which keeps a tab to
+ * look at (src/scripts/deck.ts). Below that they are tiles: Fieldbook large, the others small.
+ */
+import { deck } from "#lib/data/deck.js";
+import type { Project } from "#lib/data/projects.js";
+import DeckCard from "./DeckCard.astro";
+import styles from "./ProjectDeck.module.css";
+
+interface Props {
+  projects: readonly Project[];
+}
+
+const { projects } = Astro.props;
+const cards = deck.flatMap((card) => {
+  const project = projects.find(({ slug }) => slug === card.slug);
+  return project ? [{ card, project }] : [];
+});
+---
+
+<section class={styles.box} aria-label="Projects">
+  <div class={styles.deck} style={`--last:${cards.length - 1}`} data-deck>
+    {cards.map(({ card, project }, index) => (
+      <DeckCard card={card} project={project} index={index} />
+    ))}
+  </div>
+</section>
+<script>
+  import { initDeck } from "../../scripts/deck.js";
+
+  initDeck();
+</script>

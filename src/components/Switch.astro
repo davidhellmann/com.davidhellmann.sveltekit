@@ -1,0 +1,20 @@
+---
+/* Two views to choose from. The dark pill slides to the active one. */
+import styles from "./Switch.module.css";
+
+interface Props {
+  label: string;
+  options: readonly string[];
+  active?: number;
+}
+
+const { label, options, active = 0 } = Astro.props;
+---
+
+<div class={styles.switch} role="group" aria-label={label} data-switch>
+  {options.map((option, i) => (
+    <button type="button" aria-pressed={i === active ? "true" : "false"}>
+      {option}
+    </button>
+  ))}
+</div>

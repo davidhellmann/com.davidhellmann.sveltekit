@@ -1,6 +1,6 @@
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import AutoScroll, { type AutoScrollType } from "embla-carousel-auto-scroll";
-import { calm, clamp, find, findAll } from "./env.js";
+import { calm, clamp, findAll } from "./env.js";
 
 /* How lazily a row reaches its speed, in ms. */
 const INERTIA = 260;
@@ -193,8 +193,14 @@ const pause = (value: boolean) => {
 export const startBelt = (root: HTMLElement) => belts.add(new Belt(root));
 
 for (const toggle of findAll("[data-belt-toggle]")) toggle.addEventListener("click", () => pause(!isPaused));
-find("[data-belt-prev]")?.addEventListener("click", () => belts.forEach((belt) => belt.step(-1)));
-find("[data-belt-next]")?.addEventListener("click", () => belts.forEach((belt) => belt.step(1)));
+for (const [name, direction] of [
+  ["prev", -1],
+  ["next", 1]
+] as const) {
+  for (const button of findAll(`[data-belt-${name}]`)) {
+    button.addEventListener("click", () => belts.forEach((belt) => belt.step(direction)));
+  }
+}
 calm.addEventListener("change", ({ matches }) => pause(matches));
 drawToggles();
 
