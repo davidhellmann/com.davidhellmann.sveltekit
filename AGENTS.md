@@ -9,16 +9,19 @@
 
 ## Architecture & invariants
 
-- **Stack:** SvelteKit 3, Svelte 5, TypeScript, `gql.tada` (Turbo mode), Svelte Scoped `<style>` + Modern CSS.
-- **Configuration & imports:** `vite.config.ts` holds SvelteKit, adapter-node, SVG sprite generation, and Vitest config (there is no `svelte.config.js`). Use `#lib/*` imports with `.js` extensions for TS modules and `import type` for type-only dependencies; use relative `url(...)` paths in CSS.
-- **CSS cascade lock:** `src/app.html` declares `@layer reset, tokens, base, components, layout, utilities, animations;` inline before `%sveltekit.head%` so Vite/LightningCSS cannot reorder route stylesheets ahead of the reset.
-- **Server-only & lazy-loading boundaries:** Keep Craft CMS client access (`src/lib/graphql/client.server.ts`, `cms-content.ts`) and Shiki highlighting (`src/lib/server/`) strictly server-side. Keep heavy client libraries (GSAP, LightGallery) lazily loaded in `src/lib/actions/` and `src/lib/components/modals/`.
-- **Generated artifacts:** Change GraphQL fragments/operations in `src/lib/graphql/{fragments,queries}.ts` and refresh with `pnpm gql:schema` (requires CMS access) and `pnpm gql:turbo`. Change source SVGs in `static/icons/` rather than editing `src/lib/types/heroicons-icons.d.ts` or generated sprites directly.
+- **Stack:** Astro 7 with the Node adapter (every page is rendered on the server), TypeScript, `gql.tada` (Turbo mode), CSS Modules, Shiki, Embla 9 for rows of pictures, PhotoSwipe for the lightbox. No UI framework.
+- **Layers:** `src/pages` loads data and hands it to views and components as props. `src/lib/routes` holds loaders that several routes share. Nothing below `src/components` or `src/views` talks to the CMS.
+- **Configuration & imports:** `astro.config.mjs` and `vitest.config.ts`. Use `#lib/*` with `.js` extensions for modules in `src/lib`, relative paths for components, and `import type` for types.
+- **Browser code:** lives in `src/scripts` and finds its elements by data attributes, never by class. Embla (`belt.ts`) and PhotoSwipe (`lightbox.ts`) load with `import()` when they are needed. Craft access, Shiki and the HTML parser stay on the server.
+- **CSS:** tokens in `src/styles/tokens.css`, global styles in cascade layers, components in CSS Modules outside the layers.
+- **Not found:** a page returns `new Response(null, { status: 404 })`, Astro then renders `src/pages/404.astro`.
+- **Generated artifacts:** Change GraphQL fragments/operations in `src/lib/graphql/{fragments,queries}.ts` and refresh with `pnpm gql:schema` (requires CMS access) and `pnpm gql:turbo`. Pictures of the site itself: change `src/assets/originals` and run `pnpm images`, never edit `src/assets/images` or `src/lib/data/images.json`.
+- **Without CMS access:** `pnpm dev:demo` and `pnpm preview:demo` run the site with content read from the public pages.
 
 ## Context pointers
 
 Read only when the task enters that branch:
 
-- **UI, layout, or styling changes:** read [DESIGN.md](DESIGN.md) and run an independent browser verification pass against `pnpm preview` across narrow and wide viewports plus the affected light/dark theme routes before calling the change done.
-- **Deployment work:** check [docs/forge-node-deployment.md](docs/forge-node-deployment.md) against current `vite.config.ts` and `package.json`.
+- **UI, layout, or styling changes:** read [DESIGN.md](DESIGN.md) and run an independent browser verification pass against `pnpm preview` (or `pnpm preview:demo`) across narrow and wide viewports before calling the change done.
+- **Deployment work:** check [docs/forge-node-deployment.md](docs/forge-node-deployment.md) against current `astro.config.mjs` and `package.json`.
 - **Continuing a tracked effort or external tracker workflow:** check `.scratch/<slug>/` and [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).

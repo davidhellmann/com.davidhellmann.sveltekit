@@ -1,15 +1,15 @@
 import eslint from "@eslint/js";
 import prettier from "eslint-config-prettier";
-import svelte from "eslint-plugin-svelte";
+import astro from "eslint-plugin-astro";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
-  ...svelte.configs["flat/recommended"],
+  ...astro.configs["flat/recommended"],
+  ...astro.configs["flat/jsx-a11y-recommended"].filter(Boolean),
   prettier,
-  ...svelte.configs["flat/prettier"],
   {
     languageOptions: {
       globals: {
@@ -19,22 +19,10 @@ export default tseslint.config(
     }
   },
   {
-    files: ["**/*.svelte"],
-    rules: {
-      // The links are CMS URLs, and the site has no base path to resolve them against.
-      "svelte/no-navigation-without-resolve": "off"
-    },
-    languageOptions: {
-      parserOptions: {
-        parser: tseslint.parser
-      }
-    }
-  },
-  {
     ignores: [
       "build/",
+      ".astro/",
       ".svelte-kit/",
-      "dist/",
       "src/lib/graphql/schema.graphql",
       "src/lib/graphql/graphql-env.d.ts",
       "src/lib/graphql/graphql-cache.d.ts",

@@ -21,10 +21,8 @@ const getSizes = (columns: number) =>
     switch (block.type) {
       case "text":
         return <div class={styles.prose} set:html={block.html} />;
-      case "code": {
-        const { type, ...code } = block;
-        return <CodeBlock {...code} />;
-      }
+      case "code":
+        return <CodeBlock {...block} />;
       case "images":
         return (
           <div class={styles.images} style={`--columns:${block.columns}`} data-count={block.images.length} data-reveal>

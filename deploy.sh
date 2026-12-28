@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 readonly EXPECTED_NODE_MAJOR="22"
-# Node 22.18+ strips TypeScript types natively; SvelteKit imports src/params.ts during build.
+# The same range as `engines` in package.json.
 readonly MINIMUM_NODE_MINOR="18"
 readonly EXPECTED_PNPM_VERSION="10.28.2"
 readonly MAX_RELEASES=5
@@ -242,7 +242,7 @@ deploy_candidate() {
   log "Installing dependencies"
   pnpm install --frozen-lockfile
 
-  log "Building adapter-node release"
+  log "Building release"
   pnpm build
 
   log "Pruning development dependencies"

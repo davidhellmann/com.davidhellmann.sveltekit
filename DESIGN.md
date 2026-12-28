@@ -1,31 +1,46 @@
 # Design conventions
 
-A guide to the existing UI, not a redesign brief. The components and CSS are the source of truth; do not duplicate their token values here.
+Calm, light and quiet. Large type, a lot of space, real depth, small precise movements. The code is the source of truth for values, this file explains the rules behind them.
 
-## Preserve the existing visual language
+## Tokens
 
-- Reuse the site's expressive typography, fluid spacing, image-led layouts, and existing decorative components rather than introducing a separate UI kit.
-- Match the surrounding section: page backgrounds and light/dark treatments differ between home, blog, photos, work, and about. Check the relevant route layout before changing them.
-- Reuse existing cards, heroes, text primitives, and media components before creating new variants.
+- `src/styles/tokens.css` holds every colour, distance, radius, shadow, type size and duration. Components only use these variables. A raw value belongs to one single drawing, such as the crop of a picture.
+- Colours are written in OKLCH. `--shade` and `--shine` are bare channels for shadows and light edges: `oklch(var(--shade) / 0.06)`.
+- Distances: ten steps from 4 to 128 px. Use the names by purpose where there is one (`--gap-section`, `--gap-card`, `--pad-stage`).
+- `node scripts/verify-guardrails.mjs` reports unknown variables and colours outside OKLCH.
 
-## Typography and tokens
+## Layout
 
-- `src/lib/styles/app.css` is the stylesheet entry point and establishes the cascade layer order: `@layer reset, tokens, base, components, layout, utilities, animations`.
-- `src/lib/styles/tokens.css` defines CSS custom properties for colors, fluid spacing, breakpoints, typography, radii, shadows, blurs, and transitions. Prefer those tokens over new hard-coded values.
-- Font families: Poppins (`sans`), Bitter Variable (`serif`), JetBrains Mono Variable (`mono`), Geomanist (`decorative`). Loading is configured in `src/routes/+layout.svelte` and `src/lib/styles/webfonts.css`.
-- Typography uses fluid sizes. `src/lib/components/text/Headline.svelte` separates semantic heading `tag` from visual `preset` and `family`; preserve correct heading order independently of appearance.
+- The page is at most 1380 px wide with a margin of at least 5 %, on phones 24 px. Use `.wrap`.
+- Cards lie 12 px apart. Rows of photos run to the edge of the window, everything else keeps to the page.
+- Main pages open with one large sentence (`Sentence`), the important part in `<b>`. Blog posts open with a large headline.
+- Breakpoints: 790 px for phones, 1000 px for the project cards on the home page. Design the largest window first.
 
-## Layout and components
+## Surfaces
 
-- `src/lib/styles/layout.css`: responsive 12-column `.fluid-grid`, named grid lines, `.span-*` alignment classes, `.stack-*` / `.stack-space-*` vertical spacing helpers, `.aspect-*` ratios, and `.cq-container` containment helpers. Because `layout` and `utilities` follow `components` in the cascade, parent layout/utility classes override component defaults cleanly.
-- Components use Svelte 5 scoped `<style>` blocks wrapped inside `@layer components` (with parent-to-child class overrides placed in `@layer utilities` using scoped `:global(...)` selectors) and data attributes (`data-variant`, `data-size`, `data-theme`, `data-preset`) for variants.
-- Dark theme sections set `data-theme="dark"` (styled in `src/lib/styles/base/global.css` and component styles via `:global(:where([data-theme="dark"], [data-theme="dark"] *))`).
-- `src/lib/utils/classNames.ts`: shared `cx` / `cn` helpers (`clsx`); compose classes without adding Tailwind dependencies.
-- `src/lib/components/media/Image.svelte`: shared image handling. Preserve responsive sources, dimensions/aspect ratios, and intentional loading priority.
-- Use relative asset paths in CSS; do not use the removed `$lib` alias for fonts or backgrounds.
+- Everything you can press uses the global class `.raised`: hover lifts it by 2 px, pressing lays it flat. Its colour and shape never change, and it never turns dark.
+- Corners are squircles (`corner-shape: var(--corner)`). Browsers without them get smaller round radii from the tokens, so always use the radius tokens together with `--corner`.
+- Icon buttons are round and 44 px in size (`RoundButton`).
 
-## UI verification
+## Type
 
-For visual changes, check narrow and wide viewports plus the affected section's theme. Verify readable text, heading order, image cropping, keyboard focus, and overflow. Preserve reduced-motion support when changing animation; do not make essential content depend on animation completing.
+- Figtree for everything, JetBrains Mono for code. Both are subset files in `src/assets/fonts`.
+- The active item of a navigation changes its colour, never its weight.
+- Meta information is never larger than the title it belongs to.
 
-Typechecks and builds do not prove visual correctness. For CSS or layout changes, prefer an independent browser verification pass against `pnpm preview` across narrow and wide viewports plus light/dark routes (`/`, `/work`, `/blog`, `/photos`, `/about`), and state explicitly whenever browser verification was not performed.
+## Motion
+
+- `--ease` with 500 to 900 ms for movement, 200 ms for colour, 60 ms for pressing. Hover never moves the layout.
+- `data-reveal` lets an element rise when it scrolls into view. What stands in the first window is never hidden.
+- Rows of pictures: `Belt` (Embla) with one `BeltToggle` per page state. They pause under the pointer, with focus and outside the window.
+- With `prefers-reduced-motion` rows stand still, cards switch without movement and pages change without a transition.
+- Pages stay usable without JavaScript.
+
+## CSS
+
+- Global styles live in cascade layers (`tokens, reset, base, motion`). CSS Modules stay outside of them, so a component always wins without tricks.
+- One module per component, class names say what something is. No `<style>` blocks, no utility classes.
+
+## Check in the browser
+
+Types and builds do not show whether a page looks right. For visual changes look at `/`, `/work`, `/projects`, `/blog`, `/photos`, `/about` and one page of each kind at 1728, 1000 and 390 px. Check cropping, focus, overflow and reduced motion, and say so when you did not.

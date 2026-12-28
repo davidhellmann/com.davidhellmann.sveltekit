@@ -25,6 +25,8 @@ PORT=3001
 ORIGIN=https://stage.davidhellmann.com
 ```
 
+`ORIGIN` is only read by `deploy.sh`, which checks that a site carries the right environment. The site itself takes its address from the proxy headers, and `astro.config.mjs` lists the domains it accepts there (`security.allowedDomains`).
+
 The Craft URL and read-only token may deliberately be identical in both files. Keep Forge's “Make `.env` variables available to deployment script” setting disabled.
 
 ## Supervisor
@@ -109,7 +111,7 @@ The proxy must own every application request. Remove the old route and file-serv
 - CSS, JavaScript, images, fonts, HTML, and other static extensions
 - the exact `/favicon.ico` and `/robots.txt` locations
 
-Also remove the static trailing-slash rewrite and `error_page 404 /index.php`. Otherwise Nginx's more-specific locations can bypass the Node server even though `location /` is proxied. The hidden-file deny block may remain. SvelteKit then owns assets, redirects, 404s, Markdown, RSS, robots, and sitemap responses consistently.
+Also remove the static trailing-slash rewrite and `error_page 404 /index.php`. Otherwise Nginx's more-specific locations can bypass the Node server even though `location /` is proxied. The hidden-file deny block may remain. Astro then owns assets, redirects, 404s, Markdown, RSS, robots, and sitemap responses consistently.
 
 ## Manual rollback
 

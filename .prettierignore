@@ -18,3 +18,6 @@ build/
 # Local scratch & worktrees
 .scratch/
 .delta/
+
+# Left over from the time before Astro
+.svelte-kit/
