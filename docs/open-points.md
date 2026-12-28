@@ -9,6 +9,7 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 - [ ] Alt texts for the pictures in galleries.
 - [ ] "Informations Architecture" is a typo in Craft.
 - [ ] Some posts contain `{entry:…}` links that Craft does not resolve.
+- [ ] About twenty links between posts lead to old addresses like `/blog/gadgets/<slug>` and end in a 404, on the old site as well. One redirect to `/blog/<slug>` would repair them, or correct them in Craft.
 - [ ] Photos by Vortex have white borders in the file itself.
 
 ## Content that should come from Craft
@@ -21,6 +22,10 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 - [ ] Colour logos of Fredmansky, Fork and nexum, if there are any. Only Dynatrace and Red Bull Creative have one in Craft, the others stay black under the pointer.
 - [ ] More screenshots of Best Website Gallery. The project shows one page in several crops.
 
+## Design
+
+- [ ] Choose a menu for phones (`design/elyx/vorschlaege/mobile-menu.elyx`) and decide whether the controls get our own icons too (`control-icons.elyx`).
+
 ## Before going live
 
 - [ ] Open the photo pages 5 to 8 with the live Craft. The local one answered with errors after many requests in a row.
@@ -31,6 +36,7 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 - [ ] Safari and Firefox. So far only Chromium has been checked.
 - [ ] Scroll windows with a real wheel and trackpad.
 - [ ] Server: Node 22.23.4 or newer, Astro needs it. `deploy.sh` stops with an older one.
+- [ ] Deploy to `stage.davidhellmann.com` first, and set a Git tag on the last SvelteKit state of `main` before the merge.
 - [ ] Merge the pull request of `feat/astro` and deploy, see [forge-node-deployment.md](forge-node-deployment.md). Not before the points above are done.
 
 ## Housekeeping

@@ -1,0 +1,694 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "resources/images/icon-sets/controls/menu.svg" as sign_menu
+import "resources/images/icon-sets/controls/close.svg" as sign_close
+import "resources/images/icon-sets/controls/left.svg" as sign_left
+import "resources/images/icon-sets/controls/right.svg" as sign_right
+import "resources/images/icon-sets/controls/down.svg" as sign_down
+import "resources/images/icon-sets/controls/plus.svg" as sign_plus
+import "resources/images/icon-sets/controls/expand.svg" as sign_expand
+import "resources/images/icon-sets/controls/out.svg" as sign_out
+import "resources/images/icon-sets/controls/copy.svg" as sign_copy
+import "resources/images/icon-sets/controls/check.svg" as sign_check
+import "resources/images/icon-sets/controls/sun.svg" as sign_sun
+import "resources/images/icon-sets/controls/moon.svg" as sign_moon
+import "resources/images/icon-sets/controls/clock.svg" as sign_clock
+import "resources/images/icon-sets/controls/old-menu.svg" as sign_old_menu
+import "resources/images/icon-sets/controls/old-close.svg" as sign_old_close
+import "resources/images/icon-sets/controls/old-left.svg" as sign_old_left
+import "resources/images/icon-sets/controls/old-right.svg" as sign_old_right
+import "resources/images/icon-sets/controls/old-down.svg" as sign_old_down
+import "resources/images/icon-sets/controls/old-plus.svg" as sign_old_plus
+import "resources/images/icon-sets/controls/old-expand.svg" as sign_old_expand
+import "resources/images/icon-sets/controls/old-out.svg" as sign_old_out
+import "resources/images/icon-sets/controls/old-copy.svg" as sign_old_copy
+import "resources/images/icon-sets/controls/old-check.svg" as sign_old_check
+import "resources/images/icon-sets/controls/old-sun.svg" as sign_old_sun
+import "resources/images/icon-sets/controls/old-moon.svg" as sign_old_moon
+import "resources/images/icon-sets/controls/old-clock.svg" as sign_old_clock
+
+export controlIcons = frame {
+  doc: "Steuerzeichen: oben der Stand auf der Seite, darunter im Stil der eigenen Icons. Ganz unten in echter Größe im Knopf.",
+  width: 1560px,
+  height: 480px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: c.t.paper,
+  padding: [0px, 48px],
+  children: [
+    col_menu,
+    col_close,
+    col_left,
+    col_right,
+    col_down,
+    col_plus,
+    col_expand,
+    col_out,
+    col_copy,
+    col_check,
+    col_sun,
+    col_moon,
+    col_clock
+  ],
+
+  col_menu = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_menu
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_menu
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_menu
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Menü",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_close = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_close
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_close
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_close
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Schließen",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_left = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_left
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_left
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_left
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Zurück",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_right = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_right
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_right
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_right
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Weiter",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_down = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_down
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_down
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_down
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Verzeichnis",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_plus = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_plus
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_plus
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_plus
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Aufklappen",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_expand = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_expand
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_expand
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_expand
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Vergrößern",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_out = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_out
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_out
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_out
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Externer Link",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_copy = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_copy
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_copy
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_copy
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Kopieren",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_check = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_check
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_check
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_check
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Kopiert",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_sun = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_sun
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_sun
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_sun
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Code hell",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_moon = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_moon
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_moon
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_moon
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Code dunkel",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  col_clock = frame {
+    width: 100px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: [before, after, knob, label],
+
+    before = asset {
+      width: 40px,
+      height: 40px,
+      contents: sign_old_clock
+    }
+
+    after = asset {
+      width: 56px,
+      height: 56px,
+      contents: sign_clock
+    }
+
+    knob = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_clock
+      }
+    }
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Code auto",
+      font-size: font.size.x2s,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}

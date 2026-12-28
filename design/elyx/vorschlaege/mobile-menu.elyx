@@ -1,0 +1,1274 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "design/system/logo.elyx" as id
+import "design/website/home/parts/intro-blog.elyx" as blocks
+import "design/website/home/parts/project-tiles.elyx" as tiles
+import "resources/images/icon-sets/controls/work.svg" as sign_work
+import "resources/images/icon-sets/controls/projects.svg" as sign_projects
+import "resources/images/icon-sets/controls/blog.svg" as sign_blog
+import "resources/images/icon-sets/controls/photos.svg" as sign_photos
+import "resources/images/icon-sets/controls/about.svg" as sign_about
+import "resources/images/icon-sets/controls/home-light.svg" as sign_home_light
+import "resources/images/icon-sets/controls/menu.svg" as sign_menu
+import "resources/images/icon-sets/controls/close.svg" as sign_close
+
+@with-context(viewport="mobile")
+file {}
+
+export list = frame {
+  doc: "1: Liste. Eine Karte in voller Breite, Icon, Name, Zahl. Dunkel: offene Seite. Grau: folgt der Maus.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 760px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [header, intro, tilesBelow, panel],
+
+  header = frame {
+    left: 24px,
+    top: 0px,
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [title, sign],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Close",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      sign = asset {
+        width: 24px,
+        height: 24px,
+        contents: sign_close
+      }
+    }
+  }
+
+  intro = frame : blocks.introPhone {
+    left: 24px,
+    top: 112px
+  }
+
+  tilesBelow = frame : tiles.phone {
+    left: 20px,
+    top: 470px
+  }
+
+  panel = frame : surface.card {
+    left: 24px,
+    top: 80px,
+    width: 342px,
+    height: .auto,
+    corner-radius: rad.r.tab,
+    corner-smoothing: 1,
+    padding-top: 12px,
+    padding-left: 12px,
+    padding-bottom: 12px,
+    padding-right: 12px,
+    layout.stack.direction: .column,
+    layout.stack.item-gap: space.step.s-4,
+    overrides: [
+      insert(home, after = .nil),
+      insert(work, after = home),
+      insert(projects, after = work),
+      insert(blog, after = projects),
+      insert(photos, after = blog),
+      insert(about, after = photos),
+      insert(social, after = about)
+    ],
+
+    home = frame : surface.pill {
+      width: 100%,
+      height: 52px,
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding-left: 16px,
+      padding-right: 16px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .space-between,
+      overrides: [insert(lead, after = .nil)],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: sign_home_light
+        }
+
+        label = text {
+          fill: c.t.white,
+          contents: "Home",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    work = frame {
+      width: 100%,
+      height: 52px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 16px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: sign_work
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Work",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "13",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    projects = frame {
+      width: 100%,
+      height: 52px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 16px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: sign_projects
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Projects",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "5",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    blog = frame {
+      width: 100%,
+      height: 52px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      fill: c.t.mist,
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 16px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: sign_blog
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Blog",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "208",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    photos = frame {
+      width: 100%,
+      height: 52px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 16px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: sign_photos
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Photos",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "214",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    about = frame {
+      width: 100%,
+      height: 52px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 16px],
+      children: lead,
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 24px,
+          height: 24px,
+          contents: sign_about
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "About",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    social = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      padding: [12px, 16px, 4px],
+      children: [divider, links],
+
+      divider = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      links = frame {
+        width: 100%,
+        height: 32px,
+        layout: {stack: {justify-content: .space-between, align-items: .center}},
+        children: [s0, s1, s2, s3, s4],
+
+        s0 = text {
+          fill: c.t.muted,
+          contents: "GitHub",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s1 = text {
+          fill: c.t.muted,
+          contents: "Instagram",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s2 = text {
+          fill: c.t.muted,
+          contents: "Twitter",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s3 = text {
+          fill: c.t.muted,
+          contents: "LinkedIn",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s4 = text {
+          fill: c.t.muted,
+          contents: "RSS",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export cells = frame {
+  doc: "2: Felder wie im Kategorien-Menü. Größere Flächen, die Zahl oben rechts. Der Knopf ist rund und erhaben wie die anderen Icon-Knöpfe.",
+  left: 720px,
+  top: 0px,
+  width: 390px,
+  height: 760px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [header, intro, tilesBelow, panel],
+
+  header = frame {
+    left: 24px,
+    top: 0px,
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 24px,
+        height: 24px,
+        contents: sign_close
+      }
+    }
+  }
+
+  intro = frame : blocks.introPhone {
+    left: 24px,
+    top: 112px
+  }
+
+  tilesBelow = frame : tiles.phone {
+    left: 20px,
+    top: 470px
+  }
+
+  panel = frame : surface.card {
+    left: 24px,
+    top: 80px,
+    width: 342px,
+    height: .auto,
+    corner-radius: rad.r.tab,
+    corner-smoothing: 1,
+    padding-top: 12px,
+    padding-left: 12px,
+    padding-bottom: 12px,
+    padding-right: 12px,
+    layout.stack.direction: .column,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [
+      insert(row0, after = .nil),
+      insert(row1, after = row0),
+      insert(row2, after = row1),
+      insert(social, after = row2)
+    ],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [home, work],
+
+      home = frame : surface.pill {
+        width: 155px,
+        height: 96px,
+        corner-radius: rad.r.window,
+        corner-smoothing: 1,
+        padding-top: 14px,
+        padding-left: 16px,
+        padding-bottom: 10px,
+        padding-right: 16px,
+        layout.stack.direction: .column,
+        layout.stack.justify-content: .space-between,
+        overrides: [insert(top, after = .nil), insert(label, after = top)],
+
+        top = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: sign,
+
+          sign = asset {
+            width: 26px,
+            height: 26px,
+            contents: sign_home_light
+          }
+        }
+
+        label = text {
+          fill: c.t.white,
+          contents: "Home",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      work = frame {
+        width: 155px,
+        height: 96px,
+        layout: {stack: {direction: .column, justify-content: .space-between}},
+        corner-radius: rad.r.window,
+        corner-smoothing: 1,
+        padding: [14px, 16px, 10px],
+        children: [top, label],
+
+        top = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: [sign, count],
+
+          sign = asset {
+            width: 26px,
+            height: 26px,
+            contents: sign_work
+          }
+
+          count = text {
+            fill: c.t.muted,
+            contents: "13",
+            font-size: 12,
+            font-family: "JetBrains Mono",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Work",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row1 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [projects, blog],
+
+      projects = frame {
+        width: 155px,
+        height: 96px,
+        layout: {stack: {direction: .column, justify-content: .space-between}},
+        corner-radius: rad.r.window,
+        corner-smoothing: 1,
+        padding: [14px, 16px, 10px],
+        children: [top, label],
+
+        top = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: [sign, count],
+
+          sign = asset {
+            width: 26px,
+            height: 26px,
+            contents: sign_projects
+          }
+
+          count = text {
+            fill: c.t.muted,
+            contents: "5",
+            font-size: 12,
+            font-family: "JetBrains Mono",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Projects",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      blog = frame {
+        width: 155px,
+        height: 96px,
+        layout: {stack: {direction: .column, justify-content: .space-between}},
+        fill: c.t.mist,
+        corner-radius: rad.r.window,
+        corner-smoothing: 1,
+        padding: [14px, 16px, 10px],
+        children: [top, label],
+
+        top = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: [sign, count],
+
+          sign = asset {
+            width: 26px,
+            height: 26px,
+            contents: sign_blog
+          }
+
+          count = text {
+            fill: c.t.muted,
+            contents: "208",
+            font-size: 12,
+            font-family: "JetBrains Mono",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Blog",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row2 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [photos, about],
+
+      photos = frame {
+        width: 155px,
+        height: 96px,
+        layout: {stack: {direction: .column, justify-content: .space-between}},
+        corner-radius: rad.r.window,
+        corner-smoothing: 1,
+        padding: [14px, 16px, 10px],
+        children: [top, label],
+
+        top = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: [sign, count],
+
+          sign = asset {
+            width: 26px,
+            height: 26px,
+            contents: sign_photos
+          }
+
+          count = text {
+            fill: c.t.muted,
+            contents: "214",
+            font-size: 12,
+            font-family: "JetBrains Mono",
+            font-style: "Medium",
+            line-height: font.leading.text
+          }
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Photos",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      about = frame {
+        width: 155px,
+        height: 96px,
+        layout: {stack: {direction: .column, justify-content: .space-between}},
+        corner-radius: rad.r.window,
+        corner-smoothing: 1,
+        padding: [14px, 16px, 10px],
+        children: [top, label],
+
+        top = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: sign,
+
+          sign = asset {
+            width: 26px,
+            height: 26px,
+            contents: sign_about
+          }
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "About",
+          font-size: font.size.xl,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    social = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      padding: [12px, 16px, 4px],
+      children: [divider, links],
+
+      divider = frame {
+        width: 100%,
+        height: 1px,
+        fill: c.t.line
+      }
+
+      links = frame {
+        width: 100%,
+        height: 32px,
+        layout: {stack: {justify-content: .space-between, align-items: .center}},
+        children: [s0, s1, s2, s3, s4],
+
+        s0 = text {
+          fill: c.t.muted,
+          contents: "GitHub",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s1 = text {
+          fill: c.t.muted,
+          contents: "Instagram",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s2 = text {
+          fill: c.t.muted,
+          contents: "Twitter",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s3 = text {
+          fill: c.t.muted,
+          contents: "LinkedIn",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        s4 = text {
+          fill: c.t.muted,
+          contents: "RSS",
+          font-size: font.size.x2s,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export small = frame {
+  doc: "3: Kleine Karte am Knopf. Am ruhigsten, der Rest der Seite bleibt sichtbar. Ohne Links nach außen, die stehen im Footer.",
+  left: 1440px,
+  top: 0px,
+  width: 390px,
+  height: 760px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [header, intro, tilesBelow, panel],
+
+  header = frame {
+    left: 24px,
+    top: 0px,
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame : surface.button {
+      width: .auto,
+      height: 44px,
+      corner-radius: rad.r.round,
+      padding-left: 18px,
+      padding-right: 14px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-8,
+      overrides: [insert(title, after = .nil), insert(sign, after = title)],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Close",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_close
+      }
+    }
+  }
+
+  intro = frame : blocks.introPhone {
+    left: 24px,
+    top: 112px
+  }
+
+  tilesBelow = frame : tiles.phone {
+    left: 20px,
+    top: 470px
+  }
+
+  panel = frame : surface.card {
+    left: 134px,
+    top: 80px,
+    width: 232px,
+    height: .auto,
+    corner-radius: rad.r.tab,
+    corner-smoothing: 1,
+    padding-top: 12px,
+    padding-left: 12px,
+    padding-bottom: 12px,
+    padding-right: 12px,
+    layout.stack.direction: .column,
+    layout.stack.item-gap: space.step.s-4,
+    overrides: [
+      insert(home, after = .nil),
+      insert(work, after = home),
+      insert(projects, after = work),
+      insert(blog, after = projects),
+      insert(photos, after = blog),
+      insert(about, after = photos)
+    ],
+
+    home = frame : surface.pill {
+      width: 100%,
+      height: 44px,
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding-left: 12px,
+      padding-right: 12px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .space-between,
+      overrides: [insert(lead, after = .nil)],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 20px,
+          height: 20px,
+          contents: sign_home_light
+        }
+
+        label = text {
+          fill: c.t.white,
+          contents: "Home",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    work = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 12px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 20px,
+          height: 20px,
+          contents: sign_work
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Work",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "13",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    projects = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 12px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 20px,
+          height: 20px,
+          contents: sign_projects
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Projects",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "5",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    blog = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      fill: c.t.mist,
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 12px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 20px,
+          height: 20px,
+          contents: sign_blog
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Blog",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "208",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    photos = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 12px],
+      children: [lead, count],
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 20px,
+          height: 20px,
+          contents: sign_photos
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Photos",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      count = text {
+        fill: c.t.muted,
+        contents: "214",
+        font-size: 12,
+        font-family: "JetBrains Mono",
+        font-style: "Medium",
+        line-height: font.leading.text
+      }
+    }
+
+    about = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      corner-radius: rad.r.window,
+      corner-smoothing: 1,
+      padding: [0px, 12px],
+      children: lead,
+
+      lead = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [sign, label],
+
+        sign = asset {
+          width: 20px,
+          height: 20px,
+          contents: sign_about
+        }
+
+        label = text {
+          fill: c.t.ink,
+          contents: "About",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export closedPlain = frame {
+  doc: "1: geschlossen",
+  left: 0px,
+  top: 900px,
+  width: 390px,
+  height: 760px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [header, intro, tilesBelow],
+
+  header = frame {
+    left: 24px,
+    top: 0px,
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [title, sign],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Menu",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      sign = asset {
+        width: 24px,
+        height: 24px,
+        contents: sign_menu
+      }
+    }
+  }
+
+  intro = frame : blocks.introPhone {
+    left: 24px,
+    top: 112px
+  }
+
+  tilesBelow = frame : tiles.phone {
+    left: 20px,
+    top: 470px
+  }
+}
+
+export closedRound = frame {
+  doc: "2: geschlossen",
+  left: 720px,
+  top: 900px,
+  width: 390px,
+  height: 760px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [header, intro, tilesBelow],
+
+  header = frame {
+    left: 24px,
+    top: 0px,
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = asset {
+        width: 24px,
+        height: 24px,
+        contents: sign_menu
+      }
+    }
+  }
+
+  intro = frame : blocks.introPhone {
+    left: 24px,
+    top: 112px
+  }
+
+  tilesBelow = frame : tiles.phone {
+    left: 20px,
+    top: 470px
+  }
+}
+
+export closedPill = frame {
+  doc: "3: geschlossen",
+  left: 1440px,
+  top: 900px,
+  width: 390px,
+  height: 760px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [header, intro, tilesBelow],
+
+  header = frame {
+    left: 24px,
+    top: 0px,
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame : surface.button {
+      width: .auto,
+      height: 44px,
+      corner-radius: rad.r.round,
+      padding-left: 18px,
+      padding-right: 14px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-8,
+      overrides: [insert(title, after = .nil), insert(sign, after = title)],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Menu",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      sign = asset {
+        width: 22px,
+        height: 22px,
+        contents: sign_menu
+      }
+    }
+  }
+
+  intro = frame : blocks.introPhone {
+    left: 24px,
+    top: 112px
+  }
+
+  tilesBelow = frame : tiles.phone {
+    left: 20px,
+    top: 470px
+  }
+}
