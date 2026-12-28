@@ -24,6 +24,7 @@ What the new site still needs. Remove a point when it is done, add new ones as t
 ## Before going live
 
 - [ ] Open the photo pages 5 to 8 with the live Craft. The local one answered with errors after many requests in a row.
+- [ ] Create all AVIF sizes in Craft once (`imager-x/generate`). Craft makes missing ones while it answers, so the first visit of a page with many pictures can take minutes.
 - [ ] Look at every kind of page with content from the live Craft, including `/legal-notice` and `/privacy-policy`.
 - [ ] PageSpeed and Lighthouse.
 - [ ] Safari and Firefox. So far only Chromium has been checked.

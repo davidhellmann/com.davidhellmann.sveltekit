@@ -28,8 +28,20 @@
   align-items: center;
   gap: var(--space-24);
   padding: var(--space-24);
-  border-radius: calc(var(--radius-dock) - 6px);
+  /* Round where it follows the bar, nearly square towards the middle. */
+  --outer: calc(var(--radius-dock) - 6px);
+  --inner: 4px;
+
+  border-radius: var(--outer) var(--inner) var(--inner) var(--outer);
   transition: background-color var(--time-quick);
+}
+
+.links .next {
+  border-radius: var(--inner) var(--outer) var(--outer) var(--inner);
+}
+
+.links a:only-child {
+  border-radius: var(--outer);
 }
 
 .links .next:not(:only-child) {
@@ -90,6 +102,14 @@
 
   .links .next:not(:only-child) {
     grid-column: auto;
+  }
+
+  .links a:not(:only-child) {
+    border-radius: var(--outer) var(--outer) var(--inner) var(--inner);
+  }
+
+  .links .next:not(:only-child) {
+    border-radius: var(--inner) var(--inner) var(--outer) var(--outer);
   }
 
   .links a {

@@ -27,7 +27,15 @@ type CacheEntry = {
 export const FRESH_TTL_MS = 60_000;
 export const STALE_TTL_MS = 600_000;
 export const MAX_CACHE_ENTRIES = 200;
-const REQUEST_TIMEOUT_MS = 30_000;
+/** How long a page waits for the CMS. */
+export const PATIENCE_MS = 25_000;
+/** How long the request itself may take. Craft makes missing picture sizes while it answers, that can take minutes. */
+const REQUEST_TIMEOUT_MS = 180_000;
+
+/** The CMS still works on its answer. It lands in the cache, so a later visit gets it. */
+export class CmsBusyError extends Error {
+  override name = "CmsBusyError";
+}
 
 const cache = new Map<string, CacheEntry>();
 const inflight = new Map<string, Promise<unknown>>();
@@ -170,6 +178,20 @@ function startFetch<Result>(
   return promise;
 }
 
+/** Gives up on waiting, not on the request. */
+async function withPatience<T>(request: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const patience = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new CmsBusyError("The CMS needs longer than a page can wait")), PATIENCE_MS);
+  });
+
+  try {
+    return await Promise.race([request, patience]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function executeCmsQuery<Result, Variables extends Record<string, unknown> | undefined>(
   document: TadaDocumentNode<Result, Variables>,
   ...args: Variables extends undefined
@@ -182,7 +204,7 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
   if (hasPreviewTokens(tokens)) {
     const start = performance.now();
     try {
-      return await fetchFromCms<Result>(query, variables, tokens);
+      return await withPatience(fetchFromCms<Result>(query, variables, tokens));
     } finally {
       recordGqlTiming(performance.now() - start, "miss");
     }
@@ -213,7 +235,12 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
 
   const start = performance.now();
   try {
-    return await startFetch<Result>(cacheKey, query, variables);
+    return await withPatience(startFetch<Result>(cacheKey, query, variables));
+  } catch (error) {
+    if (!cached) throw error;
+    // An old answer is better than an error page.
+    console.error("The CMS did not answer, an old answer is shown:", error);
+    return cached.data as NullToUndefined<Result>;
   } finally {
     recordGqlTiming(performance.now() - start, "miss");
   }

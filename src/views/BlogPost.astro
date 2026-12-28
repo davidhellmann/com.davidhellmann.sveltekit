@@ -49,7 +49,7 @@ const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
   <article class={styles.article}>
     <aside class={styles.aside}>
       {outline.length > 1 && <Outline items={outline} />}
-      <div class={styles.space} style={`--rows:${outline.length > 1 ? outlineRows : 0}`}>
+      <div class:list={[styles.space, outline.length <= 1 && styles.alone]} style={`--rows:${outlineRows}`}>
         <div class={styles.facts}>
           <p>
             <Icon name="calendar" size={16} />

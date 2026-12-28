@@ -57,6 +57,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - The calm version is slow and little, not dead: things still fade, rows of pictures run at 30 % of their speed, nothing travels, and logo and stroke simply stand there.
 - `--ease` with 500 to 900 ms for movement, 200 ms for colour, 60 ms for pressing. Hover never moves the layout.
 - `data-reveal` lets an element rise when it scrolls into view. What stands in the first window is never hidden.
+- Pictures from Craft (`Asset`) are a light grey area (`--color-blank`) until they have loaded, then gain contrast out of it (`pictures.ts`). The first picture of a page is just there.
 - Pages change with one short cross-fade, the same everywhere. Only two things travel on their own: the picture of a project into its page, and the menu of blog categories.
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` per page state. They pause under the pointer, with focus and outside the window.
 - The logo jumps like a bad signal (`glitch.ts`): on the first visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.

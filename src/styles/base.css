@@ -45,6 +45,11 @@
     margin-inline: auto;
   }
 
+  /* A picture from Craft is a quiet grey area until it has loaded, see src/scripts/pictures.ts */
+  [data-picture] {
+    background: var(--color-blank);
+  }
+
   .visually-hidden:not(:focus-visible) {
     position: absolute;
     width: 1px;

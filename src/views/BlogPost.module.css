@@ -49,6 +49,17 @@
   font-size: var(--text-sm);
 }
 
+/* Without an outline they take its place at the top. */
+.alone {
+  justify-content: flex-start;
+  padding-top: 0;
+}
+
+.alone .facts {
+  top: var(--space-32);
+  bottom: auto;
+}
+
 .facts p {
   display: flex;
   gap: var(--gap-control);
@@ -99,7 +110,7 @@
 
 /* In a low window both would not fit, so these wait at the end of the post. */
 @media (height <= 640px) {
-  .facts {
+  .space:not(.alone) .facts {
     position: static;
   }
 }

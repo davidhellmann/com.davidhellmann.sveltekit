@@ -18,6 +18,7 @@
     --color-mist: oklch(95.07% 0.0052 247.88);
     --color-icon: oklch(33% 0.014 263);
     --color-print: oklch(93% 0.005 256);
+    --color-blank: oklch(92.8% 0.005 250);
     --color-tab: oklch(92% 0.005 248);
     --color-pencil: oklch(83% 0.012 252);
     --color-dot: oklch(82.83% 0.0095 258.34);
