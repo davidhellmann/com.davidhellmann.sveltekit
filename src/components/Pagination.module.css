@@ -2,15 +2,18 @@
   padding-top: var(--space-32);
 }
 
+/* The same room around every circle, so they never touch under the pointer. */
+.controls {
+  --room: 6px;
+
+  padding: var(--room);
+}
+
 .controls,
 .numbers {
   display: flex;
   align-items: center;
-}
-
-.controls {
-  gap: var(--space-4);
-  padding: 6px;
+  gap: var(--room);
 }
 
 .controls a,
