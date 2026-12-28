@@ -7,6 +7,8 @@
 
 .storage {
   --fill: calc(var(--time-slow) * 2);
+  --color-rest: oklch(88.5% 0.005 250);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .13 .75 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --glide: cubic-bezier(0.6, 0, 0.2, 1);
 
   display: grid;
@@ -65,39 +67,31 @@
 
 .bar {
   display: flex;
-  gap: 3px;
-  margin-top: var(--space-8);
-  padding-block: var(--space-8);
+  gap: 2px;
+  height: 18px;
+  margin-block: var(--space-16) var(--space-8);
+  overflow: hidden;
+  border-radius: 9px;
   animation: fill var(--fill) var(--glide) backwards;
 }
 
-.bar i,
-.names button::before {
-  background: color-mix(in oklab, var(--color-ink) var(--grey), var(--color-line));
-}
-
+/* At rest all parts are the same light grey with a little grain. */
 .bar i {
   position: relative;
   flex: var(--months) 1 0;
-  height: 18px;
-  overflow: hidden;
-  border-radius: 3px;
+  border-radius: 2px;
+  background:
+    var(--grain) 0 0 / 120px,
+    var(--color-rest);
   transition: opacity var(--time-quick);
 }
 
-.bar i:first-child {
-  border-radius: 9px 3px 3px 9px;
-}
-
-.bar i:last-child {
-  border-radius: 3px 9px 9px 3px;
-}
-
-/* The colour lies on top of the grey. A part arrives in it and cools down. */
+/* The colour lies smooth on top of the grey. A part arrives in its colour and cools down. */
 .bar i::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: var(--tone, var(--color-accent));
   opacity: 0;
   transition: opacity var(--time-quick);
@@ -105,7 +99,7 @@
 }
 
 [data-active] .bar i:not([data-on]) {
-  opacity: 0.35;
+  opacity: 0.6;
 }
 
 .bar [data-on]::after {
@@ -134,6 +128,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  background: var(--color-rest);
   transition: background-color var(--time-quick);
 }
 

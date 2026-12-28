@@ -132,15 +132,7 @@
   object-position: top;
 }
 
-/* The logo gets its colours back, where Craft has a coloured one. So it does when someone points at its part of the bar. */
-.career [data-on] [data-color] svg {
-  opacity: 0;
-}
-
-.career [data-on] [data-color] img {
-  opacity: 1;
-}
-
+/* The logo gets its colours back, where Craft has a coloured one. */
 @media (hover: hover) {
   .career ol > li:hover [data-color] svg {
     opacity: 0;

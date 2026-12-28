@@ -19,7 +19,7 @@ const parts = stops
   .map((stop, id) => ({ ...stop, id }))
   .filter(({ name, months }) => name && months > 0)
   .toReversed()
-  .map(({ id, name = "", months }, index, { length }) => {
+  .map(({ id, name = "", months }) => {
     const start = before / total;
     before += months;
     return {
@@ -29,7 +29,6 @@ const parts = stops
       style: {
         "--months": months,
         "--start": start.toFixed(3),
-        "--grey": `${Math.round(14 + (index / Math.max(1, length - 1)) * 62)}%`,
         "--tone": companyColors[name]
       }
     };

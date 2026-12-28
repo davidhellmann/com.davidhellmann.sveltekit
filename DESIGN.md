@@ -31,7 +31,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 ## Colour
 
 - Ink and greys carry the site. `--color-accent` is the neon red orange of the old site, unchanged. It has 3.6 : 1 on paper, less than the 4.5 : 1 small text should have, so it never carries meaning alone: bolder text, a hidden text or `aria-current` says the same.
-- The career bar on `/about` is the one place with other colours: every company has its own (`career.ts`), and it only shows while the bar fills up and under the pointer.
+- The career bar on `/about` is the one place with other colours: every company has its own (`career.ts`), and it only shows while the bar fills up and when someone points at a name or at a stop in the list. At rest the bar is one light grey with a little grain.
 - The accent appears in two places only: the icon of the active item in an outline and the count of a page with something new. Strokes, lines and everything else stay black.
 
 ## Icons
