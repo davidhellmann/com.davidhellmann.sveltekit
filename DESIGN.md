@@ -53,7 +53,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 ## Code
 
-- The colours are the variables `--code-*`. Code is light by default, a button in every block switches all of them to dark and `localStorage` remembers it (`code-theme.ts`). Phones have no button.
+- The colours are the variables `--code-*`. Code is light by default. A button in every block switches all of them from light to dark to auto, `localStorage` remembers it (`code-theme.ts`). Auto is dark from 8 in the evening to 7 in the morning, by the clock of the visitor. The icon shows what is chosen: sun, moon or clock. Phones have no button.
 
 ## Motion
 

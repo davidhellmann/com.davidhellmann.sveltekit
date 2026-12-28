@@ -83,6 +83,18 @@
   scale: 1;
 }
 
+/* Sun, moon or clock: what is chosen, not what a click would do. */
+:global(:root[data-code-mode]) .theme svg:first-child {
+  opacity: 0;
+  scale: 0.7;
+}
+
+:global(:root[data-code-mode="dark"]) .theme svg:nth-child(2),
+:global(:root[data-code-mode="auto"]) .theme svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+
 .head [data-copy="done"],
 .head button:focus-visible {
   background: var(--code-hover);

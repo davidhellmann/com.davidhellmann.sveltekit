@@ -17,8 +17,10 @@ const { id, title, language, html, description } = Astro.props;
       <Icon name="check" />
       <span>Copy</span>
     </button>
-    <button class={styles.theme} type="button" aria-label="Dark code" aria-pressed="false" data-code-switch>
-      <Icon name="contrast" />
+    <button class={styles.theme} type="button" aria-label="Code colours: light" data-code-switch>
+      <Icon name="sun" />
+      <Icon name="moon" />
+      <Icon name="clock" />
     </button>
   </figcaption>
   <Fragment set:html={html} />

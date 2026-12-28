@@ -20,7 +20,11 @@ const getSizes = (columns: number) =>
 {hasCode && <script is:inline>
   /* Before anything is painted, so dark code never flashes. The rest is in src/scripts/code-theme.ts */
   try {
-    if (localStorage.codeTheme === "dark") document.documentElement.dataset.code = "dark";
+    const mode = localStorage.codeTheme;
+    const hour = new Date().getHours();
+    const { dataset } = document.documentElement;
+    if (mode === "dark" || mode === "auto") dataset.codeMode = mode;
+    if (mode === "dark" || (mode === "auto" && (hour >= 20 || hour < 7))) dataset.code = "dark";
   } catch {
     /* Storage is blocked: code stays light. */
   }
