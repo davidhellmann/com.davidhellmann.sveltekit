@@ -7,10 +7,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 - [ ] Bei drei Projekten fehlt deine Rolle: Auto Raum Zeit Salzburg, Red Bull World, Hospitality — Die Roten Bullen.
 - [ ] Einleitungssätze und Alt-Texte gegenlesen. Sie sind aus den Bildern und den alten Texten entstanden.
 - [ ] Alt-Texte für die Bilder in den Galerien.
-- [ ] Tippfehler „Informations Architecture“ korrigieren.
-- [ ] Einige Beiträge enthalten `{entry:…}`-Links, die Craft nicht auflöst.
-- [ ] Rund zwanzig Links zwischen Beiträgen zeigen auf alte Adressen wie `/blog/gadgets/<slug>` und enden im 404, auch auf der alten Seite. Eine Weiterleitung kommt nicht, also nur in Craft korrigieren, wenn du magst.
-- [ ] RB Leipzig: In der lokalen Testkopie fehlen zwei Bilder (`red-bull_die-roten-bullen-design-v1` und `-v2`). Prüfen, ob sie im Live-Craft da sind.
+- [ ] Tippfehler und alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
 - [ ] Die Fotos von Vortex haben weiße Ränder in der Datei selbst.
 
 ## Neue Felder in Craft
