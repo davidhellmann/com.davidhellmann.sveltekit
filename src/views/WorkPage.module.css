@@ -20,7 +20,7 @@
 
 .list h2 span {
   margin-left: 6px;
-  font-weight: var(--weight-regular);
+  color: var(--color-soft);
 }
 
 .list li + li {
@@ -139,7 +139,9 @@
   }
 
   .list h2 span {
+    color: inherit;
     font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
   }
 
   .list li,
