@@ -40,6 +40,20 @@
   color: var(--color-ink);
 }
 
+/* The open page is bolder. Every name keeps the room for that, so nothing moves from page to page. */
+.nav a::after {
+  content: attr(data-name) / "";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  visibility: hidden;
+}
+
+.nav a[aria-current] {
+  font-weight: var(--weight-semibold);
+}
+
 /* The felt-tip stroke of the open page, see Stroke.astro */
 .stroke {
   position: absolute;
@@ -49,6 +63,7 @@
   max-width: none;
   height: auto;
   overflow: visible;
+  color: var(--color-felt);
 }
 
 /* A quick pull of the pen. Where the stroke goes there and back, the second pull follows the first. */

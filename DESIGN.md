@@ -25,7 +25,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 ## Type
 
 - Figtree for everything, JetBrains Mono for code. Both are subset files in `src/assets/fonts`.
-- The active item of a navigation changes its colour, never its weight. In the main navigation it also gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. Every page has its own, some go there and back.
+- The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. Every page has its own, some go there and back.
 - Meta information is never larger than the title it belongs to.
 
 ## Motion

@@ -7,6 +7,7 @@
     /* Colour: text and surfaces */
     --color-ink: oklch(25.56% 0.0121 264.33);
     --color-muted: oklch(48.38% 0.0177 260.7);
+    --color-felt: color-mix(in oklch, var(--color-ink) 50%, var(--color-muted));
     --color-accent: oklch(50% 0.2 262);
     --color-paper: oklch(96.67% 0.0017 247.84);
     --color-white: oklch(100% 0 0);

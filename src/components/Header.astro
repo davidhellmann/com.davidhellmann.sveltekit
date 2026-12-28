@@ -26,7 +26,7 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
   </script>
   <nav class={styles.nav} aria-label="Main">
     {pages.slice(1).map(({ name, href }) => (
-      <a href={href} aria-current={current(href)}>
+      <a href={href} aria-current={current(href)} data-name={name}>
         {name}
         {isCurrent(href) && <Stroke name={name} id="stroke-nav" class={styles.stroke} />}
       </a>
