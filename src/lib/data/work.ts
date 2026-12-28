@@ -80,6 +80,17 @@ export const workNotes: Record<string, WorkNote> = {
   "best-website-gallery": {
     text: "collects the best websites. It is one of my largest side projects, online since 2008."
   },
+  "best-website-gallery-2026": {
+    text: "got a new design in 2026. I have run this gallery of hand-picked websites since 2008.",
+    screens: {
+      "best-website-gallery-2026-01-home": "Home",
+      "best-website-gallery-2026-02-sites": "Sites",
+      "best-website-gallery-2026-03-site-detail": "Site",
+      "best-website-gallery-2026-04-links": "Links",
+      "best-website-gallery-2026-05-tags": "Tags",
+      "best-website-gallery-2026-06-mobile": "Home on a phone"
+    }
+  },
   "initiative-ich-kann-was": {
     text: "wanted a fresh look with little effort behind it. I worked on design and frontend at Fork Unstable Media."
   },

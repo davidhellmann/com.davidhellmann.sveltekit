@@ -5,6 +5,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 ## Inhalte in Craft
 
 - [ ] Bei drei Projekten fehlt deine Rolle: Auto Raum Zeit Salzburg, Red Bull World, Hospitality — Die Roten Bullen.
+- [ ] Neues Projekt „Best Website Gallery“ (2026) liegt als [Entwurf](https://content.davidhellmann.com/admin/content/pages/work/62798-best-website-gallery-2026?site=davidhellmann_en&draftId=2193) in Craft. Datum des Relaunchs setzen, Arbeitsbereiche und Beschreibung prüfen, dann veröffentlichen.
 - [ ] Einleitungssätze und Alt-Texte gegenlesen. Sie sind aus den Bildern und den alten Texten entstanden.
 - [ ] Alt-Texte für die Bilder in den Galerien.
 - [ ] Tippfehler und alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
@@ -17,8 +18,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Bilder
 
-- [ ] Farbige Logos von Fredmansky, Fork und nexum, falls es welche gibt. Nur Dynatrace und Red Bull Creative haben eins, die anderen bleiben unter dem Mauszeiger schwarz.
-- [ ] Mehr Screenshots von Best Website Gallery. Das Projekt zeigt eine Seite in mehreren Ausschnitten.
+- [ ] Best Website Gallery auf der Projektseite zeigt eine Seite in mehreren Ausschnitten. Neue Screenshots der ganzen Seiten liegen in Craft und können sie ersetzen.
 
 ## Vor dem Livegang, in dieser Reihenfolge
 
