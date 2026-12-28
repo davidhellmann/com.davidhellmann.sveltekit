@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { ImageAsset } from "#lib/types/content.js";
-import { getBlogCategories, getPostImages, groupByDate } from "./blog.js";
+import { getBlogCategories, getBlogTags, getPostImages, groupByDate } from "./blog.js";
 
 const post = (postDate: string, title: string) => ({
   id: postDate,
   postDate,
-  category: [{ title, slug: title.toLowerCase() }]
+  category: [{ title, slug: title.toLowerCase() }],
+  topics: []
 });
 
 describe("getBlogCategories", () => {
@@ -19,6 +20,20 @@ describe("getBlogCategories", () => {
       { title: "Design", href: "/blog/c/design", count: 2, since: "2011" },
       { title: "Biking", href: "/blog/c/biking", count: 1, since: "2021" }
     ]);
+  });
+});
+
+describe("getBlogTags", () => {
+  const tag = (title: string) => ({ title, slug: title });
+  const tagged = (...topics: string[]) => ({ ...post("1/2/2020, 9:00 AM", "Design"), topics: topics.map(tag) });
+  const index = [tagged("fuji", "linz"), ...Array.from({ length: 4 }, () => tagged("fuji")), tagged("hafen")];
+
+  it("shows the frequent tags", () => {
+    expect(getBlogTags(index).map(({ href, count }) => [href, count])).toEqual([["/blog/t/fuji", 5]]);
+  });
+
+  it("adds the current tag, however rare", () => {
+    expect(getBlogTags(index, "hafen").map(({ title }) => title)).toEqual(["fuji", "hafen"]);
   });
 });
 

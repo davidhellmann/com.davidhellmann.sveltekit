@@ -12,6 +12,7 @@ const { workEntry, workEntries } = await getWorkArchivePage(undefined, Astro.loc
 if (!workEntry) return new Response(null, { status: 404 });
 
 const groups = groupWork(workEntries);
+const firstEntries = new Set(groups.flatMap(({ entries }) => entries).slice(0, 4));
 const years = getYearRange(workEntries, " to ");
 
 const toThumbStyle = (slug: string | null | undefined) => {
@@ -51,7 +52,7 @@ const toThumbStyle = (slug: string | null | undefined) => {
                     {image && (
                       <i class={styles.pic} data-work-pic style={toThumbStyle(entry.slug)}>
                         <i class={styles.view}>
-                          <Asset image={image} sizes="340px" isScaled alt="" />
+                          <Asset image={image} sizes="340px" isScaled isFirst={firstEntries.has(entry)} alt="" />
                         </i>
                       </i>
                     )}

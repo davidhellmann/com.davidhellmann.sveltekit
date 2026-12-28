@@ -1,21 +1,23 @@
 ---
 /*
- * The categories of the blog behind one button. Closed on the blog page, open on every category,
- * so the dark mark can glide to the new cell while the page changes.
+ * The categories of the blog behind one button, or its tags on the page of a tag. Open on every category, so the dark
+ * mark can glide to the new cell while the page changes. The tags are many small words and stay closed.
  */
-import type { BlogCategory } from "#lib/content/blog.js";
+import type { BlogTerm } from "#lib/content/blog.js";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
-import styles from "./CategoryMenu.module.css";
+import styles from "./BlogMenu.module.css";
 
 interface Props {
-  categories: readonly BlogCategory[];
+  kind: "categories" | "tags";
+  terms: readonly BlogTerm[];
   total: number;
 }
 
-const { categories, total } = Astro.props;
+const { kind, terms, total } = Astro.props;
 const { pathname } = Astro.url;
-const cells = [{ title: "All", href: "/blog", count: total }, ...categories];
+const name = kind === "tags" ? "Tags" : "Categories";
+const cells = [{ title: "All", href: "/blog", count: total }, ...terms];
 const isOpen = pathname.startsWith("/blog/c/");
 const isCurrent = (href: string) =>
   href === "/blog" ? /^\/blog(\/\d+)?$/.test(pathname) : pathname === href || pathname.startsWith(`${href}/`);
@@ -26,25 +28,25 @@ const isCurrent = (href: string) =>
     size="large"
     class={styles.toggle}
     aria-expanded={isOpen ? "true" : "false"}
-    aria-controls="categories"
-    data-categories-toggle
+    aria-controls="blog-menu"
+    data-blog-menu-toggle
   >
-    Categories <Icon name="plus" size={18} />
+    {name} <Icon name="plus" size={18} />
   </Button>
   <slot />
 </div>
-<div class={styles.fold} id="categories" data-categories={isOpen ? "kept" : ""}>
+<div class={styles.fold} id="blog-menu" data-blog-menu={isOpen ? "kept" : ""}>
   <div class={styles.clip}>
     <div class={styles.card}>
       <i class={styles.surface}></i>
-      <nav class={styles.cells} aria-label="Categories" data-cells>
+      <nav class:list={[styles.cells, kind === "tags" && styles.words]} aria-label={name} data-cells>
         <i class={styles.glide} data-glide></i>
         {cells.map(({ title, href, count }) => (
           <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
             {isCurrent(href) && <i class={styles.mark} />}
             <b>{title}</b>
             <small>
-              {count} {count === 1 ? "post" : "posts"}
+              {count} <span>{count === 1 ? "post" : "posts"}</span>
             </small>
           </a>
         ))}
@@ -55,8 +57,8 @@ const isCurrent = (href: string) =>
 <script>
   import { find } from "../scripts/env.js";
 
-  const toggle = find("[data-categories-toggle]");
-  const menu = find("[data-categories]");
+  const toggle = find("[data-blog-menu-toggle]");
+  const menu = find("[data-blog-menu]");
   const cells = find("[data-cells]");
   const glide = find("[data-glide]");
 
@@ -64,7 +66,7 @@ const isCurrent = (href: string) =>
     toggle.addEventListener("click", () => {
       const isOpen = toggle.getAttribute("aria-expanded") !== "true";
       toggle.setAttribute("aria-expanded", String(isOpen));
-      menu.dataset.categories = isOpen ? "open" : "";
+      menu.dataset.blogMenu = isOpen ? "open" : "";
     });
 
     /* One light surface for all cells. It follows the pointer and stays where it is in the gaps. */

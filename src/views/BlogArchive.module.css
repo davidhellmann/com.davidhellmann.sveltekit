@@ -22,8 +22,8 @@
   padding-top: var(--space-64);
 }
 
-[data-categories="open"] + .list,
-[data-categories="kept"] + .list {
+[data-blog-menu="open"] + .list,
+[data-blog-menu="kept"] + .list {
   padding-top: 0;
 }
 

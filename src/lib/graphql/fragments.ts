@@ -506,12 +506,16 @@ export const BlogCardFragment = graphql(
   [EntryDataFragment, AssetImageFragment]
 );
 
-/** Just enough of every post to count the categories. */
+/** Just enough of every post to count the categories and tags. */
 export const BlogIndexEntryFragment = graphql(`
   fragment blog_index_entry on page_blogSingle_Entry {
     id
     postDate: postDate @formatDateTime(format: "short")
     category {
+      title
+      slug
+    }
+    topics {
       title
       slug
     }

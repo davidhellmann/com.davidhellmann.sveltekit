@@ -1,10 +1,10 @@
 ---
-/* One page of posts: all of them, a category or a topic. */
-import { groupByDate, type BlogCategory } from "#lib/content/blog.js";
+/* One page of posts: all of them, a category or a tag. */
+import { groupByDate, type BlogTerm } from "#lib/content/blog.js";
 import { PAGE_SIZE } from "#lib/routes/archive.js";
 import type { ArchivePosition } from "#lib/routes/load-archive.js";
 import type { BlogCardEntry } from "#lib/types/content.js";
-import CategoryMenu from "../components/CategoryMenu.astro";
+import BlogMenu from "../components/BlogMenu.astro";
 import Pagination from "../components/Pagination.astro";
 import PostRow from "../components/PostRow.astro";
 import Sentence from "../components/Sentence.astro";
@@ -13,16 +13,18 @@ import styles from "./BlogArchive.module.css";
 interface Props {
   posts: readonly BlogCardEntry[];
   position: ArchivePosition;
-  categories: readonly BlogCategory[];
+  /** What the menu above the list offers. */
+  kind: "categories" | "tags";
+  terms: readonly BlogTerm[];
   /** Number of all posts in the blog. */
   postCount: number;
-  /** The word that names a category or topic. Without it the page opens with the sentence in the slot. */
+  /** The word that names a category or tag. Without it the page opens with the sentence in the slot. */
   word?: string;
   lead?: string;
   showCategory?: boolean;
 }
 
-const { posts, position, categories, postCount, word, lead, showCategory } = Astro.props;
+const { posts, position, kind, terms, postCount, word, lead, showCategory } = Astro.props;
 const years = groupByDate(posts, "year");
 // These letters start with a straight stem and look indented at this size.
 const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
@@ -36,9 +38,9 @@ const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
       <slot />
     </Sentence>
   )}
-  <CategoryMenu categories={categories} total={postCount}>
+  <BlogMenu kind={kind} terms={terms} total={postCount}>
     {lead && <p class={styles.lead}>{lead}</p>}
-  </CategoryMenu>
+  </BlogMenu>
 
   <div class={styles.list}>
     {years.map(({ name, entries }) => (
@@ -46,7 +48,7 @@ const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
         <h2>{name}</h2>
         <ul>
           {entries.map((post) => (
-            <PostRow post={post} showCategory={showCategory} />
+            <PostRow post={post} showCategory={showCategory} isFirst={posts.indexOf(post) < 3} />
           ))}
         </ul>
       </section>

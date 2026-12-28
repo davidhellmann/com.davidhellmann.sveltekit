@@ -43,6 +43,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Figtree for everything, JetBrains Mono for code, camera values and the label of a `Dock`. Both are subset files in `src/assets/fonts`.
 - The active item of a navigation changes its colour. In the main navigation it is also one step bolder, with the room reserved in every item so nothing jumps, and it gets a felt-tip stroke (`Stroke.astro`): even width, blunt ends, a flat bow, no waves. One pull from left to right, never a double line. Every page has its own.
 - Main pages carry a small count in the navigation. It takes the accent colour while something is younger than 30 days (`load-counts.ts`).
+- The menu of the blog (`BlogMenu`) shows categories as large cells and stays open there. On the page of a tag it shows the tags with five posts or more as small running words, closed at first.
 - The headline of a category always has the same size. A long word runs out of the window at the right, without a scrollbar.
 - An outline is one line from icon to icon, every item has one. The active item is bolder, its room is reserved, and only its icon takes the accent colour.
 - Meta information is never larger than the title it belongs to.
@@ -57,7 +58,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - The calm version is slow and little, not dead: things still fade, rows of pictures run at 30 % of their speed, nothing travels, and logo and stroke simply stand there.
 - `--ease` with 500 to 900 ms for movement, 200 ms for colour, 60 ms for pressing. Hover never moves the layout.
 - `data-reveal` lets an element rise when it scrolls into view. What stands in the first window is never hidden.
-- Pictures from Craft (`Asset`) are a light grey area (`--color-blank`) until they have loaded, then gain contrast out of it (`pictures.ts`). The first picture of a page is just there.
+- Pictures from Craft (`Asset`) are a light grey area (`--color-blank`) until they have loaded, then gain contrast out of it (`pictures.ts`). Pictures in the first window (`isFirst`) load at once and are just there, no script touches them.
 - Pages change with one short cross-fade, the same everywhere. Only two things travel on their own: the picture of a project into its page, and the menu of blog categories.
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` per page state. They pause under the pointer, with focus and outside the window.
 - The logo jumps like a bad signal (`glitch.ts`): on the first visit from the mark to "hellmann" to "david hellmann", under the pointer between the three. On phones the header shows the mark alone.

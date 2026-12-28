@@ -9,9 +9,11 @@ interface Props {
   post: BlogCardEntry;
   /** The category is left out where every post has the same one. */
   showCategory?: boolean;
+  /** Stands in the first window. */
+  isFirst?: boolean;
 }
 
-const { post, showCategory = true } = Astro.props;
+const { post, showCategory = true, isFirst } = Astro.props;
 const images = getPostImages(post);
 const category = showCategory && post.category?.[0]?.title;
 ---
@@ -28,7 +30,7 @@ const category = showCategory && post.category?.[0]?.title;
     {images.length > 0 && (
       <span class={styles.images}>
         {images.map((image) => (
-          <Asset image={image} sizes="105px" alt="" />
+          <Asset image={image} sizes="105px" isFirst={isFirst} alt="" />
         ))}
       </span>
     )}

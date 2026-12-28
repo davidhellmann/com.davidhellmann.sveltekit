@@ -2,24 +2,44 @@ import type { BlogCardEntry, BlogIndexEntry, ImageAsset } from "#lib/types/conte
 import { formatDate, toDate } from "#lib/utils/date.js";
 import { getImages } from "./images.js";
 
-export type BlogCategory = { title: string; href: string; count: number; since?: string };
+/** A category or a tag, with the number of its posts and the year of the first one. */
+export type BlogTerm = { title: string; href: string; count: number; since?: string };
 
-/** Counts the posts per category, the largest first. The index is sorted from new to old. */
-export const getBlogCategories = (index: readonly BlogIndexEntry[]): BlogCategory[] => {
-  const categories = new Map<string, BlogCategory>();
+type Term = { slug?: string | null; title?: string | null } | null | undefined;
 
-  for (const { category, postDate } of index) {
-    const { slug, title } = category?.[0] ?? {};
-    if (!slug || !title) continue;
+/** Counts the posts per term, the largest first. The index is sorted from new to old. */
+const countTerms = (
+  index: readonly BlogIndexEntry[],
+  path: string,
+  getTerms: (post: BlogIndexEntry) => readonly Term[] | null | undefined
+): BlogTerm[] => {
+  const terms = new Map<string, BlogTerm>();
 
-    const entry = categories.get(slug) ?? { title, href: `/blog/c/${slug}`, count: 0 };
-    entry.count += 1;
-    entry.since = formatDate(postDate, "year");
-    categories.set(slug, entry);
+  for (const post of index) {
+    for (const term of getTerms(post) ?? []) {
+      if (!term?.slug || !term.title) continue;
+
+      const entry = terms.get(term.slug) ?? { title: term.title, href: `${path}/${term.slug}`, count: 0 };
+      entry.count += 1;
+      entry.since = formatDate(post.postDate, "year");
+      terms.set(term.slug, entry);
+    }
   }
 
-  return [...categories.values()].toSorted((a, b) => b.count - a.count);
+  return [...terms.values()].toSorted((a, b) => b.count - a.count || a.title.localeCompare(b.title, "en"));
 };
+
+/** A post counts for its first category only. */
+export const getBlogCategories = (index: readonly BlogIndexEntry[]) =>
+  countTerms(index, "/blog/c", ({ category }) => category?.slice(0, 1));
+
+/** There are hundreds of tags, most of them with a single post. The menu shows the frequent ones and the current one. */
+const FREQUENT = 5;
+
+export const getBlogTags = (index: readonly BlogIndexEntry[], current?: string) =>
+  countTerms(index, "/blog/t", ({ topics }) => topics).filter(
+    ({ count, href }) => count >= FREQUENT || href === `/blog/t/${current}`
+  );
 
 /** The first three pictures of a post, for the list. */
 export const getPostImages = ({

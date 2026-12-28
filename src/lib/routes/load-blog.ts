@@ -1,19 +1,26 @@
-import { getBlogCategories } from "#lib/content/blog.js";
+import { getBlogCategories, getBlogTags } from "#lib/content/blog.js";
 import type { PreviewTokens } from "#lib/graphql/client.server.js";
 import { getBlogArchivePage, getBlogCategoryPage, getBlogIndex, getBlogTopicPage } from "#lib/graphql/cms-content.js";
 import { loadArchive } from "./load-archive.js";
 
-/** What every list of posts needs beside its own posts: the menu with all categories. */
-const loadMenu = async (tokens?: PreviewTokens) => {
-  const index = await getBlogIndex(tokens);
-  return { categories: getBlogCategories(index), postCount: index.length };
-};
+type Index = Awaited<ReturnType<typeof getBlogIndex>>;
 
-/** Runs a list and the menu side by side. */
-const withMenu = async <T extends object>(list: Promise<T | undefined>, tokens?: PreviewTokens) => {
-  const [archive, menu] = await Promise.all([list, loadMenu(tokens)]);
+const withCategories = (index: Index) => ({ kind: "categories" as const, terms: getBlogCategories(index) });
+
+const withTags = (slug: string) => (index: Index) => ({ kind: "tags" as const, terms: getBlogTags(index, slug) });
+
+/** Runs a list and the index for its menu side by side. */
+const withMenu = async <T extends object, M extends object>(
+  list: Promise<T | undefined>,
+  getMenu: (index: Index) => M,
+  tokens?: PreviewTokens
+) => {
+  const [archive, index] = await Promise.all([list, getBlogIndex(tokens)]);
   if (!archive || "redirect" in archive) return archive as Extract<T, { redirect: unknown }> | undefined;
-  return { ...(archive as Exclude<T, { redirect: unknown }>), menu };
+  return {
+    ...(archive as Exclude<T, { redirect: unknown }>),
+    menu: { ...getMenu(index), postCount: index.length }
+  };
 };
 
 export const loadBlogPage = (page: string | undefined, tokens?: PreviewTokens) =>
@@ -22,6 +29,7 @@ export const loadBlogPage = (page: string | undefined, tokens?: PreviewTokens) =
       const { blogEntry, ...list } = await getBlogArchivePage(window, tokens);
       return blogEntry && { entry: blogEntry, ...list };
     }),
+    withCategories,
     tokens
   );
 
@@ -31,6 +39,7 @@ export const loadCategoryPage = (slug: string, page: string | undefined, tokens?
       const { categoryEntry, ...list } = await getBlogCategoryPage({ slug, ...window }, tokens);
       return categoryEntry && { entry: categoryEntry, ...list };
     }),
+    withCategories,
     tokens
   );
 
@@ -40,5 +49,6 @@ export const loadTopicPage = (slug: string, page: string | undefined, tokens?: P
       const { topicEntry, ...list } = await getBlogTopicPage({ slug, ...window }, tokens);
       return topicEntry && { entry: topicEntry, ...list };
     }),
+    withTags(slug),
     tokens
   );

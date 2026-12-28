@@ -78,7 +78,7 @@ const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
       <ArticleBody blocks={blocks}>
         {topics.length > 0 && (
           <p class:list={[styles.topics, styles.below]} lang="en">
-            <span>Topics</span>
+            <span>Tags</span>
             {topics.map((topic) => (
               <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
             ))}

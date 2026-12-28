@@ -17,35 +17,35 @@
   }
 
   /* The words of the menu lie above the dark mark, so it slides underneath them. */
-  ::view-transition-group(categories-surface) {
+  ::view-transition-group(blog-menu-surface) {
     z-index: 1;
   }
 
-  ::view-transition-group(categories-mark) {
+  ::view-transition-group(blog-menu-mark) {
     z-index: 2;
   }
 
-  ::view-transition-group(categories-cells) {
+  ::view-transition-group(blog-menu-cells) {
     z-index: 3;
   }
 
-  ::view-transition-group(categories-toggle) {
+  ::view-transition-group(blog-menu-toggle) {
     z-index: 4;
   }
 
   /* From one category to the next they stand still. Coming from another page they fade in with everything else. */
-  ::view-transition-old(categories-cells):not(:only-child),
-  ::view-transition-old(categories-toggle):not(:only-child) {
+  ::view-transition-old(blog-menu-cells):not(:only-child),
+  ::view-transition-old(blog-menu-toggle):not(:only-child) {
     display: none;
   }
 
-  ::view-transition-new(categories-cells):not(:only-child),
-  ::view-transition-new(categories-toggle):not(:only-child) {
+  ::view-transition-new(blog-menu-cells):not(:only-child),
+  ::view-transition-new(blog-menu-toggle):not(:only-child) {
     animation: none;
   }
 
-  ::view-transition-old(categories-toggle):only-child,
-  ::view-transition-new(categories-toggle):only-child {
+  ::view-transition-old(blog-menu-toggle):only-child,
+  ::view-transition-new(blog-menu-toggle):only-child {
     animation-duration: 0.28s;
     animation-timing-function: ease-out;
   }

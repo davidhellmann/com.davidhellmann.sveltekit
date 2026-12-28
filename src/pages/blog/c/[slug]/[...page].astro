@@ -10,7 +10,7 @@ if ("redirect" in category) return Astro.redirect(...category.redirect);
 
 const { data, position, menu } = category;
 const title = data.entry.title ?? "";
-const since = menu.categories.find(({ href }) => href === position.path)?.since;
+const since = menu.terms.find(({ href }) => href === position.path)?.since;
 const count = `${position.total} ${position.total === 1 ? "post" : "posts"}`;
 ---
 
