@@ -4,7 +4,7 @@
   max-width: 100%;
   margin-top: var(--space-48);
   font-size: clamp(76px, 18.5vw, 320px);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   line-height: 0.9;
   letter-spacing: -0.055em;
 }

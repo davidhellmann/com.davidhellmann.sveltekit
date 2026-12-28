@@ -40,7 +40,7 @@ const projects = toProjects(projectEntries);
           {/* The pictures lead to the same place as the button, so they stay out of the way of the keyboard. */}
           <div class:list={[styles.bento, !tiles && styles.single]} data-reveal>
             {tiles?.map((tile, i) => (
-              <ProjectTile {...tile} href={url} isLarge={i === 0} />
+              <ProjectTile {...tile} href={url} isLarge={i === 0} priority={index === 0 && i === 0} />
             ))}
             {!tiles && image && (
               <ProjectTile href={url} isWide>

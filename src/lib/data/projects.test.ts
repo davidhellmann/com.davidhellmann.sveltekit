@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProjectCardEntry } from "#lib/types/content.js";
+import { countFrames } from "./showcases.js";
 import { toProjects } from "./projects.js";
 import { showcases } from "./showcases.js";
 
@@ -38,5 +39,14 @@ describe("toProjects", () => {
 
   it("falls back to the built-in showcases", () => {
     expect(toProjects([])).toEqual(showcases);
+  });
+});
+
+describe("countFrames", () => {
+  it("finds the pictures to leaf through, however deep they lie", () => {
+    const wide = [0, 0, 1, 1] as const;
+    expect(countFrames()).toBe(1);
+    expect(countFrames([{ wide, picture: "david" }])).toBe(1);
+    expect(countFrames([{ wide, frame: "phone", inside: [{ wide, picture: ["david", "david-glasses"] }] }])).toBe(2);
   });
 });

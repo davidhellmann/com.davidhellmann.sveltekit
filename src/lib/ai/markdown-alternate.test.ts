@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getMarkdownAlternate } from "./markdown-alternate";
+import { getMarkdownAlternate } from "./markdown-alternate.js";
 
 describe("getMarkdownAlternate", () => {
   it("returns route-near markdown URLs for pages with markdown variants", () => {

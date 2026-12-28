@@ -1,10 +1,11 @@
 /** Entries per page, the same for posts and photos. */
 export const PAGE_SIZE = 24;
 
-/** Reads the page number of an address. No number means the first page, anything but a positive number is not a page. */
+/** Reads the page number of an address. No number means the first page, anything but a positive number is not a page.
+ * Five digits are more than any list will ever have, and Craft breaks on numbers that are too large. */
 export const parsePage = (param: string | undefined): number | undefined => {
   if (param === undefined) return 1;
-  return /^[1-9]\d*$/.test(param) ? Number(param) : undefined;
+  return /^[1-9]\d{0,3}$/.test(param) ? Number(param) : undefined;
 };
 
 export const isPageParam = (param: string | undefined): boolean => /^\d+$/.test(param ?? "");

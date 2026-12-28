@@ -1,12 +1,54 @@
 import { describe, expect, it } from "vitest";
-import { isContentBlockType } from "./blocks.js";
+import { cleanHtml, getLinks, readBlocks } from "./blocks.js";
 
-describe("isContentBlockType", () => {
-  it("recognises the type of a block and survives empty ones", () => {
-    const text = { __typename: "block_text_Entry" as const, id: "1", richText: "<p>Hello</p>" };
-    expect(isContentBlockType(text, "block_text_Entry")).toBe(true);
-    expect(isContentBlockType(text, "block_code_Entry")).toBe(false);
-    expect(isContentBlockType({}, "block_text_Entry")).toBe(false);
-    expect(isContentBlockType(undefined, "block_text_Entry")).toBe(false);
+const read = (...blocks: unknown[]) => readBlocks(blocks as Parameters<typeof readBlocks>[0]);
+
+describe("readBlocks", () => {
+  it("reads every kind of block", () => {
+    const image = { id: "1", url: "/a.avif" };
+    expect(
+      read(
+        { __typename: "block_text_Entry", richText: "<p>Hello</p>" },
+        {
+          __typename: "block_code_Entry",
+          codeSnippetName: " a.css ",
+          codeSnippet: { language: "css", value: "a {}\n" }
+        },
+        { __typename: "block_image_Entry", image: [image] },
+        { __typename: "block_images_Entry", images: [image, null], imagesViewMode: "grid2" },
+        { __typename: "block_quote_Entry", quote: "Less", source: "Rams", hyperLink: [{ url: "https://a.b" }] },
+        { __typename: "block_cta_Entry", headline: "More", hyperLinks: [{ url: "https://a.b", text: "Go" }, {}] }
+      )
+    ).toEqual([
+      { type: "text", html: "<p>Hello</p>" },
+      { type: "code", code: "a {}", language: "css", name: "a.css" },
+      { type: "images", images: [image] },
+      { type: "images", images: [image], viewMode: "grid2" },
+      { type: "quote", quote: "Less", source: "Rams", url: "https://a.b" },
+      { type: "cta", headline: "More", links: [{ url: "https://a.b", text: "Go" }] }
+    ]);
+  });
+
+  it("leaves out what is empty or unknown", () => {
+    expect(
+      read(
+        null,
+        {},
+        { __typename: "block_unknown_Entry" },
+        { __typename: "block_text_Entry", richText: " " },
+        { __typename: "block_image_Entry", image: [undefined] },
+        { __typename: "block_quote_Entry", quote: "" },
+        { __typename: "block_cta_Entry", headline: "", hyperLinks: [] }
+      )
+    ).toEqual([]);
+  });
+
+  it("turns links that lead nowhere into text", () => {
+    expect(cleanHtml('<p>See <a href="{entry:12:url||}">this</a></p>')).toBe("<p>See this</p>");
+    expect(getLinks([{ url: "{entry:12:url||}", text: "Gone" }, undefined])).toEqual([]);
+  });
+
+  it("names a link by its address when it has no text", () => {
+    expect(getLinks([{ linkUrl: "https://a.b", text: " " }])).toEqual([{ url: "https://a.b", text: "https://a.b" }]);
   });
 });

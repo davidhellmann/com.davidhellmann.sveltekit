@@ -33,7 +33,7 @@ describe("toArticle", () => {
 
   it("keeps the text of links that lead nowhere", () => {
     const { blocks } = toArticle([undefined, text('<p>See <a href="{entry:12:url||}">this</a></p>')]);
-    expect(blocks).toEqual([{ type: "text", html: "<p>See this</p>" }]);
+    expect(blocks).toEqual([{ type: "text", html: "<p data-opening>See this</p>" }]);
   });
 
   it("leaves out empty blocks", () => {

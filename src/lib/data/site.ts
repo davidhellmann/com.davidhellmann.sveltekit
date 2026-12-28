@@ -1,3 +1,5 @@
+export const SITE_URL = "https://davidhellmann.com";
+
 export type SiteLink = { name: string; href: string; icon?: "work" | "projects" | "pencil" | "camera" | "glasses" };
 
 export const pages: readonly SiteLink[] = [

@@ -10,8 +10,7 @@ import Page from "../layouts/Page.astro";
 import styles from "../views/BlogPost.module.css";
 
 const { uri = "" } = Astro.params;
-// Files are not pages, so a missing one never asks Craft.
-const page = uri.includes(".") ? undefined : await getPageByUri(uri, Astro.locals.preview);
+const page = await getPageByUri(uri, Astro.locals.preview);
 if (!page) return new Response(null, { status: 404 });
 
 const title = page.customTitle || page.title || "";

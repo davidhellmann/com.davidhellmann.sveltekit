@@ -1,20 +1,22 @@
-import type { WorkEntry } from "#lib/types/content.js";
-import { toDateTimeString } from "#lib/utils/date.js";
-import { SITE_URL, frontmatter, imageMd, linkMd, renderBlocks, join } from "./helpers";
+import { cleanHtml, getLinks } from "#lib/content/blocks.js";
+import type { WorkSingleEntry } from "#lib/types/content.js";
+import { toIsoDay } from "#lib/utils/date.js";
+import { SITE_URL } from "#lib/data/site.js";
+import { frontmatter, imageMd, linkMd, renderBlocks, join } from "./helpers.js";
 
-export const renderWork = (entry: WorkEntry): string => {
+export const renderWork = (entry: WorkSingleEntry): string => {
   const title = entry.customTitle?.trim() || entry.title?.trim() || "Untitled";
   const description = entry.descriptionPlain?.trim();
   const client = entry.client?.[0]?.title ?? null;
   const agency = entry.agency?.[0]?.title ?? null;
   const workType = entry.workType?.[0]?.title ?? null;
   const workAreas = (entry.workAreas ?? []).map((a) => a?.title).filter((t): t is string => Boolean(t));
-  const projectLink = linkMd(entry.projectLink?.[0]);
+  const [projectLink] = getLinks(entry.projectLink);
 
   const fm = frontmatter({
     title,
     description,
-    date: toDateTimeString(entry.postDate),
+    date: toIsoDay(entry.postDate),
     client,
     agency,
     workType,
@@ -28,13 +30,13 @@ export const renderWork = (entry: WorkEntry): string => {
   if (agency) meta.push(`**Agency:** ${agency}`);
   if (workType) meta.push(`**Type:** ${workType}`);
   if (workAreas.length) meta.push(`**Areas:** ${workAreas.join(", ")}`);
-  if (projectLink) meta.push(`**Project:** ${projectLink}`);
+  if (projectLink) meta.push(`**Project:** ${linkMd(projectLink)}`);
 
-  const projectDescription = (entry.projectDescription as string | null)?.trim();
-  const clientWords = (entry.clientWords as string | null)?.trim();
+  const projectDescription = cleanHtml(entry.projectDescription);
+  const clientWords = cleanHtml(entry.clientWords);
 
-  const hero = imageMd(Array.isArray(entry.image) ? entry.image[0] : entry.image);
-  const body = renderBlocks(entry.contentBuilderWork as Parameters<typeof renderBlocks>[0]);
+  const hero = imageMd(entry.image?.[0]);
+  const body = renderBlocks(entry.contentBuilderWork);
 
   return join([
     fm,

@@ -1,5 +1,6 @@
 ---
 import { detectLanguage } from "#lib/content/article.js";
+import { cleanHtml } from "#lib/content/blocks.js";
 import { getClientName, getFileKey, getScreens, getYear, splitStory } from "#lib/content/work.js";
 import { workNotes } from "#lib/data/work.js";
 import type { ImageAsset, WorkSingleEntry } from "#lib/types/content.js";
@@ -32,6 +33,7 @@ const getName = (image: ImageAsset) => note.screens?.[getFileKey(image)];
 
 const { intro, rest } = splitStory(entry.projectDescription);
 const language = detectLanguage([{ type: "text", html: `${intro} ${rest}` }]);
+const words = cleanHtml(entry.clientWords);
 const colours = (entry.colors ?? []).flatMap((item) => (item?.color ? [String(item.color)] : []));
 const link = entry.projectLink?.[0]?.linkUrl;
 const host = link && URL.canParse(link) ? new URL(link).host.replace(/^www\./, "") : undefined;
@@ -81,9 +83,9 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
       {rest && <div class={styles.columns} set:html={rest} />}
     </section>
   )}
-  {entry.clientWords && (
+  {words && (
     <figure class:list={[styles.story, styles.words]} data-reveal>
-      <blockquote lang={language} set:html={entry.clientWords} />
+      <blockquote lang={language} set:html={words} />
       <figcaption>{client ?? title}</figcaption>
     </figure>
   )}

@@ -24,11 +24,15 @@ type CacheEntry = {
   fetchedAt: number;
 };
 
+/** Up to this age an answer counts as new. */
 export const FRESH_TTL_MS = 60_000;
-export const STALE_TTL_MS = 600_000;
+/** Up to this age it is shown at once, and a new one is fetched in the background. */
+export const STALE_TTL_MS = 86_400_000;
 export const MAX_CACHE_ENTRIES = 200;
 /** How long a page waits for the CMS. */
 export const PATIENCE_MS = 25_000;
+/** The same when there is a very old answer to fall back on. */
+export const SHORT_PATIENCE_MS = 1_500;
 /** How long the request itself may take. Craft makes missing picture sizes while it answers, that can take minutes. */
 const REQUEST_TIMEOUT_MS = 180_000;
 
@@ -160,14 +164,16 @@ async function fetchFromCms<Result>(
 function startFetch<Result>(
   cacheKey: string,
   query: string,
-  variables: Record<string, unknown> | undefined
+  variables: Record<string, unknown> | undefined,
+  tokens?: PreviewTokens
 ): Promise<NullToUndefined<Result>> {
   const existing = inflight.get(cacheKey) as Promise<NullToUndefined<Result>> | undefined;
   if (existing) return existing;
 
-  const promise = fetchFromCms<Result>(query, variables)
+  const promise = fetchFromCms<Result>(query, variables, tokens)
     .then((data) => {
-      setCacheEntry(cacheKey, data, Date.now());
+      // Drafts are only shared while their request runs, never kept.
+      if (!tokens) setCacheEntry(cacheKey, data, Date.now());
       return data;
     })
     .finally(() => {
@@ -179,10 +185,10 @@ function startFetch<Result>(
 }
 
 /** Gives up on waiting, not on the request. */
-async function withPatience<T>(request: Promise<T>): Promise<T> {
+async function withPatience<T>(request: Promise<T>, patienceMs = PATIENCE_MS): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const patience = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new CmsBusyError("The CMS needs longer than a page can wait")), PATIENCE_MS);
+    timer = setTimeout(() => reject(new CmsBusyError("The CMS needs longer than a page can wait")), patienceMs);
   });
 
   try {
@@ -200,17 +206,19 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
 ): Promise<NullToUndefined<Result>> {
   const [variables, tokens] = args;
   const query = printDocument(document);
+  const cacheKey = `${query}::${stableStringify(variables ?? {})}`;
 
   if (hasPreviewTokens(tokens)) {
     const start = performance.now();
     try {
-      return await withPatience(fetchFromCms<Result>(query, variables, tokens));
+      // A page that reloads while Craft still works on it joins the request that is already running.
+      const previewKey = `${stableStringify(tokens)}::${cacheKey}`;
+      return await withPatience(startFetch<Result>(previewKey, query, variables, tokens));
     } finally {
       recordGqlTiming(performance.now() - start, "miss");
     }
   }
 
-  const cacheKey = `${query}::${stableStringify(variables ?? {})}`;
   const now = Date.now();
   const cached = cache.get(cacheKey);
 
@@ -235,7 +243,8 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
 
   const start = performance.now();
   try {
-    return await withPatience(startFetch<Result>(cacheKey, query, variables));
+    const request = startFetch<Result>(cacheKey, query, variables);
+    return await withPatience(request, cached ? SHORT_PATIENCE_MS : PATIENCE_MS);
   } catch (error) {
     if (!cached) throw error;
     // An old answer is better than an error page.

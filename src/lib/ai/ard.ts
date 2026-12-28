@@ -1,4 +1,4 @@
-import { SITE_URL } from "#lib/ai/helpers.js";
+import { SITE_URL } from "#lib/data/site.js";
 import { PUBLIC_FEED_CACHE_HEADERS } from "#lib/server/cache-headers.js";
 
 /**

@@ -51,8 +51,14 @@ const toThumbStyle = (slug: string | null | undefined) => {
                     </span>
                     {image && (
                       <i class={styles.pic} data-work-pic style={toThumbStyle(entry.slug)}>
-                        <i class={styles.view}>
-                          <Asset image={image} sizes="340px" isScaled isFirst={firstEntries.has(entry)} alt="" />
+                        <i class={styles.view} data-hero={`/${entry.uri}`}>
+                          <Asset
+                            image={image}
+                            sizes="(width <= 790px) 133px, 340px"
+                            isScaled
+                            isFirst={firstEntries.has(entry)}
+                            alt=""
+                          />
                         </i>
                       </i>
                     )}

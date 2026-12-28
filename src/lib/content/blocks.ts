@@ -1,9 +1,93 @@
-import type { ContentBlock } from "#lib/types/content.js";
+import { parse } from "node-html-parser";
+import type { ContentBlock, ImageAsset } from "#lib/types/content.js";
+import { getImages } from "./images.js";
+import { freeSpaces } from "./text.js";
+
+/*
+ * The one place that reads the content blocks of Craft. The page, the Markdown and the RSS feed all start from what
+ * comes out here and only give it their own form.
+ */
+export type Link = { url: string; text: string };
+
+export type Block =
+  | { type: "text"; html: string }
+  | { type: "code"; code: string; language?: string; name?: string; description?: string }
+  | { type: "images"; images: ImageAsset[]; viewMode?: string }
+  | { type: "quote"; quote: string; source?: string; url?: string }
+  | { type: "cta"; headline?: string; description?: string; links: Link[] };
 
 type MaybeBlock = ContentBlock | Record<PropertyKey, never> | null | undefined;
+type MaybeText = string | null | undefined;
+type MaybeLink = { url?: MaybeText; linkUrl?: MaybeText; text?: MaybeText; linkText?: MaybeText } | null | undefined;
 
-export const isContentBlockType = <TType extends ContentBlock["__typename"]>(
-  block: MaybeBlock,
-  type: TType
-): block is Extract<ContentBlock, { __typename: TType }> =>
-  Boolean(block && "__typename" in block) && block?.__typename === type;
+/** Text without the space around it, or nothing at all. */
+const clean = (text: MaybeText) => text?.trim() || undefined;
+
+/** Links to deleted entries still carry the reference tag of Craft, as in `{entry:12:url||}`. */
+const isUnresolved = (url: string) => /^(\{|%7B)/i.test(url);
+
+/** The links of a field. Craft returns links to deleted entries as empty items. */
+export const getLinks = (links: readonly MaybeLink[] | null | undefined): Link[] =>
+  (links ?? []).flatMap((link) => {
+    const url = clean(link?.url) ?? clean(link?.linkUrl);
+    return url && !isUnresolved(url) ? [{ url, text: clean(link?.text) ?? clean(link?.linkText) ?? url }] : [];
+  });
+
+/** Text from the editor. A link that leads nowhere becomes plain text. */
+export const cleanHtml = (html: MaybeText): string | undefined => {
+  if (!clean(html)) return undefined;
+
+  const root = parse(freeSpaces(html ?? ""));
+  for (const link of root.querySelectorAll("a")) {
+    if (isUnresolved(link.getAttribute("href") ?? "")) link.replaceWith(link.innerHTML);
+  }
+  return clean(root.toString());
+};
+
+const readBlock = (block: MaybeBlock): Block | undefined => {
+  if (!block || !("__typename" in block)) return undefined;
+
+  switch (block.__typename) {
+    case "block_text_Entry": {
+      const html = cleanHtml(block.richText);
+      return html ? { type: "text", html } : undefined;
+    }
+    case "block_code_Entry": {
+      const { language, value } = block.codeSnippet ?? {};
+      const code = value?.trimEnd();
+      if (!code) return undefined;
+      return {
+        type: "code",
+        code,
+        language: clean(language),
+        name: clean(block.codeSnippetName),
+        description: cleanHtml(block.codeSnippetDescription)
+      };
+    }
+    case "block_image_Entry": {
+      const images = getImages(block.image);
+      return images.length ? { type: "images", images } : undefined;
+    }
+    case "block_images_Entry": {
+      const images = getImages(block.images);
+      return images.length ? { type: "images", images, viewMode: block.imagesViewMode } : undefined;
+    }
+    case "block_quote_Entry": {
+      const quote = clean(block.quote);
+      if (!quote) return undefined;
+      return { type: "quote", quote, source: clean(block.source), url: getLinks(block.hyperLink)[0]?.url };
+    }
+    case "block_cta_Entry": {
+      const links = getLinks(block.hyperLinks);
+      const headline = clean(block.headline);
+      if (!links.length && !headline) return undefined;
+      return { type: "cta", headline, description: cleanHtml(block.description), links };
+    }
+    default:
+      return undefined;
+  }
+};
+
+/** Everything an entry has to show, in order and without what is empty or broken. */
+export const readBlocks = (blocks: readonly MaybeBlock[] | null | undefined): Block[] =>
+  (blocks ?? []).flatMap((block) => readBlock(block) ?? []);

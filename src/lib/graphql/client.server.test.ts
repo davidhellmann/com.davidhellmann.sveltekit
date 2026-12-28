@@ -7,6 +7,7 @@ import {
   executeCmsQuery,
   FRESH_TTL_MS,
   PATIENCE_MS,
+  SHORT_PATIENCE_MS,
   STALE_TTL_MS,
   stripNulls
 } from "./client.server.js";
@@ -134,6 +135,32 @@ describe("CMS GraphQL client & SWR cache", () => {
     vi.advanceTimersByTime(STALE_TTL_MS + 1);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
     expect((await executeCmsQuery(SampleQuery, { limit: 3 })).entryCount).toBe(3);
+  });
+
+  it("hardly waits when there is a very old answer", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", mockFetchJson({ data: { entryCount: 3 } }));
+    await executeCmsQuery(SampleQuery, { limit: 3 });
+
+    vi.advanceTimersByTime(STALE_TTL_MS + 1);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {}))
+    );
+    const visit = executeCmsQuery(SampleQuery, { limit: 3 });
+    await vi.advanceTimersByTimeAsync(SHORT_PATIENCE_MS);
+    expect((await visit).entryCount).toBe(3);
+  });
+
+  it("shares a running preview request, but never keeps its answer", async () => {
+    const fetchMock = mockFetchJson({ data: { entryCount: 9 } });
+    vi.stubGlobal("fetch", fetchMock);
+    const load = (token: string) => executeCmsQuery(SampleQuery, { limit: 1 }, { token });
+
+    await Promise.all([load("a"), load("a")]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await Promise.all([load("a"), load("b")]);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it("bypasses cache when preview tokens are provided", async () => {

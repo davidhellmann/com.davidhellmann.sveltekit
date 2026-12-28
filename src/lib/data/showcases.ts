@@ -5,6 +5,8 @@
  * Every picture is a crop: `wide` and `phone` say where it lies in its tile, in pixels of the design. The tiles are
  * 916 and 452 px wide there, on the phone 342 and 165 px. On the page everything grows and shrinks with the tile.
  */
+import type { PictureName } from "#lib/content/pictures.js";
+
 export type Box = readonly [x: number, y: number, width: number, height: number, radius?: number];
 
 export interface Layer {
@@ -15,7 +17,7 @@ export interface Layer {
   /** What stands in the address bar of a browser. */
   address?: string;
   isDark?: boolean;
-  picture?: string | readonly string[];
+  picture?: PictureName | readonly PictureName[];
   inside?: readonly Layer[];
   /** Left out on small screens. */
   isWideOnly?: boolean;
@@ -28,10 +30,13 @@ export interface View {
   /** Read out for the whole picture. */
   alt: string;
   layers?: readonly Layer[];
-  /** How many pictures a layer has to leaf through, and what they are called. */
-  frames?: number;
+  /** What the pictures are called that a layer has to leaf through. */
   names?: readonly string[];
 }
+
+/** How many pictures there are to leaf through. */
+export const countFrames = (layers: readonly Layer[] = []): number =>
+  Math.max(1, ...layers.map(({ picture, inside }) => (Array.isArray(picture) ? picture.length : countFrames(inside))));
 
 export interface Tile {
   isDark?: boolean;
@@ -93,9 +98,12 @@ const iPad = device("tablet", [0, 0, 895, 636, 36], [17.5, 17.5, 860, 601, 18]);
 const still = (...layers: Layer[]): Pick<Tile, "views"> => ({ views: [{ name: "", alt: "", layers }] });
 
 /** Puts another picture first, so devices next to each other never show the same one. */
-const from = (start: number, pictures: readonly string[]) => [...pictures.slice(start), ...pictures.slice(0, start)];
+const from = (start: number, pictures: readonly PictureName[]) => [
+  ...pictures.slice(start),
+  ...pictures.slice(0, start)
+];
 
-const looks = ["paper-sky", "postcards", "top-plate", "iris"].map((look) => `sunny16-${look}-main`);
+const looks = (["paper-sky", "postcards", "top-plate", "iris"] as const).map((look) => `sunny16-${look}-main` as const);
 const BWG = "best-website-gallery-home";
 
 export const showcases: readonly Showcase[] = [
@@ -114,7 +122,6 @@ export const showcases: readonly Showcase[] = [
           {
             name: "Fieldbook",
             alt: "Fieldbook on iPad and iPhone",
-            frames: 4,
             layers: [
               iPad(
                 ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
@@ -153,7 +160,6 @@ export const showcases: readonly Showcase[] = [
           {
             name: "Looks",
             alt: "The four looks of Sunny16 on iPhone",
-            frames: 4,
             names: ["Paper Sky", "Postcards", "Top Plate", "Iris"],
             layers: [
               iPhone(from(2, looks), [640, 176, 320], [226, 92, 158]),

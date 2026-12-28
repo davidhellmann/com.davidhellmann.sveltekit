@@ -12,7 +12,7 @@ const { data, position, menu } = topic;
 const title = data.entry.title ?? "";
 ---
 
-<Page title={title} seo={data.entry.seomatic}>
+<Page title={title} seo={data.entry.seomatic} page={position.page}>
   <BlogArchive
     word={title}
     lead={`${position.total} ${position.total === 1 ? "post" : "posts"}`}

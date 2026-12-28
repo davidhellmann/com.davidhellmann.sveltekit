@@ -41,10 +41,6 @@ const flattenValues = (obj: Record<string, unknown> | undefined): Meta[] => {
 };
 
 export const parseSEO = (seo: IParseSEO): ISEO => {
-  if (!seo) {
-    return {} as ISEO;
-  }
-
   const parsed: TSEO = {};
   for (const [key, value] of Object.entries(seo)) {
     if (typeof value === "string" && value.length > 0) {
@@ -59,5 +55,22 @@ export const parseSEO = (seo: IParseSEO): ISEO => {
     meta: flattenValues(metaTagContainer),
     links: flattenValues(metaLinkContainer),
     jsonLd: flattenValues(metaJsonLdContainer)
+  };
+};
+
+/** SEOmatic only knows the first page of a list. From page 2 on a page has its own title and address. */
+export const toLaterPage = (seo: ISEO, page: number): ISEO => {
+  if (page < 2) return seo;
+
+  const addPage = (value: unknown) => `${String(value).replace(/\/$/, "")}/${page}`;
+  return {
+    ...seo,
+    seoTitle: seo.seoTitle && seo.seoTitle.replace(/^(.*?)(?= \| |$)/, `$1, page ${page}`),
+    meta: seo.meta.map((item) => {
+      const name = String(item.property ?? item.name);
+      if (/:title$/.test(name)) return { ...item, content: `${String(item.content)}, page ${page}` };
+      return name === "og:url" ? { ...item, content: addPage(item.content) } : item;
+    }),
+    links: seo.links.map((item) => (item.rel === "canonical" ? { ...item, href: addPage(item.href) } : item))
   };
 };

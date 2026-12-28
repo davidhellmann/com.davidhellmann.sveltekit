@@ -14,7 +14,7 @@ const since = menu.terms.find(({ href }) => href === position.path)?.since;
 const count = `${position.total} ${position.total === 1 ? "post" : "posts"}`;
 ---
 
-<Page title={title} seo={data.entry.seomatic}>
+<Page title={title} seo={data.entry.seomatic} page={position.page}>
   <BlogArchive
     word={title}
     lead={since ? `${count} since ${since}` : count}

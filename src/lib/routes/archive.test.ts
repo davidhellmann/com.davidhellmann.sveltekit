@@ -8,6 +8,7 @@ describe("archive routes", () => {
     expect(parsePage("0")).toBeUndefined();
     expect(parsePage("04")).toBeUndefined();
     expect(parsePage("nope")).toBeUndefined();
+    expect(parsePage("99999999999")).toBeUndefined();
   });
 
   it("tells pages from entries", () => {

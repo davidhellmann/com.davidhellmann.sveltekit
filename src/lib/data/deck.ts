@@ -4,11 +4,12 @@
  * Sizes are pixels of the design. The stage for the pictures is 736 × 496 px, at the right and lower edge of a card
  * of 1296 × 560 px. Devices and windows are larger than that and run out of the card.
  */
+import type { PictureName } from "#lib/content/pictures.js";
 import type { View } from "./showcases.js";
 
 export interface DeckView extends View {
   /** Screens of an iPhone. They stand in a row that moves on by one phone per step, instead of any layers. */
-  phones?: readonly string[];
+  phones?: readonly PictureName[];
   /** Fades out towards the text and fills the full height. */
   isFaded?: boolean;
   /** The one view a small tile shows. */
@@ -33,7 +34,7 @@ export interface DeckCard {
   views: readonly DeckView[];
 }
 
-const shots = (...names: string[]) => names.map((name) => `fieldbook-screen${name}`);
+const shots = <Name extends string>(...names: Name[]) => names.map((name) => `fieldbook-screen${name}` as const);
 
 export const deck: readonly DeckCard[] = [
   {
@@ -52,7 +53,6 @@ export const deck: readonly DeckCard[] = [
       {
         name: "iPad",
         alt: "Fieldbook on iPad",
-        frames: 4,
         layers: [
           {
             frame: "tablet",
@@ -79,7 +79,9 @@ export const deck: readonly DeckCard[] = [
         name: "Looks",
         alt: "The four looks of Sunny16 on iPhone",
         isTile: true,
-        phones: ["paper-sky", "top-plate", "iris", "postcards"].map((look) => `sunny16-${look}-main`),
+        phones: (["paper-sky", "top-plate", "iris", "postcards"] as const).map(
+          (look) => `sunny16-${look}-main` as const
+        ),
         names: ["Paper Sky", "Top Plate", "Iris", "Postcards"]
       }
     ]

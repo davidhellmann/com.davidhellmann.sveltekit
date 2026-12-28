@@ -1,4 +1,5 @@
 import { executeCmsQuery, type PreviewTokens } from "#lib/graphql/client.server.js";
+import { isSlug } from "#lib/graphql/slug.js";
 import { getEntriesOfType, getEntryOfType } from "#lib/graphql/entry-type.js";
 import {
   GetAboutEntryQuery,
@@ -41,6 +42,7 @@ export const getAbout = async (tokens?: PreviewTokens) => {
 export const getSectionCounts = (since: string) => executeCmsQuery(GetSectionCountsQuery, { since: [since] });
 
 export const getPageByUri = async (uri: string, tokens?: PreviewTokens) => {
+  if (!isSlug(uri)) return undefined;
   const data = await executeCmsQuery(GetPageByUriQuery, { uri: [uri] }, tokens);
   return getEntryOfType(data.entries, "page_contentBuilder_Entry");
 };
@@ -66,6 +68,7 @@ export const getBlogCategoryPage = async (
   variables: { slug: string; limit: number; offset: number },
   tokens?: PreviewTokens
 ) => {
+  if (!isSlug(variables.slug)) return undefined;
   const data = await executeCmsQuery(
     GetBlogCategoryPageQuery,
     { slug: [variables.slug], limit: variables.limit, offset: variables.offset },
@@ -82,6 +85,7 @@ export const getBlogTopicPage = async (
   variables: { slug: string; limit: number; offset: number },
   tokens?: PreviewTokens
 ) => {
+  if (!isSlug(variables.slug)) return undefined;
   const data = await executeCmsQuery(
     GetBlogTopicPageQuery,
     { slug: [variables.slug], limit: variables.limit, offset: variables.offset },
@@ -95,6 +99,7 @@ export const getBlogTopicPage = async (
 };
 
 export const getBlogPost = async (slug: string, tokens?: PreviewTokens) => {
+  if (!isSlug(slug)) return undefined;
   const data = await executeCmsQuery(GetBlogSingleQuery, { slug: [slug] }, tokens);
   return getEntryOfType(data.entries, "page_blogSingle_Entry");
 };
@@ -121,6 +126,7 @@ export const getProjectsPage = async (tokens?: PreviewTokens) => {
 };
 
 export const getWorkProject = async (slug: string, tokens?: PreviewTokens) => {
+  if (!isSlug(slug)) return undefined;
   const data = await executeCmsQuery(GetWorkSingleQuery, { slug: [slug] }, tokens);
   return getEntryOfType(data.entries, "page_workSingle_Entry");
 };
@@ -138,6 +144,7 @@ export const getPhotosArchivePage = async (
 };
 
 export const getPhotoGallery = async (slug: string, tokens?: PreviewTokens) => {
+  if (!isSlug(slug)) return undefined;
   const data = await executeCmsQuery(GetPhotoSingleQuery, { slug: [slug] }, tokens);
   return getEntryOfType(data.entries, "page_photosSingle_Entry");
 };

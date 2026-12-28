@@ -22,7 +22,6 @@ const sections = [
     title: entry.sliderHeadingI,
     text: entry.sliderRichTextI,
     images: getImages(entry.imageSliderI),
-    subject: "photos",
     speed: 24,
     from: [-150, 24]
   },
@@ -31,7 +30,6 @@ const sections = [
     title: entry.sliderHeadingII,
     text: entry.sliderRichTextII,
     images: getImages(entry.imageSliderII),
-    subject: "photos",
     speed: -24,
     from: [-330, -150]
   },
@@ -40,11 +38,11 @@ const sections = [
     title: entry.sliderHeadingIII,
     text: entry.sliderRichTextIII,
     images: getImages(entry.imageSliderIII).toReversed(),
-    subject: "certificates",
     speed: 24,
     from: [174, 24]
   }
 ] as const;
+const first = sections.find(({ title, images }) => title && images.length > 0);
 ---
 
 <Page title="About" seo={entry.seomatic}>
@@ -66,14 +64,16 @@ const sections = [
   </div>
   <Sheet class={styles.sheet}>
     {sections.map(
-      ({ id, title, text, images, ...row }) =>
+      ({ id, title, text, images, speed, from }) =>
         title && (
           <section class={styles.chapter} aria-labelledby={id}>
             <div class:list={["wrap", styles.words]} data-reveal>
               <h2 id={id}>{title}</h2>
               <div set:html={text} />
             </div>
-            {images.length > 0 && <Prints images={images} label={title} {...row} />}
+            {images.length > 0 && (
+              <Prints images={images} label={title} speed={speed} from={from} hasToggle={id === first?.id} />
+            )}
           </section>
         )
     )}

@@ -10,7 +10,7 @@ import styles from "./Page.module.css";
 
 type Props = ComponentProps<typeof Seo>;
 
-const { title, seo } = Astro.props;
+const { title, seo, page } = Astro.props;
 
 /* Pages load as soon as someone points at a link, and are built completely on mouse down. */
 const speculation = {
@@ -26,8 +26,8 @@ const speculation = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://static.davidhellmann.com" />
-    <slot name="head" />
-    <Seo title={title} seo={seo} />
+    <Seo title={title} seo={seo} page={page} />
+    <link rel="alternate" type="application/rss+xml" title="David Hellmann" href="/rss.xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -50,10 +50,12 @@ const speculation = {
     <Footer />
     <script>
       import { initLogo } from "../scripts/glitch.js";
+      import { initHero } from "../scripts/hero.js";
       import { initPictures } from "../scripts/pictures.js";
       import { initReveal } from "../scripts/reveal.js";
       import { initSamePage } from "../scripts/same-page.js";
 
+      initHero();
       initPictures();
       initReveal();
       initSamePage();

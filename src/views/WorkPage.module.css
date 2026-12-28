@@ -34,7 +34,7 @@
   gap: var(--space-16);
   width: max-content;
   max-width: 100%;
-  transition: opacity 0.3s;
+  transition: opacity var(--time-quick);
 }
 
 .list a:focus-visible {

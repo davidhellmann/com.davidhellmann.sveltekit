@@ -11,6 +11,8 @@ const formats = {
   date: { day: "numeric", month: "short", year: "numeric" },
   /** 7 May */
   dayMonth: { day: "numeric", month: "short" },
+  /** May 2021 */
+  monthYear: { month: "long", year: "numeric" },
   /** May */
   month: { month: "long" },
   /** 2021 */
@@ -25,6 +27,9 @@ const formatters = Object.fromEntries(
     new Intl.DateTimeFormat("en-GB", { ...options, timeZone: TIME_ZONE })
   ])
 ) as Record<DateFormat, Intl.DateTimeFormat>;
+
+/** Sweden writes its dates as ISO 8601. */
+const isoDay = new Intl.DateTimeFormat("sv-SE", { timeZone: TIME_ZONE });
 
 export const toDate = (value: unknown): Date | undefined => {
   if (value == null || value === "") return undefined;
@@ -42,9 +47,8 @@ export const formatDate = (value: unknown, format: DateFormat = "day"): string |
 /** For the `datetime` attribute. */
 export const toIsoDate = (value: unknown): string | undefined => toDate(value)?.toISOString();
 
-export const toDateTimeString = (value: unknown): string | undefined => {
-  if (typeof value === "string") return value;
-  if (value instanceof Date) return value.toISOString();
-  if (typeof value === "number") return new Date(value).toISOString();
-  return undefined;
+/** The day in Linz for machines, 2021-05-07. */
+export const toIsoDay = (value: unknown): string | undefined => {
+  const date = toDate(value);
+  return date && isoDay.format(date);
 };

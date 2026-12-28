@@ -1,4 +1,4 @@
-import { SITE_URL } from "./helpers.js";
+import { SITE_URL } from "#lib/data/site.js";
 
 export type LlmsEntry = {
   slug?: string | null;

@@ -15,14 +15,13 @@ import styles from "./PhotosPage.module.css";
 type Props = Extract<Awaited<ReturnType<typeof loadPhotosPage>>, { data: unknown }>;
 
 const { data, position } = Astro.props;
-const title = position.page > 1 ? `Photos, page ${position.page}` : "Photos";
 const years = groupByDate(data.entries, "year").map(({ name, entries }) => ({
   name,
   months: groupByDate(entries, "month")
 }));
 ---
 
-<Page title={title} seo={data.entry.seomatic}>
+<Page title="Photos" seo={data.entry.seomatic} page={position.page}>
   <div class="wrap">
     <Sentence>
       <b>Photos</b> from a hobby that became a passion. For years with a Fuji, now mostly with a Leica.

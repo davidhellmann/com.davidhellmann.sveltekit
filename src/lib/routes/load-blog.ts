@@ -36,8 +36,10 @@ export const loadBlogPage = (page: string | undefined, tokens?: PreviewTokens) =
 export const loadCategoryPage = (slug: string, page: string | undefined, tokens?: PreviewTokens) =>
   withMenu(
     loadArchive(page, `/blog/c/${slug}`, async (window) => {
-      const { categoryEntry, ...list } = await getBlogCategoryPage({ slug, ...window }, tokens);
-      return categoryEntry && { entry: categoryEntry, ...list };
+      const found = await getBlogCategoryPage({ slug, ...window }, tokens);
+      if (!found?.categoryEntry) return undefined;
+      const { categoryEntry: entry, ...list } = found;
+      return { entry, ...list };
     }),
     withCategories,
     tokens
@@ -46,8 +48,10 @@ export const loadCategoryPage = (slug: string, page: string | undefined, tokens?
 export const loadTopicPage = (slug: string, page: string | undefined, tokens?: PreviewTokens) =>
   withMenu(
     loadArchive(page, `/blog/t/${slug}`, async (window) => {
-      const { topicEntry, ...list } = await getBlogTopicPage({ slug, ...window }, tokens);
-      return topicEntry && { entry: topicEntry, ...list };
+      const found = await getBlogTopicPage({ slug, ...window }, tokens);
+      if (!found?.topicEntry) return undefined;
+      const { topicEntry: entry, ...list } = found;
+      return { entry, ...list };
     }),
     withTags(slug),
     tokens

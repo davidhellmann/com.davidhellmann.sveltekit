@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { BlogFeedEntry } from "#lib/types/content.js";
 import {
   cdata,
   escapeXml,
@@ -6,9 +7,12 @@ import {
   renderBlogRssItem,
   renderContentBuilder,
   toAbsoluteUrl,
-  toRssDate,
-  type BlogFeedEntry
-} from "./blog-feed";
+  toRssDate
+} from "./blog-feed.js";
+
+/** Tests only write down the fields that matter. */
+const render = (blocks: readonly unknown[]) =>
+  renderContentBuilder(blocks as Parameters<typeof renderContentBuilder>[0]);
 
 const baseEntry = {
   __typename: "page_blogSingle_Entry",
@@ -26,7 +30,6 @@ const baseEntry = {
   url: "https://davidhellmann.com/blog/a-title",
   description: "<p>Summary & intro</p>",
   descriptionPlain: "Summary & intro",
-  customTitle: "A custom title",
   postDate: "2026-06-30T10:15:00.000Z",
   postDateDay: "30",
   postDateMonth: "6",
@@ -80,6 +83,7 @@ describe("RSS XML helpers", () => {
 
   it("formats valid dates for RSS and rejects invalid dates", () => {
     expect(toRssDate("2026-06-30T10:15:00.000Z")).toBe("Tue, 30 Jun 2026 10:15:00 GMT");
+    expect(toRssDate("11/30/2024, 11:00 PM")).toBe("Sat, 30 Nov 2024 23:00:00 GMT");
     expect(toRssDate("not a date")).toBeUndefined();
     expect(toRssDate(null)).toBeUndefined();
   });
@@ -87,7 +91,7 @@ describe("RSS XML helpers", () => {
 
 describe("content builder serialization", () => {
   it("serializes supported block types into feed-reader-friendly HTML", () => {
-    const html = renderContentBuilder([
+    const html = render([
       {
         __typename: "block_text_Entry",
         id: "text-1",
@@ -143,7 +147,7 @@ describe("content builder serialization", () => {
   });
 
   it("normalizes safe embedded URLs and removes unsafe embedded URL attributes", () => {
-    const html = renderContentBuilder([
+    const html = render([
       {
         __typename: "block_text_Entry",
         id: "text-1",
@@ -189,7 +193,7 @@ describe("content builder serialization", () => {
   });
 
   it("removes unsafe embedded elements and URL-bearing attributes", () => {
-    const html = renderContentBuilder([
+    const html = render([
       {
         __typename: "block_text_Entry",
         id: "text-unsafe",
@@ -213,7 +217,7 @@ describe("content builder serialization", () => {
   });
 
   it("serializes image gallery blocks", () => {
-    const html = renderContentBuilder([
+    const html = render([
       {
         __typename: "block_images_Entry",
         id: "images-1",
@@ -244,7 +248,7 @@ describe("content builder serialization", () => {
   });
 
   it("skips unknown and incomplete blocks", () => {
-    const html = renderContentBuilder([
+    const html = render([
       null,
       undefined,
       {
@@ -304,7 +308,7 @@ describe("blog RSS rendering", () => {
     expect(item).toContain("<link>https://davidhellmann.com/blog/a-title</link>");
     expect(item).toContain("<guid>https://davidhellmann.com/blog/a-title</guid>");
     expect(item).toContain("<pubDate>Tue, 30 Jun 2026 10:15:00 GMT</pubDate>");
-    expect(item).toContain("<author>David Hellmann</author>");
+    expect(item).toContain("<dc:creator>David Hellmann</dc:creator>");
     expect(item).toContain("<description><![CDATA[<p>Summary & intro</p>]]></description>");
     expect(item).toContain("<content:encoded><![CDATA[<p>Full body</p>]]></content:encoded>");
   });
@@ -335,6 +339,19 @@ describe("blog RSS rendering", () => {
     expect(feed.indexOf("<title>A title &amp; more</title>")).toBeLessThan(feed.indexOf("<title>Older</title>"));
   });
 
+  it("shows the title of the page and what the post is about", () => {
+    const item = renderBlogRssItem({
+      ...baseEntry,
+      customTitle: "A custom title",
+      category: [{ title: "Biking" }],
+      topics: [{ title: "Rapha & friends" }, undefined]
+    } as unknown as BlogFeedEntry);
+
+    expect(item).toContain("<title>A custom title</title>");
+    expect(item).toContain("<category>Biking</category>");
+    expect(item).toContain("<category>Rapha &amp; friends</category>");
+  });
+
   it("uses safe fallbacks for incomplete entries", () => {
     const item = renderBlogRssItem({
       ...baseEntry,
@@ -352,7 +369,7 @@ describe("blog RSS rendering", () => {
     expect(item).toContain("<title>Untitled</title>");
     expect(item).toContain("<link>https://davidhellmann.com/blog/fallback-slug</link>");
     expect(item).not.toContain("<pubDate>");
-    expect(item).toContain("<author>David Hellmann</author>");
+    expect(item).toContain("<dc:creator>David Hellmann</dc:creator>");
     expect(item).toContain("<description><![CDATA[Plain summary]]></description>");
   });
 

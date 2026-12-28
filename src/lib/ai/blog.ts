@@ -1,8 +1,9 @@
-import type { BlogEntry } from "#lib/types/content.js";
-import { toDateTimeString } from "#lib/utils/date.js";
-import { SITE_URL, frontmatter, imageMd, renderBlocks, join } from "./helpers";
+import type { BlogSingleEntry } from "#lib/types/content.js";
+import { toIsoDay } from "#lib/utils/date.js";
+import { SITE_URL } from "#lib/data/site.js";
+import { frontmatter, imageMd, renderBlocks, join } from "./helpers.js";
 
-export const renderBlog = (entry: BlogEntry): string => {
+export const renderBlog = (entry: BlogSingleEntry): string => {
   const title = entry.customTitle?.trim() || entry.title?.trim() || "Untitled";
   const description = entry.descriptionPlain?.trim();
   const category = entry.category?.[0]?.title ?? null;
@@ -11,15 +12,15 @@ export const renderBlog = (entry: BlogEntry): string => {
   const fm = frontmatter({
     title,
     description,
-    date: toDateTimeString(entry.postDate),
+    date: toIsoDay(entry.postDate),
     category,
     topics,
     canonical: `${SITE_URL}/blog/${entry.slug}`,
     section: "blog"
   });
 
-  const hero = imageMd(Array.isArray(entry.image) ? entry.image[0] : entry.image);
-  const body = renderBlocks(entry.contentBuilder as Parameters<typeof renderBlocks>[0]);
+  const hero = imageMd(entry.image?.[0]);
+  const body = renderBlocks(entry.contentBuilder);
 
   return join([fm, `# ${title}`, description, hero, body]);
 };
