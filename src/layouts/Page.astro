@@ -55,6 +55,8 @@ const speculation = {
       initReveal();
       initLogoLinks();
     </script>
-    <script is:inline defer fetchpriority="low" src="https://helge.davidhellmann.com/hello.js"></script>
+    {import.meta.env.PROD && (
+      <script is:inline defer fetchpriority="low" src="https://helge.davidhellmann.com/hello.js" />
+    )}
   </body>
 </html>
