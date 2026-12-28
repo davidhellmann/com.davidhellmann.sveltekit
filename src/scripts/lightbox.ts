@@ -78,6 +78,11 @@ export function openLightbox(link: HTMLAnchorElement) {
 
   lightbox.addFilter("thumbEl", (_, slide) => getVisibleImage(slide) as HTMLElement);
 
+  // PhotoSwipe gives the preview a width of 250 pixels and scales it to the size of the picture.
+  lightbox.on("contentResize", ({ content, width }) => {
+    content.placeholder?.element?.style.setProperty("--scale", String(width / 250));
+  });
+
   // A website begins at its top, not in the middle.
   lightbox.on("initialZoomPan", ({ slide }) => {
     if (isTall(slide.data)) slide.pan.y = slide.bounds.min.y;

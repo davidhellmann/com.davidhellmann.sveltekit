@@ -7,9 +7,13 @@
     scrollbar-gutter: stable;
   }
 
-  /* The open menu covers the page, so the strip of the scrollbar takes its colour. */
+  /* The open menu and the large pictures cover the page, so the strip of the scrollbar takes their colour. */
   html:has([data-menu][open]) {
     background: var(--color-paper);
+  }
+
+  html:has(.pswp--open) {
+    background: var(--color-white);
   }
 
   body {

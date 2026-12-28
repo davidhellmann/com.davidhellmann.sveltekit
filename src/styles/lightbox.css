@@ -1,10 +1,26 @@
 /* PhotoSwipe in the colours of the site. */
 .pswp {
-  --pswp-bg: var(--color-dark);
+  --pswp-bg: var(--color-milk);
+  --pswp-placeholder-bg: var(--color-mist);
+
+  /* PhotoSwipe asks for a layer of its own here, and then the glass below cannot see the page. */
+  will-change: auto;
 }
 
+/* Frosted glass: the page behind shows through a little. */
+.pswp__bg {
+  backdrop-filter: blur(24px);
+}
+
+/* The preview is a small picture that PhotoSwipe scales up, --scale takes that out of its corners. */
 .pswp__img {
-  border-radius: var(--radius-photo);
+  border-radius: calc(var(--radius-image) / var(--scale, 1));
+  corner-shape: var(--corner);
+}
+
+/* Without it a white website would have no edge. */
+.pswp__img:not(.pswp__img--placeholder) {
+  box-shadow: 0 0 0 1px var(--color-edge);
 }
 
 .pswp__panel {
@@ -12,5 +28,5 @@
 }
 
 .pswp :focus-visible {
-  outline-color: var(--color-white);
+  outline-color: var(--color-ink);
 }

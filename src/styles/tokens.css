@@ -18,6 +18,7 @@
     --color-branch: oklch(80% 0.008 255);
     --color-dark: oklch(26.35% 0.0103 260.7);
     --color-dark-mark: oklch(33.18% 0.0135 261.72);
+    --color-milk: oklch(100% 0 0 / 0.94);
     --color-dim: oklch(81.25% 0.0125 259.82);
 
     /* Colour: code, the light side of Synthwave '84 */
@@ -100,6 +101,7 @@
 
     /* Corners. Browsers with corner-shape get the squircle values below. */
     --corner: round;
+    --radius-image: 4px;
     --radius-small: 8px;
     --radius-photo: 12px;
     --radius-window: 16px;
@@ -211,6 +213,7 @@
     /* A squircle looks smaller than a circle of the same radius, so its numbers are larger. */
     :root {
       --corner: superellipse(2.1);
+      --radius-image: 7px;
       --radius-small: 13px;
       --radius-photo: 20px;
       --radius-window: 28px;

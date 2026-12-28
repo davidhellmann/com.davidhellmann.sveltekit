@@ -3,11 +3,9 @@
   --radius: 14px;
 
   position: absolute;
-  bottom: var(--space-12);
-  left: var(--space-12);
+  inset: auto var(--space-12) var(--space-12);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: min(280px, calc(100% - 24px));
   overflow: clip;
   border-radius: var(--radius);
   corner-shape: var(--corner);
