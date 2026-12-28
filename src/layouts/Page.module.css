@@ -2,6 +2,7 @@
 .paper {
   position: relative;
   z-index: 1;
+  flex: 1 0 auto;
   min-height: 60svh;
   padding-bottom: var(--gap-section);
   overflow-x: clip;

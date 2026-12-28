@@ -1,25 +1,36 @@
 @layer base {
   html {
     /*
-     * Overscrolling shows the colour of the footer, so there is never a light edge below the page. The strip behind the
-     * scrollbar shows the paper above it: a page that shrinks while it changes brings that strip into view.
+     * Overscrolling shows the colour of the footer, so there is never a light edge below the page. The window itself is
+     * paper: a page that shrinks while it changes brings it into view.
      */
     background: linear-gradient(var(--color-paper) 0 0) var(--color-dark);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scrollbar-gutter: stable;
+    /*
+     * For those who always see scrollbars: a slim one in the colours of the page. It is there on short pages too, so
+     * nothing moves sideways from page to page and no empty strip shows the dark colour.
+     */
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--shade) / 0.28) var(--color-paper);
   }
 
-  /* The open menu and the large pictures cover the page, so the strip of the scrollbar takes their colour. */
+  /* The open menu and the large pictures cover the page, so its surroundings and the scrollbar take their colour. */
   html:has([data-menu][open]) {
     background: var(--color-paper);
   }
 
   html:has(.pswp--open) {
     background: var(--color-white);
+    scrollbar-color: oklch(var(--shade) / 0.28) var(--color-white);
   }
 
+  /* On a short page the paper grows, so the footer always ends with the window. */
   body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
     margin: 0;
     color: var(--color-ink);
     font: var(--weight-regular) var(--text-base) / var(--leading-text) var(--font-sans);

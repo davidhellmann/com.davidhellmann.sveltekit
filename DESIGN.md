@@ -27,6 +27,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - A shape close to the edge of another follows its corner: inner radius = outer radius − distance × `--corner-inset` (see `ExifCard`).
 - Everything that leads on at the end of a page is a `Dock`: a white bar, and what belongs to it hangs below as a small label in JetBrains Mono. Page numbers (`Pagination`) and the neighbours of an entry (`EntryNav`) both use it.
 - Icon buttons are round and 44 px in size (`RoundButton`).
+- The scrollbar of the page is slim, grey on paper, and always there for those who see scrollbars at all (`base.css`). The paper grows on short pages, so the footer always ends with the window.
 
 ## Colour
 

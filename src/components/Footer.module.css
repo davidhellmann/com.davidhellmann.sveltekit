@@ -1,9 +1,12 @@
 .footer {
   position: relative;
+  flex: none;
   height: 400px;
   padding-top: var(--space-64);
   overflow: hidden;
   background: var(--color-dark);
+  /* Reaches below the round corners of the paper. */
+  box-shadow: 0 -70px var(--color-dark);
   color: var(--color-white);
   font-weight: var(--weight-medium);
   line-height: var(--leading-loose);
