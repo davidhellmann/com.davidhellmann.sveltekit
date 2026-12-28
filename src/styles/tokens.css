@@ -11,7 +11,7 @@
     --color-felt: color-mix(in oklch, var(--color-ink) 50%, var(--color-muted));
     --color-accent: oklch(50% 0.2 262);
     --color-paper: oklch(96.67% 0.0017 247.84);
-    --color-sheet: oklch(93.6% 0.0036 247.88);
+    --color-sheet: oklch(94.7% 0.0029 247.88);
     --color-white: oklch(100% 0 0);
     --color-black: oklch(14.48% 0 0);
     --color-line: oklch(91.74% 0.0053 247.88);
