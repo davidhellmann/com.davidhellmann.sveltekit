@@ -37,7 +37,8 @@ const glue = (text = "") => text.replaceAll(" ", "\u00a0").replaceAll("-", "\u20
 const count = (total: number) => `${total} ${total === 1 ? "photo" : "photos"}`;
 const taken = [
   cameras.length > 0 && `with ${cameras.map((camera) => `a ${glue(camera)}`).join(" and ")}`,
-  `on ${glue(formatDate(gallery.postDate))}`
+  // The year may move to the next line on narrow phones.
+  `on ${(formatDate(gallery.postDate) ?? "").replace(" ", "\u00a0")}`
 ]
   .filter(Boolean)
   .join(" ");

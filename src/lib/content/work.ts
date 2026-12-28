@@ -2,6 +2,7 @@ import { parse } from "node-html-parser";
 import type { ImageAsset, WorkCardEntry, WorkSingleEntry } from "#lib/types/content.js";
 import { formatDate } from "#lib/utils/date.js";
 import { getImages } from "./images.js";
+import { freeSpaces } from "./text.js";
 
 type Company = readonly ({ title?: string } | undefined)[] | null | undefined;
 type WorkFacts = Pick<WorkCardEntry, "title" | "postDate"> & { client?: Company; agency?: Company };
@@ -60,7 +61,7 @@ export const getFileKey = ({ url }: Pick<ImageAsset, "url">) =>
 
 /** The first paragraph introduces the story and stands larger than the rest. */
 export function splitStory(html: string | null | undefined) {
-  const paragraphs = parse(html ?? "")
+  const paragraphs = parse(freeSpaces(html ?? ""))
     .childNodes.map(String)
     .filter((part) => part.trim());
   const [intro, ...rest] = paragraphs;

@@ -45,6 +45,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     build: {
+      // Pictures stay files. In the HTML they would travel again with every page.
+      assetsInlineLimit: (file) => (/\.(?:avif|svg|woff2)$/.test(file) ? false : undefined),
       cssTarget: ["chrome120", "firefox121", "safari17.2"]
     }
   }

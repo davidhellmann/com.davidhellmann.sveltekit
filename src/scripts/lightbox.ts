@@ -52,6 +52,8 @@ export function openLightbox(link: HTMLAnchorElement) {
     dataSource: links.map(toSlide),
     index: links.indexOf(link),
     bgOpacity: 1,
+    // Without the strip of the scrollbar, which the window counts as its own.
+    getViewportSizeFn: () => ({ x: document.documentElement.clientWidth, y: innerHeight }),
     easing: EASE,
     showHideAnimationType: calm.matches ? "none" : "zoom",
     showAnimationDuration: 600,

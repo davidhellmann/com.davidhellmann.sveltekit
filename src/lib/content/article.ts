@@ -3,6 +3,7 @@ import { highlightCode } from "#lib/server/shiki.js";
 import type { ContentBlock, Hyperlink, ImageAsset } from "#lib/types/content.js";
 import { isContentBlockType } from "./blocks.js";
 import { getImages } from "./images.js";
+import { freeSpaces } from "./text.js";
 
 export type ArticleBlock =
   | { type: "text"; html: string }
@@ -66,7 +67,7 @@ export const toArticle = (source: readonly (ContentBlock | undefined)[] | null |
 
   for (const [index, block] of (source ?? []).entries()) {
     if (isContentBlockType(block, "block_text_Entry") && block.richText) {
-      const html = parse(block.richText);
+      const html = parse(freeSpaces(block.richText));
       for (const heading of html.querySelectorAll("h2")) {
         const label = heading.textContent.trim();
         const id = createId(label);
