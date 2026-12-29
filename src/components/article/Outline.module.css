@@ -123,10 +123,16 @@
   }
 }
 
-/* Next to the text there is no room, so it becomes a bar that stays at the top. */
+/*
+ * Next to the text there is no room, so it becomes a bar that stays at the top. The list scrolls and not the bar: iPhones
+ * cut off the shadow of a scrolling box while something moves in it.
+ */
 @media (width <= 1180px) {
   .outline {
     top: calc(var(--space-12) + var(--lane, 0px));
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
     border-radius: var(--radius-card);
     background: var(--fill-card);
     box-shadow: var(--shadow-card);
@@ -138,6 +144,7 @@
 
   .toggle {
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-16);
@@ -167,7 +174,10 @@
     --pad: 10px;
 
     display: none;
+    min-height: 0;
     padding: 0 var(--space-16) var(--space-12);
+    overflow-y: auto;
+    scrollbar-width: none;
   }
 
   .toggle[aria-expanded="true"] + .list {
