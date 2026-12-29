@@ -1,11 +1,13 @@
-/* The page is a sheet of paper that lies on the dark footer. */
+/*
+ * The page is a sheet of paper that lies on the dark footer. It clips nothing: below a clipping ancestor, Safari and
+ * Chrome on iPhones and iPads let everything sticky tremble while scrolling. The window hides what is too wide, see base.css.
+ */
 .paper {
   position: relative;
   z-index: 1;
   flex: 1 0 auto;
   min-height: 60svh;
   padding-bottom: var(--gap-section);
-  overflow-x: clip;
   border-radius: 0 0 var(--radius-paper) var(--radius-paper);
   background: var(--color-paper);
   --radius-paper: 34px;

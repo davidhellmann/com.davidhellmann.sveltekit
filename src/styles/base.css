@@ -11,7 +11,7 @@
      * For those who always see scrollbars: a slim one in the colours of the page. It is there on short pages too, so
      * nothing moves sideways from page to page and no empty strip shows the dark colour.
      */
-    overflow-y: scroll;
+    overflow: hidden scroll;
     scrollbar-width: thin;
     scrollbar-color: oklch(var(--shade) / 0.28) var(--color-paper);
   }
