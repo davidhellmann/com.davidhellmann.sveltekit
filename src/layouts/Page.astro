@@ -4,6 +4,7 @@ import figtree from "../assets/fonts/figtree-latin.woff2?url";
 import BrandSprite from "../components/BrandSprite.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import PaperCat from "../components/PaperCat.astro";
 import QuickMenu from "../components/QuickMenu.astro";
 import Seo from "../components/Seo.astro";
 import type { ComponentProps } from "astro/types";
@@ -46,10 +47,12 @@ const speculation = {
       <main id="content" tabindex="-1">
         <slot />
       </main>
+      <PaperCat />
       <QuickMenu />
     </div>
     <Footer />
     <script>
+      import { initCats } from "../scripts/cats.js";
       import { initLogo } from "../scripts/glitch.js";
       import { initHero } from "../scripts/hero.js";
       import { initMenus } from "../scripts/menus.js";
@@ -63,6 +66,7 @@ const speculation = {
       initReveal();
       initSamePage();
       initLogo();
+      initCats();
     </script>
     {import.meta.env.PROD && !Astro.locals.preview && (
       <script is:inline defer fetchpriority="low" src="https://helge.davidhellmann.com/hello.js" />
