@@ -11,20 +11,9 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 - [ ] Vier Fredmansky-Projekte liegen als Entwurf in Craft: FH Gesundheitsberufe OÖ, Rotax Aircraft Engines, Riepl Rechtsanwaltskanzlei, Bistum Passau. Startdatum, Aufgaben und Texte prüfen, dann veröffentlichen. Danach für `/work` den Bildausschnitt in `src/lib/data/work.ts` ergänzen.
 
-## Vor dem Livegang, in dieser Reihenfolge
+## Prüfen
 
-- [ ] nginx komprimiert auch JavaScript, RSS und Markdown. Der Block steht in [forge-node-deployment.md](forge-node-deployment.md#nginx), für Stage und Produktion.
-- [ ] Zuerst auf `stage.davidhellmann.com` deployen.
-- [ ] Dort prüfen, mit den Inhalten aus dem Live-Craft:
-  - [ ] jede Art von Seite, auch `/legal-notice`, `/privacy-policy` und die Galerien
-  - [ ] die Fotoseiten 5 bis 8, das lokale Craft hat dort nach vielen Anfragen Fehler geliefert
-  - [ ] Safari, Firefox und ein echtes Handy, bisher wurde nur in Chromium geprüft
-  - [ ] Projektstapel und Scrollfenster mit echtem Mausrad und Trackpad
-  - [ ] PageSpeed mit der öffentlichen Adresse
-  - [ ] SEO und LLM noch einmal stichprobenartig, auch Weiterleitungen von Adressen mit `/` am Ende. Lokal war am 29. Dezember 2026 auf allen 784 Seiten der Sitemap alles gleich.
-- [ ] Pull Request von `feat/astro` mergen und deployen, siehe [forge-node-deployment.md](forge-node-deployment.md).
-
-## Aufräumen
-
-- [ ] `docs/nginx-link-headers.conf` stammt aus der Zeit mit statischen Markdown-Dateien. Auf dem Node-Server würde der Block 404 auslösen. Löschen?
-- [ ] `.pi/alias-usage.txt` ist von der alten Seite übrig. Behalten oder löschen?
+- [ ] Safari, Firefox und ein echtes Handy, bisher wurde nur in Chromium geprüft.
+- [ ] Projektstapel und Scrollfenster mit echtem Mausrad und Trackpad.
+- [ ] PageSpeed für Startseite und eine Projektseite, dazu ein Trace beim Scrollen durch den Projektstapel.
+- [ ] Teilen-Bilder: Seit dem 29. Dezember 2026 zeigen auch Beiträge, Projekte und Galerien das Porträt statt ihres eigenen Bildes. In SEOmatic für Blog, Work und Photos wieder „From Asset Field“ wählen.
