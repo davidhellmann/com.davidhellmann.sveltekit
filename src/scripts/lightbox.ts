@@ -210,7 +210,18 @@ export function openLightbox(link: HTMLAnchorElement) {
   // The page behind stands still. PhotoSwipe itself leaves it scrollable.
   const root = document.documentElement;
   root.style.overflow = "hidden";
-  lightbox.on("destroy", () => (root.style.overflow = ""));
+
+  // The view lies on the page, not on the window: Chrome on iPhones paints over both ends of a fixed layer, where the
+  // buttons stand. Turning the phone or a bar that shrinks changes the window, so the place is set again.
+  const place = () => {
+    if (lightbox.element) Object.assign(lightbox.element.style, { top: `${scrollY}px`, height: `${innerHeight}px` });
+  };
+  for (const type of ["scroll", "resize"]) addEventListener(type, place);
+  lightbox.on("destroy", () => {
+    root.style.overflow = "";
+    for (const type of ["scroll", "resize"]) removeEventListener(type, place);
+  });
 
   lightbox.init();
+  place();
 }

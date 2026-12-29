@@ -12,10 +12,15 @@
 
   /* PhotoSwipe asks for a layer of its own here, and then the glass below cannot see the page. */
   will-change: auto;
+
+  /* It lies on the page, scripts/lightbox.ts puts it where the window is. */
+  position: absolute;
+  overflow: visible;
 }
 
-/* Frosted glass: the page behind shows through a little. */
+/* Frosted glass: the page behind shows through a little. It reaches below the window, where phones pull their bars in. */
 .pswp__bg {
+  height: 150lvh;
   backdrop-filter: var(--blur-milk);
 }
 
