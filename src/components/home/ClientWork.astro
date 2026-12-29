@@ -35,7 +35,7 @@ const projects = entries.map((entry) => {
 
 <ul class={styles.list} data-client-work>
   {projects.map(({ id, name, year, href, image, facts }, i) => (
-    <li data-project data-open={i === 0} data-near={i === 0}>
+    <li data-project data-open={i === 0} data-near={i === 0 ? "" : undefined}>
       <h3>
         <button type="button" class={styles.row} aria-controls={id} data-project-toggle>
           <span class={styles.year}>{year}</span>
