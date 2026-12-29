@@ -1,7 +1,5 @@
 ---
 /* Photo prints in a slowly running row, each one a little tilted. */
-import { getFileKey } from "#lib/content/work.js";
-import { pictureNotes } from "#lib/data/about.js";
 import type { ImageAsset } from "#lib/types/content.js";
 import Asset from "../Asset.astro";
 import Belt from "../Belt.astro";
@@ -30,7 +28,7 @@ const getRatio = ({ width, height }: ImageAsset) => (width && height ? width / h
         <Asset
           image={image}
           sizes={`(width <= 790px) ${Math.round(getRatio(image) * 236)}px, ${Math.round(getRatio(image) * 420)}px`}
-          alt={image.alt || pictureNotes[getFileKey(image)] || ""}
+          alt={image.alt ?? ""}
           draggable="false"
         />
       </div>

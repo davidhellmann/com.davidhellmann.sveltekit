@@ -6,12 +6,11 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 - [ ] Alt-Texte von Zahnarzt Wernitz und Best Website Gallery gegenlesen. Sie sind aus den Bildern entstanden.
 - [ ] Alt-Texte für die Bilder in den Galerien und für die Screenshots der übrigen Projekte.
-- [ ] Alt-Texte für die Bilder auf About. Sie stehen im Moment im Code (`src/lib/data/about.ts`), das Feld in Craft gibt es schon.
 - [ ] Alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
 
 ## Neue Felder in Craft
 
-- [ ] Home: Der Abschnitt über David weiter unten steht im Code, dafür gibt es kein Feld.
+- [ ] Home: Der Abschnitt über David soll von About kommen. Die Felder `avatar`, `introHeading` und `introText` sind lokal im Craft-Projekt angelegt. Nach dem Deploy dort live füllen, dann Home und About umstellen.
 
 ## Bilder
 

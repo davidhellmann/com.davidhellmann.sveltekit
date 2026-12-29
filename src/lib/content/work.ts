@@ -54,13 +54,6 @@ export function getScreens({
   return { pages: pages.length ? pages : getImages(image), phones: getImages(imagesMobile) };
 }
 
-/** The file name without folder and ending, the key for everything that is noted per screenshot. */
-export const getFileKey = ({ url }: Pick<ImageAsset, "url">) =>
-  (url ?? "")
-    .split("/")
-    .at(-1)
-    ?.replace(/\.\w+$/, "") ?? "";
-
 /** The first paragraph introduces the story and stands larger than the rest. */
 export function splitStory(html: string | null | undefined) {
   const paragraphs = parse(cleanHtml(html) ?? "")
