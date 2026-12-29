@@ -30,7 +30,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
   - [ ] Safari, Firefox und ein echtes Handy, bisher wurde nur in Chromium geprüft
   - [ ] Projektstapel und Scrollfenster mit echtem Mausrad und Trackpad
   - [ ] PageSpeed mit der öffentlichen Adresse
-- [ ] Git-Tag auf den letzten SvelteKit-Stand von `main` setzen, damit du jederzeit zurück kannst.
 - [ ] Pull Request von `feat/astro` mergen und deployen, siehe [forge-node-deployment.md](forge-node-deployment.md).
 
 ## Aufräumen

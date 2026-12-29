@@ -17,6 +17,9 @@ importers:
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@22.20.8)(@typescript-eslint/types@8.77.0)(yaml@2.9.1)
+      devalue:
+        specifier: ^6.0.4
+        version: 6.0.4
       embla-carousel:
         specifier: 9.0.0-rc04
         version: 9.0.0-rc04
@@ -45,9 +48,6 @@ importers:
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
-      devalue:
-        specifier: ^6.0.4
-        version: 6.0.4
       eslint:
         specifier: ^10.17.0
         version: 10.17.0

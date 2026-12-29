@@ -132,3 +132,7 @@ bash deploy.sh --rollback 20260804190548
 ```
 
 When using an explicit name, keep the same three environment variables from the first command. The script refuses incomplete, outside-root, and already-active targets, and restores the original release if the requested target fails its homepage healthcheck.
+
+## Back to the old site
+
+The last SvelteKit version is the tag `v1-sveltekit` and the branch `v1`. As long as its release is still on the server, `--rollback` is the fastest way. After that, set the branch of the Forge site to `v1` and deploy.
