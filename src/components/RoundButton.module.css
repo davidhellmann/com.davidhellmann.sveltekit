@@ -5,8 +5,10 @@
   width: var(--control-size);
   height: var(--control-size);
   border-radius: 50%;
+  corner-shape: round;
 }
 
 .button:focus-visible {
   border-radius: 50%;
+  corner-shape: round;
 }

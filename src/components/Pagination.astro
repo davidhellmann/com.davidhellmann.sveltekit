@@ -28,7 +28,7 @@ const steps = {
 
 {totalPages > 1 && (
   <nav class={styles.pagination} aria-label="Pagination" data-reveal>
-    <Dock>
+    <Dock class={styles.dock}>
       <div class={styles.controls}>
         {/* Without an address it is no link, so nobody can reach it. */}
         <a href={steps.newer.href} rel="prev" aria-label={`Newer ${unit}`} aria-hidden={!steps.newer.href || undefined}>

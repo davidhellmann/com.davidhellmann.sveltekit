@@ -69,6 +69,7 @@
   height: var(--control-size);
   padding: 0 18px 0 11px;
   border-radius: var(--radius-round);
+  corner-shape: round;
   background: var(--fill-button);
   box-shadow:
     var(--shadow-raise),

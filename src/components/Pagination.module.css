@@ -2,6 +2,12 @@
   padding-top: var(--space-32);
 }
 
+/* A row of round buttons lies in a bar with full ends. */
+.dock > :first-child {
+  border-radius: calc(var(--control-size) / 2 + 6px);
+  corner-shape: round;
+}
+
 /* The same room around every circle, so they never touch under the pointer. */
 .controls {
   --room: 6px;
@@ -23,6 +29,7 @@
   width: var(--control-size);
   height: var(--control-size);
   border-radius: 50%;
+  corner-shape: round;
   color: var(--color-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -33,6 +40,7 @@
 
 .controls a:focus-visible {
   border-radius: 50%;
+  corner-shape: round;
 }
 
 .controls > a {

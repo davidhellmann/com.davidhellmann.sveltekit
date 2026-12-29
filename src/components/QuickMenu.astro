@@ -1,0 +1,31 @@
+---
+/*
+ * The way on from anywhere on a page: a small round button comes in at the bottom right after 120 px of
+ * scrolling (src/scripts/menus.ts). It opens the pages above it. A native popover, like the menu of the header.
+ */
+import { pages } from "#lib/data/site.js";
+import { isWithin } from "#lib/utils/path.js";
+import Icon from "./Icon.astro";
+import styles from "./QuickMenu.module.css";
+
+const { pathname } = Astro.url;
+---
+
+<div class={styles.quick} data-quick>
+  <button class={styles.button} type="button" popovertarget="quick-menu" aria-label="Quick menu">
+    <Icon name="menu" size={22} />
+    <Icon name="close" size={22} />
+  </button>
+  <nav class={styles.menu} id="quick-menu" aria-label="Quick menu" popover>
+    {pages.map(({ name, href, icon }, i) => (
+      <a
+        href={href}
+        aria-current={isWithin(pathname, href) ? "page" : undefined}
+        style={`--i: ${pages.length - 1 - i}`}
+      >
+        <span>{name}</span>
+        <i class="raised">{icon && <Icon name={icon} size={18} />}</i>
+      </a>
+    ))}
+  </nav>
+</div>
