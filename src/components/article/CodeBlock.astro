@@ -8,7 +8,7 @@ type Props = Omit<Extract<ArticleBlock, { type: "code" }>, "type">;
 const { id, title, language, html, description } = Astro.props;
 ---
 
-<figure class={styles.code} id={id} tabindex="-1" data-code>
+<figure class={styles.code} id={id} tabindex="-1" data-code-block>
   <figcaption class={styles.head}>
     <b>{title}</b>
     {language && <small>{language}</small>}
@@ -32,7 +32,7 @@ const { id, title, language, html, description } = Astro.props;
 
   initCodeTheme();
 
-  for (const block of findAll("[data-code]")) {
+  for (const block of findAll("[data-code-block]")) {
     const button = find<HTMLButtonElement>("[data-copy]", block);
     const name = button?.ariaLabel ?? "";
     let timer: number;

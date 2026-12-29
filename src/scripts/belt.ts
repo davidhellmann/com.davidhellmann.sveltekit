@@ -58,6 +58,11 @@ class Belt {
   build() {
     this.#embla?.destroy();
     this.#embla = undefined;
+    // The new Embla stands still, so the row has to ease in again.
+    cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
+    this.#velocity = 0;
+    this.#isBusy = false;
     for (const clone of findAll("[data-clone]", this.#track)) clone.remove();
     this.#root.toggleAttribute("data-running", false);
 
