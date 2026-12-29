@@ -28,7 +28,9 @@ type CacheEntry = {
 export const FRESH_TTL_MS = 60_000;
 /** Up to this age it is shown at once, and a new one is fetched in the background. */
 export const STALE_TTL_MS = 86_400_000;
-export const MAX_CACHE_ENTRIES = 200;
+export const MAX_CACHE_ENTRIES = 500;
+/** Answers without entries have their own, smaller place, so invented addresses never push out real pages. */
+export const MAX_EMPTY_ENTRIES = 100;
 /** How long a page waits for the CMS. */
 export const PATIENCE_MS = 25_000;
 /** The same when there is a very old answer to fall back on. */
@@ -42,6 +44,7 @@ export class CmsBusyError extends Error {
 }
 
 const cache = new Map<string, CacheEntry>();
+const emptyCache = new Map<string, CacheEntry>();
 const inflight = new Map<string, Promise<unknown>>();
 const printedDocs = new WeakMap<object, string>();
 
@@ -97,20 +100,25 @@ function hasPreviewTokens(tokens?: PreviewTokens): boolean {
   return Boolean(tokens?.token || tokens?.xCraftPreview || tokens?.xCraftLivePreview);
 }
 
-function setCacheEntry(key: string, data: unknown, fetchedAt: number): void {
-  if (cache.has(key)) {
-    cache.delete(key);
-  } else if (cache.size >= MAX_CACHE_ENTRIES) {
-    const oldestKey = cache.keys().next().value;
-    if (oldestKey !== undefined) {
-      cache.delete(oldestKey);
-    }
-  }
-  cache.set(key, { data, fetchedAt });
+const isWithoutEntries = (data: unknown): boolean => {
+  const { entries } = (data ?? {}) as { entries?: unknown };
+  return Array.isArray(entries) && entries.length === 0;
+};
+
+/** Puts an answer at the end of the line. The one that waited longest without a visit makes room. */
+function keep(key: string, entry: CacheEntry): void {
+  cache.delete(key);
+  emptyCache.delete(key);
+
+  const [place, limit] = isWithoutEntries(entry.data) ? [emptyCache, MAX_EMPTY_ENTRIES] : [cache, MAX_CACHE_ENTRIES];
+  place.set(key, entry);
+  const [oldest] = place.keys();
+  if (place.size > limit && oldest !== undefined) place.delete(oldest);
 }
 
 export function clearCmsCache(): void {
   cache.clear();
+  emptyCache.clear();
   inflight.clear();
 }
 
@@ -173,7 +181,7 @@ function startFetch<Result>(
   const promise = fetchFromCms<Result>(query, variables, tokens)
     .then((data) => {
       // Drafts are only shared while their request runs, never kept.
-      if (!tokens) setCacheEntry(cacheKey, data, Date.now());
+      if (!tokens) keep(cacheKey, { data, fetchedAt: Date.now() });
       return data;
     })
     .finally(() => {
@@ -220,14 +228,12 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
   }
 
   const now = Date.now();
-  const cached = cache.get(cacheKey);
+  const cached = cache.get(cacheKey) ?? emptyCache.get(cacheKey);
 
   if (cached) {
     const age = now - cached.fetchedAt;
     if (age <= FRESH_TTL_MS) {
-      // Refresh LRU order
-      cache.delete(cacheKey);
-      cache.set(cacheKey, cached);
+      keep(cacheKey, cached);
       recordGqlTiming(0, "hit");
       return cached.data as NullToUndefined<Result>;
     }
