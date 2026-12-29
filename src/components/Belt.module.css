@@ -29,6 +29,8 @@
   .belt[data-running] .track {
     width: 100%;
     translate: none;
+    /* Draws the slides once and then only moves them. Without it the browser paints every one again in each frame. */
+    will-change: transform;
     cursor: grab;
   }
 
