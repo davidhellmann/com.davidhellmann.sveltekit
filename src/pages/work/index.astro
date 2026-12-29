@@ -1,4 +1,5 @@
 ---
+import { getOpening } from "#lib/content/blocks.js";
 import { getClientName, getYear, getYearRange, groupWork } from "#lib/content/work.js";
 import { getImages } from "#lib/content/images.js";
 import { getWorkThumb } from "#lib/data/work.js";
@@ -24,7 +25,7 @@ const toThumbStyle = (slug: string | null | undefined) => {
 <Page title="Work" seo={workEntry.seomatic}>
   <div class="wrap">
     <Sentence class={styles.sentence}>
-      <b>Work hard. Play hard.</b>
+      <Fragment set:html={getOpening(workEntry.description) ?? "<b>Work</b>"} />
       {workEntries.length} projects from {years}.
     </Sentence>
     <div class={styles.list} data-work-list>

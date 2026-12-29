@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanHtml, getLinks, readBlocks } from "./blocks.js";
+import { cleanHtml, getLinks, getOpening, readBlocks } from "./blocks.js";
 
 const read = (...blocks: unknown[]) => readBlocks(blocks as Parameters<typeof readBlocks>[0]);
 
@@ -50,5 +50,15 @@ describe("readBlocks", () => {
 
   it("names a link by its address when it has no text", () => {
     expect(getLinks([{ linkUrl: "https://a.b", text: " " }])).toEqual([{ url: "https://a.b", text: "https://a.b" }]);
+  });
+});
+
+describe("getOpening", () => {
+  it("turns the description into one sentence with the bold part marked", () => {
+    expect(getOpening("<p><strong>RB Leipzig</strong> relaunched.</p><p>In 2017.</p>")).toBe(
+      "<b>RB Leipzig</b> relaunched. In 2017."
+    );
+    expect(getOpening("<p></p>")).toBeUndefined();
+    expect(getOpening(null)).toBeUndefined();
   });
 });

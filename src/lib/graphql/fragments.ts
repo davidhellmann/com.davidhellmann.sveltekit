@@ -392,6 +392,7 @@ export const ProjectListEntryFragment = graphql(
       ...entry_data
       ...entry_seo
       customTitle
+      description
     }
   `,
   [EntryDataFragment, EntrySeoFragment]

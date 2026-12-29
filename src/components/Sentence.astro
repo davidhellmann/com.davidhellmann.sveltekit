@@ -1,12 +1,17 @@
 ---
-/* The large opening sentence of a page. Put the part that matters most in <b>. */
+/*
+ * The large opening sentence of a page. It comes from the field "Description" in Craft, what is bold there stands in
+ * ink. The slot is for pages without that field and for the case that it is empty. Put the part that matters in <b>.
+ */
+import { getOpening } from "#lib/content/blocks.js";
 import styles from "./Sentence.module.css";
 
 interface Props {
   class?: string;
+  description?: string | null;
 }
+
+const opening = getOpening(Astro.props.description);
 ---
 
-<h1 class:list={[styles.sentence, Astro.props.class]}>
-  <slot />
-</h1>
+<h1 class:list={[styles.sentence, Astro.props.class]}>{opening ? <Fragment set:html={opening} /> : <slot />}</h1>

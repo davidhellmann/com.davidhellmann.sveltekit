@@ -4,20 +4,23 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Inhalte in Craft
 
+- [ ] Neue Einleitungssätze für Home, About und Blog ins Feld „Description“ eintragen. Dort steht noch der Text der alten Seite. Was fett ist, wird dunkel.
+  - Home: I’m David Hellmann. I live in Linz, Austria, and work at Dynatrace. These are the apps, websites and plugins I build on the side.
+  - About: **Hello, I’m David!** Designer and developer in Linz, Austria, into bikes, cameras, keyboards and my two cats.
+  - Blog: **Writing about** things I’m interested in: stories from my life, adventures with my bikes, gadgets, and so on.
 - [ ] Alt-Texte von Zahnarzt Wernitz und Best Website Gallery gegenlesen. Sie sind aus den Bildern entstanden.
 - [ ] Alt-Texte für die Bilder in den Galerien und für die Screenshots der übrigen Projekte.
 - [ ] Alt-Texte für die Bilder auf About. Sie stehen im Moment im Code (`src/lib/data/about.ts`), das Feld in Craft gibt es schon.
 - [ ] Alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
-- [ ] Die Fotos von Vortex haben weiße Ränder in der Datei selbst.
+- [ ] Die Fotos im Beitrag über die Tastatur Vortex New 75 (März 2019) haben weiße Ränder in der Datei selbst. Beschnitten neu hochladen oder so lassen.
 
 ## Neue Felder in Craft
 
-- [ ] Einleitungssätze der Seiten: Home, Work, Projects, Photos und About. Sie stehen im Moment im Code. Vorschlag: ein Feld wie „Description“ bei den Projekten, was fett ist, wird dunkel.
+- [ ] Home: Die Überschrift „Designer. Developer. Cyclist.“ und der Abschnitt über David weiter unten stehen im Code, dafür gibt es kein Feld.
 
 ## Bilder
 
 - [ ] Best Website Gallery auf der Projektseite zeigt eine Seite in mehreren Ausschnitten. Neue Screenshots der ganzen Seiten liegen in Craft und können sie ersetzen.
-- [ ] Best Website Gallery (2026) hat in der Übersicht `/work` noch den Standardausschnitt. Eigenen Ausschnitt festlegen (`src/lib/data/work.ts`).
 
 ## Vor dem Livegang, in dieser Reihenfolge
 

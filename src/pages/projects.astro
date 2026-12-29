@@ -15,8 +15,8 @@ const projects = toProjects(projectEntries);
 
 <Page title="Projects" seo={projectsEntry?.seomatic}>
   <div class="wrap">
-    <Sentence>
-      <b>Projects I build</b> on the side: apps, websites and plugins.
+    <Sentence description={projectsEntry?.description}>
+      <b>Projects</b>
     </Sentence>
     <div class={styles.list}>
       {projects.map(({ slug, title, label, text, url, action, fill, tiles, image }, index) => (

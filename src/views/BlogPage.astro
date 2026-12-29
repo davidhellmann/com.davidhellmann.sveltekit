@@ -10,7 +10,5 @@ const { data, position, menu } = Astro.props;
 ---
 
 <Page title="Blog" seo={data.entry.seomatic} page={position.page}>
-  <BlogArchive posts={data.entries} position={position} {...menu}>
-    <b>Writing about</b> things I’m interested in: stories from my life, adventures with my bikes, gadgets, and so on.
-  </BlogArchive>
+  <BlogArchive posts={data.entries} position={position} description={data.entry.description} {...menu} />
 </Page>

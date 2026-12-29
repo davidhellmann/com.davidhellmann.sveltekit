@@ -23,8 +23,8 @@ const years = groupByDate(data.entries, "year").map(({ name, entries }) => ({
 
 <Page title="Photos" seo={data.entry.seomatic} page={position.page}>
   <div class="wrap">
-    <Sentence>
-      <b>Photos</b> from a hobby that became a passion. For years with a Fuji, now mostly with a Leica.
+    <Sentence description={data.entry.description}>
+      <b>Photos</b>
     </Sentence>
     <div class={styles.list}>
       {years.map(({ name: year, months }) => (

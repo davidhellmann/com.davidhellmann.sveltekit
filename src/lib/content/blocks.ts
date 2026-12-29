@@ -91,3 +91,11 @@ const readBlock = (block: MaybeBlock): Block | undefined => {
 /** Everything an entry has to show, in order and without what is empty or broken. */
 export const readBlocks = (blocks: readonly MaybeBlock[] | null | undefined): Block[] =>
   (blocks ?? []).flatMap((block) => readBlock(block) ?? []);
+
+/** The description as one line for the large opening sentence. What is bold in Craft stands in ink, the rest in grey. */
+export function getOpening(html: string | null | undefined) {
+  const root = parse(cleanHtml(html) ?? "");
+  for (const strong of root.querySelectorAll("strong")) strong.replaceWith(`<b>${strong.innerHTML}</b>`);
+  for (const paragraph of root.querySelectorAll("p")) paragraph.replaceWith(`${paragraph.innerHTML} `);
+  return root.toString().trim() || undefined;
+}

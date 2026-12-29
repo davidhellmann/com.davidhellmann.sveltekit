@@ -17,19 +17,17 @@
 }
 
 .intro p {
-  margin-top: var(--space-16);
+  max-width: 840px;
+  margin: var(--space-16) auto 0;
   color: var(--color-muted);
   font-size: var(--text-xl);
   line-height: var(--leading-loose);
   text-wrap: balance;
 }
 
-.long {
-  display: block;
-}
-
-.short {
-  display: none;
+.intro p b {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
 }
 
 .about {
@@ -88,14 +86,6 @@
 
   .intro p {
     font-size: var(--text-lg);
-  }
-
-  .long {
-    display: none;
-  }
-
-  .short {
-    display: inline;
   }
 
   .about {

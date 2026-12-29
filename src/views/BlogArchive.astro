@@ -18,13 +18,14 @@ interface Props {
   terms: readonly BlogTerm[];
   /** Number of all posts in the blog. */
   postCount: number;
-  /** The word that names a category or tag. Without it the page opens with the sentence in the slot. */
+  /** The word that names a category or tag. Without it the page opens with the description. */
   word?: string;
+  description?: string | null;
   lead?: string;
   showCategory?: boolean;
 }
 
-const { posts, position, kind, terms, postCount, word, lead, showCategory } = Astro.props;
+const { posts, position, kind, terms, postCount, word, description, lead, showCategory } = Astro.props;
 const years = groupByDate(posts, "year");
 // These letters start with a straight stem and look indented at this size.
 const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
@@ -34,8 +35,8 @@ const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
   {word ? (
     <h1 class:list={[styles.word, isNudged && styles.nudged]}>{word}</h1>
   ) : (
-    <Sentence>
-      <slot />
+    <Sentence description={description}>
+      <b>Blog</b>
     </Sentence>
   )}
   <BlogMenu kind={kind} terms={terms} total={postCount}>

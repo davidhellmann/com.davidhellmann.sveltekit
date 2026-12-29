@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { WorkCardEntry } from "#lib/types/content.js";
-import { getClientName, getOpening, getScreens, groupWork, splitStory, toWall } from "./work.js";
+import { getClientName, getScreens, groupWork, splitStory, toWall } from "./work.js";
 
 const entry = (title: string, year: number, type: string, client?: string, agency?: string) =>
   ({
@@ -34,16 +34,6 @@ describe("getClientName", () => {
     expect(getClientName(entry("A", 2016, "Agency", "RB", "Fork"))).toBe("RB");
     expect(getClientName(entry("B", 2013, "Client", undefined, "BetterDoc"))).toBe("at BetterDoc");
     expect(getClientName(entry("C", 2013, "Client"))).toBeUndefined();
-  });
-});
-
-describe("getOpening", () => {
-  it("turns the description into one sentence with the bold part marked", () => {
-    expect(getOpening("<p><strong>RB Leipzig</strong> relaunched.</p><p>In 2017.</p>")).toBe(
-      "<b>RB Leipzig</b> relaunched. In 2017."
-    );
-    expect(getOpening("<p></p>")).toBeUndefined();
-    expect(getOpening(null)).toBeUndefined();
   });
 });
 

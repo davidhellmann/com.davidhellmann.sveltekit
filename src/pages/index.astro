@@ -1,4 +1,5 @@
 ---
+import { getOpening } from "#lib/content/blocks.js";
 import { toProjects } from "#lib/data/projects.js";
 import { getHomePage, getProjectsPage } from "#lib/graphql/cms-content.js";
 import ClientWork from "../components/home/ClientWork.astro";
@@ -17,6 +18,7 @@ const [home, { projectEntries }] = await Promise.all([
 ]);
 if (!home.entry) return new Response(null, { status: 404 });
 
+const opening = getOpening(home.entry.description);
 const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.title !== "Side Project");
 ---
 
@@ -26,11 +28,7 @@ const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.titl
     <h1>
       <span>Designer.</span> <span>Developer.</span> <span>Cyclist.</span>
     </h1>
-    <p>
-      I’m David Hellmann. I live in Linz, Austria, and work at Dynatrace.
-      <span class={styles.long}>These are the apps, websites and plugins I build on the side.</span>
-      <span class={styles.short}>Here’s what I build on the side.</span>
-    </p>
+    {opening && <p set:html={opening} />}
   </section>
 
   <ProjectDeck projects={toProjects(projectEntries)} />

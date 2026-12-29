@@ -50,8 +50,8 @@ const first = sections.find(({ title, images }) => title && images.length > 0);
 
 <Page title="About" seo={entry.seomatic}>
   <div class="wrap">
-    <Sentence>
-      <b>Hello, I’m David!</b> Designer and developer in Linz, Austria, into bikes, cameras, keyboards and my two cats.
+    <Sentence description={entry.description}>
+      <b>About</b>
     </Sentence>
     <div class={styles.story}>
       <Picture
