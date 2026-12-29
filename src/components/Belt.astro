@@ -11,10 +11,12 @@ interface Props {
   speed: number;
   /** Where the row begins, on wide screens and on the phone. */
   from?: readonly [wide: number, phone: number];
+  /** Stands still when all slides fit next to each other. Otherwise copies fill the row and it always runs. */
+  canRest?: boolean;
   class?: string;
 }
 
-const { label, speed, from = [0, 0], class: className } = Astro.props;
+const { label, speed, from = [0, 0], canRest = false, class: className } = Astro.props;
 ---
 
 <div
@@ -24,6 +26,7 @@ const { label, speed, from = [0, 0], class: className } = Astro.props;
   data-belt
   data-speed={speed}
   data-from={from.join()}
+  data-can-rest={canRest ? "" : undefined}
   style={`--from:${from[0]}px;--from-phone:${from[1]}px`}
 >
   <ul class={styles.track}>

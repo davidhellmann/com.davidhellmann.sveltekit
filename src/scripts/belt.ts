@@ -54,7 +54,7 @@ class Belt {
     this.build();
   }
 
-  /** Starts Embla, or leaves the row alone when everything fits next to each other. */
+  /** Starts Embla. Copies fill the row, however wide the window is. */
   build() {
     this.#embla?.destroy();
     this.#embla = undefined;
@@ -67,7 +67,7 @@ class Belt {
       0
     );
     const view = this.#root.clientWidth;
-    if (!slides.length || length <= view) return;
+    if (length <= 0 || (this.#root.dataset.canRest !== undefined && length <= view)) return;
 
     const widest = Math.max(...slides.map(({ offsetWidth }) => offsetWidth));
     for (let total = length; total < view + widest + MARGIN; total += length)

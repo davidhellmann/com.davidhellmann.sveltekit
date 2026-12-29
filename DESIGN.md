@@ -75,7 +75,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Pictures side by side in a post are equally high, their width follows their format (`toRows`). Nothing is cut off, and a single last one joins the row before it.
 - Everything that opens (menu on phones, menu of the blog, outline of a post) does it the same simple way: it fades in and slides up by 8 px in 200 ms (`--closed`).
 - The project cards on the home page follow the scrolling softly and run out after it stops (`deck.ts`). Icon and name of a card move up into its narrow edge and shrink, everything else fades.
-- Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window.
+- Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window. They always run, on any width: copies fill the row, hidden from keyboard and screen readers. Only the phone screens of a project rest in the middle when they fit.
 - The career bar (`CareerBar`) fills up once from left to right while the months count along. Every part arrives in the colour of its company and cools down to grey. In the calm version it is just there.
 - The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three.
 - The stroke in the navigation is drawn, not scaled: its mask is the middle line, which runs along in 220 ms.

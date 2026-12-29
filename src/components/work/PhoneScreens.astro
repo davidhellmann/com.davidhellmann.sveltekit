@@ -19,7 +19,7 @@ const { screens, host, order } = Astro.props;
 ---
 
 <section class={styles.section} aria-label="On the phone">
-  <Belt label="Phone screens" speed={28} from={[24, 24]} class={styles.belt}>
+  <Belt label="Phone screens" speed={28} from={[24, 24]} canRest class={styles.belt}>
     {screens.map((image, index) => (
       <li class={styles.slide}>
         <ZoomImage

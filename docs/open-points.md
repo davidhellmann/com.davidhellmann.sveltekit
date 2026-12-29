@@ -20,8 +20,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Vor dem Livegang, in dieser Reihenfolge
 
-- [ ] **Alle Bildgrößen einmal in Craft erzeugen (`imager-x/generate`).** Das ist der wichtigste Punkt: Craft rechnet fehlende Größen erst beim Aufruf, der erste Besuch einer Seite mit vielen Bildern kann sonst Minuten dauern.
-- [ ] Server: Node 22.23.4 oder neuer (22.x). `deploy.sh` bricht mit einer älteren Version ab.
 - [ ] nginx komprimiert `text/javascript` und `application/rss+xml`.
 - [ ] Zuerst auf `stage.davidhellmann.com` deployen.
 - [ ] Dort prüfen, mit den Inhalten aus dem Live-Craft:
