@@ -1,0 +1,4982 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "design/system/icons.elyx" as ui
+import "resources/images/projects/best-website-gallery-home.png" as best
+import "design/system/devices.elyx" as devices
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/apps/fieldbook-screenFilter.png" as filterShot
+import "resources/images/apps/fieldbook-screenPhoto.png" as photoShot
+import "resources/images/apps/fieldbook-screenGear.png" as gearShot
+import "resources/images/apps/sunny16-paper-sky-main.jpg" as sky
+import "resources/images/apps/sunny16-top-plate-main.jpg" as plate
+import "resources/images/apps/sunny16-iris-main.jpg" as iris
+import "resources/images/apps/orrery-banner-16x10.png" as graphShot
+import "resources/images/apps/primer-3-preset-slideout.png" as presetShot
+
+export registerStart = frame {
+  doc: "A1: Register. Die Karten sind alle gleich hoch. Beim Scrollen bleibt die erste oben stehen.",
+  left: 0px,
+  top: 0px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [one, two, quick],
+
+  one = frame : surface.stageFieldbook {
+    left: 24px,
+    top: 16px,
+    width: 354px,
+    height: 480px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 480px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: filterShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: photoShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.fieldbook {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Find your photos by camera,\nlens and place.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "More about Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 205px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  two = frame : surface.stageSunny {
+    left: 24px,
+    top: 512px,
+    width: 354px,
+    height: 480px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 480px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export registerMove = frame {
+  doc: "A2: Die nächste Karte schiebt sich darüber. Von der verdeckten bleibt eine Lasche mit Icon und Name. Antippen führt zurück.",
+  left: 720px,
+  top: 0px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [one, two, three, quick],
+
+  one = frame : surface.stageFieldbook {
+    left: 24px,
+    top: 16px,
+    width: 354px,
+    height: 300px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.fieldbook {
+      left: 16px,
+      top: 10.08px,
+      width: 27.84px,
+      height: 27.84px,
+      corner-radius: 7.517px
+    }
+
+    name = text {
+      left: 53.84px,
+      top: 11.5px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 14px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  two = frame : surface.stageSunny {
+    left: 24px,
+    top: 64px,
+    width: 354px,
+    height: 480px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 480px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  three = frame : surface.stageOrrery {
+    left: 24px,
+    top: 400px,
+    width: 354px,
+    height: 480px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(graph, after = .nil),
+      insert(app, after = graph),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    graph = frame {
+      left: 0px,
+      top: 192px,
+      width: 354px,
+      height: 288px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -716px,
+        top: -170px,
+        width: 1240px,
+        height: 775px,
+        fill: {image: {ref: graphShot}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 50px,
+        height: 50px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.white,
+      contents: "A live map of your Craft CMS\ncontent model.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.white,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.white,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export registerEnd = frame {
+  doc: "A3: Am Ende liegen alle fünf übereinander, danach scrollt der ganze Stapel weg.",
+  left: 1440px,
+  top: 0px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [t0, t1, t2, t3, last, quick],
+
+  t0 = frame : surface.stageFieldbook {
+    left: 24px,
+    top: 16px,
+    width: 354px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.fieldbook {
+      left: 16px,
+      top: 10.08px,
+      width: 27.84px,
+      height: 27.84px,
+      corner-radius: 7.517px
+    }
+
+    name = text {
+      left: 53.84px,
+      top: 11.5px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 14px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  t1 = frame : surface.stageSunny {
+    left: 24px,
+    top: 64px,
+    width: 354px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.sunny {
+      left: 16px,
+      top: 10.08px,
+      width: 27.84px,
+      height: 27.84px,
+      corner-radius: 7.517px
+    }
+
+    name = text {
+      left: 53.84px,
+      top: 11.5px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 14px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  t2 = frame : surface.stageOrrery {
+    left: 24px,
+    top: 112px,
+    width: 354px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.orrery {
+      left: 16px,
+      top: 10.08px,
+      width: 27.84px,
+      height: 27.84px,
+      corner-radius: 7.517px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 27.84px,
+        height: 27.84px
+      }
+    }
+
+    name = text {
+      left: 53.84px,
+      top: 11.5px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 14px,
+      right: 18px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  t3 = frame : surface.stagePrimer {
+    left: 24px,
+    top: 160px,
+    width: 354px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.primer {
+      left: 16px,
+      top: 10.08px,
+      width: 27.84px,
+      height: 27.84px,
+      corner-radius: 7.517px,
+
+      glyph {
+        width: 27.84px,
+        height: 27.84px
+      }
+    }
+
+    name = text {
+      left: 53.84px,
+      top: 11.5px,
+      fill: c.t.ink,
+      contents: "Primer",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 14px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Craft CMS plugin",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  last = frame : surface.stageGallery {
+    left: 24px,
+    top: 208px,
+    width: 354px,
+    height: 480px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(website, after = glow),
+      insert(app, after = website),
+      insert(name, after = app),
+      insert(summary, after = name),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 480px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    website = frame : surface.window {
+      left: 24px,
+      top: 212px,
+      width: 428px,
+      height: 420px,
+      corner-radius: 16px,
+      overflow: .clip,
+      overrides: [insert(image, after = .nil)],
+
+      image = frame {
+        left: 0px,
+        top: 0px,
+        width: 428px,
+        height: 401px,
+        fill: {image: {ref: best}}
+      }
+    }
+
+    app = frame : ui.gallery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+
+      crop {
+        left: -47.66px,
+        top: -42.97px,
+        width: 1358.6px,
+        height: 1273.4px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 34px,
+      fill: c.t.ink,
+      contents: "Best Website Gallery",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Hand-picked web design\ninspiration since 2008.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "Visit website",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 143.8px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export registerSmall = frame {
+  doc: "A4: Kleines iPhone (SE). Laschen 40 px, die Karte wird niedriger. Hier wird es eng.",
+  left: 2160px,
+  top: 0px,
+  width: 375px,
+  height: 553px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [t0, t1, t2, t3, last, quick],
+
+  t0 = frame : surface.stageFieldbook {
+    left: 24px,
+    top: 12px,
+    width: 327px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.fieldbook {
+      left: 16px,
+      top: 8.4px,
+      width: 23.2px,
+      height: 23.2px,
+      corner-radius: 6.264px
+    }
+
+    name = text {
+      left: 49.2px,
+      top: 7.5px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 10px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  t1 = frame : surface.stageSunny {
+    left: 24px,
+    top: 52px,
+    width: 327px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.sunny {
+      left: 16px,
+      top: 8.4px,
+      width: 23.2px,
+      height: 23.2px,
+      corner-radius: 6.264px
+    }
+
+    name = text {
+      left: 49.2px,
+      top: 7.5px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 10px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  t2 = frame : surface.stageOrrery {
+    left: 24px,
+    top: 92px,
+    width: 327px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.orrery {
+      left: 16px,
+      top: 8.4px,
+      width: 23.2px,
+      height: 23.2px,
+      corner-radius: 6.264px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 23.2px,
+        height: 23.2px
+      }
+    }
+
+    name = text {
+      left: 49.2px,
+      top: 7.5px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 10px,
+      right: 18px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  t3 = frame : surface.stagePrimer {
+    left: 24px,
+    top: 132px,
+    width: 327px,
+    height: 140px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(app, after = .nil),
+      insert(name, after = app),
+      insert(status, after = name)
+    ],
+
+    app = frame : ui.primer {
+      left: 16px,
+      top: 8.4px,
+      width: 23.2px,
+      height: 23.2px,
+      corner-radius: 6.264px,
+
+      glyph {
+        width: 23.2px,
+        height: 23.2px
+      }
+    }
+
+    name = text {
+      left: 49.2px,
+      top: 7.5px,
+      fill: c.t.ink,
+      contents: "Primer",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    status = text {
+      top: 10px,
+      right: 18px,
+      fill: c.t.muted,
+      contents: "Craft CMS plugin",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  last = frame : surface.stageGallery {
+    left: 24px,
+    top: 172px,
+    width: 327px,
+    height: 361px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(website, after = glow),
+      insert(app, after = website),
+      insert(name, after = app),
+      insert(summary, after = name),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 32.7px,
+      top: 60px,
+      width: 327px,
+      height: 361px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    website = frame : surface.window {
+      left: 24px,
+      top: 212px,
+      width: 428px,
+      height: 420px,
+      corner-radius: 16px,
+      overflow: .clip,
+      overrides: [insert(image, after = .nil)],
+
+      image = frame {
+        left: 0px,
+        top: 0px,
+        width: 428px,
+        height: 401px,
+        fill: {image: {ref: best}}
+      }
+    }
+
+    app = frame : ui.gallery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+
+      crop {
+        left: -47.66px,
+        top: -42.97px,
+        width: 1358.6px,
+        height: 1273.4px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 34px,
+      fill: c.t.ink,
+      contents: "Best Website Gallery",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Hand-picked web design\ninspiration since 2008.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "Visit website",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 143.8px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 307px,
+    top: 485px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export stackStart = frame {
+  doc: "B1: Stapel. Die Karte darf höher sein, weil oben keine Laschen stehen.",
+  left: 0px,
+  top: 980px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [one, two, quick],
+
+  one = frame : surface.stageFieldbook {
+    left: 24px,
+    top: 24px,
+    width: 354px,
+    height: 590px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 590px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: filterShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: photoShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.fieldbook {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Find your photos by camera,\nlens and place.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "More about Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 205px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  two = frame : surface.stageSunny {
+    left: 24px,
+    top: 630px,
+    width: 354px,
+    height: 590px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 590px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export stackMove = frame {
+  doc: "B2: Die verdeckte Karte tritt zurück und wird schmaler. Nur eine Kante bleibt.",
+  left: 720px,
+  top: 980px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, two, three, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 32px,
+    top: 24px,
+    width: 338px,
+    height: 590px,
+    corner-radius: rad.r.tab
+  }
+
+  two = frame : surface.stageSunny {
+    left: 24px,
+    top: 34px,
+    width: 354px,
+    height: 590px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 590px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  three = frame : surface.stageOrrery {
+    left: 24px,
+    top: 370px,
+    width: 354px,
+    height: 590px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(graph, after = .nil),
+      insert(app, after = graph),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    graph = frame {
+      left: 0px,
+      top: 192px,
+      width: 354px,
+      height: 398px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -716px,
+        top: -170px,
+        width: 1240px,
+        height: 775px,
+        fill: {image: {ref: graphShot}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 50px,
+        height: 50px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.white,
+      contents: "A live map of your Craft CMS\ncontent model.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.white,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.white,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export stackEnd = frame {
+  doc: "B3: Am Ende vier Kanten und die letzte Karte.",
+  left: 1440px,
+  top: 980px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, back1, back2, back3, last, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 56px,
+    top: 24px,
+    width: 290px,
+    height: 590px,
+    corner-radius: rad.r.tab
+  }
+
+  back1 = frame : surface.stageSunny {
+    left: 48px,
+    top: 34px,
+    width: 306px,
+    height: 590px,
+    corner-radius: rad.r.tab
+  }
+
+  back2 = frame : surface.stageOrrery {
+    left: 40px,
+    top: 44px,
+    width: 322px,
+    height: 590px,
+    corner-radius: rad.r.tab
+  }
+
+  back3 = frame : surface.stagePrimer {
+    left: 32px,
+    top: 54px,
+    width: 338px,
+    height: 590px,
+    corner-radius: rad.r.tab
+  }
+
+  last = frame : surface.stageGallery {
+    left: 24px,
+    top: 64px,
+    width: 354px,
+    height: 590px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(website, after = glow),
+      insert(app, after = website),
+      insert(name, after = app),
+      insert(summary, after = name),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 35.4px,
+      top: 60px,
+      width: 354px,
+      height: 590px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    website = frame : surface.window {
+      left: 24px,
+      top: 212px,
+      width: 428px,
+      height: 420px,
+      corner-radius: 16px,
+      overflow: .clip,
+      overrides: [insert(image, after = .nil)],
+
+      image = frame {
+        left: 0px,
+        top: 0px,
+        width: 428px,
+        height: 401px,
+        fill: {image: {ref: best}}
+      }
+    }
+
+    app = frame : ui.gallery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+
+      crop {
+        left: -47.66px,
+        top: -42.97px,
+        width: 1358.6px,
+        height: 1273.4px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 34px,
+      fill: c.t.ink,
+      contents: "Best Website Gallery",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Hand-picked web design\ninspiration since 2008.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "Visit website",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 143.8px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export stackSmall = frame {
+  doc: "B4: Kleines iPhone (SE). Passt gut.",
+  left: 2160px,
+  top: 980px,
+  width: 375px,
+  height: 553px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, back1, back2, back3, last, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 56px,
+    top: 16px,
+    width: 263px,
+    height: 400px,
+    corner-radius: rad.r.tab
+  }
+
+  back1 = frame : surface.stageSunny {
+    left: 48px,
+    top: 26px,
+    width: 279px,
+    height: 400px,
+    corner-radius: rad.r.tab
+  }
+
+  back2 = frame : surface.stageOrrery {
+    left: 40px,
+    top: 36px,
+    width: 295px,
+    height: 400px,
+    corner-radius: rad.r.tab
+  }
+
+  back3 = frame : surface.stagePrimer {
+    left: 32px,
+    top: 46px,
+    width: 311px,
+    height: 400px,
+    corner-radius: rad.r.tab
+  }
+
+  last = frame : surface.stageGallery {
+    left: 24px,
+    top: 56px,
+    width: 327px,
+    height: 473px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(website, after = glow),
+      insert(app, after = website),
+      insert(name, after = app),
+      insert(summary, after = name),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 32.7px,
+      top: 60px,
+      width: 327px,
+      height: 473px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    website = frame : surface.window {
+      left: 24px,
+      top: 212px,
+      width: 428px,
+      height: 420px,
+      corner-radius: 16px,
+      overflow: .clip,
+      overrides: [insert(image, after = .nil)],
+
+      image = frame {
+        left: 0px,
+        top: 0px,
+        width: 428px,
+        height: 401px,
+        fill: {image: {ref: best}}
+      }
+    }
+
+    app = frame : ui.gallery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+
+      crop {
+        left: -47.66px,
+        top: -42.97px,
+        width: 1358.6px,
+        height: 1273.4px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 34px,
+      fill: c.t.ink,
+      contents: "Best Website Gallery",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Hand-picked web design\ninspiration since 2008.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "Visit website",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 143.8px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  quick = frame : surface.pill {
+    left: 307px,
+    top: 485px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export swipeStart = frame {
+  doc: "C1: Wischen. Der ganze Bereich ist nur eine Karte hoch. Rechts schaut die nächste hervor.",
+  left: 0px,
+  top: 1960px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [one, two, dot0, dot1, dot2, dot3, dot4, quick],
+
+  one = frame : surface.stageFieldbook {
+    left: 24px,
+    top: 40px,
+    width: 342px,
+    height: 520px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 34.2px,
+      top: 60px,
+      width: 342px,
+      height: 520px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: filterShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: photoShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.fieldbook {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Find your photos by camera,\nlens and place.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "More about Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 205px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  two = frame : surface.stageSunny {
+    left: 378px,
+    top: 40px,
+    width: 342px,
+    height: 520px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 34.2px,
+      top: 60px,
+      width: 342px,
+      height: 520px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  dot0 = frame {
+    left: 159px,
+    top: 604px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 187px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 203px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 219px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 235px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export swipeMove = frame {
+  doc: "C2: Beim Wischen schiebt sich die nächste Karte über die alte. Die alte bleibt liegen.",
+  left: 720px,
+  top: 1960px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [one, two, dot0, dot1, dot2, dot3, dot4, quick],
+
+  one = frame : surface.stageFieldbook {
+    left: 20px,
+    top: 44px,
+    width: 342px,
+    height: 512px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 34.2px,
+      top: 60px,
+      width: 342px,
+      height: 512px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: filterShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: photoShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.fieldbook {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Find your photos by camera,\nlens and place.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "More about Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 205px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  two = frame : surface.stageSunny {
+    left: 170px,
+    top: 40px,
+    width: 342px,
+    height: 520px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 34.2px,
+      top: 60px,
+      width: 342px,
+      height: 520px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  dot0 = frame {
+    left: 159px,
+    top: 604px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 187px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 203px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 219px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 235px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export swipeMiddle = frame {
+  doc: "C3: Mittendrin. Links die Kanten der alten Karten, rechts die nächste.",
+  left: 1440px,
+  top: 1960px,
+  width: 402px,
+  height: 714px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, back1, three, four, dot0, dot1, dot2, dot3, dot4, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 8px,
+    top: 60px,
+    width: 200px,
+    height: 480px,
+    corner-radius: rad.r.tab
+  }
+
+  back1 = frame : surface.stageSunny {
+    left: 16px,
+    top: 50px,
+    width: 200px,
+    height: 500px,
+    corner-radius: rad.r.tab
+  }
+
+  three = frame : surface.stageOrrery {
+    left: 24px,
+    top: 40px,
+    width: 342px,
+    height: 520px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(graph, after = .nil),
+      insert(app, after = graph),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    graph = frame {
+      left: 0px,
+      top: 192px,
+      width: 342px,
+      height: 328px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -716px,
+        top: -170px,
+        width: 1240px,
+        height: 775px,
+        fill: {image: {ref: graphShot}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 50px,
+        height: 50px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.white,
+      contents: "A live map of your Craft CMS\ncontent model.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.white,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.white,
+      contents: next
+    }
+  }
+
+  four = frame : surface.stagePrimer {
+    left: 378px,
+    top: 40px,
+    width: 342px,
+    height: 520px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(drawer, after = glow),
+      insert(app, after = drawer),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 34.2px,
+      top: 60px,
+      width: 342px,
+      height: 520px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.05, 255deg, 70%)),
+            stop(100%, oklch(88%, 0.05, 255deg, 0%))
+          ]
+        }
+      }
+    }
+
+    drawer = frame : surface.window {
+      left: 24px,
+      top: 212px,
+      width: 419px,
+      height: 420px,
+      corner-radius: 16px,
+      overflow: .clip,
+      overrides: [insert(image, after = .nil)],
+
+      image = frame {
+        left: -573px,
+        top: 0px,
+        width: 1273px,
+        height: 795px,
+        fill: {image: {ref: presetShot}}
+      }
+    }
+
+    app = frame : ui.primer {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+
+      glyph {
+        width: 50px,
+        height: 50px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Primer",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Craft CMS plugin",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Set the right defaults for\nyour entries, if needed.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  dot0 = frame {
+    left: 159px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 175px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 191px,
+    top: 604px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 219px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 235px,
+    top: 604px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 334px,
+    top: 646px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export swipeSmall = frame {
+  doc: "C4: Kleines iPhone (SE). Passt.",
+  left: 2160px,
+  top: 1960px,
+  width: 375px,
+  height: 553px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, two, three, dot0, dot1, dot2, dot3, dot4, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 16px,
+    top: 34px,
+    width: 200px,
+    height: 420px,
+    corner-radius: rad.r.tab
+  }
+
+  two = frame : surface.stageSunny {
+    left: 24px,
+    top: 24px,
+    width: 315px,
+    height: 440px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(app, after = device1),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 31.5px,
+      top: 60px,
+      width: 315px,
+      height: 440px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  three = frame : surface.stageOrrery {
+    left: 351px,
+    top: 24px,
+    width: 315px,
+    height: 440px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(graph, after = .nil),
+      insert(app, after = graph),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    graph = frame {
+      left: 0px,
+      top: 192px,
+      width: 315px,
+      height: 248px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -716px,
+        top: -170px,
+        width: 1240px,
+        height: 775px,
+        fill: {image: {ref: graphShot}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 50px,
+        height: 50px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.white,
+      contents: "A live map of your Craft CMS\ncontent model.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.white,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.white,
+      contents: next
+    }
+  }
+
+  dot0 = frame {
+    left: 145.5px,
+    top: 500px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 161.5px,
+    top: 500px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 189.5px,
+    top: 500px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 205.5px,
+    top: 500px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 221.5px,
+    top: 500px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 307px,
+    top: 485px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export padLandscape = frame {
+  doc: "C5: iPad quer, mitten im Wischen. Die Karten bleiben wie am Desktop, nur seitlich statt mit dem Scrollen.",
+  left: 0px,
+  top: 2960px,
+  width: 1180px,
+  height: 746px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [one, two, dot0, dot1, dot2, dot3, dot4, quick],
+
+  one = frame : surface.stageFieldbook {
+    left: 44px,
+    top: 84px,
+    width: 1084px,
+    height: 492px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(device2, after = device1),
+      insert(app, after = device2),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 325.2px,
+      top: 60px,
+      width: 1084px,
+      height: 492px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(100%, 0, 0deg, 80%)),
+            stop(100%, oklch(100%, 0, 0deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 390.2px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: filterShot,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 688.2px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: photoShot,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    device2 = frame : devices.phone {
+      left: 986.1px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: gearShot,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    app = frame : ui.fieldbook {
+      left: 40px,
+      top: 40px,
+      width: 64px,
+      height: 64px,
+      corner-radius: 17.28px
+    }
+
+    name = text {
+      left: 40px,
+      top: 128px,
+      fill: c.t.ink,
+      contents: "Fieldbook",
+      font-size: font.size.x4,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 40px,
+      top: 180px,
+      fill: c.t.muted,
+      contents: "Public beta",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 40px,
+      top: 214px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "Find your photos by camera,\nlens and place.",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 40px,
+      top: 292px,
+      fill: c.t.ink,
+      contents: "More about Fieldbook",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 224px,
+      top: 294px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  two = frame : surface.stageSunny {
+    left: 470px,
+    top: 80px,
+    width: 1084px,
+    height: 500px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(device2, after = device1),
+      insert(app, after = device2),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 325.2px,
+      top: 60px,
+      width: 1084px,
+      height: 500px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 390.2px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 688.2px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    device2 = frame : devices.phone {
+      left: 986.1px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: iris,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 40px,
+      top: 40px,
+      width: 64px,
+      height: 64px,
+      corner-radius: 17.28px
+    }
+
+    name = text {
+      left: 40px,
+      top: 128px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x4,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 40px,
+      top: 180px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 40px,
+      top: 214px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 40px,
+      top: 292px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 152.8px,
+      top: 294px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  dot0 = frame {
+    left: 548px,
+    top: 628px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 576px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 592px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 608px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 624px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 1112px,
+    top: 678px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export padRest = frame {
+  doc: "C6: iPad quer in Ruhe.",
+  left: 1500px,
+  top: 2960px,
+  width: 1180px,
+  height: 746px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, two, three, dot0, dot1, dot2, dot3, dot4, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 40px,
+    top: 90px,
+    width: 200px,
+    height: 480px,
+    corner-radius: rad.r.tab
+  }
+
+  two = frame : surface.stageSunny {
+    left: 48px,
+    top: 80px,
+    width: 1084px,
+    height: 500px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(device2, after = device1),
+      insert(app, after = device2),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 325.2px,
+      top: 60px,
+      width: 1084px,
+      height: 500px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 390.2px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 688.2px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    device2 = frame : devices.phone {
+      left: 986.1px,
+      top: 40px,
+      corner-radius: 44.8px,
+      padding-top: 9.408px,
+      padding-left: 9.408px,
+      padding-bottom: 9.408px,
+      padding-right: 9.408px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: iris,
+          height: 559.1px
+        }
+
+        width: 257.8px,
+        height: 559.1px,
+        corner-radius: 35.84px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 40px,
+      top: 40px,
+      width: 64px,
+      height: 64px,
+      corner-radius: 17.28px
+    }
+
+    name = text {
+      left: 40px,
+      top: 128px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x4,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 40px,
+      top: 180px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 40px,
+      top: 214px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 40px,
+      top: 292px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 152.8px,
+      top: 294px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  three = frame : surface.stageOrrery {
+    left: 1148px,
+    top: 80px,
+    width: 1084px,
+    height: 500px,
+    corner-radius: rad.r.tab
+  }
+
+  dot0 = frame {
+    left: 548px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 564px,
+    top: 628px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 592px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 608px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 624px,
+    top: 628px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 1112px,
+    top: 678px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}
+
+export padPortrait = frame {
+  doc: "C7: iPad hoch. Dieselbe Karte wie am Handy, nur breiter.",
+  left: 0px,
+  top: 3960px,
+  width: 820px,
+  height: 1000px,
+  fill: c.t.paper,
+  corner-radius: rad.r.stage,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: [back0, two, three, dot0, dot1, dot2, dot3, dot4, quick],
+
+  back0 = frame : surface.stageFieldbook {
+    left: 32px,
+    top: 130px,
+    width: 200px,
+    height: 580px,
+    corner-radius: rad.r.tab
+  }
+
+  two = frame : surface.stageSunny {
+    left: 40px,
+    top: 120px,
+    width: 732px,
+    height: 600px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(glow, after = .nil),
+      insert(device0, after = glow),
+      insert(device1, after = device0),
+      insert(device2, after = device1),
+      insert(app, after = device2),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    glow = frame {
+      left: 73.2px,
+      top: 60px,
+      width: 732px,
+      height: 600px,
+      fill: {
+        radial-gradient: {
+          stops: [
+            stop(0%, oklch(88%, 0.09, 85deg, 60%)),
+            stop(100%, oklch(88%, 0.09, 85deg, 0%))
+          ]
+        }
+      }
+    }
+
+    device0 = frame : devices.phone {
+      left: 24px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: sky,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device1 = frame : devices.phone {
+      left: 290px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: plate,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    device2 = frame : devices.phone {
+      left: 556px,
+      top: 212px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: iris,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.muted,
+      contents: "Coming in January",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.ink,
+      contents: "A trusty old photo rule\nin your pocket.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.ink,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+
+  three = frame : surface.stageOrrery {
+    left: 788px,
+    top: 120px,
+    width: 732px,
+    height: 600px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [
+      insert(graph, after = .nil),
+      insert(app, after = graph),
+      insert(name, after = app),
+      insert(status, after = name),
+      insert(summary, after = status),
+      insert(more, after = summary),
+      insert(arrow, after = more)
+    ],
+
+    graph = frame {
+      left: 0px,
+      top: 192px,
+      width: 732px,
+      height: 408px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -716px,
+        top: -170px,
+        width: 1240px,
+        height: 775px,
+        fill: {image: {ref: graphShot}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 24px,
+      top: 24px,
+      width: 50px,
+      height: 50px,
+      corner-radius: 13.5px,
+      border[0].color: oklch(100%, 0, 0deg, 18%),
+
+      glyph {
+        width: 50px,
+        height: 50px
+      }
+    }
+
+    name = text {
+      left: 86px,
+      top: 25px,
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    status = text {
+      left: 86px,
+      top: 57px,
+      fill: c.t.dim,
+      contents: "Craft CMS plugin",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    summary = text {
+      left: 24px,
+      top: 90px,
+      width: 300px,
+      fill: c.t.white,
+      contents: "A live map of your Craft CMS\ncontent model.",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+
+    more = text {
+      left: 24px,
+      top: 158px,
+      fill: c.t.white,
+      contents: "View project",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    arrow = asset {
+      left: 135px,
+      top: 160px,
+      width: 20px,
+      height: 20px,
+      fill: c.t.white,
+      contents: next
+    }
+  }
+
+  dot0 = frame {
+    left: 368px,
+    top: 768px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot1 = frame {
+    left: 384px,
+    top: 768px,
+    width: 20px,
+    height: 8px,
+    fill: c.t.ink,
+    corner-radius: 4px
+  }
+
+  dot2 = frame {
+    left: 412px,
+    top: 768px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot3 = frame {
+    left: 428px,
+    top: 768px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  dot4 = frame {
+    left: 444px,
+    top: 768px,
+    width: 8px,
+    height: 8px,
+    fill: c.t.dot,
+    corner-radius: 4px
+  }
+
+  quick = frame : surface.pill {
+    left: 752px,
+    top: 932px,
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = frame {
+      left: 14px,
+      top: 17px,
+      width: 16px,
+      height: 10px,
+      children: [upper, lower],
+
+      upper = frame {
+        left: 0px,
+        top: 1px,
+        width: 16px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+
+      lower = frame {
+        left: 0px,
+        top: 7px,
+        width: 11px,
+        height: 1.5px,
+        fill: c.t.white,
+        corner-radius: 1px
+      }
+    }
+  }
+}

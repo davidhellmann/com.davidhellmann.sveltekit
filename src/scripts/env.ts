@@ -3,6 +3,8 @@
 export const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 /** More room than a phone has. The same width as in the style sheets. */
 export const wide = matchMedia("(width > 790px)");
+/** People swipe through the project cards on the home page. The same condition stands in their style sheets. */
+export const swipe = matchMedia("(width <= 1000px), (height < 820px), (pointer: coarse)");
 export const EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
 
 export const find = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) =>

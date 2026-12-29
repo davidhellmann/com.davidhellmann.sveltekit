@@ -7,7 +7,7 @@ import styles from "./ProjectLayer.module.css";
 
 type Props = Layer & {
   priority?: boolean;
-  /** For the home page: takes over the `phone` box up to 1000 px instead of 790 px, at this scale. */
+  /** For the home page: takes over the `phone` box up to 600 px instead of 790 px, at this scale. */
   tileScale?: number;
 };
 
@@ -41,7 +41,7 @@ const attributes = {
 };
 
 const pictures = picture ? [picture].flat() : [];
-const sizes = `(width <= ${tileScale ? 1000 : 790}px) ${Math.round(phone[2] * (tileScale ?? 1.15))}px, ${Math.round(wide[2])}px`;
+const sizes = `(width <= ${tileScale ? 600 : 790}px) ${Math.round(phone[2] * (tileScale ?? 1.15))}px, ${Math.round(wide[2])}px`;
 ---
 
 {pictures.map((name, i) => (

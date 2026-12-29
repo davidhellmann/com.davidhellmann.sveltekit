@@ -4,9 +4,10 @@
   margin-inline: auto;
 }
 
-/* --u is one pixel of the design and shrinks with the box. */
+/* --u is one pixel of the design and shrinks with the card. */
 .deck {
-  --u: min(1px, calc(100cqw / 1296));
+  --width: 100cqw;
+  --u: min(1px, calc(var(--width) / 1296));
   --card-height: max(470px, calc(560 * var(--u)));
   --tab-height: 54px;
   --gap: 64px;
@@ -16,16 +17,130 @@
   flex-direction: column;
 }
 
-@media (width <= 1000px) {
+.stop,
+.dots,
+.dots .arrow {
+  display: none;
+}
+
+/* ---- Swiping. The same condition stands in DeckCard.module.css and src/scripts/env.ts. ---- */
+
+@media (width <= 1000px), (height < 820px), (pointer: coarse) {
+  /* As wide as the window. The room above and below is for the shadows, which would be cut off otherwise. */
+  .box {
+    width: 100%;
+    margin-block: calc(-1 * var(--space-24)) calc(-1 * var(--space-64));
+    padding-block: var(--space-24) var(--space-64);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* Safari before 18.2 */
+  .box::-webkit-scrollbar {
+    display: none;
+  }
+
   .deck {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    --side: max(5cqw, calc((100cqw - 1380px) / 2));
+    --width: calc(100cqw - 2 * var(--side));
+    /* In a flat window the card shrinks with everything on it, so the arrows below fit in as well. */
+    --card-height: max(470px, min(560px, calc(560 * var(--width) / 1296), 100svh - 240px));
+    --u: min(1px, calc(var(--width) / 1296), calc(var(--card-height) / 560));
+
+    position: relative;
+    flex-direction: row;
     gap: var(--gap-card);
+    width: max-content;
+    padding-inline: var(--side);
+  }
+
+  /* Where the swiping stops. The cards cannot say it themselves, because they stay behind. */
+  .stop {
+    position: absolute;
+    top: 0;
+    left: calc(var(--index) * (var(--width) + var(--gap-card)));
+    display: block;
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .dots {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-12);
+  }
+
+  .dots [data-dot] {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: var(--control-size);
+  }
+
+  .dots [data-dot]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    corner-shape: round;
+    background: var(--color-dot);
+    transition:
+      width var(--time-medium) var(--ease),
+      background var(--time-quick);
+  }
+
+  .dots [aria-current]::before {
+    width: 20px;
+    background: var(--color-ink);
   }
 }
 
-@media (600px <= width <= 1000px) {
+/* A mouse cannot swipe. */
+@media (hover: hover) and (pointer: fine) {
+  .dots {
+    margin-top: var(--space-24);
+  }
+
+  .dots .arrow {
+    display: grid;
+    margin-inline: var(--space-12);
+    transition:
+      translate var(--time-medium) var(--ease),
+      box-shadow var(--time-medium) var(--ease),
+      opacity var(--time-quick);
+  }
+
+  .dots .arrow[aria-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+@media (width <= 1000px) {
   .deck {
-    grid-template-columns: 2fr 1fr 1fr;
+    --card-height: clamp(400px, 80svh, 600px);
+  }
+}
+
+@media (width <= 790px) {
+  .deck {
+    --side: 24px;
+  }
+}
+
+@media (width <= 600px) {
+  .deck {
+    --card-height: clamp(400px, 80svh, 520px);
+  }
+}
+
+@media (scripting: none) {
+  .dots {
+    display: none;
   }
 }
