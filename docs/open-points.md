@@ -11,7 +11,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Neue Felder in Craft
 
-- [ ] Home: Die Überschrift „Designer. Developer. Cyclist.“ steht im Code. Sie kann aus „Custom Title“ kommen, dort steht sie im Moment in Großbuchstaben.
 - [ ] Home: Der Abschnitt über David weiter unten steht im Code, dafür gibt es kein Feld.
 
 ## Bilder

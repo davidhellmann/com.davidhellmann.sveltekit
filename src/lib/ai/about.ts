@@ -8,7 +8,7 @@ type Award = NonNullable<AboutEntry["awards"]>[number];
 type Job = NonNullable<AboutEntry["curriculumVitae"]>[number];
 
 export const renderAbout = (entry: AboutEntry): string => {
-  const title = entry.customTitle?.trim() || entry.title?.trim() || "About";
+  const title = entry.title?.trim() || "About";
   const description = entry.descriptionPlain?.trim();
 
   const fm = frontmatter({

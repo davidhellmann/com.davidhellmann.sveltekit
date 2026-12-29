@@ -18,6 +18,8 @@ const [home, { projectEntries }] = await Promise.all([
 ]);
 if (!home.entry) return new Response(null, { status: 404 });
 
+/* A `$` splits the title. On a phone every part stands on its own line. */
+const words = (home.entry.customTitle || "David Hellmann").split("$");
 const opening = getOpening(home.entry.description);
 const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.title !== "Side Project");
 ---
@@ -26,7 +28,11 @@ const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.titl
   <section class={styles.intro}>
     <Picture class={styles.portrait} name="david" sizes="92px" priority />
     <h1>
-      <span>Designer.</span> <span>Developer.</span> <span>Cyclist.</span>
+      {words.map((word) => (
+        <>
+          <span>{word.trim()}</span>{" "}
+        </>
+      ))}
     </h1>
     {opening && <p set:html={opening} />}
   </section>
