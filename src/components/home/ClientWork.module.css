@@ -95,31 +95,17 @@
   gap: var(--space-32);
   padding: var(--space-16) 0 var(--space-48) 112px;
   opacity: 0;
-  transform: translateY(-6px) scale(0.98);
+  translate: var(--closed);
   transition:
-    opacity 220ms,
-    transform var(--time-medium);
+    opacity var(--time-quick) ease-out,
+    translate var(--time-quick) ease-out;
 }
 
+/* First the row makes room, then the case comes in like the menu of the header. It never changes its size on the way. */
 [data-open="true"] .case {
   opacity: 1;
-  transform: none;
-}
-
-/* Only after a click, never while the page loads. */
-[data-touched] [data-open="true"] .case {
-  animation: rise var(--time-slow) var(--ease);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.955);
-  }
-
-  27% {
-    opacity: 1;
-  }
+  translate: none;
+  transition-delay: 180ms;
 }
 
 .window {
@@ -139,13 +125,6 @@
   aspect-ratio: 792 / 495;
   object-fit: cover;
   object-position: top;
-}
-
-/* The picture of a closed project only loads once someone reaches for its row. */
-@media (scripting: enabled) {
-  .list [data-open="false"]:not([data-near]) .window img {
-    display: none;
-  }
 }
 
 .facts {
@@ -274,7 +253,7 @@
 
   .list .case {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
 
   .thumb,

@@ -41,9 +41,13 @@ export function initClientWork() {
     // Without JavaScript every project is open, so the page itself tells no one that some are closed.
     toggle(row, i === 0);
 
-    // The picture is on its way before the row opens.
+    // The pictures load when the list comes near. Reaching for a row unpacks its picture, so nothing has to while it opens.
     for (const type of ["pointerenter", "focusin"]) {
-      row.addEventListener(type, () => row.toggleAttribute("data-near", true));
+      row.addEventListener(type, () =>
+        find<HTMLImageElement>("[data-fold] img", row)
+          ?.decode()
+          .catch(() => {})
+      );
     }
 
     find("[data-project-toggle]", row)?.addEventListener("click", () => {
@@ -53,7 +57,6 @@ export function initClientWork() {
 
       cancelAnimationFrame(frame);
       root.style.overflowAnchor = "";
-      list.toggleAttribute("data-touched", true);
       if (fold && before < i) keepInPlace(fold);
       if (rows[before]) toggle(rows[before], false);
       toggle(row, willOpen);
