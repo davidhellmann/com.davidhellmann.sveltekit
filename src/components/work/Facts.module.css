@@ -1,17 +1,17 @@
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-32) var(--space-24);
+  align-items: start;
 }
 
 .facts[data-count="4"] {
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .facts div {
   display: grid;
-  grid-template-columns: 22px 1fr;
+  grid-template-columns: 22px minmax(0, 1fr);
   gap: 2px var(--space-16);
 }
 
@@ -27,7 +27,8 @@
 
 .facts dd {
   font-weight: var(--weight-medium);
-  text-wrap: balance;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .facts a {
@@ -51,8 +52,7 @@
 @media (width <= 1000px) {
   .facts,
   .facts[data-count="4"] {
-    grid-template-columns: 1fr 1fr;
-    justify-content: normal;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
