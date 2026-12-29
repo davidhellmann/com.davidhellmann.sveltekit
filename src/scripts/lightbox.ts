@@ -4,8 +4,13 @@ import "../styles/lightbox.css";
 import { EASE, find, findAll, motion } from "./env.js";
 
 const isNarrow = () => innerWidth <= 790;
+type Slide = NonNullable<PhotoSwipe["currSlide"]>;
+
 /** Height of the bar on a browser window. */
 const BAR = 38;
+/** Space above the picture, or above the bar of its window. */
+const getSpace = () => (isNarrow() ? 76 : 64);
+const HIDE_TIME = 450;
 const getScreen = ({ element }: SlideData) => element?.dataset.zoom;
 /** Whole websites are much taller than the window. */
 const isTall = (slide: SlideData) => getScreen(slide) === "page";
@@ -95,7 +100,7 @@ export function openLightbox(link: HTMLAnchorElement) {
     easing: EASE,
     showHideAnimationType: motion.matches ? "zoom" : "fade",
     showAnimationDuration: 600,
-    hideAnimationDuration: 450,
+    hideAnimationDuration: HIDE_TIME,
     wheelToZoom: false,
     arrowPrev: false,
     arrowNext: false,
@@ -108,9 +113,9 @@ export function openLightbox(link: HTMLAnchorElement) {
     secondaryZoomLevel: ({ itemData, fit }) => (isTall(itemData) ? 1 : Math.max(1, fit * 2)),
     maxZoomLevel: 3,
     paddingFn: (_, slide) => {
-      const bar = getScreen(slide) ? BAR : 0;
-      if (isNarrow()) return { top: 76 + bar, bottom: 84, left: 12, right: 12 };
-      return { top: 64 + bar, bottom: isTall(slide) ? 0 : 64, left: 168, right: 168 };
+      const top = getSpace() + (getScreen(slide) ? BAR : 0);
+      if (isNarrow()) return { top, bottom: 84, left: 12, right: 12 };
+      return { top, bottom: isTall(slide) ? 0 : 64, left: 168, right: 168 };
     }
   });
 
@@ -131,14 +136,46 @@ export function openLightbox(link: HTMLAnchorElement) {
       if (address) address.textContent = slide.data.element?.dataset.host ?? "";
       slide.container.prepend(frame);
     }
-    const bar = (BAR * width) / (slide.width * slide.zoomLevels.initial);
-    slide.container.style.setProperty("--bar", `${bar}px`);
-    Object.assign(frame.style, { width: `${width}px`, height: `${height + bar}px` });
+    frame.style.width = `${width}px`;
+    frame.style.setProperty("--height", `${height}px`);
+    holdBar(slide);
   });
 
   // A website begins at its top, not in the middle.
   lightbox.on("initialZoomPan", ({ slide }) => {
     if (isTall(slide.data)) slide.pan.y = slide.bounds.min.y;
+    slide.container.style.setProperty("--scrolled", "0px");
+  });
+
+  // The bar of the window stays where it is, only the page below it scrolls. What has passed the bar is cut off
+  // (lightbox.css). PhotoSwipe moves and scales the whole slide, so both lengths take its scale out again.
+  const holdBar = (slide: Slide) => {
+    const { opener } = lightbox;
+    if (opener.isClosing || !getScreen(slide.data)) return;
+    const { style } = slide.container;
+    const scale = opener.isOpen ? slide.currZoomLevel / (slide.currentResolution || slide.zoomLevels.initial) : 1;
+    const scrolled = opener.isOpen ? Math.max(0, getSpace() + BAR - slide.pan.y) : 0;
+    style.setProperty("--bar", `${BAR / scale}px`);
+    style.setProperty("--scrolled", `${scrolled / scale}px`);
+  };
+  lightbox.on("zoomPanUpdate", ({ slide }) => holdBar(slide));
+
+  // On the way back to the page the picture becomes whole again, in step with the transition of PhotoSwipe.
+  lightbox.on("close", () => {
+    const slide = lightbox.currSlide;
+    if (!slide || !getScreen(slide.data)) return;
+    const { container, currZoomLevel: before } = slide;
+    const makeWhole = () => {
+      const from = parseFloat(container.style.getPropertyValue("--scrolled"));
+      // The slide shrinks at the same time. Divided by its scale, the bar takes the straight way.
+      const shrink = 1 - slide.currZoomLevel / before;
+      const steps = Array.from({ length: 21 }, (_, i) => `${(from * (1 - i / 20)) / (1 - (shrink * i) / 20)}px`);
+      const [transition] = container.getAnimations();
+      container.style.setProperty("--scrolled", "0px");
+      const animation = container.animate({ "--scrolled": steps }, { duration: HIDE_TIME, easing: EASE });
+      if (transition) animation.startTime = transition.startTime;
+    };
+    container.addEventListener("transitionrun", makeWhole, { once: true });
   });
 
   lightbox.on("uiRegister", () => {
