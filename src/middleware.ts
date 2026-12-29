@@ -10,6 +10,16 @@ const serverTiming = defineMiddleware(async (_, next) => {
   return response;
 });
 
+const security = defineMiddleware(async ({ url }, next) => {
+  // Astro brings an address that calculates pictures. This site has none for it, so nobody can keep the server busy there.
+  if (url.pathname === "/_image") return new Response(null, { status: 404 });
+
+  const response = await next();
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  if (import.meta.env.PROD) response.headers.set("Strict-Transport-Security", "max-age=31536000");
+  return response;
+});
+
 const caching = defineMiddleware(async ({ locals, url }, next) => {
   locals.preview = getPreviewTokens(url);
   const response = await next();
@@ -29,4 +39,16 @@ const caching = defineMiddleware(async ({ locals, url }, next) => {
   return response;
 });
 
-export const onRequest = sequence(serverTiming, caching);
+export const onRequest = sequence(serverTiming, security, caching);
+
+if (import.meta.env.PROD) {
+  // The first visitors come first, then the highlighter gets ready.
+  setTimeout(async () => {
+    try {
+      const { warmUpHighlighter } = await import("#lib/server/shiki.js");
+      await warmUpHighlighter();
+    } catch (error) {
+      console.error("The highlighter could not warm up:", error);
+    }
+  }, 2000).unref();
+}

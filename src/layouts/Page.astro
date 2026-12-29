@@ -60,7 +60,7 @@ const speculation = {
       initSamePage();
       initLogo();
     </script>
-    {import.meta.env.PROD && (
+    {import.meta.env.PROD && !Astro.locals.preview && (
       <script is:inline defer fetchpriority="low" src="https://helge.davidhellmann.com/hello.js" />
     )}
   </body>

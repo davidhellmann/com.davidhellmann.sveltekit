@@ -17,7 +17,6 @@ export function initClientWork() {
 
   const toggle = (row: HTMLElement, isOpen: boolean) => {
     row.dataset.open = String(isOpen);
-    row.toggleAttribute("data-near", true);
     const button = find("[data-project-toggle]", row);
     if (button) button.ariaExpanded = String(isOpen);
   };
@@ -39,9 +38,12 @@ export function initClientWork() {
   };
 
   for (const [i, row] of rows.entries()) {
+    // Without JavaScript every project is open, so the page itself tells no one that some are closed.
+    toggle(row, i === 0);
+
     // The picture is on its way before the row opens.
     for (const type of ["pointerenter", "focusin"]) {
-      row.addEventListener(type, () => row.toggleAttribute("data-near", true), { once: true });
+      row.addEventListener(type, () => row.toggleAttribute("data-near", true));
     }
 
     find("[data-project-toggle]", row)?.addEventListener("click", () => {

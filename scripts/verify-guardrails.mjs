@@ -47,10 +47,16 @@ function checkSource() {
     }
     if (file.endsWith(".astro") && /<style[\s>]/.test(text)) report("styles belong into a CSS Module");
 
+    if (/^src\/(?:components|views)\//.test(file) && file !== "src/components/Header.astro") {
+      if (/^\s*import (?!type\b).*["'][^"']*\/(?:graphql\/|routes\/load-)/m.test(text)) {
+        report("pages load the data and hand it over, only Header.astro loads its counts itself");
+      }
+    }
+
     const inBrowser = file.startsWith("src/scripts/")
       ? text
       : [...text.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code).join("\n");
-    if (/#lib\/(?:server|graphql|content)\/|["'](?:shiki|node-html-parser|gql\.tada)["']/.test(inBrowser)) {
+    if (/["'][^"']*\/(?:server|graphql|content)\/|["'](?:shiki|node-html-parser|gql\.tada)["']/.test(inBrowser)) {
       report("server code must not reach the browser");
     }
     for (const [, name] of inBrowser.matchAll(/import .* from ["'](.*\/(?:belt|lightbox)\.js)["']/g)) {

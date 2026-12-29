@@ -20,7 +20,7 @@
 
 .head small {
   align-self: start;
-  font-family: var(--font-mono);
+  font-family: var(--font-digits);
   font-size: var(--text-2xs);
 }
 

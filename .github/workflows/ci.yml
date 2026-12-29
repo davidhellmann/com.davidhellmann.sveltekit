@@ -35,5 +35,9 @@ jobs:
       - name: Start the build with production packages only
         run: |
           pnpm prune --prod
+          ASTRO_NODE_AUTOSTART=disabled node --input-type=module -e '
+            import { globSync } from "node:fs";
+            for (const file of globSync("build/server/**/*.mjs")) await import(`./${file}`);
+          '
           HOST=127.0.0.1 PORT=3999 node build &
           curl --silent --output /dev/null --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:3999/robots.txt

@@ -23,5 +23,4 @@ Read only when the task enters that branch:
 
 - **UI, layout, or styling changes:** read [DESIGN.md](DESIGN.md) and run an independent browser verification pass against `pnpm preview` across narrow and wide viewports before calling the change done. The Elyx files and the logo are in [design/](design/README.md).
 - **Deployment work:** check [docs/forge-node-deployment.md](docs/forge-node-deployment.md) against current `astro.config.mjs` and `package.json`.
-- **Planning what comes next, or finishing a point on the list:** read and update [docs/open-points.md](docs/open-points.md).
 - **Continuing a tracked effort or external tracker workflow:** check `.scratch/<slug>/` and [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).

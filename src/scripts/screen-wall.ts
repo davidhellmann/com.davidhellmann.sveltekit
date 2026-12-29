@@ -8,13 +8,22 @@ export function initScreenWall() {
 
   if (wall && cut && more) {
     const sheets = findAll("[data-zoom]", cut);
-    // What lies below the cut cannot be seen, so the keyboard skips it as well.
-    const bottom = cut.getBoundingClientRect().bottom - 80;
-    const isShort = cut.scrollHeight <= cut.clientHeight + 80;
-    wall.toggleAttribute("data-open", isShort);
-    for (const sheet of sheets) sheet.inert = !isShort && sheet.getBoundingClientRect().top > bottom;
+    let width = 0;
+    // What lies below the cut cannot be seen, so the keyboard skips it as well. Turning a phone moves the cut.
+    const measure = () => {
+      if (width === innerWidth) return;
+      width = innerWidth;
+      wall.toggleAttribute("data-open", false);
+      const bottom = cut.getBoundingClientRect().bottom - 80;
+      const isShort = cut.scrollHeight <= cut.clientHeight + 80;
+      wall.toggleAttribute("data-open", isShort);
+      for (const sheet of sheets) sheet.inert = !isShort && sheet.getBoundingClientRect().top > bottom;
+    };
+    measure();
+    addEventListener("resize", measure);
 
     more.addEventListener("click", () => {
+      removeEventListener("resize", measure);
       const from = cut.clientHeight;
       for (const sheet of sheets) sheet.inert = false;
       wall.toggleAttribute("data-open", true);

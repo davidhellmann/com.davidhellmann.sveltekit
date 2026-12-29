@@ -6,10 +6,21 @@ describe("isSlug", () => {
     expect(isSlug(slug)).toBe(true);
   });
 
-  it.each(["", "*", "a*", ":notempty:", ":empty:", "not", "NOT", "or", "a,b", "a b", "favicon.ico", "../x"])(
-    "stops %j",
-    (slug) => {
-      expect(isSlug(slug)).toBe(false);
-    }
-  );
+  it.each([
+    "",
+    "*",
+    "a*",
+    ":notempty:",
+    ":empty:",
+    "not",
+    "NOT",
+    "or",
+    "a,b",
+    "a b",
+    "favicon.ico",
+    "../x",
+    "a".repeat(256)
+  ])("stops %j", (slug) => {
+    expect(isSlug(slug)).toBe(false);
+  });
 });

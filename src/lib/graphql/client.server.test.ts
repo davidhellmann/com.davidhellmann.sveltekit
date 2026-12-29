@@ -6,6 +6,7 @@ import {
   CmsBusyError,
   executeCmsQuery,
   FRESH_TTL_MS,
+  MAX_EMPTY_ENTRIES,
   PATIENCE_MS,
   SHORT_PATIENCE_MS,
   STALE_TTL_MS,
@@ -150,6 +151,24 @@ describe("CMS GraphQL client & SWR cache", () => {
     const visit = executeCmsQuery(SampleQuery, { limit: 3 });
     await vi.advanceTimersByTimeAsync(SHORT_PATIENCE_MS);
     expect((await visit).entryCount).toBe(3);
+  });
+
+  it("never lets answers without entries push out a real page", async () => {
+    const fetchMock = mockFetchJson({ data: { entries: [{ title: "Real" }] } });
+    vi.stubGlobal("fetch", fetchMock);
+    await executeCmsQuery(SampleQuery, { limit: 0 });
+
+    const emptyMock = mockFetchJson({ data: { entries: [] } });
+    vi.stubGlobal("fetch", emptyMock);
+    for (let limit = 1; limit <= 600; limit++) await executeCmsQuery(SampleQuery, { limit });
+    expect(emptyMock).toHaveBeenCalledTimes(600);
+
+    await executeCmsQuery(SampleQuery, { limit: 0 });
+    await executeCmsQuery(SampleQuery, { limit: 600 });
+    await executeCmsQuery(SampleQuery, { limit: 601 - MAX_EMPTY_ENTRIES });
+    expect(emptyMock).toHaveBeenCalledTimes(600);
+    await executeCmsQuery(SampleQuery, { limit: 1 });
+    expect(emptyMock).toHaveBeenCalledTimes(601);
   });
 
   it("shares a running preview request, but never keeps its answer", async () => {
