@@ -16,7 +16,7 @@ interface Props {
 const facts = Astro.props.facts.filter(({ value }) => value);
 ---
 
-<dl class={styles.facts} data-count={facts.length}>
+<dl class={styles.facts}>
   {facts.map(({ icon, label, value, href }) => (
     <div>
       <Icon name={icon} size={22} />
