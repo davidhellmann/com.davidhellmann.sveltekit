@@ -118,6 +118,7 @@
     [data-belt-prev],
     [data-belt-next],
     [data-copy],
+    [data-aperture],
     [data-code-switch] {
       display: none !important;
     }

@@ -18,10 +18,7 @@ export function initOutline() {
     const mark = (index: number) => {
       if (index === current) return;
       current = index;
-      links.forEach((link, i) => {
-        if (i === index) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
+      for (const link of links) link.ariaCurrent = link === links[index] ? "location" : null;
       label.textContent = links[index]?.textContent?.trim() ?? title;
     };
 
@@ -33,8 +30,8 @@ export function initOutline() {
     };
     const request = () => (frame ||= requestAnimationFrame(update));
 
-    const fold = (isOpen: boolean) => toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.addEventListener("click", () => fold(toggle.getAttribute("aria-expanded") !== "true"));
+    const fold = (isOpen: boolean) => (toggle.ariaExpanded = String(isOpen));
+    toggle.addEventListener("click", () => fold(toggle.ariaExpanded !== "true"));
     document.addEventListener("pointerdown", ({ target }) => {
       if (!outline.contains(target as Node)) fold(false);
     });
