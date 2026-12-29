@@ -21,6 +21,33 @@
   pointer-events: auto;
 }
 
+/*
+ * Milky glass over the page while the menu is open, as in the header, with the button above it. It lies on the page and
+ * not on the window (Chrome on iPhones, see Header.module.css), so menus.ts puts it where people are.
+ */
+.glass {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: var(--color-haze);
+  backdrop-filter: var(--blur-haze);
+  opacity: 0;
+  transition:
+    opacity var(--time-quick) ease-out,
+    display var(--time-quick) allow-discrete;
+}
+
+.quick:has(:popover-open) .glass {
+  display: block;
+  opacity: 1;
+}
+
+@starting-style {
+  .quick:has(:popover-open) .glass {
+    opacity: 0;
+  }
+}
+
 /* The dark sister of the light buttons: the same light from above. The fine edge shows it on dark pictures. */
 .button {
   --color-print: oklch(var(--shine) / 0.2);
