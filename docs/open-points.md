@@ -13,6 +13,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Prüfen
 
+- [ ] iPhone: Die Kopfzeile fehlte dort auf der Startseite, vermutlich nach einem Seitenwechsel. Sie nimmt dort nicht mehr am eigenen Übergang teil. Auf dem echten Gerät nachsehen, ob es hilft.
 - [ ] Safari, Firefox und ein echtes Handy, bisher wurde nur in Chromium geprüft.
 - [ ] Projektstapel und Scrollfenster mit echtem Mausrad und Trackpad.
 - [ ] PageSpeed für Startseite und eine Projektseite, dazu ein Trace beim Scrollen durch den Projektstapel.
