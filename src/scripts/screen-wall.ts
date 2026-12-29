@@ -3,8 +3,8 @@ import { EASE, find, findAll, motion } from "./env.js";
 /** Cuts the wall of pages off and opens it. */
 export function initScreenWall() {
   const wall = find("[data-wall]");
-  const cut = wall && find("[data-wall-cut]", wall);
-  const more = wall && find("[data-wall-more]", wall);
+  const cut = find("[data-wall-cut]");
+  const more = find("[data-wall-more]");
 
   if (wall && cut && more) {
     const sheets = findAll("[data-zoom]", cut);

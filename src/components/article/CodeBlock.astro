@@ -28,25 +28,22 @@ const { id, title, language, html, description } = Astro.props;
 </figure>
 <script>
   import { initCodeTheme } from "../../scripts/code-theme.js";
-  import { find, findAll } from "../../scripts/env.js";
+  import { find, findAll, wait } from "../../scripts/env.js";
 
   initCodeTheme();
 
   for (const block of findAll("[data-code-block]")) {
     const button = find<HTMLButtonElement>("[data-copy]", block);
     const name = button?.ariaLabel ?? "";
-    let timer: number;
 
     button?.addEventListener("click", async () => {
       const code = findAll("[data-line]", block).map((line) => line.textContent);
       await navigator.clipboard.writeText(code.join("\n"));
       button.dataset.copy = "done";
       button.ariaLabel = "Copied";
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        button.dataset.copy = "";
-        button.ariaLabel = name;
-      }, 1600);
+      await wait(1600);
+      button.dataset.copy = "";
+      button.ariaLabel = name;
     });
   }
 </script>

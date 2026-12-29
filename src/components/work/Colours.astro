@@ -31,16 +31,15 @@ interface Props {
   })}
 </ul>
 <script>
-  import { findAll } from "../../scripts/env.js";
+  import { findAll, wait } from "../../scripts/env.js";
 
   for (const chip of findAll<HTMLButtonElement>("[data-copy-colour]")) {
-    let timer: number;
     chip.disabled = false;
     chip.addEventListener("click", async () => {
       await navigator.clipboard.writeText(chip.dataset.copyColour ?? "");
       chip.toggleAttribute("data-copied", true);
-      clearTimeout(timer);
-      timer = window.setTimeout(() => chip.toggleAttribute("data-copied", false), 1400);
+      await wait(1400);
+      chip.toggleAttribute("data-copied", false);
     });
   }
 </script>

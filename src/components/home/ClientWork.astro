@@ -1,5 +1,5 @@
 ---
-/* Client projects to open, the first one is (src/scripts/client-work.ts). */
+/* Client projects to open, one at a time (src/scripts/client-work.ts). */
 import { getImages } from "#lib/content/images.js";
 import { readWork } from "#lib/content/work.js";
 import type { WorkCardEntry } from "#lib/types/content.js";
@@ -37,7 +37,7 @@ const projects = entries.map((entry) => {
   {projects.map(({ id, name, year, href, image, facts }, i) => (
     <li data-project data-open={i === 0}>
       <h3>
-        <button type="button" class={styles.row} aria-controls={id} data-project-toggle>
+        <button type="button" class={styles.row} aria-controls={id}>
           <span class={styles.year}>{year}</span>
           <span class={styles.name}>{name}</span>
           {image && <Asset class={styles.thumb} image={image} sizes="90px" alt="" />}

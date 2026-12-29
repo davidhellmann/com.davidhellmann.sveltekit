@@ -3,7 +3,7 @@ import { find, findAll } from "./env.js";
 /** Pointing at a company in the list or at its name shows its part of the bar in colour and says how long it was. */
 export function initCareer() {
   const root = find("[data-career]");
-  const detail = root && find("[data-career-detail]", root);
+  const detail = find("[data-career-detail]");
   if (!root || !detail) return;
 
   const items = findAll("[data-job]", root);

@@ -1,34 +1,57 @@
-import { find, findAll, motion } from "./env.js";
+import { find, findAll, motion, wait } from "./env.js";
+
+/** As long as a row takes to open (`--time-medium`). */
+const DURATION = 500;
+
+const isOpen = ({ dataset }: HTMLElement) => dataset.open === "true";
+const toggle = (row: HTMLElement, willOpen: boolean) => {
+  row.dataset.open = String(willOpen);
+  const button = find("button", row);
+  if (button) button.ariaExpanded = String(willOpen);
+};
 
 /**
- * Every project opens where it stands and the others stay as they are, so nothing above the pointer ever moves. When it
- * is open, the page scrolls once, just as far as it takes to see it.
+ * Closes a project above the one that was clicked, and the page scrolls along. A page only scrolls by whole pixels, so
+ * the project shrinks by whole pixels as well. With fractions all words below would tremble.
  */
+function closeAbove(row: HTMLElement) {
+  const { style: page } = document.documentElement;
+  const { style, offsetHeight } = find("[data-fold]", row) ?? row;
+  const start = performance.now();
+  let height = offsetHeight;
+  page.overflowAnchor = style.transition = "none";
+  toggle(row, false);
+
+  const step = () => {
+    const rest = motion.matches ? Math.max(0, 1 - (performance.now() - start) / DURATION) : 0;
+    const next = Math.round(offsetHeight * rest ** 4);
+    style.gridTemplateRows = `${next}px`;
+    scrollBy({ top: next - height, behavior: "instant" });
+    height = next;
+    if (next) requestAnimationFrame(step);
+    else page.overflowAnchor = style.cssText = "";
+  };
+  step();
+}
+
+/** At most one project is open. It opens where it stands, then the page scrolls as far as it takes to see it. */
 export function initClientWork() {
-  for (const [i, row] of findAll("[data-client-work] [data-project]").entries()) {
-    const button = find("[data-project-toggle]", row);
-    const fold = find("[data-fold]", row);
-    if (!button || !fold) continue;
+  const rows = findAll("[data-client-work] [data-project]");
 
+  for (const [i, row] of rows.entries()) {
     // Without JavaScript every project is open, so the page itself tells no one that some are closed.
-    button.ariaExpanded = String(i === 0);
+    toggle(row, !i);
 
-    // The pictures load when the list comes near. Reaching for a row unpacks its picture, so nothing has to while it opens.
-    for (const type of ["pointerenter", "focusin"]) {
-      row.addEventListener(type, () => {
-        find<HTMLImageElement>("img", fold)
-          ?.decode()
-          .catch(() => {});
-      });
-    }
+    find("button", row)?.addEventListener("click", async () => {
+      const open = rows.findIndex(isOpen);
+      const other = rows[open];
+      toggle(row, open !== i);
+      if (other && open < i) closeAbove(other);
+      else if (other) toggle(other, false);
 
-    button.addEventListener("click", async () => {
-      const isOpen = row.dataset.open !== "true";
-      row.dataset.open = button.ariaExpanded = String(isOpen);
-      await Promise.allSettled(fold.getAnimations().map(({ finished }) => finished));
-      if (isOpen && row.dataset.open === "true") {
-        row.scrollIntoView({ block: "nearest", behavior: motion.matches ? "smooth" : "instant" });
-      }
+      const { matches: isMoving } = motion;
+      if (isMoving) await wait(DURATION);
+      if (isOpen(row)) row.scrollIntoView({ block: "nearest", behavior: isMoving ? "smooth" : "instant" });
     });
   }
 }
