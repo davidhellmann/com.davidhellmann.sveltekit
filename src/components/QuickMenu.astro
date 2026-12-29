@@ -13,20 +13,22 @@ const { pathname } = Astro.url;
 
 <div class={styles.quick} data-quick>
   <div class={styles.glass} data-quick-glass></div>
-  <button class={styles.button} type="button" popovertarget="quick-menu" aria-label="Quick menu">
-    <Icon name="menu" size={22} />
-    <Icon name="close" size={22} />
-  </button>
-  <nav class={styles.menu} id="quick-menu" aria-label="Quick menu" popover>
-    {pages.map(({ name, href, icon }, i) => (
-      <a
-        href={href}
-        aria-current={isWithin(pathname, href) ? "page" : undefined}
-        style={`--i: ${pages.length - 1 - i}`}
-      >
-        <span>{name}</span>
-        <i class="raised">{icon && <Icon name={icon} size={18} />}</i>
-      </a>
-    ))}
-  </nav>
+  <div class={styles.place}>
+    <button class={styles.button} type="button" popovertarget="quick-menu" aria-label="Quick menu">
+      <Icon name="menu" size={22} />
+      <Icon name="close" size={22} />
+    </button>
+    <nav class={styles.menu} id="quick-menu" aria-label="Quick menu" popover>
+      {pages.map(({ name, href, icon }, i) => (
+        <a
+          href={href}
+          aria-current={isWithin(pathname, href) ? "page" : undefined}
+          style={`--i: ${pages.length - 1 - i}`}
+        >
+          <span>{name}</span>
+          <i class="raised">{icon && <Icon name={icon} size={18} />}</i>
+        </a>
+      ))}
+    </nav>
+  </div>
 </div>
