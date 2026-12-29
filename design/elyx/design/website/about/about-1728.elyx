@@ -1,7 +1,7 @@
 use "resources/fonts/Figtree-var.ttf"
 use "resources/fonts/Inter-var.ttf"
 
-import "resources/images/ink/david-glasses.png" as ink
+import "resources/images/ink/david.png" as ink
 import "../../system/tokens/colors.elyx" as c
 import "../../system/tokens/space.elyx" as space
 import "../../system/tokens/radius.elyx" as rad

@@ -1,6 +1,6 @@
 use "resources/fonts/Figtree-var.ttf"
 
-import "resources/images/ink/david-glasses.png" as ink
+import "resources/images/ink/david.png" as ink
 import "resources/images/about/LEICA-Q3-43_L1003217.jpg" as picLEICAQ343L1003217
 import "resources/images/about/LEICA-Q3-43_L1003219.jpg" as picLEICAQ343L1003219
 import "resources/images/about/LEICA-Q3-43_L1003283.jpg" as picLEICAQ343L1003283
