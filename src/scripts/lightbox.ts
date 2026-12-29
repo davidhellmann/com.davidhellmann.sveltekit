@@ -1,7 +1,7 @@
 import PhotoSwipe, { type SlideData } from "photoswipe";
 import "photoswipe/style.css";
 import "../styles/lightbox.css";
-import { EASE, find, findAll, motion } from "./env.js";
+import { EASE, find, findAll, motion, wait } from "./env.js";
 
 const isNarrow = () => innerWidth <= 790;
 type Slide = NonNullable<PhotoSwipe["currSlide"]>;
@@ -11,6 +11,8 @@ const BAR = 38;
 /** Space above the picture, or above the bar of its window. */
 const getSpace = () => (isNarrow() ? 76 : 64);
 const HIDE_TIME = 450;
+/** The card with the camera values has as good as faded by then (`--time-quick`). */
+const CARD_TIME = 160;
 const getScreen = ({ element }: SlideData) => element?.dataset.zoom;
 /** Whole websites are much taller than the window. */
 const isTall = (slide: SlideData) => getScreen(slide) === "page";
@@ -85,7 +87,12 @@ function fillStrip(strip: HTMLElement, lightbox: PhotoSwipe, slides: readonly Sl
 }
 
 /** Opens an image large, together with all others of the page. */
-export function openLightbox(link: HTMLAnchorElement) {
+export async function openLightbox(link: HTMLAnchorElement) {
+  // A second click while the card leaves.
+  if ("opening" in link.dataset) return;
+  link.dataset.opening = "";
+  if (find("[data-card]", link)?.checkVisibility()) await wait(CARD_TIME);
+
   const links = getLinks(link);
   const slides = links.map(toSlide);
   const panel = find<HTMLTemplateElement>("template[data-lightbox-panel]");
@@ -219,6 +226,7 @@ export function openLightbox(link: HTMLAnchorElement) {
   for (const type of ["scroll", "resize"]) addEventListener(type, place);
   lightbox.on("destroy", () => {
     root.style.overflow = "";
+    delete link.dataset.opening;
     for (const type of ["scroll", "resize"]) removeEventListener(type, place);
   });
 

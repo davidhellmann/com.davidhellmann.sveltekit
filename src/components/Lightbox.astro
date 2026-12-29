@@ -43,7 +43,7 @@ import styles from "./Lightbox.module.css";
     event.preventDefault();
     try {
       const { openLightbox } = await load();
-      openLightbox(link);
+      await openLightbox(link);
     } catch {
       // The site was updated since this page was opened, and the code has another address now.
       location.href = link.href;

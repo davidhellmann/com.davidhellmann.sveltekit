@@ -1,5 +1,5 @@
 ---
-/* Camera values of a photo, shown on hover. */
+/* Camera values of a photo, shown on hover. They leave before the photo opens (src/scripts/lightbox.ts). */
 import type { PhotoData } from "#lib/content/photos.js";
 import styles from "./ExifCard.module.css";
 
@@ -17,7 +17,7 @@ const values = [
 ---
 
 {values.length === 4 && (
-  <span class={styles.card}>
+  <span class={styles.card} data-card>
     {values.map(([name, value]) => (
       <span>
         <small>{name}</small>
