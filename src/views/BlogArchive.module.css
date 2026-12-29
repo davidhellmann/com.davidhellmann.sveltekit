@@ -62,6 +62,8 @@
     z-index: 1;
     padding: var(--space-12) 0;
     background: var(--color-paper);
+    /* Reaches over the edge of the window: iPhones place it a pixel or two too low while scrolling. */
+    box-shadow: 0 -16px var(--color-paper);
     font-size: var(--text-2xl);
   }
 }
