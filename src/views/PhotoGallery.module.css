@@ -49,7 +49,6 @@
 .zoom {
   height: 100%;
   border-radius: var(--radius-image);
-  corner-shape: var(--corner);
 }
 
 .zoom img {

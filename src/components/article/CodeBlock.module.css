@@ -1,7 +1,6 @@
 .code {
   scroll-margin-top: var(--space-24);
   border-radius: var(--radius-card);
-  corner-shape: var(--corner);
   background: var(--code-fill);
   box-shadow: var(--code-shadow);
   outline: 2px solid transparent;
@@ -23,7 +22,6 @@
   padding: 0 var(--space-12) 0 var(--space-24);
   border-bottom: 1px solid var(--code-line);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  corner-shape: var(--corner);
   background: var(--code-head);
   color: var(--code-title);
 }

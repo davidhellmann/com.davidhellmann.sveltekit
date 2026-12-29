@@ -3,6 +3,8 @@
   *::before,
   *::after {
     box-sizing: border-box;
+    /* Not inherited, so it stands here once for everything that has a border-radius. */
+    corner-shape: var(--corner);
   }
 
   :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre) {

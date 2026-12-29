@@ -7,7 +7,6 @@
   padding-bottom: var(--gap-section);
   overflow-x: clip;
   border-radius: 0 0 var(--radius-paper) var(--radius-paper);
-  corner-shape: var(--corner);
   background: var(--color-paper);
   --radius-paper: 34px;
 }

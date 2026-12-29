@@ -186,7 +186,6 @@
   overflow: visible;
   border: 0;
   border-radius: var(--radius-card);
-  corner-shape: var(--corner);
   background: var(--fill-card);
   box-shadow: var(--shadow-card), var(--shadow-deep);
   color: var(--color-ink);
@@ -215,7 +214,6 @@
 .menu a,
 .glide {
   border-radius: calc(var(--radius-card) - var(--pad-card) * var(--corner-inset));
-  corner-shape: var(--corner);
 }
 
 .menu a {

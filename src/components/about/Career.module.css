@@ -49,7 +49,6 @@
   height: var(--logo);
   padding: 13px;
   border-radius: var(--radius-window);
-  corner-shape: var(--corner);
   background: var(--color-white);
 }
 
@@ -121,7 +120,6 @@
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-image);
-  corner-shape: var(--corner);
   transition: translate var(--time-medium) var(--ease);
 }
 
@@ -196,7 +194,7 @@
   .logo {
     grid-row: 1 / 4;
     padding: var(--space-8);
-    border-radius: var(--radius-photo);
+    border-radius: var(--radius-image);
   }
 
   .company {

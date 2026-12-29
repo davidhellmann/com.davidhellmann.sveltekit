@@ -110,7 +110,6 @@
   inset: 6px;
   border: 2px solid var(--color-white);
   border-radius: calc(var(--radius-stage) - 6px);
-  corner-shape: var(--corner);
   pointer-events: none;
 }
 

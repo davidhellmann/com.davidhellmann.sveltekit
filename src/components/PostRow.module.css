@@ -43,8 +43,7 @@
 .images img {
   width: 105px;
   height: 70px;
-  border-radius: var(--radius-photo);
-  corner-shape: var(--corner);
+  border-radius: var(--radius-image);
   object-fit: cover;
 }
 

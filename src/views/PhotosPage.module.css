@@ -95,8 +95,7 @@
 .images img {
   width: 128px;
   height: 160px;
-  border-radius: var(--radius-photo);
-  corner-shape: var(--corner);
+  border-radius: var(--radius-image);
   object-fit: cover;
 }
 

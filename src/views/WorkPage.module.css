@@ -86,8 +86,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--radius-photo);
-  corner-shape: var(--corner);
+  border-radius: var(--radius-image);
   background: var(--color-mist);
   box-shadow: 0 0 0 1px oklch(var(--shade) / 0.05);
   pointer-events: none;
@@ -115,7 +114,7 @@
 }
 
 .list [data-preview="on"] .view {
-  border-radius: var(--radius-photo);
+  border-radius: var(--radius-image);
   box-shadow:
     0 0 0 1px oklch(var(--shade) / 0.05),
     0 3px 6px -1.5px oklch(var(--shade) / 0.08),

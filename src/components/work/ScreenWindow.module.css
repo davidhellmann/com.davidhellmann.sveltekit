@@ -4,7 +4,6 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-window);
-  corner-shape: var(--corner);
   background: var(--color-mist);
   box-shadow: var(--shadow-window);
   cursor: pointer;
@@ -25,6 +24,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--color-dot);
 }
 

@@ -7,7 +7,6 @@
   overflow: hidden;
   container-type: inline-size;
   border-radius: var(--radius-stage);
-  corner-shape: var(--corner);
   background: var(--fill);
   box-shadow: var(--shadow-tile);
   transition:
@@ -45,7 +44,6 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  corner-shape: inherit;
   box-shadow: inset 0 0 0 1px oklch(var(--shine) / 0.14);
   pointer-events: none;
 }

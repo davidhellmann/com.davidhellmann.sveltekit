@@ -22,7 +22,6 @@
   height: 192px;
   padding: var(--pad-card);
   border-radius: var(--radius-card);
-  corner-shape: var(--corner);
   background: var(--fill-card);
   box-shadow: var(--shadow-card);
   transition:
@@ -39,8 +38,7 @@
   width: 144px;
   height: 168px;
   object-fit: cover;
-  border-radius: var(--radius-photo);
-  corner-shape: var(--corner);
+  border-radius: var(--radius-image);
 }
 
 .card > span {

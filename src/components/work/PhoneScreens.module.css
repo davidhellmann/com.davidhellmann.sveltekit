@@ -87,6 +87,7 @@
   width: 30.8%;
   height: 64%;
   border-radius: 99px;
+  corner-shape: round;
   background: oklch(0% 0 0);
 }
 
@@ -109,7 +110,7 @@
   place-items: center;
   width: 100%;
   height: calc(var(--w) * 0.12);
-  border-radius: calc(var(--w) * 0.04);
+  border-radius: calc(var(--w) * 0.04 * var(--corner-grow));
   background: var(--color-white);
   font-size: calc(var(--w) * 0.05);
   font-weight: var(--weight-medium);

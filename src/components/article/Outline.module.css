@@ -128,7 +128,6 @@
   .outline {
     top: var(--space-12);
     border-radius: var(--radius-card);
-    corner-shape: var(--corner);
     background: var(--fill-card);
     box-shadow: var(--shadow-card);
   }

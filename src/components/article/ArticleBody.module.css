@@ -96,8 +96,7 @@
 
 .image,
 .image:focus-visible {
-  border-radius: var(--radius-window);
-  corner-shape: var(--corner);
+  border-radius: var(--radius-image);
 }
 
 .quote {

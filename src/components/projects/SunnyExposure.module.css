@@ -15,7 +15,7 @@
   grid-template: auto 1fr auto / 1fr auto;
   align-items: center;
   padding: calc(16 * var(--u)) calc(20 * var(--u));
-  border-radius: calc(16 * var(--u));
+  border-radius: calc(16 * var(--u) * var(--corner-grow));
   background: linear-gradient(165deg, oklch(88% 0.035 120), oklch(77% 0.04 122));
   box-shadow:
     0 0 0 calc(5 * var(--u)) oklch(13% 0.005 262),
@@ -73,7 +73,7 @@
   position: absolute;
   inset: auto calc(28 * var(--u)) calc(24 * var(--u));
   height: calc(32 * var(--u));
-  border-radius: calc(8 * var(--u));
+  border-radius: calc(8 * var(--u) * var(--corner-grow));
   background:
     linear-gradient(90deg, oklch(10% 0 0 / 0.95), transparent 35% 65%, oklch(10% 0 0 / 0.95)),
     repeating-linear-gradient(
@@ -102,7 +102,7 @@
 
     inset: calc(14 * var(--u)) calc(14 * var(--u)) calc(56 * var(--u));
     padding: calc(12 * var(--u));
-    border-radius: calc(10 * var(--u));
+    border-radius: calc(10 * var(--u) * var(--corner-grow));
   }
 
   .sun {

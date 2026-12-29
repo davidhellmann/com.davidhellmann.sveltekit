@@ -17,7 +17,6 @@
   rotate: var(--tilt);
   translate: 0 var(--drop);
   border-radius: var(--print-radius);
-  corner-shape: var(--corner);
   background: var(--fill-card);
   box-shadow: var(--shadow-card);
   transition:
@@ -30,7 +29,6 @@
   height: var(--print-height);
   object-fit: cover;
   border-radius: var(--print-inner-radius);
-  corner-shape: var(--corner);
 }
 
 /* Six positions that repeat: every print lies a little differently. */

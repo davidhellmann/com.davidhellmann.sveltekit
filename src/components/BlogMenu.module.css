@@ -79,7 +79,6 @@
   position: absolute;
   inset: 0;
   border-radius: var(--radius-card);
-  corner-shape: var(--corner);
   background: var(--fill-card);
   box-shadow: var(--shadow-card);
 }
@@ -112,7 +111,6 @@
 .glide,
 .mark {
   border-radius: var(--radius-round);
-  corner-shape: var(--corner);
 }
 
 .cells a {

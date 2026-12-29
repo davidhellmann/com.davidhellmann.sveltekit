@@ -110,12 +110,13 @@
     --control-size: 44px;
 
     /* Corners. Browsers with corner-shape get the squircle values below.
-       A shape inside another: its radius = outer radius - distance * --corner-inset. */
+       A shape inside another: its radius = outer radius - distance * --corner-inset.
+       A radius inside a drawing has no token, it is multiplied by --corner-grow. */
     --corner: round;
     --corner-inset: 0.7;
-    --radius-image: 10px;
+    --corner-grow: 1;
+    --radius-image: 12px;
     --radius-small: 8px;
-    --radius-photo: 12px;
     --radius-window: 16px;
     --radius-icon: 17px;
     --radius-card: 20px;
@@ -239,14 +240,15 @@
     :root {
       --corner: superellipse(2.1);
       --corner-inset: 1.15;
-      --radius-image: 18px;
+      --corner-grow: 1.7;
+      --radius-image: 20px;
       --radius-small: 13px;
-      --radius-photo: 20px;
       --radius-window: 28px;
       --radius-icon: 29px;
       --radius-card: 34px;
       --radius-tab: 44px;
       --radius-stage: 58px;
+      --radius-dock: 48px;
     }
   }
 

@@ -17,7 +17,6 @@
   margin-top: calc(-1 * var(--space-12));
   padding: calc(var(--space-12) + 5px) var(--space-16) 5px;
   border-radius: 0 0 var(--radius-small) var(--radius-small);
-  corner-shape: var(--corner);
   background: var(--color-tab);
   color: var(--color-muted);
   font-family: var(--font-mono);

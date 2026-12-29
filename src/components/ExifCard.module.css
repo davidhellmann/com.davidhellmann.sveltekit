@@ -12,7 +12,6 @@
   column-gap: var(--space-48);
   padding: 0 var(--space-12);
   border-radius: calc(var(--radius-image) - var(--distance) * var(--corner-inset));
-  corner-shape: var(--corner);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: var(--text-3xs);

@@ -33,7 +33,6 @@
   object-fit: cover;
   object-position: top;
   border-radius: var(--radius-small);
-  corner-shape: var(--corner);
   box-shadow: var(--shadow-thumb);
   transition:
     opacity 300ms 100ms,
@@ -128,7 +127,6 @@
   min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-window);
-  corner-shape: var(--corner);
   background: var(--color-white);
   box-shadow: var(--shadow-window);
 }
@@ -146,6 +144,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--color-dot);
   box-shadow:
     11px 0 var(--color-dot),
@@ -248,7 +247,7 @@
 
   .window {
     flex: none;
-    border-radius: var(--radius-photo);
+    border-radius: var(--radius-image);
   }
 
   .dots {

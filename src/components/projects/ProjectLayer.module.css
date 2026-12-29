@@ -7,7 +7,7 @@
   width: calc(var(--w) * var(--u));
   max-width: none;
   height: calc(var(--h) * var(--u));
-  border-radius: calc(var(--r) * var(--u));
+  border-radius: calc(var(--r) * var(--u) * var(--corner-grow));
 }
 
 .layer[hidden] {
@@ -31,7 +31,7 @@ img.layer {
   content: "";
   position: absolute;
   inset: max(1px, 2.5 * var(--u));
-  border-radius: calc(var(--r) * var(--u) - max(1px, 2.5 * var(--u)));
+  border-radius: calc(var(--r) * var(--u) * var(--corner-grow) - max(1px, 2.5 * var(--u)) * var(--corner-inset));
   background: var(--color-black);
 }
 
@@ -44,6 +44,7 @@ img.layer {
   width: 26%;
   aspect-ratio: 76 / 22;
   border-radius: 99px;
+  corner-shape: round;
   background: var(--color-black);
 }
 
@@ -77,6 +78,7 @@ img.layer {
   width: calc(8 * var(--u));
   height: calc(8 * var(--u));
   border-radius: 50%;
+  corner-shape: round;
   background: var(--color-dot);
 }
 
@@ -126,7 +128,7 @@ img.layer {
     left: calc(var(--X) * var(--u));
     width: calc(var(--W) * var(--u));
     height: calc(var(--H) * var(--u));
-    border-radius: calc(var(--R) * var(--u));
+    border-radius: calc(var(--R) * var(--u) * var(--corner-grow));
   }
 
   .late.browser {
@@ -149,7 +151,7 @@ img.layer {
   }
 
   .late::before {
-    border-radius: calc(var(--R) * var(--u) - max(1px, 2.5 * var(--u)));
+    border-radius: calc(var(--R) * var(--u) * var(--corner-grow) - max(1px, 2.5 * var(--u)) * var(--corner-inset));
   }
 }
 
@@ -159,11 +161,11 @@ img.layer {
     left: calc(var(--X) * var(--u));
     width: calc(var(--W) * var(--u));
     height: calc(var(--H) * var(--u));
-    border-radius: calc(var(--R) * var(--u));
+    border-radius: calc(var(--R) * var(--u) * var(--corner-grow));
   }
 
   .early::before {
-    border-radius: calc(var(--R) * var(--u) - max(1px, 2.5 * var(--u)));
+    border-radius: calc(var(--R) * var(--u) * var(--corner-grow) - max(1px, 2.5 * var(--u)) * var(--corner-inset));
   }
 
   .early.wideOnly {

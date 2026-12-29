@@ -15,7 +15,6 @@
 /* The preview is a small picture that PhotoSwipe scales up, --scale takes that out of its corners. */
 .pswp__img {
   border-radius: calc(var(--radius-image) / var(--scale, 1));
-  corner-shape: var(--corner);
 }
 
 /* Without it a white website would have no edge. */
