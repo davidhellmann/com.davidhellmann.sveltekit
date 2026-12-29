@@ -146,7 +146,7 @@ export const showcases: readonly Showcase[] = [
   {
     slug: "sunny16",
     title: "Sunny16",
-    label: "Coming in January",
+    label: "Public beta",
     text: "A trusty old photo rule in your pocket.",
     url: "https://getsunny16.app",
     action: "Visit website",

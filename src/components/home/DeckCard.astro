@@ -25,7 +25,7 @@ const href = card.isExternal ? url : `/projects#${slug}`;
 ---
 
 <article
-  class:list={[styles.card, index === 0 && styles.large]}
+  class={styles.card}
   style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}`}
   aria-labelledby={id}
   data-card

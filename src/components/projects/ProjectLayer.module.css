@@ -104,7 +104,7 @@ img.layer {
   }
 }
 
-@media (width <= 1000px) {
+@media (width <= 600px) {
   .early {
     top: calc(var(--Y) * var(--u));
     left: calc(var(--X) * var(--u));

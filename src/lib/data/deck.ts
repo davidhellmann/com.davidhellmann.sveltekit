@@ -11,7 +11,7 @@ import type { View } from "./showcases.js";
 export interface DeckView extends View {
   /** Screens of an iPhone. They stand in a row that moves on by one phone per step, instead of any layers. */
   phones?: readonly PictureName[];
-  /** The one view a small tile shows. */
+  /** The one view the card shows up to 1000 px. */
   isTile?: boolean;
 }
 
@@ -25,7 +25,7 @@ export interface DeckCard {
   isDark?: boolean;
   /** The light behind the devices, a token. */
   glow?: string;
-  /** One pixel of the design in the small tile. */
+  /** One pixel of the design on phones, on a card of 342 px. */
   tileScale: number;
   /** A switch chooses between the views, arrows leaf through the open one. */
   switchLabel?: string;
@@ -75,7 +75,7 @@ export const deck: readonly DeckCard[] = [
     slug: "sunny16",
     action: "View project",
     glow: "--glow-sunny",
-    tileScale: 0.466,
+    tileScale: 0.84,
     arrows: "Sunny16 look",
     views: [
       {
@@ -94,7 +94,7 @@ export const deck: readonly DeckCard[] = [
     action: "View project",
     isDark: true,
     glow: "--glow-orrery",
-    tileScale: 0.6,
+    tileScale: 0.8,
     switchLabel: "Orrery view",
     views: [
       {
@@ -131,7 +131,7 @@ export const deck: readonly DeckCard[] = [
     slug: "primer",
     action: "View project",
     glow: "--glow-primer",
-    tileScale: 0.62,
+    tileScale: 0.9,
     switchLabel: "Primer view",
     views: [
       {
@@ -179,7 +179,7 @@ export const deck: readonly DeckCard[] = [
     action: "Visit website",
     isExternal: true,
     hasNoLabel: true,
-    tileScale: 0.46,
+    tileScale: 0.8,
     views: [
       {
         name: "Website",

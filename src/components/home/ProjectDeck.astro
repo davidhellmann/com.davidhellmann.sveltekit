@@ -1,10 +1,13 @@
 ---
 /*
- * The project cards. From 1001 px on they stick to the top and each one slides over the last, which keeps a tab to
- * look at (src/scripts/deck.ts). Below that they are tiles: Fieldbook large, the others small.
+ * The project cards. In a large window they stick to the top and each one slides over the last, which keeps a tab to
+ * look at. On phones, tablets and in flat windows people swipe: the next card comes from the right and covers the old
+ * one, which leaves a narrow edge at the left. Both only need `position: sticky`, deck-stack.ts and deck-swipe.ts add
+ * the rest.
  */
 import { deck } from "#lib/data/deck.js";
 import type { Project } from "#lib/data/projects.js";
+import RoundButton from "../RoundButton.astro";
 import DeckCard from "./DeckCard.astro";
 import styles from "./ProjectDeck.module.css";
 
@@ -19,11 +22,29 @@ const cards = deck.flatMap((card) => {
 });
 ---
 
-<section class={styles.box} aria-label="Projects">
-  <div class={styles.deck} style={`--last:${cards.length - 1}`} data-deck>
-    {cards.map(({ card, project }, index) => (
-      <DeckCard card={card} project={project} index={index} />
+<section aria-label="Projects">
+  <div class={styles.box} data-deck-window>
+    <div class={styles.deck} style={`--last:${cards.length - 1}`} data-deck>
+      {cards.map(({ card, project }, index) => (
+        <DeckCard card={card} project={project} index={index} />
+      ))}
+      {cards.map((_, index) => (
+        <i class={styles.stop} style={`--index:${index}`} />
+      ))}
+    </div>
+  </div>
+  <div class={styles.dots} role="group" aria-label="Choose a project">
+    <RoundButton
+      class={styles.arrow}
+      icon="previous"
+      label="Previous project"
+      aria-disabled="true"
+      data-deck-step="-1"
+    />
+    {cards.map(({ project }, index) => (
+      <button type="button" aria-label={project.title} aria-current={index === 0 ? "true" : undefined} data-dot />
     ))}
+    <RoundButton class={styles.arrow} icon="next" label="Next project" data-deck-step="1" />
   </div>
 </section>
 <script>
