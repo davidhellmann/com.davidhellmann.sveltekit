@@ -1,14 +1,9 @@
 ---
 /* Leads to the neighbours of an entry and back to the overview. The same on every detail page. */
+import type { Neighbour } from "#lib/content/entry.js";
 import Dock from "./Dock.astro";
 import Icon from "./Icon.astro";
 import styles from "./EntryNav.module.css";
-
-export interface Neighbour {
-  href: string;
-  title: string;
-  meta?: string;
-}
 
 interface Props {
   /** Name of the navigation, for example "More posts". */

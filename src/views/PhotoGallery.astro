@@ -1,7 +1,8 @@
 ---
+import { toNeighbour } from "#lib/content/entry.js";
 import { getImages } from "#lib/content/images.js";
 import { getGalleryTitle, getGear, readExif, toMasonry } from "#lib/content/photos.js";
-import type { PhotoSingleEntry } from "#lib/types/content.js";
+import type { PhotoSingleEntry, PhotoTeaserEntry } from "#lib/types/content.js";
 import { formatDate } from "#lib/utils/date.js";
 import BackLink from "../components/BackLink.astro";
 import EntryNav from "../components/EntryNav.astro";
@@ -43,19 +44,10 @@ const taken = [
   .filter(Boolean)
   .join(" ");
 
-const toNeighbour = (entry: PhotoSingleEntry["prev"]) =>
-  entry?.uri
-    ? {
-        href: `/${entry.uri}`,
-        title: getGalleryTitle(entry.title),
-        meta: [
-          "postDate" in entry && formatDate(entry.postDate, "date"),
-          "images" in entry && count(entry.images?.length ?? 0)
-        ]
-          .filter(Boolean)
-          .join(" · ")
-      }
-    : undefined;
+const readNeighbour = ({ title, postDate, images }: PhotoTeaserEntry) => ({
+  title: getGalleryTitle(title),
+  meta: [formatDate(postDate, "date"), count(images?.length ?? 0)]
+});
 ---
 
 <div class="wrap">
@@ -95,7 +87,7 @@ const toNeighbour = (entry: PhotoSingleEntry["prev"]) =>
 <EntryNav
   label="More galleries"
   overview={{ href: "/photos", name: "All photos" }}
-  prev={toNeighbour(gallery.prev)}
-  next={toNeighbour(gallery.next)}
+  prev={toNeighbour(gallery.prev, readNeighbour)}
+  next={toNeighbour(gallery.next, readNeighbour)}
 />
 <Lightbox />

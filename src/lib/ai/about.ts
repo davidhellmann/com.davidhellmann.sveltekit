@@ -1,5 +1,6 @@
 import type { AboutEntry } from "#lib/types/content.js";
 import { cleanHtml, getLinks } from "#lib/content/blocks.js";
+import { getName, getTitle } from "#lib/content/entry.js";
 import { SITE_URL } from "#lib/data/site.js";
 import { formatDate } from "#lib/utils/date.js";
 import { frontmatter, join, linkMd } from "./helpers.js";
@@ -8,7 +9,7 @@ type Award = NonNullable<AboutEntry["awards"]>[number];
 type Job = NonNullable<AboutEntry["curriculumVitae"]>[number];
 
 export const renderAbout = (entry: AboutEntry): string => {
-  const title = entry.title?.trim() || "About";
+  const title = getTitle(entry) || "About";
   const description = entry.descriptionPlain?.trim();
 
   const fm = frontmatter({
@@ -48,17 +49,11 @@ const renderSection = (heading: string | null | undefined, richText: string | nu
   return join([h ? `## ${h}` : null, cleanHtml(richText)]);
 };
 
-/** The fields of a company, whatever kind of entry it is. */
-const getCompany = (company: readonly ({ title?: string } | object | undefined)[] | null | undefined) => {
-  const [entry] = company ?? [];
-  return entry && "title" in entry ? entry.title : undefined;
-};
-
 const renderAwards = (awards: readonly Award[]): string =>
   awards
     .flatMap((award) => {
       if (!award || !("award" in award)) return [];
-      const text = [award.award, getCompany(award.company), formatDate(award.date)].filter(Boolean).join(" — ");
+      const text = [award.award, getName(award.company), formatDate(award.date)].filter(Boolean).join(" — ");
       const [link] = getLinks(award.hyperLink);
       return text ? [link ? `- ${text} (${linkMd(link)})` : `- ${text}`] : [];
     })
@@ -68,7 +63,7 @@ const renderCv = (jobs: readonly Job[]): string =>
   jobs
     .flatMap((job) => {
       if (!job || !("position" in job)) return [];
-      const text = [job.position, getCompany(job.company), job.location].filter(Boolean).join(" · ");
+      const text = [job.position, getName(job.company), job.location].filter(Boolean).join(" · ");
       const end = job.currentPosition ? "present" : formatDate(job.dateEnd, "monthYear");
       const time = [formatDate(job.dateStart, "monthYear"), end].filter(Boolean).join(" – ");
       return text ? [time ? `- **${text}** _(${time})_` : `- **${text}**`] : [];

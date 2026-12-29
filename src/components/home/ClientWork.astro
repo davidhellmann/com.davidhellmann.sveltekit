@@ -1,7 +1,7 @@
 ---
 /* Client projects to open, one at a time (src/scripts/client-work.ts). */
 import { getImages } from "#lib/content/images.js";
-import { getYear } from "#lib/content/work.js";
+import { readWork } from "#lib/content/work.js";
 import type { WorkCardEntry } from "#lib/types/content.js";
 import Asset from "../Asset.astro";
 import BrowserBar from "../BrowserBar.astro";
@@ -17,15 +17,16 @@ const { entries } = Astro.props;
 
 const list = new Intl.ListFormat("en-GB", { type: "conjunction" });
 const projects = entries.map((entry) => {
-  const areas = entry.workAreas?.flatMap((area) => (area?.title ? [area.title] : [])) ?? [];
+  const { title: name, year, client, agency, areas } = readWork(entry);
   return {
-    entry,
-    name: entry.customTitle || entry.title,
+    id: `work-${entry.slug}`,
+    name,
+    year,
     href: `/${entry.uri}`,
     image: getImages(entry.image)[0],
     facts: [
-      { label: "Client", value: entry.client?.[0]?.title },
-      { label: "Agency", value: entry.agency?.[0]?.title },
+      { label: "Client", value: client },
+      { label: "Agency", value: agency },
       { label: "Role", value: list.format(areas), isExtra: true }
     ].filter(({ value }) => value)
   };
@@ -33,17 +34,11 @@ const projects = entries.map((entry) => {
 ---
 
 <ul class={styles.list} data-client-work>
-  {projects.map(({ entry, name, href, image, facts }, i) => (
+  {projects.map(({ id, name, year, href, image, facts }, i) => (
     <li data-project data-open={i === 0}>
       <h3>
-        <button
-          type="button"
-          class={styles.row}
-          aria-expanded={i === 0}
-          aria-controls={`work-${entry.slug}`}
-          data-project-toggle
-        >
-          <span class={styles.year}>{getYear(entry)}</span>
+        <button type="button" class={styles.row} aria-expanded={i === 0} aria-controls={id} data-project-toggle>
+          <span class={styles.year}>{year}</span>
           <span class={styles.name}>{name}</span>
           {image && <Asset class={styles.thumb} image={image} sizes="90px" alt="" />}
           <i class:list={[styles.sign, "raised"]}>
@@ -51,7 +46,7 @@ const projects = entries.map((entry) => {
           </i>
         </button>
       </h3>
-      <div class={styles.fold} id={`work-${entry.slug}`} data-fold>
+      <div class={styles.fold} id={id} data-fold>
         <div class={styles.clip}>
           <div class={styles.case}>
             {image && (

@@ -1,3 +1,4 @@
+import { getTitle } from "#lib/content/entry.js";
 import { SITE_URL } from "#lib/data/site.js";
 
 export type LlmsEntry = {
@@ -11,7 +12,7 @@ type LlmsIndex = { blog: readonly LlmsEntry[]; work: readonly LlmsEntry[] };
 
 const toList = (section: "blog" | "work", entries: readonly LlmsEntry[]) =>
   entries.map((entry) => {
-    const title = entry.customTitle?.trim() || entry.title?.trim() || entry.slug || "Untitled";
+    const title = getTitle(entry) || entry.slug || "Untitled";
     const link = `- [${title}](${SITE_URL}/${section}/${entry.slug}.md)`;
     const description = entry.descriptionPlain?.trim().replace(/\s+/g, " ");
     return description ? `${link}: ${description}` : link;

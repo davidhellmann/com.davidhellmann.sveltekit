@@ -41,7 +41,7 @@ const years = groupByDate(data.entries, "year").map(({ name, entries }) => ({
                         <b class={styles.title}>{getGalleryTitle(gallery.title)}</b>
                         <span class={styles.meta}>
                           <time datetime={toIsoDate(gallery.postDate)}>{formatDate(gallery.postDate, "dayMonth")}</time>
-                          <span>{gallery.archiveImages?.length ?? 0} photos</span>
+                          <span>{gallery.images?.length ?? 0} photos</span>
                         </span>
                         <span class={styles.images}>
                           {getImages(gallery.previewImages).map((image) => (

@@ -1,7 +1,7 @@
 import { parse } from "node-html-parser";
 import type { ContentBlock, ImageAsset } from "#lib/types/content.js";
 import { getImages } from "./images.js";
-import { freeSpaces } from "./text.js";
+import { clean, freeSpaces } from "./text.js";
 
 /*
  * The one place that reads the content blocks of Craft. The page, the Markdown and the RSS feed all start from what
@@ -16,12 +16,9 @@ export type Block =
   | { type: "quote"; quote: string; source?: string; url?: string }
   | { type: "cta"; headline?: string; description?: string; links: Link[] };
 
-type MaybeBlock = ContentBlock | Record<PropertyKey, never> | null | undefined;
+type MaybeBlock = ContentBlock | null | undefined;
 type MaybeText = string | null | undefined;
 type MaybeLink = { url?: MaybeText; linkUrl?: MaybeText; text?: MaybeText; linkText?: MaybeText } | null | undefined;
-
-/** Text without the space around it, or nothing at all. */
-const clean = (text: MaybeText) => text?.trim() || undefined;
 
 /** Links to deleted entries still carry the reference tag of Craft, as in `{entry:12:url||}`. */
 const isUnresolved = (url: string) => /^(\{|%7B)/i.test(url);
@@ -32,6 +29,9 @@ export const getLinks = (links: readonly MaybeLink[] | null | undefined): Link[]
     const url = clean(link?.url) ?? clean(link?.linkUrl);
     return url && !isUnresolved(url) ? [{ url, text: clean(link?.text) ?? clean(link?.linkText) ?? url }] : [];
   });
+
+/** The address of a field that holds a single link. */
+export const getUrl = (links: Parameters<typeof getLinks>[0]): string | undefined => getLinks(links)[0]?.url;
 
 /** Text from the editor. A link that leads nowhere becomes plain text. */
 export const cleanHtml = (html: MaybeText): string | undefined => {
@@ -70,12 +70,14 @@ const readBlock = (block: MaybeBlock): Block | undefined => {
     }
     case "block_images_Entry": {
       const images = getImages(block.images);
-      return images.length ? { type: "images", images, viewMode: block.imagesViewMode } : undefined;
+      return images.length
+        ? { type: "images", images, viewMode: "imagesViewMode" in block ? block.imagesViewMode : undefined }
+        : undefined;
     }
     case "block_quote_Entry": {
       const quote = clean(block.quote);
       if (!quote) return undefined;
-      return { type: "quote", quote, source: clean(block.source), url: getLinks(block.hyperLink)[0]?.url };
+      return { type: "quote", quote, source: clean(block.source), url: getUrl(block.hyperLink) };
     }
     case "block_cta_Entry": {
       const links = getLinks(block.hyperLinks);

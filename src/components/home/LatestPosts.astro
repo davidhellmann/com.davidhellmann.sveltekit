@@ -1,10 +1,11 @@
 ---
-import type { BlogCardEntry } from "#lib/types/content.js";
+import { getTitle } from "#lib/content/entry.js";
+import type { BlogTeaserEntry } from "#lib/types/content.js";
 import { formatDate, toIsoDate } from "#lib/utils/date.js";
 import styles from "./LatestPosts.module.css";
 
 interface Props {
-  posts: readonly BlogCardEntry[];
+  posts: readonly BlogTeaserEntry[];
 }
 
 const { posts } = Astro.props;
@@ -14,7 +15,7 @@ const { posts } = Astro.props;
   {posts.map((post) => (
     <li data-reveal>
       <a href={`/${post.uri}`}>
-        <b>{post.title}</b>
+        <b>{getTitle(post)}</b>
         <time datetime={toIsoDate(post.postDate)}>{formatDate(post.postDate)}</time>
       </a>
     </li>

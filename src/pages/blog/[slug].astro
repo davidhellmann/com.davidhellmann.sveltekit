@@ -1,5 +1,6 @@
 ---
 /* `/blog/2` is a page of the list, everything else is a post. */
+import { getTitle } from "#lib/content/entry.js";
 import { getBlogPost } from "#lib/graphql/cms-content.js";
 import { isPageParam } from "#lib/routes/archive.js";
 import { loadBlogPage } from "#lib/routes/load-blog.js";
@@ -19,7 +20,7 @@ if (!list && !post) return new Response(null, { status: 404 });
 
 {list && <BlogPage {...list} />}
 {post && (
-  <Page title={post.title ?? ""} seo={post.seomatic}>
+  <Page title={getTitle(post)} seo={post.seomatic}>
     <BlogPost post={post} />
   </Page>
 )}

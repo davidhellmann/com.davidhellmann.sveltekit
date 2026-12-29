@@ -1,16 +1,14 @@
 import { cleanHtml, getLinks } from "#lib/content/blocks.js";
+import { readWork } from "#lib/content/work.js";
 import type { WorkSingleEntry } from "#lib/types/content.js";
 import { toIsoDay } from "#lib/utils/date.js";
 import { SITE_URL } from "#lib/data/site.js";
 import { frontmatter, imageMd, linkMd, renderBlocks, join } from "./helpers.js";
 
 export const renderWork = (entry: WorkSingleEntry): string => {
-  const title = entry.customTitle?.trim() || entry.title?.trim() || "Untitled";
+  const { client, agency, type: workType, areas: workAreas, ...facts } = readWork(entry);
+  const title = facts.title || "Untitled";
   const description = entry.descriptionPlain?.trim();
-  const client = entry.client?.[0]?.title ?? null;
-  const agency = entry.agency?.[0]?.title ?? null;
-  const workType = entry.workType?.[0]?.title ?? null;
-  const workAreas = (entry.workAreas ?? []).map((a) => a?.title).filter((t): t is string => Boolean(t));
   const [projectLink] = getLinks(entry.projectLink);
 
   const fm = frontmatter({
