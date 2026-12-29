@@ -14,6 +14,10 @@ const caching = defineMiddleware(async ({ locals, url }, next) => {
   locals.preview = getPreviewTokens(url);
   const response = await next();
 
+  if (response.headers.get("Content-Type") === "text/html") {
+    response.headers.set("Content-Type", "text/html; charset=utf-8");
+  }
+
   if (locals.preview) {
     // Draft content must never land in a shared cache or a search index.
     response.headers.set("Cache-Control", PREVIEW_CACHE_CONTROL);

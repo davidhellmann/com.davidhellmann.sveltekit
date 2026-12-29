@@ -15,6 +15,6 @@ export const serveSeomaticFile =
     ];
     const file = files.find((item) => item?.filename === `${params.file}.${extension}`);
 
-    if (!file?.contents) return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain" } });
-    return textResponse(file.contents, extension === "txt" ? "text/plain" : "application/xml");
+    if (!file?.contents) return new Response("Not Found", { status: 404 });
+    return textResponse(file.contents, extension === "txt" ? undefined : "application/xml; charset=utf-8");
   };

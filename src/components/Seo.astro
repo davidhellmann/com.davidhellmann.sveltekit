@@ -13,7 +13,7 @@ interface Props {
 
 const { seo, title, page = 1 } = Astro.props;
 const { seoTitle, meta, links, jsonLd } = toLaterPage(parseSEO(seo ?? {}), page);
-const markdown = getMarkdownAlternate(Astro.url.pathname);
+const markdown = seo && getMarkdownAlternate(Astro.url.pathname);
 const toScript = (item: unknown) => JSON.stringify(item).replaceAll("<", "\\u003c");
 ---
 

@@ -6,6 +6,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 - [ ] Alt-Texte der Screenshots in den Projekten gegenlesen. Sie sind aus den Bildern entstanden.
 - [ ] Alt-Texte für die Bilder in den Foto-Galerien. Nicht dringend.
+- [ ] 763 von 784 Seiten haben keine Beschreibung für Suchmaschinen, auf der alten Seite war das genauso. Entscheiden, ob sie aus dem Text entstehen soll.
 
 ## Bilder
 
@@ -13,7 +14,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Vor dem Livegang, in dieser Reihenfolge
 
-- [ ] SEO und LLM mit der alten Seite vergleichen, Seite für Seite: Titel, Beschreibung, Canonical, Open Graph, Twitter, JSON-LD, robots, Sitemap, RSS, `llms.txt` und die Markdown-Fassungen.
 - [ ] nginx komprimiert `text/javascript` und `application/rss+xml`.
 - [ ] Zuerst auf `stage.davidhellmann.com` deployen.
 - [ ] Dort prüfen, mit den Inhalten aus dem Live-Craft:
@@ -22,6 +22,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
   - [ ] Safari, Firefox und ein echtes Handy, bisher wurde nur in Chromium geprüft
   - [ ] Projektstapel und Scrollfenster mit echtem Mausrad und Trackpad
   - [ ] PageSpeed mit der öffentlichen Adresse
+  - [ ] SEO und LLM noch einmal stichprobenartig, auch Weiterleitungen von Adressen mit `/` am Ende. Lokal war am 29. Dezember 2026 auf allen 784 Seiten der Sitemap alles gleich.
 - [ ] Pull Request von `feat/astro` mergen und deployen, siehe [forge-node-deployment.md](forge-node-deployment.md).
 
 ## Aufräumen
