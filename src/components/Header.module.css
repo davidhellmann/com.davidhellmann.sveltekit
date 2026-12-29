@@ -154,12 +154,14 @@
 /*
  * Milky glass over the whole page while the menu is open. Logo and button lie above it. It also catches the
  * tap that closes. Not a part of the header: that has a name for the change of pages, and blur does not reach out of it.
- * Gone while the menu is closed: iPhones colour the space below their own bars after fixed layers, even unseen ones.
+ * It lies on the page and not on the window: Chrome on iPhones paints over the top of a page as soon as a fixed layer
+ * reaches it, even an unseen one. The page does not scroll below the open menu, a little extra covers what is left.
  */
 .glass {
-  position: fixed;
+  position: absolute;
   z-index: 4;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 150lvh;
   background: var(--color-haze);
   backdrop-filter: var(--blur-haze);
   display: none;

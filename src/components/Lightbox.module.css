@@ -1,5 +1,5 @@
 .panel {
-  position: fixed;
+  position: absolute;
   z-index: 1;
   inset: var(--space-64) var(--space-64) var(--space-64) auto;
   display: flex;
@@ -30,7 +30,7 @@
   --thumb: 56px;
   --height: calc(100vh - 2 * var(--space-64));
 
-  position: fixed;
+  position: absolute;
   z-index: 1;
   top: var(--space-64);
   left: var(--space-64);
