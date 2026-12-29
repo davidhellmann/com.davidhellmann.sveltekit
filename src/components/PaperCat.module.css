@@ -1,33 +1,47 @@
-/* Its tail has the colour of the paper, so it shows on the dark footer below. */
-.cat {
+/* The tails hang over the edge, so the fur has to show on the dark footer as well. */
+.cats {
   --cat-line: var(--color-icon);
-  --cat-fill: var(--color-paper);
-  --cat-print: var(--color-print);
 
   position: absolute;
-  /* It stands on y = 38.4 of the drawing. */
-  bottom: -1px;
+  bottom: 0;
   /* Where the edge is straight, behind the round corner. */
   left: max(var(--page-margin), var(--radius-paper) + var(--space-12));
-  width: 46px;
+}
+
+.cats svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  /* It stands on y = 38.4 of the drawing. The line below its paws lies in the dark, or it would seem to float. */
+  margin-bottom: -2px;
+  max-width: none;
+  overflow: visible;
   -webkit-tap-highlight-color: transparent;
 }
 
-.cat svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
+.light {
+  --cat-fill: var(--color-paper);
+  --cat-print: var(--color-print);
+
+  width: 46px;
+}
+
+.dark {
+  --cat-fill: oklch(87% 0.008 260);
+  --cat-print: oklch(79% 0.011 260);
+
+  width: 48.3px;
 }
 
 /* The cat of the reading line is enough for one page. The same width as there. */
 @media (width >= 768px) {
-  :global(body):has([data-reading]) .cat {
+  :global(body):has([data-reading]) .cats {
     display: none;
   }
 }
 
 @media (scripting: none) {
-  .cat {
+  .cats {
     display: none;
   }
 }

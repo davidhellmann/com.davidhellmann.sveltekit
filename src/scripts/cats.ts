@@ -14,8 +14,8 @@ const whenNear = (selector: string, start: (element: HTMLElement) => unknown) =>
   ).observe(element);
 };
 
-/** Both cats load when they are needed: the one of the reading line and the one on the edge of the paper. */
+/** The cats load when they are needed: the one of the reading line and the two on the edge of the paper. */
 export function initCats() {
   whenNear("[data-reading]", async (line) => (await import("./reading-cat.js")).startReading(line));
-  whenNear("[data-paper-cat]", async (stage) => (await import("./paper-cat.js")).startPaperCat(stage));
+  whenNear("[data-paper-cat]", async (stage) => (await import("./paper-cat.js")).startPaperCats(stage));
 }
