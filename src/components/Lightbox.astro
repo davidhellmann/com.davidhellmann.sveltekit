@@ -25,11 +25,7 @@ import styles from "./Lightbox.module.css";
 <script>
   const load = () => import("../scripts/lightbox.js");
 
-  const getLink = ({ target }: Event) => {
-    const element = target as Element;
-    const area = element.closest("[data-zoom-area]");
-    return element.closest<HTMLAnchorElement>("[data-zoom]") ?? area?.querySelector<HTMLAnchorElement>("[data-zoom]");
-  };
+  const getLink = ({ target }: Event) => (target as Element).closest<HTMLAnchorElement>("[data-zoom]");
 
   // The first touch or hover fetches the code, so the click opens at once.
   const warmUp = (event: Event) => {

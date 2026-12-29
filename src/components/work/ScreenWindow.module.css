@@ -6,26 +6,7 @@
   border-radius: var(--radius-window);
   background: var(--color-mist);
   box-shadow: var(--shadow-window);
-  cursor: pointer;
   view-transition-name: hero;
-}
-
-.enlarge {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: var(--control-size);
-  height: var(--control-size);
-  margin-top: calc(var(--control-size) / -2);
-  border-radius: 50%;
-  transition: color var(--time-quick);
-}
-
-.enlarge:hover {
-  color: var(--color-ink);
 }
 
 .port {

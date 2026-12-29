@@ -85,16 +85,16 @@ export interface WallTile {
 }
 
 /* The columns of the wall start at different heights, given in column widths. */
-const STARTS = [0.1, 0.3, 0];
+const STARTS = [0, 0.3, 0.1];
 const GAP = 0.08;
 
-/** Puts every page into the column that is shortest at that moment. */
+/** The first row keeps its order from left to right, then every page goes into the column that is shortest. */
 export function toWall(images: readonly ImageAsset[]): WallTile[][] {
   const heights = STARTS.slice(0, images.length);
   const columns = heights.map((): WallTile[] => []);
 
   images.forEach((image, index) => {
-    const column = heights.indexOf(Math.min(...heights));
+    const column = index < columns.length ? index : heights.indexOf(Math.min(...heights));
     columns[column]?.push({ index, image });
     heights[column] = (heights[column] ?? 0) + (image.height ?? 1) / (image.width ?? 1) + GAP;
   });

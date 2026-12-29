@@ -1,12 +1,11 @@
 ---
 /*
  * The first page of a project in a browser window. Holding the mouse still sets the page free to scroll
- * (src/scripts/scroll-window.ts), a click opens it large.
+ * (src/scripts/scroll-window.ts). It does not open large, the same page does in the wall below.
  */
 import type { ImageAsset } from "#lib/types/content.js";
 import Asset from "../Asset.astro";
 import BrowserBar from "../BrowserBar.astro";
-import Icon from "../Icon.astro";
 import styles from "./ScreenWindow.module.css";
 
 interface Props {
@@ -19,21 +18,8 @@ interface Props {
 const { image, host, name } = Astro.props;
 ---
 
-<div class={styles.window} data-zoom-area data-hero-window>
-  <BrowserBar address={host}>
-    <a
-      class={styles.enlarge}
-      href={image.url}
-      aria-label={`Enlarge ${name}`}
-      data-zoom="page"
-      data-host={host}
-      data-order="0"
-      data-width={image.width}
-      data-height={image.height}
-    >
-      <Icon name="expand" size={16} />
-    </a>
-  </BrowserBar>
+<div class={styles.window} data-hero-window>
+  <BrowserBar address={host} />
   <div class={styles.port} data-scroll-window tabindex="0" role="region" aria-label={`${name}, scrollable`}>
     <Asset image={image} sizes="(width <= 790px) 88vw, min(90vw, 1380px)" alt="" priority draggable="false" />
   </div>

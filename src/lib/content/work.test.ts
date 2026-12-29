@@ -74,10 +74,10 @@ describe("splitStory", () => {
 });
 
 describe("toWall", () => {
-  it("fills the shortest column first and keeps the positions", () => {
+  it("starts from left to right, then fills the shortest column", () => {
     const image = (height: number) => ({ width: 100, height }) as Parameters<typeof toWall>[0][number];
     const wall = toWall([image(300), image(100), image(100), image(100)]);
-    expect(wall.map((column) => column.map(({ index }) => index))).toEqual([[1, 3], [2], [0]]);
+    expect(wall.map((column) => column.map(({ index }) => index))).toEqual([[0], [1], [2, 3]]);
     expect(toWall([image(100)])).toHaveLength(1);
   });
 });

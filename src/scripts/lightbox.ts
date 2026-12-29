@@ -15,8 +15,7 @@ const getScreen = ({ element }: SlideData) => element?.dataset.zoom;
 /** Whole websites are much taller than the window. */
 const isTall = (slide: SlideData) => getScreen(slide) === "page";
 
-/** The button of a browser window belongs to the picture inside of that window. */
-const getImage = (link: Element) => find<HTMLImageElement>("img", link.closest("[data-zoom-area]") ?? link);
+const getImage = (link: Element) => find<HTMLImageElement>("img", link);
 
 /** All pictures of the page, each one once, although a moving row shows copies. */
 function getLinks(clicked: HTMLAnchorElement) {

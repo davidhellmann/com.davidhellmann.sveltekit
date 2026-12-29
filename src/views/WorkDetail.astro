@@ -24,7 +24,7 @@ const year = getYear(entry);
 const client = entry.client?.[0]?.title;
 
 const { pages, phones } = getScreens(entry);
-const [hero, ...others] = pages;
+const [hero] = pages;
 
 const opening = getOpening(entry.description);
 const { intro, rest } = splitStory(entry.projectDescription);
@@ -92,7 +92,7 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
       <figcaption>{client ?? title}</figcaption>
     </figure>
   )}
-  {others.length > 0 && <ScreenWall pages={others} host={host} />}
+  {pages.length > 0 && <ScreenWall pages={pages} host={host} />}
 </div>
 {phones.length > 0 && <PhoneScreens screens={phones} host={host} order={pages.length} />}
 <EntryNav

@@ -1,5 +1,5 @@
 ---
-/* All other pages of a project side by side. The wall is cut off until someone wants to see everything. */
+/* All pages of a project side by side, the first one of the window included. This is where they open large. The wall is cut off until someone wants to see everything. */
 import { toWall } from "#lib/content/work.js";
 import type { ImageAsset } from "#lib/types/content.js";
 import Button from "../Button.astro";
@@ -18,7 +18,7 @@ const columns = toWall(pages);
 
 <section class={styles.section} aria-labelledby="pages">
   <div class={styles.head}>
-    <h2 id="pages">More pages</h2>
+    <h2 id="pages">Pages</h2>
     <small>{pages.length}</small>
   </div>
   <div class={styles.wall} data-wall>
@@ -33,8 +33,8 @@ const columns = toWall(pages);
                 sizes="(width <= 790px) 44vw, 410px"
                 screen="page"
                 host={host}
-                order={index + 1}
-                label={image.alt ? undefined : `Enlarge page ${index + 2}`}
+                order={index}
+                label={image.alt ? undefined : `Enlarge page ${index + 1}`}
               />
             ))}
           </div>

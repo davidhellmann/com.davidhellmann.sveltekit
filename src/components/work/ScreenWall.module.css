@@ -66,12 +66,12 @@
   max-width: 640px;
 }
 
-.columns > div:nth-child(1):not(:only-child) {
-  margin-top: 40px;
-}
-
 .columns > div:nth-child(2) {
   margin-top: 120px;
+}
+
+.columns > div:nth-child(3) {
+  margin-top: 40px;
 }
 
 .sheet {
@@ -114,10 +114,6 @@
     gap: var(--space-12);
   }
 
-  .columns > div:nth-child(1):not(:only-child) {
-    margin-top: 0;
-  }
-
   .columns > div:nth-child(2) {
     margin-top: var(--space-32);
   }
@@ -126,6 +122,7 @@
   .columns > div:nth-child(3) {
     display: block;
     flex: 1 0 100%;
+    margin-top: 0;
     columns: 2;
     column-gap: var(--space-12);
   }
