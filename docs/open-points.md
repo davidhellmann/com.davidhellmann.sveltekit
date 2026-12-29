@@ -17,6 +17,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 ## Bilder
 
 - [ ] Best Website Gallery auf der Projektseite zeigt eine Seite in mehreren Ausschnitten. Neue Screenshots der ganzen Seiten liegen in Craft und können sie ersetzen.
+- [ ] Vier Fredmansky-Projekte liegen als Entwurf in Craft: FH Gesundheitsberufe OÖ, Rotax Aircraft Engines, Riepl Rechtsanwaltskanzlei, Bistum Passau. Startdatum, Aufgaben und Texte prüfen, dann veröffentlichen. Danach für `/work` den Bildausschnitt in `src/lib/data/work.ts` ergänzen.
 
 ## Vor dem Livegang, in dieser Reihenfolge
 
