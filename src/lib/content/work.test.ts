@@ -48,18 +48,18 @@ describe("getOpening", () => {
 });
 
 describe("getScreens", () => {
-  it("separates pages from phone screens and leaves the preview picture out", () => {
-    const asset = (url: string, width: number) => ({ url, width });
-    const split = (image: unknown[], images: unknown[]) =>
-      getScreens({ image, images } as unknown as Parameters<typeof getScreens>[0]);
-    const { pages, phones } = split(
-      [asset("preview.jpg", 1600)],
-      [asset("a.jpg", 1600), asset("b.jpg", 1200), asset("c.jpg", 375), undefined]
-    );
+  it("shows the preview picture only when there are no pages", () => {
+    const split = (image: string[], images: string[], imagesMobile: string[]) => {
+      const [preview, pages, phones] = [image, images, imagesMobile].map((urls) => urls.map((url) => ({ url })));
+      const entry = { image: preview, images: pages, imagesMobile: phones };
+      return getScreens(entry as unknown as Parameters<typeof getScreens>[0]);
+    };
 
-    expect(pages.map(({ url }) => url)).toEqual(["a.jpg", "b.jpg"]);
-    expect(phones.map(({ url }) => url)).toEqual(["c.jpg"]);
-    expect(split([asset("preview.jpg", 1600)], []).pages).toHaveLength(1);
+    expect(split(["preview"], ["a", "b"], ["c"])).toEqual({
+      pages: [{ url: "a" }, { url: "b" }],
+      phones: [{ url: "c" }]
+    });
+    expect(split(["preview"], [], [])).toEqual({ pages: [{ url: "preview" }], phones: [] });
   });
 });
 

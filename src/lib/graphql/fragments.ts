@@ -669,6 +669,10 @@ export const WorkSingleFragment = graphql(
         ...asset_image
         ...asset_customFields
       }
+      imagesMobile {
+        ...asset_image
+        ...asset_customFields
+      }
       contentBuilderWork {
         ...matrix_contentBuilderWork
       }

@@ -44,15 +44,14 @@ export function groupWork(entries: readonly WorkCardEntry[]): WorkGroup[] {
     .map(([name, group]) => ({ name, years: getYearRange(group), entries: group }));
 }
 
-/** Phone screens are narrower than any page of a website. */
-const PHONE_WIDTH = 500;
-
-/** Splits the screenshots of a project into pages and phone screens. The preview picture only stands in when there are none. */
-export function getScreens({ image, images }: Pick<WorkSingleEntry, "image" | "images">) {
-  const screenshots = getImages(images);
-  const all = screenshots.length ? screenshots : getImages(image);
-  const isPhone = ({ width }: ImageAsset) => (width ?? 0) < PHONE_WIDTH;
-  return { pages: all.filter((asset) => !isPhone(asset)), phones: all.filter(isPhone) };
+/** The screenshots of a project. The preview picture only stands in when there are no pages. */
+export function getScreens({
+  image,
+  images,
+  imagesMobile
+}: Pick<WorkSingleEntry, "image" | "images" | "imagesMobile">) {
+  const pages = getImages(images);
+  return { pages: pages.length ? pages : getImages(image), phones: getImages(imagesMobile) };
 }
 
 /** The file name without folder and ending, the key for everything that is noted per screenshot. */
