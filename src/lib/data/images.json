@@ -11,6 +11,59 @@
       2200
     ]
   },
+  "best-website-gallery-links": {
+    "width": 1680,
+    "height": 1575,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1680
+    ]
+  },
+  "best-website-gallery-phone": {
+    "width": 390,
+    "height": 844,
+    "widths": [
+      160,
+      320,
+      390
+    ]
+  },
+  "best-website-gallery-site": {
+    "width": 1680,
+    "height": 1575,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1680
+    ]
+  },
+  "best-website-gallery-sites": {
+    "width": 1680,
+    "height": 1575,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1680
+    ]
+  },
+  "best-website-gallery-tags": {
+    "width": 1680,
+    "height": 1050,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1680
+    ]
+  },
   "david": {
     "width": 1280,
     "height": 1500,

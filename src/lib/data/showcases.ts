@@ -104,7 +104,6 @@ const from = (start: number, pictures: readonly PictureName[]) => [
 ];
 
 const looks = (["paper-sky", "postcards", "top-plate", "iris"] as const).map((look) => `sunny16-${look}-main` as const);
-const BWG = "best-website-gallery-home";
 
 export const showcases: readonly Showcase[] = [
   {
@@ -182,33 +181,50 @@ export const showcases: readonly Showcase[] = [
     action: "Visit website",
     fill: "--fill-gallery",
     tiles: [
-      still({
-        frame: "browser",
-        address: "bestwebsite.gallery",
-        wide: [64, 64, 960, 700, 18],
-        phone: [24, 28, 400, 340, 14],
-        inside: [{ picture: BWG, wide: [0, 0, 960, 900], phone: [0, 0, 400, 375] }]
-      }),
+      {
+        arrows: "Best Website Gallery page",
+        views: [
+          {
+            name: "Website",
+            alt: "Best Website Gallery in a browser",
+            names: ["Start page", "Page of a website", "Links"],
+            layers: [
+              {
+                frame: "browser",
+                address: "bestwebsite.gallery",
+                wide: [64, 64, 960, 700, 18],
+                phone: [24, 28, 400, 340, 14],
+                inside: [
+                  {
+                    picture: ["best-website-gallery-home", "best-website-gallery-site", "best-website-gallery-links"],
+                    wide: [0, 0, 960, 900],
+                    phone: [0, 0, 400, 375]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       still({
         frame: "browser",
         address: "bestwebsite.gallery",
         wide: [40, 44, 640, 400, 14],
         phone: [16, 24, 260, 260, 10],
-        inside: [{ picture: BWG, wide: [-224, -90, 860, 806.25], phone: [-77, -26, 303, 284.06] }]
+        inside: [
+          { picture: "best-website-gallery-sites", wide: [-56, -408, 960, 900], phone: [-22, -161, 380, 356.25] }
+        ]
       }),
       still(
         {
           frame: "window",
-          wide: [96, 116, 620, 400, 14],
-          phone: [40, 88, 310, 240, 12],
-          inside: [{ picture: BWG, wide: [-27, -556, 1459, 1368], phone: [-14, -278, 730, 684] }]
+          wide: [150, 60, 620, 480, 14],
+          phone: [62, 40, 310, 300, 12],
+          inside: [
+            { picture: "best-website-gallery-tags", wide: [-125, -56, 1000, 625], phone: [-39, -24, 420, 262.5] }
+          ]
         },
-        {
-          frame: "window",
-          wide: [40, 60, 620, 88, 14],
-          phone: [16, 52, 310, 56, 12],
-          inside: [{ picture: BWG, wide: [-849, -30, 1459, 1368], phone: [-424, -10, 730, 684] }]
-        }
+        iPhone("best-website-gallery-phone", [40, 96, 210], [14, 44, 104])
       )
     ]
   },

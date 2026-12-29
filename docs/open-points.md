@@ -4,13 +4,11 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Inhalte in Craft
 
-- [ ] Alt-Texte von Zahnarzt Wernitz und Best Website Gallery gegenlesen. Sie sind aus den Bildern entstanden.
-- [ ] Alt-Texte für die Bilder in den Galerien und für die Screenshots der übrigen Projekte.
-- [ ] Alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
+- [ ] Alt-Texte der Screenshots in den Projekten gegenlesen. Sie sind aus den Bildern entstanden.
+- [ ] Alt-Texte für die Bilder in den Foto-Galerien. Nicht dringend.
 
 ## Bilder
 
-- [ ] Best Website Gallery auf der Projektseite zeigt eine Seite in mehreren Ausschnitten. Neue Screenshots der ganzen Seiten liegen in Craft und können sie ersetzen.
 - [ ] Vier Fredmansky-Projekte liegen als Entwurf in Craft: FH Gesundheitsberufe OÖ, Rotax Aircraft Engines, Riepl Rechtsanwaltskanzlei, Bistum Passau. Startdatum, Aufgaben und Texte prüfen, dann veröffentlichen. Danach für `/work` den Bildausschnitt in `src/lib/data/work.ts` ergänzen.
 
 ## Vor dem Livegang, in dieser Reihenfolge
