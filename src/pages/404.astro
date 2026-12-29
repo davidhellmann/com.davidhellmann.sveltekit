@@ -1,22 +1,54 @@
 ---
-import Button from "../components/Button.astro";
-import Sentence from "../components/Sentence.astro";
+import { pages } from "#lib/data/site.js";
+import { loadCounts } from "#lib/routes/load-counts.js";
+import BrowserBar from "../components/BrowserBar.astro";
+import Logo from "../components/Logo.astro";
+import NavCount from "../components/NavCount.astro";
 import Page from "../layouts/Page.astro";
-import styles from "../views/Notice.module.css";
+import styles from "../views/NotFoundPage.module.css";
+
+const counts = await loadCounts();
+
+/** The address as the visitor typed it. Broken escapes stay as they are. */
+const getPath = () => {
+  try {
+    return decodeURIComponent(Astro.url.pathname);
+  } catch {
+    return Astro.url.pathname;
+  }
+};
 ---
 
 <Page title="Page not found">
-  <div class:list={["wrap", styles.notice]}>
-    <Sentence>
-      <b>Nothing here.</b> The page has moved, or it never existed.
-    </Sentence>
-    <div class={styles.links}>
-      <Button href="/" size="large" icon="next">
-        Back to the start
-      </Button>
-      <Button href="/blog" size="large">
-        Read the blog
-      </Button>
+  <div class:list={["wrap", styles.page]}>
+    <div class={styles.number} aria-hidden="true">
+      4<Logo class={styles.mark} variant="mark" label="" />4
+    </div>
+    <div class={styles.window} data-uncovers>
+      <BrowserBar>
+        <span class={styles.address}>
+          <span>{Astro.url.hostname}</span>
+          <span class={styles.path}>
+            <span>{getPath()}</span>
+            <svg viewBox="0 0 200 12" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+              <path d="M.4 7.6Q70 3.5 199.6 4.4L200 6.6Q72 6 0 9.9Z"></path>
+            </svg>
+          </span>
+        </span>
+      </BrowserBar>
+      <div class={styles.body}>
+        <h1>
+          <b>Nothing here.</b> The page has moved, or it never existed.
+        </h1>
+        <nav class={styles.links} aria-label="Other pages">
+          {pages.slice(1).map(({ name, href }) => (
+            <a href={href}>
+              {name}
+              <NavCount count={counts[href]} />
+            </a>
+          ))}
+        </nav>
+      </div>
     </div>
   </div>
 </Page>

@@ -5,6 +5,7 @@ import { find, findAll, motion, wait } from "./env.js";
  * Header, wide: on the first visit from the mark to "hellmann" to "david hellmann". Under the pointer it jumps between
  * the three, and stays on the one it shows when the pointer leaves. Header, phones: only the mark flickers.
  * Footer: the whole logo flickers once when it comes into view.
+ * 404: the mark in the number flickers once when the window has uncovered it.
  */
 type Name = "none" | "short" | "full";
 
@@ -83,6 +84,9 @@ async function jump(logo: Element, from: Name, to: Name) {
 }
 
 export function initLogo() {
+  const cover = find("[data-uncovers]");
+  void cover?.getAnimations()[0]?.finished.then(() => flicker(find("main [data-glitch]")));
+
   const link = find("[data-logo-link]");
   const [full, mark] = link ? findAll("[data-glitch]", link) : [];
   if (!link || !full || !mark) return;

@@ -78,6 +78,7 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 - Rows of pictures: `Belt` (Embla) with one `BeltToggle` for all rows of a page. They pause under the pointer, with focus and outside the window. They always run, on any width: copies fill the row, hidden from keyboard and screen readers. Only the phone screens of a project rest in the middle when they fit.
 - The career bar (`CareerBar`) fills up once from left to right while the months count along. Every part arrives in the colour of its company and cools down to grey. In the calm version it is just there.
 - The logo jumps like a bad signal (`glitch.ts`): on the first page of a visit from the mark to "hellmann" to "david hellmann", under the pointer between the three.
+- The 404 page: a browser window covers the large number at first, waits half a second and slides down in 1.3 s. Then the stroke crosses out the address and the mark in the number flickers once. In the calm version all of it is just there.
 - The stroke in the navigation is drawn, not scaled: its mask is the middle line, which runs along in 220 ms.
 - Pages stay usable without JavaScript. Controls that need it are hidden (`base.css`), and what they would open is open: `@media (scripting: none)` at the end of a module.
 
