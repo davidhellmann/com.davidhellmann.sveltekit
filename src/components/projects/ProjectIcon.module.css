@@ -1,4 +1,5 @@
-.icon {
+/* Without weight, so the size a place gives it wins in every order of the style sheets. */
+:where(.icon) {
   position: relative;
   flex: none;
   display: block;
