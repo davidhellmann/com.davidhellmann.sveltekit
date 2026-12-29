@@ -42,6 +42,32 @@ export const blend = (from: Pose, to: Pose, share: number): Pose =>
     return [x + (toX - x) * share, y + (toY - y) * share];
   });
 
+/** Low at the back, one paw up. */
+// prettier-ignore
+export const SWAT: Pose = [
+  [17, 30], [10, 35], [4, 31], [3.5, 24],
+  [22, 28], [29, 25], [36.5, 21.5],
+  [36, 22], [39.5, 29], [40, 35.7], [24, 30], [28, 34], [26, 35.7],
+  [38, 21], [47, 20], [51.5, 12], [21, 30], [25, 34], [22, 35.7],
+  [42.5, 12.5]
+];
+
+/** How far a turn is, from 0 to 1: the paw goes up for a moment, the head goes first and the body follows, from -1 to 1. */
+export const turning = (share: number) => ({
+  paw: between(share, 0, 0.18) * (1 - between(share, 0.35, 0.75)),
+  body: 2 * between(share, 0.32, 0.85) - 1,
+  head: 2 * between(share, 0.22, 0.7) - 1
+});
+
+/** A leg that runs. `stride` is how far the paw swings, `height` how high it goes. */
+export const leg = ([x, y]: Point, phase: number, isFront: boolean, stride = 9.5, height = 6): Point[] => {
+  // On the ground a paw moves back, through the air it comes forward again.
+  const lift = Math.max(0, -Math.sin(phase));
+  const foot: Point = [x + (isFront ? 2 : -1) + Math.cos(phase) * stride, 35.7 - lift * height];
+  const bend = isFront ? -1.6 - lift * 1.5 : 2.2 + lift * 2;
+  return [[x, y + 1], [(x + foot[0]) / 2 + bend, (y + foot[1]) / 2 + 0.5], foot];
+};
+
 const toPath = (pose: Pose, at: number, count: number) => {
   const [start, ...rest] = pose.slice(at, at + count).map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`);
   return `M${start}${count === 4 ? "C" : "Q"}${rest.join(" ")}`;
@@ -49,7 +75,8 @@ const toPath = (pose: Pose, at: number, count: number) => {
 
 /**
  * Puts the parts into the group, in the order of painting, and gives back what draws a pose. `body` and `head` say where
- * they look, `face` turns only the face: 1 looks ahead, 0 at the reader, as half way round. `isAwake` opens the eyes.
+ * they look, `face` turns only the face: 1 looks ahead, 0 at the reader, as half way round. `isAwake` opens the eyes,
+ * `shown` is 0 when the face cannot be seen from behind.
  */
 export function createCat(cat: SVGElement) {
   const path = (d: string, colour: string, width: number, fill = "none") =>
@@ -81,7 +108,7 @@ export function createCat(cat: SVGElement) {
   const looks = skull?.lastElementChild;
   const eyes = looks?.children[1];
 
-  return (pose: Pose, body: number, head: number, face = Math.abs(head), isAwake = true) => {
+  return (pose: Pose, body: number, head: number, face = Math.abs(head), isAwake = true, shown = 1) => {
     const turned = turnTo(pose, body, head);
     for (const [i, { at, count, dy }] of parts.entries()) {
       const element = cat.children[i] as SVGPathElement;
@@ -91,6 +118,7 @@ export function createCat(cat: SVGElement) {
     const [x, y] = turned[HEAD] ?? [0, 0];
     skull?.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${head < 0 ? -1 : 1} 1)`);
     looks?.setAttribute("transform", `translate(${((face - 1) * 2.4).toFixed(2)} 0)`);
+    looks?.setAttribute("opacity", shown.toFixed(2));
     eyes?.setAttribute("d", isAwake ? OPEN : CLOSED);
   };
 }

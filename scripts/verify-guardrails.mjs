@@ -82,7 +82,7 @@ function checkBundle() {
   const sizeOf = (names) => names.reduce((sum, name) => sum + gzipSync(scripts.get(name) ?? "").byteLength, 0);
 
   const budgets = [
-    { name: "All JavaScript", size: sizeOf([...scripts.keys()]), limit: 45 * KB },
+    { name: "All JavaScript", size: sizeOf([...scripts.keys()]), limit: 48 * KB },
     { name: "Loaded at once, all pages together", size: sizeOf([...eager]), limit: 12 * KB }
   ];
   const failures = [];

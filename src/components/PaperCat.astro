@@ -1,8 +1,10 @@
 ---
-/* A small cat on the lower edge of the paper. src/scripts/paper-cat.ts draws and moves it, without a script it is not there. */
+/* Two small cats on the lower edge of the paper. src/scripts/paper-cat.ts draws and moves them, without a script they are not there. */
 import styles from "./PaperCat.module.css";
 ---
 
-<div class={styles.cat} aria-hidden="true" data-paper-cat>
-  <svg viewBox="0 0 64 40" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+<div class={styles.cats} aria-hidden="true" data-paper-cat>
+  {[styles.dark, styles.light].map((colour) => (
+    <svg class={colour} viewBox="0 0 64 40" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  ))}
 </div>

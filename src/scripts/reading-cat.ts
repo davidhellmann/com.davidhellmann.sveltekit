@@ -1,4 +1,4 @@
-import { between, blend, createCat, MIDDLE, type Point, type Pose } from "./cat.js";
+import { blend, createCat, leg, MIDDLE, SWAT, turning, type Point, type Pose } from "./cat.js";
 import { clamp, motion } from "./env.js";
 
 /** Size of the wool at the start and at the end. */
@@ -16,14 +16,6 @@ const scale = 0.68;
 /** While it runs, the cat jumps after so many units of its way, for so many units. The wool hops all the time. */
 const JUMP = [420, 75] as const;
 const HOP = 26;
-
-const leg = ([x, y]: Point, phase: number, isFront: boolean): Point[] => {
-  // On the ground a paw moves back, through the air it comes forward again.
-  const lift = Math.max(0, -Math.sin(phase));
-  const foot: Point = [x + (isFront ? 2 : -1) + Math.cos(phase) * 9.5, 35.7 - lift * 6];
-  const bend = isFront ? -1.6 - lift * 1.5 : 2.2 + lift * 2;
-  return [[x, y + 1], [(x + foot[0]) / 2 + bend, (y + foot[1]) / 2 + 0.5], foot];
-};
 
 const toRun = (phase: number): Pose => {
   const bob = Math.sin(2 * phase) * 0.9;
@@ -62,16 +54,6 @@ const CATCH: Pose = [
   [38, 30], [44, 33.5], [50, 34.5], [21, 26], [24, 31], [20, 35.7],
   [37, 31], [43, 35.4], [49.5, 35.7], [18, 26], [21.5, 31], [17, 35.7],
   [44, 23]
-];
-
-/** Low at the back, one paw up. */
-// prettier-ignore
-const SWAT: Pose = [
-  [17, 30], [10, 35], [4, 31], [3.5, 24],
-  [22, 28], [29, 25], [36.5, 21.5],
-  [36, 22], [39.5, 29], [40, 35.7], [24, 30], [28, 34], [26, 35.7],
-  [38, 21], [47, 20], [51.5, 12], [21, 30], [25, 34], [22, 35.7],
-  [42.5, 12.5]
 ];
 
 /** The wool lies behind the cat. */
@@ -194,9 +176,8 @@ export function startReading(line: HTMLElement) {
       "transform",
       `translate(${place.toFixed(2)} ${(40 - (38 + leap) * scale).toFixed(2)}) scale(${scale})`
     );
-    const paw = between(swat, 0, 0.18) * (1 - between(swat, 0.35, 0.75));
-    const look = (from: number, to: number) => way * (2 * between(swat, from, to) - 1);
-    draw(blend(blend(blend(toRun(phase), SIT, rest), CATCH, caught), SWAT, paw), look(0.32, 0.85), look(0.22, 0.7));
+    const { paw, body, head } = turning(swat);
+    draw(blend(blend(blend(toRun(phase), SIT, rest), CATCH, caught), SWAT, paw), way * body, way * head);
 
     const isMoving =
       isLate ||
