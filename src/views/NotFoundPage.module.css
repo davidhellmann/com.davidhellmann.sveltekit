@@ -16,6 +16,11 @@
   overflow: clip;
 }
 
+/* The window stands where the cat would be. */
+:global(body):has(.page) :global([data-paper-cat]) {
+  display: none;
+}
+
 .number {
   display: flex;
   align-items: center;

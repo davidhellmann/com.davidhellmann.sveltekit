@@ -1,0 +1,33 @@
+/* Its tail has the colour of the paper, so it shows on the dark footer below. */
+.cat {
+  --cat-line: var(--color-icon);
+  --cat-fill: var(--color-paper);
+  --cat-print: var(--color-print);
+
+  position: absolute;
+  /* It stands on y = 38.4 of the drawing. */
+  bottom: -1px;
+  /* Where the edge is straight, behind the round corner. */
+  left: max(var(--page-margin), var(--radius-paper) + var(--space-12));
+  width: 46px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* The cat of the reading line is enough for one page. The same width as there. */
+@media (width >= 768px) {
+  :global(body):has([data-reading]) .cat {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .cat {
+    display: none;
+  }
+}

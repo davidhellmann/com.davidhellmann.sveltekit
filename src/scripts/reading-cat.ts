@@ -1,30 +1,12 @@
+import { between, blend, createCat, MIDDLE, type Point, type Pose } from "./cat.js";
 import { clamp, motion } from "./env.js";
 
-/*
- * The cat is a skeleton of points in a box of 64 x 40, it stands on y = 38. Every pose has the same points, so one
- * turns into the other. Each part is drawn twice: as a thick dark line and as a thinner light one on top of it. What
- * remains is the outline of all parts together.
- */
-type Point = readonly [x: number, y: number];
-type Pose = readonly Point[];
-
-/** Places of the parts within a pose. */
-const TAIL = 0;
-const BODY = 4;
-const LEGS = [7, 10, 13, 16] as const;
-const SHOULDER = 6;
-const HEAD = 19;
-/** The head never gets further away from the shoulder, or it would come off in a turn. */
-const NECK = 9;
-const LINE = 1.5;
 /** Size of the wool at the start and at the end. */
 const WOOL = [8, 5.5] as const;
 /** Room for the cat behind the wool, and how far the wool is from its tail: while running and with a paw on it. */
 const ROOM = 74;
 const AHEAD = 66;
 const CAUGHT = 51;
-/** The cat turns around this middle. */
-const MIDDLE = 30;
 /** Back on the page by so many pixels, and the cat bats the wool over its back. How long that takes and how high it flies. */
 const TURN = 40;
 const SWAT_SECONDS = 0.7;
@@ -92,56 +74,10 @@ const SWAT: Pose = [
   [42.5, 12.5]
 ];
 
-/** Goes softly from 0 to 1 while the time passes from one moment to the other. */
-const between = (time: number, from: number, to: number) => {
-  const share = clamp((time - from) / (to - from), 0, 1);
-  return share * share * (3 - 2 * share);
-};
-
-/** 1 looks to the right, -1 to the left. The points move, so the lines keep their width. The head can go first. */
-const turnTo = (pose: Pose, body: number, head: number): Pose => {
-  const turned = pose.map(([x, y], i): Point => [MIDDLE + (x - MIDDLE) * (i === HEAD ? head : body), y]);
-  const [shoulder] = turned[SHOULDER] ?? [0];
-  return turned.map(([x, y], i): Point => (i === HEAD ? [clamp(x, shoulder - NECK, shoulder + NECK), y] : [x, y]));
-};
-
-const blend = (from: Pose, to: Pose, share: number): Pose =>
-  from.map(([x, y], i) => {
-    const [toX, toY] = to[i] ?? [x, y];
-    return [x + (toX - x) * share, y + (toY - y) * share];
-  });
-
-const toPath = (pose: Pose, at: number, count: number) => {
-  const [start, ...rest] = pose.slice(at, at + count).map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`);
-  return `M${start}${count === 4 ? "C" : "Q"}${rest.join(" ")}`;
-};
-
-/** Both groups with their paths. The order is the order of painting. */
+/** The wool lies behind the cat. */
 function createDrawing(stage: SVGElement) {
-  const path = (d: string, colour: string, width: number, fill = "none") =>
-    `<path d="${d}" stroke="var(--cat-${colour})" stroke-width="${width}" fill="${fill}"/>`;
-  const parts: { at: number; count: number; width: number; colour: string; dy?: number }[] = [];
-  const add = (at: number, count: number, width: number, fill: string) => ({
-    line: { at, count, width, colour: "line" },
-    fill: { at, count, width: width - 2 * LINE, colour: fill }
-  });
-  const [farFront, farBack, front, back] = LEGS;
-  for (const at of [farFront, farBack]) {
-    const { line, fill } = add(at, 3, 5, "print");
-    parts.push(line, fill);
-  }
-  const near = [
-    add(TAIL, 4, 4.6, "fill"),
-    add(BODY, 3, 13, "fill"),
-    add(front, 3, 5.4, "fill"),
-    add(back, 3, 5.4, "fill")
-  ];
-  parts.push(...near.map(({ line }) => line), ...near.map(({ fill }) => fill));
-  parts.push({ at: BODY, count: 3, width: 5, colour: "print", dy: 2.2 });
-
-  const head =
-    path("M-6 1L-5.4-7.2-1.4-4.6Q.6-5 2.4-4.6L6-7.2 6.8 0Q7.4 5.6.6 5.8-6 5.8-6 1Z", "line", LINE, "var(--cat-fill)") +
-    `<g>${path("M-3 3Q1 5 4.6 2.6", "print", 2.4)}${path("M.4-.2v1.3M4.6-.2v1.3", "line", 1.7)}${path("M2 2.4l.7.6.7-.6", "line", 1.1)}</g>`;
+  const path = (d: string, colour: string, width: number) =>
+    `<path d="${d}" stroke="var(--cat-${colour})" stroke-width="${width}"/>`;
   const wool =
     `<circle r="8.2" stroke="var(--cat-line)" stroke-width="1.5" fill="var(--cat-fill)"/>` +
     path("M-4 5Q1 5.4 5 2", "print", 3) +
@@ -150,26 +86,9 @@ function createDrawing(stage: SVGElement) {
       "line",
       1.3
     );
-  stage.innerHTML = `<g>${wool}</g><g>${parts.map(({ width, colour }) => path("", colour, width)).join("")}<g>${head}</g></g>`;
-
+  stage.innerHTML = `<g>${wool}</g><g></g>`;
   const [ball, cat] = stage.children as unknown as [SVGGElement, SVGGElement];
-  return {
-    ball,
-    cat,
-    draw(pose: Pose, body: number, head: number) {
-      const turned = turnTo(pose, body, head);
-      for (const [i, { at, count, dy }] of parts.entries()) {
-        const element = cat.children[i] as SVGPathElement;
-        element.setAttribute("d", toPath(turned, at, count));
-        if (dy) element.setAttribute("transform", `translate(${1.2 * body} ${dy})`);
-      }
-      const [x, y] = turned[HEAD] ?? [0, 0];
-      const skull = cat.lastElementChild;
-      skull?.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${head < 0 ? -1 : 1} 1)`);
-      // Half way round the face looks at the reader.
-      skull?.lastElementChild?.setAttribute("transform", `translate(${((Math.abs(head) - 1) * 2.4).toFixed(2)} 0)`);
-    }
-  };
+  return { ball, cat, draw: createCat(cat) };
 }
 
 /**
