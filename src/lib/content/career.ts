@@ -1,5 +1,6 @@
 import type { AboutEntry } from "#lib/types/content.js";
 import { toIsoDay } from "#lib/utils/date.js";
+import { getName } from "./entry.js";
 
 type Job = NonNullable<NonNullable<AboutEntry["curriculumVitae"]>[number]>;
 
@@ -9,19 +10,20 @@ export const groupJobs = (jobs: AboutEntry["curriculumVitae"]) => {
 
   for (const job of jobs ?? []) {
     if (!job) continue;
-    const [entry] = job.company ?? [];
-    const company = entry && "title" in entry ? entry : undefined;
+    const name = getName(job.company);
+    const [company] = job.company ?? [];
+    const logos = company && "logoMonochrome" in company ? company : undefined;
     const last = stops.at(-1);
 
-    if (last && company?.title && last.name === company.title && last.location === job.location) {
+    if (last && name && last.name === name && last.location === job.location) {
       last.jobs.push(job);
       continue;
     }
     stops.push({
-      name: company?.title,
+      name,
       location: job.location,
-      logo: company?.logoMonochrome?.[0]?.svgCode?.replace(/<\?xml.*?\?>/, ""),
-      logoColor: company?.logoColor?.[0]?.url,
+      logo: logos?.logoMonochrome?.[0]?.svgCode?.replace(/<\?xml.*?\?>/, ""),
+      logoColor: logos?.logoColor?.[0]?.url,
       jobs: [job]
     });
   }

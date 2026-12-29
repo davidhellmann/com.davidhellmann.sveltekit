@@ -14,12 +14,6 @@
       "runOnWorktreeCreate": false
     },
     {
-      "name": "Dev without CMS",
-      "command": "pnpm dev:demo",
-      "icon": "play",
-      "runOnWorktreeCreate": false
-    },
-    {
       "name": "Check",
       "command": "pnpm check",
       "icon": "lint",

@@ -1,6 +1,7 @@
 ---
+/* The icon of a project: a drawing from src/assets/icons or a picture, both called `icon-<slug>`. */
+import { isPicture } from "#lib/content/pictures.js";
 import Picture from "../Picture.astro";
-import type { PictureName } from "#lib/content/pictures.js";
 import styles from "./ProjectIcon.module.css";
 
 interface Props {
@@ -13,21 +14,16 @@ const drawings = import.meta.glob<string>("../../assets/icons/*.svg", {
   query: "?url",
   import: "default"
 });
-const photos: Record<string, PictureName> = {
-  fieldbook: "icon-fieldbook",
-  sunny16: "icon-sunny16",
-  "best-website-gallery": "icon-best-website-gallery"
-};
 
 const { slug, class: className } = Astro.props;
-const drawing = drawings[`../../assets/icons/icon-${slug}.svg`];
-const photo = photos[slug];
+const name = `icon-${slug}`;
+const drawing = drawings[`../../assets/icons/${name}.svg`];
 ---
 
-{(drawing || photo) && (
+{(drawing || isPicture(name)) && (
   <i class:list={[styles.icon, className]}>
-    {photo ? (
-      <Picture name={photo} sizes="64px" loading="eager" />
+    {isPicture(name) ? (
+      <Picture name={name} sizes="64px" loading="eager" />
     ) : (
       <img src={drawing} width="64" height="64" alt="" decoding="async" />
     )}

@@ -23,7 +23,7 @@ const columns = toWall(pages);
   </div>
   <div class={styles.wall} data-wall>
     <div class={styles.cut} id="wall" tabindex="-1" data-wall-cut>
-      <div class={styles.columns} data-count={columns.length}>
+      <div class={styles.columns}>
         {columns.map((column) => (
           <div>
             {column.map(({ image, index }) => (

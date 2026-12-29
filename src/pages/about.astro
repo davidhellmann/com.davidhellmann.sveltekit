@@ -1,4 +1,5 @@
 ---
+import { cleanHtml } from "#lib/content/blocks.js";
 import { getImages } from "#lib/content/images.js";
 import { splitStory } from "#lib/content/work.js";
 import { getAbout, getWorkArchivePage } from "#lib/graphql/cms-content.js";
@@ -24,7 +25,7 @@ const sections = [
   {
     id: "photography",
     title: entry.sliderHeadingI,
-    text: entry.sliderRichTextI,
+    text: cleanHtml(entry.sliderRichTextI),
     images: getImages(entry.imageSliderI),
     speed: 24,
     from: [-150, 24]
@@ -32,7 +33,7 @@ const sections = [
   {
     id: "interests",
     title: entry.sliderHeadingII,
-    text: entry.sliderRichTextII,
+    text: cleanHtml(entry.sliderRichTextII),
     images: getImages(entry.imageSliderII),
     speed: -24,
     from: [-330, -150]
@@ -40,7 +41,7 @@ const sections = [
   {
     id: "awards",
     title: entry.sliderHeadingIII,
-    text: entry.sliderRichTextIII,
+    text: cleanHtml(entry.sliderRichTextIII),
     images: getImages(entry.imageSliderIII).toReversed(),
     speed: 24,
     from: [174, 24]

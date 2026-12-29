@@ -11,8 +11,6 @@ pnpm install
 pnpm dev
 ```
 
-Without access to the CMS, `pnpm dev:demo` runs the site with content from the public pages of davidhellmann.com.
-
 ## Commands
 
 | Command             | What it does                                                              |
@@ -20,7 +18,6 @@ Without access to the CMS, `pnpm dev:demo` runs the site with content from the p
 | `pnpm dev`          | Development server                                                        |
 | `pnpm build`        | Production build into `build/`                                            |
 | `pnpm preview`      | Runs the production build with `.env`                                     |
-| `pnpm preview:demo` | Runs the production build without the CMS                                 |
 | `pnpm verify:quick` | Lint, types, tests and the rules of the project                           |
 | `pnpm verify`       | The same plus the production build and its size                           |
 | `pnpm gql:schema`   | Fetches the GraphQL schema, then run `pnpm gql:turbo`                     |

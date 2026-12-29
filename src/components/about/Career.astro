@@ -1,6 +1,7 @@
 ---
 /* One stop per company, the newest first. Every move leaves the line in a curve and becomes the line between two stops. */
 import { countMonths, groupJobs } from "#lib/content/career.js";
+import { getTitle } from "#lib/content/entry.js";
 import { getImages } from "#lib/content/images.js";
 import { getWorkAt } from "#lib/content/work.js";
 import type { AboutEntry, WorkCardEntry } from "#lib/types/content.js";
@@ -21,10 +22,10 @@ const stops = groupJobs(jobs).map((stop) => ({
   months: countMonths(stop.jobs),
   work: getWorkAt(work, stop.name)
     .slice(0, 3)
-    .flatMap(({ uri, title, image }) =>
-      getImages(image)
+    .flatMap((entry) =>
+      getImages(entry.image)
         .slice(0, 1)
-        .map((picture) => ({ href: `/${uri}`, title: title ?? "", picture }))
+        .map((picture) => ({ href: `/${entry.uri}`, title: getTitle(entry), picture }))
     )
 }));
 ---

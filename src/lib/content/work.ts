@@ -1,24 +1,37 @@
 import { parse } from "node-html-parser";
-import type { ImageAsset, WorkCardEntry, WorkSingleEntry } from "#lib/types/content.js";
+import type { ImageAsset, WorkCardEntry, WorkSingleEntry, WorkTeaserEntry } from "#lib/types/content.js";
 import { formatDate } from "#lib/utils/date.js";
 import { cleanHtml } from "./blocks.js";
+import { getName, getNames, getTitle } from "./entry.js";
 import { getImages } from "./images.js";
-
-type Company = readonly ({ title?: string } | undefined)[] | null | undefined;
-type WorkFacts = Pick<WorkCardEntry, "title" | "postDate"> & { client?: Company; agency?: Company };
 
 const DIRECT = "For clients directly";
 const SIDE = "On the side";
 
 export const getYear = (entry: Pick<WorkCardEntry, "postDate">) => formatDate(entry.postDate, "year");
 
-/** Who a project was for: the client, or the company itself where David was part of the team. */
-export const getClientName = ({ client, agency }: WorkFacts) =>
-  client?.[0]?.title ?? (agency?.[0]?.title ? `at ${agency[0].title}` : undefined);
+/** The facts of a project, from a teaser up to the whole entry. */
+export const readWork = (entry: WorkTeaserEntry & Partial<Pick<WorkCardEntry, "workType" | "workAreas">>) => ({
+  title: getTitle(entry),
+  year: getYear(entry),
+  client: getName(entry.client),
+  agency: getName(entry.agency),
+  type: getName(entry.workType),
+  areas: getNames(entry.workAreas)
+});
 
-const getGroupName = ({ workType, client, agency }: WorkCardEntry) => {
-  if (workType?.[0]?.title === "Side Project") return SIDE;
-  return client?.[0]?.title && agency?.[0]?.title ? `At ${agency[0].title}` : DIRECT;
+export const isSideProject = ({ workType }: Pick<WorkCardEntry, "workType">) => getName(workType) === "Side Project";
+
+/** Who a project was for: the client, or the company itself where David was part of the team. */
+export const getClientName = (entry: Pick<WorkTeaserEntry, "client" | "agency">) => {
+  const agency = getName(entry.agency);
+  return getName(entry.client) ?? (agency && `at ${agency}`);
+};
+
+const getGroupName = (entry: WorkCardEntry) => {
+  if (isSideProject(entry)) return SIDE;
+  const agency = getName(entry.agency);
+  return getName(entry.client) && agency ? `At ${agency}` : DIRECT;
 };
 
 export const getYearRange = (entries: readonly WorkCardEntry[], separator = " â€“ ") => {
@@ -28,7 +41,7 @@ export const getYearRange = (entries: readonly WorkCardEntry[], separator = " â€
 
 /** Projects made at a company, as it is called in the career list. */
 export const getWorkAt = (entries: readonly WorkCardEntry[], company: string | undefined) =>
-  company ? entries.filter(({ agency }) => agency?.[0]?.title === company) : [];
+  company ? entries.filter(({ agency }) => getName(agency) === company) : [];
 
 export interface WorkGroup {
   name: string;

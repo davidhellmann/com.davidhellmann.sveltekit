@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { ContentBlock } from "#lib/types/content.js";
 import { detectLanguage, toArticle, toRows } from "./article.js";
 
-const text = (richText: string) => ({ __typename: "block_text_Entry", id: "t", richText }) as ContentBlock;
+const text = (richText: string) => ({ __typename: "block_text_Entry", richText }) as ContentBlock;
 const code = (codeSnippetName: string | undefined, value = "a {}") =>
   ({
     __typename: "block_code_Entry",
-    id: "c",
     codeSnippetName,
-    codeSnippet: { language: "css", value }
+    codeSnippet: { language: "css", value },
+    codeSnippetDescription: undefined
   }) as ContentBlock;
 
 describe("toArticle", () => {

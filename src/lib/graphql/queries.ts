@@ -7,6 +7,7 @@ import {
   BlogIndexEntryFragment,
   BlogListEntryFragment,
   BlogSingleFragment,
+  BlogTeaserFragment,
   CategoryEntryFragment,
   ContentPageFragment,
   HomeEntryFragment,
@@ -36,7 +37,7 @@ export const GetHomePageQuery = graphql(
       }
       blogEntries: entries(site: $site, section: ["blog"], limit: 3, orderBy: "postDate DESC") {
         __typename
-        ...blog_card
+        ...blog_teaser
       }
       workEntries: entries(site: $site, section: ["work"], limit: 6, orderBy: "postDate DESC") {
         __typename
@@ -48,7 +49,7 @@ export const GetHomePageQuery = graphql(
       }
     }
   `,
-  [HomeEntryFragment, AboutIntroFragment, BlogCardFragment, WorkCardFragment, PhotoCardFragment]
+  [HomeEntryFragment, AboutIntroFragment, BlogTeaserFragment, WorkCardFragment, PhotoCardFragment]
 );
 
 export const GetAboutEntryQuery = graphql(

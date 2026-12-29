@@ -1,6 +1,7 @@
 ---
 /* Simple pages from Craft, like the legal notice. */
 import { detectLanguage, toArticle } from "#lib/content/article.js";
+import { getTitle } from "#lib/content/entry.js";
 import { getPageByUri } from "#lib/graphql/cms-content.js";
 import ArticleBody from "../components/article/ArticleBody.astro";
 import Outline from "../components/article/Outline.astro";
@@ -13,7 +14,7 @@ const { uri = "" } = Astro.params;
 const page = await getPageByUri(uri, Astro.locals.preview);
 if (!page) return new Response(null, { status: 404 });
 
-const title = page.customTitle || page.title || "";
+const title = getTitle(page);
 // Sections only group blocks in Craft, the page shows them as one flow.
 const { blocks, outline } = toArticle(page.pageBuilder?.flatMap((section) => section?.contentBuilder ?? []));
 const language = detectLanguage(blocks, title);

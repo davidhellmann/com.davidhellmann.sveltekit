@@ -1,5 +1,6 @@
 ---
 import { getOpening } from "#lib/content/blocks.js";
+import { getTitle } from "#lib/content/entry.js";
 import { getClientName, getYear, getYearRange, groupWork } from "#lib/content/work.js";
 import { getImages } from "#lib/content/images.js";
 import { getWorkThumb } from "#lib/data/work.js";
@@ -37,18 +38,19 @@ const toThumbStyle = (slug: string | null | undefined) => {
           <ul>
             {entries.map((entry) => {
               const [image] = getImages(entry.image);
+              const title = getTitle(entry);
               const client = getClientName(entry);
               const year = getYear(entry);
               return (
                 <li data-reveal>
                   <a href={`/${entry.uri}`} data-work>
-                    <b>{entry.customTitle || entry.title}</b>
+                    <b>{title}</b>
                     <span class={styles.notes}>
                       <em>{year}</em>
                       <span>{client}</span>
                     </span>
                     <span class={styles.meta}>
-                      {client && client !== entry.title && !client.startsWith("at ") ? `${year}, ${client}` : year}
+                      {client && client !== title && !client.startsWith("at ") ? `${year}, ${client}` : year}
                     </span>
                     {image && (
                       <i class={styles.pic} data-work-pic style={toThumbStyle(entry.slug)}>

@@ -1,8 +1,10 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { isPicture } from "#lib/content/pictures.js";
 import type { ProjectCardEntry } from "#lib/types/content.js";
-import { countFrames } from "./showcases.js";
+import { deck } from "./deck.js";
 import { toProjects } from "./projects.js";
-import { showcases } from "./showcases.js";
+import { countFrames, showcases } from "./showcases.js";
 
 const entry = (overrides: Record<string, unknown> = {}) =>
   ({
@@ -39,6 +41,27 @@ describe("toProjects", () => {
 
   it("falls back to the built-in showcases", () => {
     expect(toProjects([])).toEqual(showcases);
+  });
+});
+
+/* The look of a project lies in several places. Whoever adds one learns here what is still missing. */
+describe("the look of the projects", () => {
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  const hasToken = (name = "") => tokens.includes(`${name}:`);
+
+  it.each(showcases)("$slug has an icon, a fill and lights that exist", ({ slug, fill, tiles }) => {
+    expect(isPicture(`icon-${slug}`) || existsSync(`src/assets/icons/icon-${slug}.svg`)).toBe(true);
+    expect(hasToken(fill)).toBe(true);
+    expect(tiles.filter(({ glow }) => glow && !hasToken(glow))).toEqual([]);
+  });
+
+  it("shows every project on Home, and none that /projects does not know", () => {
+    expect(deck.map(({ slug }) => slug).toSorted()).toEqual(showcases.map(({ slug }) => slug).toSorted());
+    expect(deck.filter(({ glow }) => glow && !hasToken(glow))).toEqual([]);
+  });
+
+  it("has one view for the small tile of every card", () => {
+    for (const { views } of deck) expect(views.filter(({ isTile }) => isTile)).toHaveLength(1);
   });
 });
 

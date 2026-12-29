@@ -23,7 +23,7 @@ const rows = [
 ] as const;
 
 /** At most two cameras, the maker only once: "Leica M11-P, M11 Monochrom". */
-const getCameras = (images: PhotoCardEntry["archiveImages"]) => {
+const getCameras = (images: PhotoCardEntry["images"]) => {
   const [first, second] = getGear(images ?? []).cameras;
   const maker = first?.split(" ")[0] ?? "";
   return [first, second?.replace(`${maker} `, "")].filter(Boolean).join(", ");
@@ -48,8 +48,8 @@ const getCameras = (images: PhotoCardEntry["archiveImages"]) => {
               {image && <Asset image={image} sizes="(width <= 790px) 118px, 144px" isScaled alt="" draggable="false" />}
               <span>
                 <b>{getGalleryTitle(gallery.title)}</b>
-                <em>{gallery.archiveImages?.length ?? 0} photos</em>
-                <span class={styles.camera}>{getCameras(gallery.archiveImages)}</span>
+                <em>{gallery.images?.length ?? 0} photos</em>
+                <span class={styles.camera}>{getCameras(gallery.images)}</span>
               </span>
             </a>
           </li>

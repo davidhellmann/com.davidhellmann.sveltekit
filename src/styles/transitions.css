@@ -57,9 +57,14 @@
     }
   }
 
-  /* The header stands still and changes its active item at once. */
-  [data-paper] > header {
-    view-transition-name: site-header;
+  /*
+   * The header stands still and changes its active item at once. Not on iPhone and iPad, only they know the property
+   * asked for here: a header went missing there after a page change. It fades along with its page instead.
+   */
+  @supports not (-webkit-touch-callout: none) {
+    [data-paper] > header {
+      view-transition-name: site-header;
+    }
   }
 
   ::view-transition-group(site-header) {

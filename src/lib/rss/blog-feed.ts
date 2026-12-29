@@ -1,5 +1,6 @@
 import { parse } from "node-html-parser";
 import { readBlocks, type Block, type Link } from "#lib/content/blocks.js";
+import { getNames, getTitle } from "#lib/content/entry.js";
 import { SITE_URL } from "#lib/data/site.js";
 import type { BlogFeedEntry, ImageAsset } from "#lib/types/content.js";
 import { toDate } from "#lib/utils/date.js";
@@ -86,10 +87,6 @@ function toLinkUrl(value: string | null | undefined): string | undefined {
 
 export function toRssDate(value: unknown): string | undefined {
   return toDate(value)?.toUTCString();
-}
-
-function getEntryTitle(entry: BlogFeedEntry): string {
-  return entry.customTitle?.trim() || entry.title?.trim() || "Untitled";
 }
 
 function getEntryUrl(entry: BlogFeedEntry): string {
@@ -209,12 +206,12 @@ export function renderContentBuilder(blocks: Parameters<typeof readBlocks>[0]): 
 }
 
 export function renderBlogRssItem(entry: BlogFeedEntry): string {
-  const title = escapeXml(getEntryTitle(entry));
+  const title = escapeXml(getTitle(entry) || "Untitled");
   const url = getEntryUrl(entry);
   const pubDate = toRssDate(entry.postDate);
   const summary = normalizeHtmlUrls(getEntrySummary(entry));
   const content = renderContentBuilder(entry.contentBuilder);
-  const terms = [...(entry.category ?? []), ...(entry.topics ?? [])].flatMap((term) => term?.title ?? []);
+  const terms = [...getNames(entry.category), ...getNames(entry.topics)];
 
   return [
     "    <item>",

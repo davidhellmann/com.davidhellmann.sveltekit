@@ -1,3 +1,4 @@
+import { getUrl } from "#lib/content/blocks.js";
 import type { ImageAsset, ProjectCardEntry } from "#lib/types/content.js";
 import { showcases, type Showcase } from "./showcases.js";
 
@@ -12,7 +13,7 @@ export type Project = Omit<Showcase, "tiles" | "label" | "text"> & {
 /** Texts, links and order come from Craft, the look from showcases.ts. Entries without title or link are left out. */
 export function toProjects(entries: readonly ProjectCardEntry[]): Project[] {
   const projects = entries.flatMap(({ slug, title, label, descriptionPlain, image, hyperLink }): Project[] => {
-    const url = hyperLink?.[0]?.linkUrl;
+    const url = getUrl(hyperLink);
     const showcase = showcases.find((item) => item.slug === slug);
     if (!slug || !title || !url || (!showcase && !image?.[0])) return [];
 

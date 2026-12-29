@@ -1,6 +1,7 @@
 ---
 import { detectLanguage, toArticle } from "#lib/content/article.js";
-import type { BlogSingleEntry } from "#lib/types/content.js";
+import { getName, getTitle, toNeighbour } from "#lib/content/entry.js";
+import type { BlogSingleEntry, BlogTeaserEntry } from "#lib/types/content.js";
 import { formatDate, toIsoDate } from "#lib/utils/date.js";
 import ArticleBody from "../components/article/ArticleBody.astro";
 import Outline from "../components/article/Outline.astro";
@@ -17,26 +18,16 @@ interface Props {
 
 const { post } = Astro.props;
 const { blocks, outline } = toArticle(post.contentBuilder);
-const title = post.customTitle || post.title || "";
+const title = getTitle(post);
 const language = detectLanguage(blocks, title);
 const category = post.category?.[0];
 const topics = (post.topics ?? []).filter((topic) => topic?.slug);
 const date = { text: formatDate(post.postDate), iso: toIsoDate(post.postDate) };
 const outlineRows = outline.reduce((sum, { children }) => sum + 1 + children.length, 0);
 
-const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
-  entry?.uri
-    ? {
-        href: `/${entry.uri}`,
-        title: entry.title ?? "",
-        meta: [
-          "postDate" in entry && formatDate(entry.postDate, "date"),
-          "category" in entry && entry.category?.[0]?.title
-        ]
-          .filter(Boolean)
-          .join(" · ")
-      }
-    : undefined;
+const readNeighbour = (entry: BlogTeaserEntry) => ({
+  meta: [formatDate(entry.postDate, "date"), getName(entry.category)]
+});
 ---
 
 <div class="wrap">
@@ -91,7 +82,7 @@ const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
 <EntryNav
   label="More posts"
   overview={{ href: "/blog", name: "All posts" }}
-  prev={toNeighbour(post.prev)}
-  next={toNeighbour(post.next)}
+  prev={toNeighbour(post.prev, readNeighbour)}
+  next={toNeighbour(post.next, readNeighbour)}
 />
 <Lightbox />
