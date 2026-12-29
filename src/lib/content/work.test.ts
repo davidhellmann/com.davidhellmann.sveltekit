@@ -12,19 +12,20 @@ const entry = (title: string, year: number, type: string, client?: string, agenc
   }) as unknown as WorkCardEntry;
 
 describe("groupWork", () => {
-  it("groups by agency, with direct clients together and own projects last", () => {
+  it("groups by agency, with direct clients together and the group of the latest project first", () => {
     const groups = groupWork([
+      entry("Gallery", 2026, "Side Project", "Private"),
       entry("Dentist", 2023, "Client", "Knut"),
-      entry("Gallery", 2018, "Side Project", "Private"),
       entry("Leipzig", 2017, "Agency", "RB", "Red Bull Creative"),
       entry("World", 2016, "Agency", "Red Bull", "Red Bull Creative"),
+      entry("Old Gallery", 2015, "Side Project", "Private"),
       entry("BetterDoc", 2013, "Client", undefined, "BetterDoc")
     ]);
 
     expect(groups.map(({ name, years, entries }) => [name, years, entries.length])).toEqual([
+      ["On the side", "2015 – 2026", 2],
       ["For clients directly", "2013 – 2023", 2],
-      ["At Red Bull Creative", "2016 – 2017", 2],
-      ["On the side", "2018", 1]
+      ["At Red Bull Creative", "2016 – 2017", 2]
     ]);
   });
 });

@@ -36,12 +36,13 @@ export interface WorkGroup {
   entries: WorkCardEntry[];
 }
 
-/** Sorts projects by the place where they were made. The newest group comes first, own projects last. */
+/** Sorts projects by the place where they were made. The entries come newest first, so the group with the latest project leads. */
 export function groupWork(entries: readonly WorkCardEntry[]): WorkGroup[] {
-  const groups = Map.groupBy(entries, getGroupName);
-  return [...groups]
-    .sort(([a], [b]) => Number(a === SIDE) - Number(b === SIDE))
-    .map(([name, group]) => ({ name, years: getYearRange(group), entries: group }));
+  return [...Map.groupBy(entries, getGroupName)].map(([name, group]) => ({
+    name,
+    years: getYearRange(group),
+    entries: group
+  }));
 }
 
 /** The screenshots of a project. The preview picture only stands in when there are no pages. */
