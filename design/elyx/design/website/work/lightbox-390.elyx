@@ -1,0 +1,97 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/website/shared/page.elyx" as titles
+import "design/website/work/parts/window.elyx" as win
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as p19
+import "design/website/photos/parts/close.svg" as closeIcon
+
+@with-context(viewport="mobile")
+file {}
+
+export WorkLightboxPhone = frame {
+  doc: "Lightbox am Handy: seitlich wischen wechselt das Bild, im Fenster scrollt man senkrecht.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [top, shotWindow, steps],
+
+  top = frame {
+    left: 24px,
+    top: 20px,
+    width: 342px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [caption, close],
+
+    caption = frame {
+      width: .auto,
+      layout: {stack: {direction: .column}},
+      children: [name, count],
+
+      name = text {
+        fill: c.t.white,
+        contents: "Football school",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      count = text {
+        fill: c.t.dim,
+        contents: "8 of 34",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    close = frame : titles.arrowLeft {
+      arrow {
+        contents: closeIcon
+      }
+    }
+  }
+
+  shotWindow = frame : win.browser {
+    left: 12px,
+    top: 84px,
+    width: 366px,
+
+    viewport {
+      picture {
+        fill[0].image.ref: p19,
+        top: -420px,
+        height: 1497.9px
+      }
+
+      thumb {
+        top: 180.5px,
+        height: 265.8px,
+        opacity: 1
+      }
+
+      height: 636px
+    }
+  }
+
+  steps = frame {
+    left: 147px,
+    top: 776px,
+    layout: {stack: {item-gap: space.step.s-8}},
+    children: [back, forward],
+
+    back = frame : titles.arrowLeft {}
+
+    forward = frame : titles.arrowRight {}
+  }
+}

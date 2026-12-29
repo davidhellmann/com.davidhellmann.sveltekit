@@ -1,0 +1,1105 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/surfaces.elyx" as surface
+import "resources/icons/plus.svg" as plus
+import "resources/icons/minus.svg" as minus
+
+export open = frame : surface.button {
+  doc: "Ein Knopf statt der Filterleiste. Beim Klick klappt darunter das Menü auf und schiebt die Liste nach unten. Beim Wechsel der Kategorie bleibt er an derselben Stelle.",
+  left: 0px,
+  top: 0px,
+  width: .auto,
+  height: 52px,
+  corner-radius: 26px,
+  padding-left: space.step.s-24,
+  padding-right: space.step.s-24,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: space.step.s-12,
+  overrides: [insert(label, after = .nil), insert(sign, after = label)],
+
+  label = text {
+    fill: c.t.ink,
+    contents: "Categories",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  sign = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.t.ink,
+    contents: plus
+  }
+}
+
+export close = frame : surface.button {
+  left: 300px,
+  top: 0px,
+  width: .auto,
+  height: 52px,
+  corner-radius: 26px,
+  padding-left: space.step.s-24,
+  padding-right: space.step.s-24,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: space.step.s-12,
+  overrides: [insert(label, after = .nil), insert(sign, after = label)],
+
+  label = text {
+    fill: c.t.ink,
+    contents: "Categories",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  sign = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.t.ink,
+    contents: minus
+  }
+}
+
+export panelAll = frame : surface.card {
+  doc: "Links auf /blog und /blog/c/…, nach Zahl der Beiträge sortiert. Beim Wechsel wandert die dunkle Fläche zur neuen Kategorie, das Menü bleibt offen.",
+  left: 0px,
+  top: 120px,
+  width: 1380px,
+  height: .auto,
+  corner-radius: rad.r.stage,
+  padding-top: space.step.s-12,
+  padding-left: space.step.s-12,
+  padding-bottom: space.step.s-12,
+  padding-right: space.step.s-12,
+  layout.stack.direction: .column,
+  overrides: [insert(grid, after = .nil)],
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+    children: [row0, row1],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [all, blogging, reviews, gadgets, development, biking],
+
+      all = frame : surface.pill {
+        width: 219.33px,
+        height: .auto,
+        corner-radius: rad.r.card,
+        corner-smoothing: 1,
+        padding-top: space.step.s-16,
+        padding-left: space.step.s-16,
+        padding-bottom: space.step.s-16,
+        padding-right: space.step.s-16,
+        layout.stack.direction: .column,
+        layout.stack.item-gap: space.step.s-4,
+        overrides: [insert(label, after = .nil), insert(count, after = label)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "All",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.dim,
+          contents: "208 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      blogging = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Blogging",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "100 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      reviews = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Reviews",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "29 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      gadgets = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Gadgets",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "23 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      development = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Development",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "15 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      biking = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Biking",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "11 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row1 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [photography, tutorials, design, recommended, interviews],
+
+      photography = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Photography",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "10 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      tutorials = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Tutorials",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "9 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      design = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Design",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "6 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      recommended = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Recommended",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "4 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      interviews = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Interviews",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "1 post",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export panelBiking = frame : surface.card {
+  left: 0px,
+  top: 420px,
+  width: 1380px,
+  height: .auto,
+  corner-radius: rad.r.stage,
+  padding-top: space.step.s-12,
+  padding-left: space.step.s-12,
+  padding-bottom: space.step.s-12,
+  padding-right: space.step.s-12,
+  layout.stack.direction: .column,
+  overrides: [insert(grid, after = .nil)],
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+    children: [row0, row1],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [all, blogging, reviews, gadgets, development, biking],
+
+      all = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "All",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "208 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      blogging = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Blogging",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "100 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      reviews = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Reviews",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "29 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      gadgets = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Gadgets",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "23 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      development = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Development",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "15 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      biking = frame : surface.pill {
+        width: 219.33px,
+        height: .auto,
+        corner-radius: rad.r.card,
+        corner-smoothing: 1,
+        padding-top: space.step.s-16,
+        padding-left: space.step.s-16,
+        padding-bottom: space.step.s-16,
+        padding-right: space.step.s-16,
+        layout.stack.direction: .column,
+        layout.stack.item-gap: space.step.s-4,
+        overrides: [insert(label, after = .nil), insert(count, after = label)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "Biking",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.dim,
+          contents: "11 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row1 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [photography, tutorials, design, recommended, interviews],
+
+      photography = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Photography",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "10 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      tutorials = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Tutorials",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "9 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      design = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Design",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "6 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      recommended = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Recommended",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "4 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      interviews = frame {
+        width: 219.33px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: space.step.s-16,
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Interviews",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "1 post",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export panelPhone = frame : surface.card {
+  doc: "Links auf /blog und /blog/c/…, nach Zahl der Beiträge sortiert. Beim Wechsel wandert die dunkle Fläche zur neuen Kategorie, das Menü bleibt offen.",
+  left: 0px,
+  top: 720px,
+  width: 342px,
+  height: .auto,
+  corner-radius: rad.r.stage,
+  padding-top: space.step.s-12,
+  padding-left: space.step.s-12,
+  padding-bottom: space.step.s-12,
+  padding-right: space.step.s-12,
+  layout.stack.direction: .column,
+  overrides: [insert(grid, after = .nil)],
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+    children: [row0, row1, row2, row3, row4, row5],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [all, blogging],
+
+      all = frame : surface.pill {
+        width: 155px,
+        height: .auto,
+        corner-radius: rad.r.card,
+        corner-smoothing: 1,
+        padding-top: space.step.s-16,
+        padding-left: space.step.s-12,
+        padding-bottom: space.step.s-16,
+        padding-right: space.step.s-12,
+        layout.stack.direction: .column,
+        layout.stack.item-gap: space.step.s-4,
+        overrides: [insert(label, after = .nil), insert(count, after = label)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "All",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.dim,
+          contents: "208 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      blogging = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Blogging",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "100 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row1 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [reviews, gadgets],
+
+      reviews = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Reviews",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "29 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      gadgets = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Gadgets",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "23 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row2 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [development, biking],
+
+      development = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Development",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "15 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      biking = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Biking",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "11 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row3 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [photography, tutorials],
+
+      photography = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Photography",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "10 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      tutorials = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Tutorials",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "9 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row4 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [design, recommended],
+
+      design = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Design",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "6 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      recommended = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Recommended",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "4 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    row5 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: interviews,
+
+      interviews = frame {
+        width: 155px,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        padding: [space.step.s-16, space.step.s-12],
+        children: [label, count],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Interviews",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        count = text {
+          fill: c.t.muted,
+          contents: "1 post",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}

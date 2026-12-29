@@ -1,0 +1,63 @@
+---
+import { toProjects } from "#lib/data/projects.js";
+import { getProjectsPage } from "#lib/graphql/cms-content.js";
+import Asset from "../components/Asset.astro";
+import Button from "../components/Button.astro";
+import ProjectIcon from "../components/projects/ProjectIcon.astro";
+import ProjectTile from "../components/projects/ProjectTile.astro";
+import Sentence from "../components/Sentence.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/ProjectsPage.module.css";
+
+const { projectsEntry, projectEntries } = await getProjectsPage(Astro.locals.preview);
+const projects = toProjects(projectEntries);
+---
+
+<Page title="Projects" seo={projectsEntry?.seomatic}>
+  <div class="wrap">
+    <Sentence description={projectsEntry?.description}>
+      <b>Projects</b>
+    </Sentence>
+    <div class={styles.list}>
+      {projects.map(({ slug, title, label, text, url, action, fill, tiles, image }, index) => (
+        <section
+          class:list={[styles.project, index % 2 === 1 && styles.flipped]}
+          id={slug}
+          aria-labelledby={`${slug}-title`}
+          style={`--fill:var(${fill})`}
+        >
+          <div class={styles.names}>
+            <ProjectIcon slug={slug} class={styles.icon} />
+            <div class={styles.title}>
+              <h2 id={`${slug}-title`}>{title}</h2>
+              <span>{label}</span>
+            </div>
+            <p>{text}</p>
+          </div>
+          <Button href={url} icon="out" class={styles.action} aria-label={`${action}: ${title}`}>
+            {action}
+          </Button>
+          {/* The pictures lead to the same place as the button, so they stay out of the way of the keyboard. */}
+          <div class:list={[styles.bento, !tiles && styles.single]} data-reveal>
+            {tiles?.map((tile, i) => (
+              <ProjectTile {...tile} href={url} isLarge={i === 0} priority={index === 0 && i === 0} />
+            ))}
+            {!tiles && image && (
+              <ProjectTile href={url} isWide>
+                <Asset image={image} sizes="(width <= 790px) 92vw, min(90vw, 1380px)" alt="" />
+              </ProjectTile>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Page>
+<script>
+  import { findAll } from "../scripts/env.js";
+  import { initSunny } from "../scripts/sunny.js";
+  import { initViews } from "../scripts/views.js";
+
+  for (const tile of findAll("[data-tile-root]")) initViews(tile);
+  initSunny();
+</script>

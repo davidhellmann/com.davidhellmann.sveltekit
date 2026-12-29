@@ -1,0 +1,18 @@
+---
+/* Pauses all rows of the page at once and lets them run again. */
+import Icon from "./Icon.astro";
+import RoundButton from "./RoundButton.astro";
+import styles from "./BeltToggle.module.css";
+
+interface Props {
+  /** What is moving, for example "photos". */
+  subject: string;
+  class?: string;
+}
+
+const { subject, class: className } = Astro.props;
+---
+
+<RoundButton icon="pause" label={`Pause ${subject}`} class:list={[styles.toggle, className]} data-belt-toggle={subject}>
+  <Icon name="play" />
+</RoundButton>

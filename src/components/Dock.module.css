@@ -1,0 +1,40 @@
+.dock {
+  display: grid;
+  justify-items: center;
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-dock);
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Starts behind the bar, so it looks tucked in. */
+.label {
+  position: relative;
+  margin-top: calc(-1 * var(--space-12));
+  padding: calc(var(--space-12) + 5px) var(--space-16) 5px;
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--color-tab);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  white-space: nowrap;
+}
+
+/* The arrow slides a little over its grey shape, in the direction it leads. */
+.bar [data-line] {
+  transition: translate var(--time-quick) var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bar a[rel="prev"][href]:hover [data-line] {
+    translate: -2px;
+  }
+
+  .bar a[rel="next"][href]:hover [data-line] {
+    translate: 2px;
+  }
+}

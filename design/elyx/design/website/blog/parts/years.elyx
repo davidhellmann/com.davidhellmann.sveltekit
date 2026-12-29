@@ -1,0 +1,1339 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "./post-rows.elyx" as rows
+import "resources/images/blog/Fox-DHX2.jpg" as forest
+import "resources/images/blog/tailwindcss-font-size-clamp.png" as clampShot
+import "resources/images/blog/specialized-enduros.jpg" as enduros
+import "resources/images/blog/martina.jpg" as mural
+import "resources/images/blog/triumph-t120.jpg" as triumph
+import "resources/images/blog/apple-airpods-pro-04.jpg" as airpodsBox
+import "resources/images/blog/apple-airpods-pro-03.jpg" as airpodsCase
+import "resources/images/blog/apple-airpods-pro-01.jpg" as airpodsBuds
+import "resources/images/blog/Triump-Bonneville-Ausfahre-1.jpg" as helmet
+import "resources/images/blog/Triump-Bonneville-Ausfahre-3.jpg" as rider
+import "resources/images/blog/Triump-Bonneville-Ausfahre-2.jpg" as roadside
+import "resources/images/blog/vortex-new-75-race-3_04.jpg" as keyboard
+import "resources/images/blog/vortex-new-75-race-3_01.jpg" as keyboardRed
+import "resources/images/blog/vortex-new-75-race-3_02.jpg" as keyboardDark
+import "resources/images/blog/Fox-DHX2-2.jpg" as shock
+
+export year2021 = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [year, posts],
+
+  year = text {
+    left: 0px,
+    top: space.step.s-24,
+    ignore-stack: .true,
+    fill: c.t.ink,
+    contents: "2021",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      review2021EinKomischesJahr,
+      hairline1,
+      tailwindcssFluidTypePlugin,
+      hairline2,
+      tailwindcssFluidTypographyWith
+    ],
+
+    review2021EinKomischesJahr = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "2021 - Ein komisches Jahr und Conn-Syndrom"
+        }
+
+        details {
+          contents: "30 Dec  ·  Blogging"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    tailwindcssFluidTypePlugin = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "TailwindCSS: Fluid Type Plugin"
+        }
+
+        details {
+          contents: "19 Sep  ·  Development"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    tailwindcssFluidTypographyWith = frame : rows.rowWithPicture {
+      width: 100%,
+
+      pictures {
+        thumbnail1 {
+          fill[0].image.ref: clampShot
+        }
+      }
+
+      words {
+        title {
+          contents: "TailwindCSS: Fluid typography with CSS Clamp"
+        }
+
+        details {
+          contents: "7 May  ·  Development"
+        }
+      }
+    }
+  }
+}
+
+export year2021Phone = frame {
+  left: 1700px,
+  top: 0px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+  children: [year, posts],
+
+  year = text {
+    fill: c.t.ink,
+    contents: "2021",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      review2021EinKomischesJahr,
+      hairline1,
+      tailwindcssFluidTypePlugin,
+      hairline2,
+      tailwindcssFluidTypographyWith
+    ],
+
+    review2021EinKomischesJahr = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "2021 - Ein komisches Jahr\nund Conn-Syndrom"
+        }
+
+        details {
+          contents: "30 Dec  ·  Blogging"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    tailwindcssFluidTypePlugin = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "TailwindCSS: Fluid Type Plugin"
+        }
+
+        details {
+          contents: "19 Sep  ·  Development"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    tailwindcssFluidTypographyWith = frame : rows.rowWithPicturePhone {
+      width: 100%,
+
+      thumbnail {
+        fill[0].image.ref: clampShot
+      }
+
+      words {
+        title {
+          contents: "TailwindCSS: Fluid typography with CSS Clamp"
+        }
+
+        details {
+          contents: "7 May  ·  Development"
+        }
+      }
+    }
+  }
+}
+
+export year2020 = frame {
+  left: 0px,
+  top: 560px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [year, posts],
+
+  year = text {
+    left: 0px,
+    top: space.step.s-24,
+    ignore-stack: .true,
+    fill: c.t.ink,
+    contents: "2020",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      craftcmsSmarterTranslationFiles,
+      hairline1,
+      justinSchulerHeevMe,
+      hairline2,
+      dasDilemmaMitDen,
+      hairline3,
+      uxIstBoss,
+      hairline4,
+      review2019EinRuckblick
+    ],
+
+    craftcmsSmarterTranslationFiles = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "CraftCMS: Smarter Translation Files"
+        }
+
+        details {
+          contents: "20 Dec  ·  Development"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    justinSchulerHeevMe = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Justin Schüler — Heev.me"
+        }
+
+        details {
+          contents: "21 Sep  ·  Interviews"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    dasDilemmaMitDen = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Das Dilemma mit den sozialen Medien"
+        }
+
+        details {
+          contents: "16 Sep  ·  Blogging"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    uxIstBoss = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "UX ist Boss!"
+        }
+
+        details {
+          contents: "24 Feb  ·  Blogging"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    review2019EinRuckblick = frame : rows.rowWithThreePictures {
+      width: 100%,
+
+      pictures {
+        thumbnail1 {
+          fill[0].image.ref: enduros
+        }
+
+        thumbnail2 {
+          fill[0].image.ref: mural
+        }
+
+        thumbnail3 {
+          fill[0].image.ref: triumph
+        }
+      }
+
+      words {
+        title {
+          contents: "2019 — Ein Rückblick"
+        }
+
+        details {
+          contents: "30 Jan  ·  Blogging"
+        }
+      }
+    }
+  }
+}
+
+export year2020Phone = frame {
+  left: 1700px,
+  top: 542px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+  children: [year, posts],
+
+  year = text {
+    fill: c.t.ink,
+    contents: "2020",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      craftcmsSmarterTranslationFiles,
+      hairline1,
+      justinSchulerHeevMe,
+      hairline2,
+      dasDilemmaMitDen,
+      hairline3,
+      uxIstBoss,
+      hairline4,
+      review2019EinRuckblick
+    ],
+
+    craftcmsSmarterTranslationFiles = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "CraftCMS: Smarter Translation Files"
+        }
+
+        details {
+          contents: "20 Dec  ·  Development"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    justinSchulerHeevMe = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Justin Schüler — Heev.me"
+        }
+
+        details {
+          contents: "21 Sep  ·  Interviews"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    dasDilemmaMitDen = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Das Dilemma mit den sozialen Medien"
+        }
+
+        details {
+          contents: "16 Sep  ·  Blogging"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    uxIstBoss = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "UX ist Boss!"
+        }
+
+        details {
+          contents: "24 Feb  ·  Blogging"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    review2019EinRuckblick = frame : rows.rowWithPicturePhone {
+      width: 100%,
+
+      thumbnail {
+        fill[0].image.ref: enduros
+      }
+
+      words {
+        title {
+          contents: "2019 — Ein Rückblick"
+        }
+
+        details {
+          contents: "30 Jan  ·  Blogging"
+        }
+      }
+    }
+  }
+}
+
+export year2019 = frame {
+  left: 0px,
+  top: 1300px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [year, posts],
+
+  year = text {
+    left: 0px,
+    top: space.step.s-24,
+    ignore-stack: .true,
+    fill: c.t.ink,
+    contents: "2019",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      craftCmsDynamicTitle,
+      hairline1,
+      appleAirpodsPro,
+      hairline2,
+      motorradfahrenMacht,
+      hairline3,
+      motorradFuhrerscheinDavidHat,
+      hairline4,
+      fussballLangsamNervstDu,
+      hairline5,
+      vortexNew75Race,
+      hairline6,
+      craftCmsActiveClass,
+      hairline7,
+      hexgearsX1MeineErste,
+      hairline8,
+      sattigungSorryApple
+    ],
+
+    craftCmsDynamicTitle = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Craft CMS — Dynamic Title Formats"
+        }
+
+        details {
+          contents: "14 Dec  ·  Development"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    appleAirpodsPro = frame : rows.rowWithThreePictures {
+      width: 100%,
+
+      pictures {
+        thumbnail1 {
+          fill[0].image.ref: airpodsBox
+        }
+
+        thumbnail2 {
+          fill[0].image.ref: airpodsCase,
+          fill[0].image.sizing: {scale: 0.1633, offset: [0px, 0px]}
+        }
+
+        thumbnail3 {
+          fill[0].image.ref: airpodsBuds,
+          fill[0].image.sizing: {scale: 0.1633, offset: [0px, 0px]}
+        }
+      }
+
+      words {
+        title {
+          contents: "Apple AirPods Pro"
+        }
+
+        details {
+          contents: "30 Nov  ·  Reviews"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    motorradfahrenMacht = frame : rows.rowWithThreePictures {
+      width: 100%,
+
+      pictures {
+        thumbnail1 {
+          fill[0].image.ref: helmet
+        }
+
+        thumbnail2 {
+          fill[0].image.ref: rider
+        }
+
+        thumbnail3 {
+          fill[0].image.ref: roadside
+        }
+      }
+
+      words {
+        title {
+          contents: "Motorradfahren macht..."
+        }
+
+        details {
+          contents: "5 Aug  ·  Blogging"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    motorradFuhrerscheinDavidHat = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Motorrad Führerschein — David hat nun einen!"
+        }
+
+        details {
+          contents: "6 May  ·  Blogging"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    fussballLangsamNervstDu = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Fussball, langsam nervst du!"
+        }
+
+        details {
+          contents: "15 Mar  ·  Blogging"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    vortexNew75Race = frame : rows.rowWithThreePictures {
+      width: 100%,
+
+      pictures {
+        thumbnail1 {
+          fill[0].image.ref: keyboard,
+          fill[0].image.sizing: {scale: 0.0751, offset: [0px, 0px]}
+        }
+
+        thumbnail2 {
+          fill[0].image.ref: keyboardRed,
+          fill[0].image.sizing: {scale: 0.0719, offset: [0px, 0px]}
+        }
+
+        thumbnail3 {
+          fill[0].image.ref: keyboardDark,
+          fill[0].image.sizing: {scale: 0.0719, offset: [0px, 0px]}
+        }
+      }
+
+      words {
+        title {
+          contents: "Vortex New 75 (Race 3) — Mechanical Keyboard"
+        }
+
+        details {
+          contents: "5 Mar  ·  Gadgets"
+        }
+      }
+    }
+
+    hairline6 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    craftCmsActiveClass = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Craft CMS: Active Class Macro"
+        }
+
+        details {
+          contents: "18 Feb  ·  Development"
+        }
+      }
+    }
+
+    hairline7 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    hexgearsX1MeineErste = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Hexgears X1 — Meine erste mechanische Tastatur"
+        }
+
+        details {
+          contents: "16 Feb  ·  Gadgets"
+        }
+      }
+    }
+
+    hairline8 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    sattigungSorryApple = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Sättigung — Sorry Apple"
+        }
+
+        details {
+          contents: "13 Jan  ·  Blogging"
+        }
+      }
+    }
+  }
+}
+
+export year2019Phone = frame {
+  left: 1700px,
+  top: 1318px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+  children: [year, posts],
+
+  year = text {
+    fill: c.t.ink,
+    contents: "2019",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      craftCmsDynamicTitle,
+      hairline1,
+      appleAirpodsPro,
+      hairline2,
+      motorradfahrenMacht,
+      hairline3,
+      motorradFuhrerscheinDavidHat,
+      hairline4,
+      fussballLangsamNervstDu,
+      hairline5,
+      vortexNew75Race,
+      hairline6,
+      craftCmsActiveClass,
+      hairline7,
+      hexgearsX1MeineErste,
+      hairline8,
+      sattigungSorryApple
+    ],
+
+    craftCmsDynamicTitle = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Craft CMS — Dynamic Title Formats"
+        }
+
+        details {
+          contents: "14 Dec  ·  Development"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    appleAirpodsPro = frame : rows.rowWithPicturePhone {
+      width: 100%,
+
+      thumbnail {
+        fill[0].image.ref: airpodsBox
+      }
+
+      words {
+        title {
+          contents: "Apple AirPods Pro"
+        }
+
+        details {
+          contents: "30 Nov  ·  Reviews"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    motorradfahrenMacht = frame : rows.rowWithPicturePhone {
+      width: 100%,
+
+      thumbnail {
+        fill[0].image.ref: helmet
+      }
+
+      words {
+        title {
+          contents: "Motorradfahren macht..."
+        }
+
+        details {
+          contents: "5 Aug  ·  Blogging"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    motorradFuhrerscheinDavidHat = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Motorrad Führerschein — David hat nun einen!"
+        }
+
+        details {
+          contents: "6 May  ·  Blogging"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    fussballLangsamNervstDu = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Fussball, langsam nervst du!"
+        }
+
+        details {
+          contents: "15 Mar  ·  Blogging"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    vortexNew75Race = frame : rows.rowWithPicturePhone {
+      width: 100%,
+
+      thumbnail {
+        fill[0].image.ref: keyboard,
+        fill[0].image.sizing: {scale: 0.058, offset: [0px, 0px]}
+      }
+
+      words {
+        title {
+          contents: "Vortex New 75 (Race 3) — Mechanical Keyboard"
+        }
+
+        details {
+          contents: "5 Mar  ·  Gadgets"
+        }
+      }
+    }
+
+    hairline6 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    craftCmsActiveClass = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Craft CMS: Active Class Macro"
+        }
+
+        details {
+          contents: "18 Feb  ·  Development"
+        }
+      }
+    }
+
+    hairline7 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    hexgearsX1MeineErste = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Hexgears X1 — Meine erste mechanische Tastatur"
+        }
+
+        details {
+          contents: "16 Feb  ·  Gadgets"
+        }
+      }
+    }
+
+    hairline8 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    sattigungSorryApple = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Sättigung — Sorry Apple"
+        }
+
+        details {
+          contents: "13 Jan  ·  Blogging"
+        }
+      }
+    }
+  }
+}
+
+export year2018 = frame {
+  left: 0px,
+  top: 2500px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [year, posts],
+
+  year = text {
+    left: 0px,
+    top: space.step.s-24,
+    ignore-stack: .true,
+    fill: c.t.ink,
+    contents: "2018",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      review2018EinKleinerRuckblick,
+      hairline1,
+      arbeitenBeiFredmanskyNa,
+      hairline2,
+      iHateMyInstagram,
+      hairline3,
+      dotAllConferenceCraft,
+      hairline4,
+      appleKeynote2018Gather,
+      hairline5,
+      foxDhx2PerformanceElite,
+      hairline6,
+      podcastRadtourUndBest
+    ],
+
+    review2018EinKleinerRuckblick = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "2018 — Ein kleiner Rückblick"
+        }
+
+        details {
+          contents: "30 Dec  ·  Blogging"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    arbeitenBeiFredmanskyNa = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Arbeiten bei Fredmansky — Na dann komm her!"
+        }
+
+        details {
+          contents: "24 Oct  ·  Blogging"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    iHateMyInstagram = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "I hate my Instagram"
+        }
+
+        details {
+          contents: "22 Oct  ·  Blogging"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    dotAllConferenceCraft = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Dot All Conference — Craft CMS"
+        }
+
+        details {
+          contents: "25 Sep  ·  Blogging"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    appleKeynote2018Gather = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Apple Keynote 2018 — Gather Round"
+        }
+
+        details {
+          contents: "13 Sep  ·  Gadgets"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    foxDhx2PerformanceElite = frame : rows.rowWithTwoPictures {
+      width: 100%,
+
+      pictures {
+        thumbnail1 {
+          fill[0].image.ref: forest
+        }
+
+        thumbnail2 {
+          fill[0].image.ref: shock
+        }
+      }
+
+      words {
+        title {
+          contents: "Fox DHX2 Performance Elite"
+        }
+
+        details {
+          contents: "12 Sep  ·  Biking"
+        }
+      }
+    }
+
+    hairline6 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    podcastRadtourUndBest = frame : rows.row {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Podcast, Radtour und Best Website Links"
+        }
+
+        details {
+          contents: "11 Sep  ·  Blogging"
+        }
+      }
+    }
+  }
+}
+
+export year2018Phone = frame {
+  left: 1700px,
+  top: 2561px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+  children: [year, posts],
+
+  year = text {
+    fill: c.t.ink,
+    contents: "2018",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  posts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      review2018EinKleinerRuckblick,
+      hairline1,
+      arbeitenBeiFredmanskyNa,
+      hairline2,
+      iHateMyInstagram,
+      hairline3,
+      dotAllConferenceCraft,
+      hairline4,
+      appleKeynote2018Gather,
+      hairline5,
+      foxDhx2PerformanceElite,
+      hairline6,
+      podcastRadtourUndBest
+    ],
+
+    review2018EinKleinerRuckblick = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "2018 — Ein kleiner Rückblick"
+        }
+
+        details {
+          contents: "30 Dec  ·  Blogging"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    arbeitenBeiFredmanskyNa = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Arbeiten bei Fredmansky — Na dann komm her!"
+        }
+
+        details {
+          contents: "24 Oct  ·  Blogging"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    iHateMyInstagram = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "I hate my Instagram"
+        }
+
+        details {
+          contents: "22 Oct  ·  Blogging"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    dotAllConferenceCraft = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Dot All Conference — Craft CMS"
+        }
+
+        details {
+          contents: "25 Sep  ·  Blogging"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    appleKeynote2018Gather = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Apple Keynote 2018 — Gather Round"
+        }
+
+        details {
+          contents: "13 Sep  ·  Gadgets"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    foxDhx2PerformanceElite = frame : rows.rowWithPicturePhone {
+      width: 100%,
+
+      thumbnail {
+        fill[0].image.ref: forest
+      }
+
+      words {
+        title {
+          contents: "Fox DHX2 Performance Elite"
+        }
+
+        details {
+          contents: "12 Sep  ·  Biking"
+        }
+      }
+    }
+
+    hairline6 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    podcastRadtourUndBest = frame : rows.rowPhone {
+      width: 100%,
+
+      words {
+        title {
+          contents: "Podcast, Radtour und Best Website Links"
+        }
+
+        details {
+          contents: "11 Sep  ·  Blogging"
+        }
+      }
+    }
+  }
+}

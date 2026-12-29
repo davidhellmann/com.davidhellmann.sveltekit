@@ -1,0 +1,81 @@
+import "vorschlaege/mobile-menu.elyx" as menu
+
+@with-context(viewport="mobile")
+file {}
+
+export soft = frame : menu.small {
+  doc: "1: Leicht. Die Seite wird nur unscharf und behält ihre Farben. Knopf und Logo bleiben scharf.",
+  left: 0px,
+  top: 0px,
+  overrides: [
+    insert(veil, after = menu.small.tilesBelow),
+    move(menu.small.header, after = veil),
+    move(menu.small.panel, after = menu.small.header)
+  ],
+
+  panel {
+    left: 118px,
+    width: 248px
+  }
+
+  veil = frame {
+    left: 0px,
+    top: 0px,
+    width: 390px,
+    height: 760px,
+    filter: {type: .background-blur, radius: 5px}
+  }
+}
+
+export milky = frame : menu.small {
+  doc: "2: Milchglas. Stark unscharf und aufgehellt, wie die Großansicht der Fotos. Das Menü steht fast allein da.",
+  left: 720px,
+  top: 0px,
+  overrides: [
+    insert(veil, after = menu.small.tilesBelow),
+    move(menu.small.header, after = veil),
+    move(menu.small.panel, after = menu.small.header)
+  ],
+
+  panel {
+    left: 118px,
+    width: 248px
+  }
+
+  veil = frame {
+    left: 0px,
+    top: 0px,
+    width: 390px,
+    height: 760px,
+    fill: oklch(96.6674%, 0.0017, 247.8397deg, 62%),
+    filter: {type: .background-blur, radius: 18px}
+  }
+}
+
+export fading = frame : menu.small {
+  doc: "3: Verlauf. Oben beim Menü unscharf, nach unten wird die Seite wieder klar.",
+  left: 1440px,
+  top: 0px,
+  overrides: [
+    insert(veil, after = menu.small.tilesBelow),
+    move(menu.small.header, after = veil),
+    move(menu.small.panel, after = menu.small.header)
+  ],
+
+  panel {
+    left: 118px,
+    width: 248px
+  }
+
+  veil = frame {
+    left: 0px,
+    top: 0px,
+    width: 390px,
+    height: 640px,
+    filter: {
+      type: .background-blur,
+      start: {position: point(50%, 35%), radius: 14px},
+      end: {position: point(50%, 100%), radius: 0px}
+    }
+  }
+}

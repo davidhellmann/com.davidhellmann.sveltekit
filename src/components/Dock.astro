@@ -1,0 +1,17 @@
+---
+/* A white bar to move on with. What belongs to it hangs below as a label. */
+import styles from "./Dock.module.css";
+
+interface Props {
+  class?: string;
+}
+---
+
+<div class:list={[styles.dock, Astro.props.class]}>
+  <div class={styles.bar}>
+    <slot />
+  </div>
+  <div class={styles.label}>
+    <slot name="label" />
+  </div>
+</div>

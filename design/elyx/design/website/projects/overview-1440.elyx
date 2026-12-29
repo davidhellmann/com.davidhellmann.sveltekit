@@ -1,0 +1,18 @@
+import "../../system/tokens/type.elyx" as font
+import "./overview-1728.elyx" as large
+
+ProjectsLaptop = frame : large.Projects {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+
+  page {
+    opening {
+      opener {
+        title {
+          font-size: font.size.sentence-laptop
+        }
+      }
+    }
+  }
+}

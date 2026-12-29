@@ -1,0 +1,94 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "./parts/viewing.elyx" as ui
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008257.jpg" as school
+
+Viewer = frame {
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  height: 1080px,
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .space-between,
+      align-items: .center
+    }
+  },
+  fill: c.t.device,
+  padding: [space.step.s-24, 0px, space.step.s-32],
+  children: [heading, stage, browse],
+
+  heading = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [label, dismiss],
+
+    label = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+      children: [title, position],
+
+      title = text {
+        fill: c.t.white,
+        contents: "Vockla",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      position = text : ui.counter {}
+    }
+
+    dismiss = frame : ui.close {}
+  }
+
+  stage = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-24
+      }
+    },
+    children: [picture, exif],
+
+    picture = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      children: [previous, photo, following],
+
+      previous = frame : ui.previous {}
+
+      photo = frame {
+        width: 1200px,
+        height: 799px,
+        fill: {image: {ref: school, sizing: .fit}}
+      }
+
+      following = frame : ui.following {}
+    }
+
+    exif = text : ui.exposure {}
+  }
+
+  browse = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-32
+      }
+    },
+    children: strip,
+
+    strip = frame : ui.strip {}
+  }
+}

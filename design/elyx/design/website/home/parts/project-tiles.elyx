@@ -1,0 +1,864 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "../../../system/icons.elyx" as ui
+import "resources/images/projects/best-website-gallery-home.png" as best
+import "../../../system/devices.elyx" as devices
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/apps/fieldbook-screenFilter.png" as libraryShot
+import "resources/images/apps/sunny16-paper-sky-main.jpg" as sky
+import "resources/images/apps/orrery-banner-16x10.png" as graph
+import "resources/images/apps/primer-3-preset-slideout.png" as presetShot
+
+export phone = frame {
+  doc: "Projekte bis 600 px Breite. Bei den kleinen Kacheln ist die ganze Fläche der Link.",
+  left: 0px,
+  top: 0px,
+  width: 350px,
+  height: 1000px,
+  children: [fieldbook, sunny, orrery, primer, gallery],
+
+  fieldbook = frame : surface.stageFieldbook {
+    left: 0px,
+    top: 0px,
+    width: 350px,
+    height: 480px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [insert(device, after = .nil), insert(copy, after = device)],
+
+    device = frame : devices.phone {
+      left: 51.5px,
+      top: 214px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: libraryShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    copy = frame {
+      left: 24px,
+      top: 24px,
+      width: 302px,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [heading, summary, more],
+
+      heading = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [app, product],
+
+        app = frame : ui.fieldbook {
+          width: 50px,
+          height: 50px,
+          corner-radius: rad.r.photo
+        }
+
+        product = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [name, status],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Fieldbook",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Public beta",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      summary = text {
+        width: 302px,
+        fill: c.t.ink,
+        contents: "Find your photos by camera,\nlens and place.",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      more = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [label, arrow],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "More about Fieldbook",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  sunny = frame : surface.stageSunny {
+    left: 0px,
+    top: 492px,
+    width: 169px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 169px,
+      height: 128px,
+      overflow: .clip,
+      children: device,
+
+      device = frame : devices.phone {
+        left: 20.5px,
+        top: 0px,
+        corner-radius: 20px,
+        padding-top: 4.3px,
+        padding-left: 4.3px,
+        padding-bottom: 4.3px,
+        padding-right: 4.3px,
+        border[0].width: 1.5px,
+
+        display {
+          picture {
+            fill[0].image.ref: sky,
+            height: 258.4px
+          }
+
+          width: 119.4px,
+          height: 258.4px,
+          corner-radius: 17px
+        }
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: [title, status],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Sunny16",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      status = text {
+        fill: c.t.muted,
+        contents: "Coming in January",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  orrery = frame : surface.stageOrrery {
+    left: 181px,
+    top: 492px,
+    width: 169px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 169px,
+      height: 128px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -554.5px,
+        top: -180px,
+        width: 968px,
+        height: 605px,
+        fill: {image: {ref: graph}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px,
+
+      glyph {
+        width: 36px,
+        height: 36px
+      }
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: [title, status],
+
+      title = text {
+        fill: c.t.white,
+        contents: "Orrery",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      status = text {
+        fill: c.t.dim,
+        contents: "Craft CMS plugin",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  primer = frame : surface.stagePrimer {
+    left: 0px,
+    top: 752px,
+    width: 169px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 169px,
+      height: 128px,
+      overflow: .clip,
+      children: drawer,
+
+      drawer = frame : surface.window {
+        left: 16px,
+        top: 0px,
+        width: 260px,
+        height: 229px,
+        corner-radius: 10px,
+        overflow: .clip,
+        overrides: [insert(image, after = .nil)],
+
+        image = frame {
+          left: -355px,
+          top: 0px,
+          width: 789px,
+          height: 493px,
+          fill: {image: {ref: presetShot}}
+        }
+      }
+    }
+
+    app = frame : ui.primer {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px,
+
+      glyph {
+        width: 36px,
+        height: 36px
+      }
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: [title, status],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Primer",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      status = text {
+        fill: c.t.muted,
+        contents: "Craft CMS plugin",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  gallery = frame : surface.stageGallery {
+    left: 181px,
+    top: 752px,
+    width: 169px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 169px,
+      height: 128px,
+      overflow: .clip,
+      children: website,
+
+      website = frame : surface.window {
+        left: 15px,
+        top: 0px,
+        width: 139px,
+        height: 150px,
+        corner-radius: rad.r.small,
+        overflow: .clip,
+        overrides: [insert(image, after = .nil)],
+
+        image = frame {
+          left: -29px,
+          top: 0px,
+          width: 197px,
+          height: 184px,
+          fill: {image: {ref: best}}
+        }
+      }
+    }
+
+    app = frame : ui.gallery {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px,
+
+      crop {
+        left: -34.1px,
+        top: -30.8px,
+        width: 978.2px,
+        height: 917.1px
+      }
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: title,
+
+      title = text {
+        width: 137px,
+        fill: c.t.ink,
+        contents: "Best Website\nGallery",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+  }
+}
+
+export wide = frame {
+  doc: "Projekte von 600 bis 1000 px Breite, zum Beispiel ein Handy im Querformat.",
+  left: 0px,
+  top: 1200px,
+  width: 760px,
+  height: 508px,
+  children: [fieldbook, sunny, orrery, primer, gallery],
+
+  fieldbook = frame : surface.stageFieldbook {
+    left: 0px,
+    top: 0px,
+    width: 368px,
+    height: 508px,
+    corner-radius: rad.r.tab,
+    overflow: .clip,
+    overrides: [insert(device, after = .nil), insert(copy, after = device)],
+
+    device = frame : devices.phone {
+      left: 60.5px,
+      top: 214px,
+      corner-radius: 40px,
+      padding-top: 8.4px,
+      padding-left: 8.4px,
+      padding-bottom: 8.4px,
+      padding-right: 8.4px,
+      border[0].width: 1.5px,
+
+      display {
+        picture {
+          fill[0].image.ref: libraryShot,
+          height: 499.2px
+        }
+
+        width: 230.2px,
+        height: 499.2px,
+        corner-radius: 32px
+      }
+    }
+
+    copy = frame {
+      left: 24px,
+      top: 24px,
+      width: 320px,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [heading, summary, more],
+
+      heading = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+        children: [app, product],
+
+        app = frame : ui.fieldbook {
+          width: 50px,
+          height: 50px,
+          corner-radius: rad.r.photo
+        }
+
+        product = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [name, status],
+
+          name = text {
+            fill: c.t.ink,
+            contents: "Fieldbook",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Public beta",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      summary = text {
+        width: 320px,
+        fill: c.t.ink,
+        contents: "Find your photos by camera,\nlens and place.",
+        font-size: font.size.lg,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      more = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [label, arrow],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "More about Fieldbook",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  sunny = frame : surface.stageSunny {
+    left: 380px,
+    top: 0px,
+    width: 184px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 184px,
+      height: 128px,
+      overflow: .clip,
+      children: device,
+
+      device = frame : devices.phone {
+        left: 28px,
+        top: 0px,
+        corner-radius: 20px,
+        padding-top: 4.3px,
+        padding-left: 4.3px,
+        padding-bottom: 4.3px,
+        padding-right: 4.3px,
+        border[0].width: 1.5px,
+
+        display {
+          picture {
+            fill[0].image.ref: sky,
+            height: 258.4px
+          }
+
+          width: 119.4px,
+          height: 258.4px,
+          corner-radius: 17px
+        }
+      }
+    }
+
+    app = frame : ui.sunny {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: [title, status],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Sunny16",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      status = text {
+        fill: c.t.muted,
+        contents: "Coming in January",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  orrery = frame : surface.stageOrrery {
+    left: 576px,
+    top: 0px,
+    width: 184px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 184px,
+      height: 128px,
+      overflow: .clip,
+      children: image,
+
+      image = frame {
+        left: -547px,
+        top: -180px,
+        width: 968px,
+        height: 605px,
+        fill: {image: {ref: graph}}
+      }
+    }
+
+    app = frame : ui.orrery {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px,
+
+      glyph {
+        width: 36px,
+        height: 36px
+      }
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: [title, status],
+
+      title = text {
+        fill: c.t.white,
+        contents: "Orrery",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      status = text {
+        fill: c.t.dim,
+        contents: "Craft CMS plugin",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  primer = frame : surface.stagePrimer {
+    left: 380px,
+    top: 260px,
+    width: 184px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 184px,
+      height: 128px,
+      overflow: .clip,
+      children: drawer,
+
+      drawer = frame : surface.window {
+        left: 16px,
+        top: 0px,
+        width: 260px,
+        height: 229px,
+        corner-radius: 10px,
+        overflow: .clip,
+        overrides: [insert(image, after = .nil)],
+
+        image = frame {
+          left: -355px,
+          top: 0px,
+          width: 789px,
+          height: 493px,
+          fill: {image: {ref: presetShot}}
+        }
+      }
+    }
+
+    app = frame : ui.primer {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px,
+
+      glyph {
+        width: 36px,
+        height: 36px
+      }
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: [title, status],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Primer",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+
+      status = text {
+        fill: c.t.muted,
+        contents: "Craft CMS plugin",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  gallery = frame : surface.stageGallery {
+    left: 576px,
+    top: 260px,
+    width: 184px,
+    height: 248px,
+    corner-radius: rad.r.card,
+    overflow: .clip,
+    overrides: [
+      insert(media, after = .nil),
+      insert(app, after = media),
+      insert(name, after = app)
+    ],
+
+    media = frame {
+      left: 0px,
+      top: 120px,
+      width: 184px,
+      height: 128px,
+      overflow: .clip,
+      children: website,
+
+      website = frame : surface.window {
+        left: 22.5px,
+        top: 0px,
+        width: 139px,
+        height: 150px,
+        corner-radius: rad.r.small,
+        overflow: .clip,
+        overrides: [insert(image, after = .nil)],
+
+        image = frame {
+          left: -29px,
+          top: 0px,
+          width: 197px,
+          height: 184px,
+          fill: {image: {ref: best}}
+        }
+      }
+    }
+
+    app = frame : ui.gallery {
+      left: 16px,
+      top: 16px,
+      width: 36px,
+      height: 36px,
+      corner-radius: 10px,
+
+      crop {
+        left: -34.1px,
+        top: -30.8px,
+        width: 978.2px,
+        height: 917.1px
+      }
+    }
+
+    name = frame {
+      left: 16px,
+      top: 62px,
+      layout: {stack: {direction: .column}},
+      children: title,
+
+      title = text {
+        width: 152px,
+        fill: c.t.ink,
+        contents: "Best Website\nGallery",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+  }
+}

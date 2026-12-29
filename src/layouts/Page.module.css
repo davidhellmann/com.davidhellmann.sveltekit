@@ -1,0 +1,42 @@
+/* The page is a sheet of paper that lies on the dark footer. */
+.paper {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  min-height: 60svh;
+  padding-bottom: var(--gap-section);
+  overflow-x: clip;
+  border-radius: 0 0 var(--radius-paper) var(--radius-paper);
+  background: var(--color-paper);
+  --radius-paper: 34px;
+}
+
+@supports (corner-shape: squircle) {
+  .paper {
+    --radius-paper: 68px;
+  }
+}
+
+/* Above the header */
+.skip {
+  position: absolute;
+  z-index: 6;
+  top: var(--space-16);
+  left: var(--page-margin);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-round);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+@media (width <= 790px) {
+  .paper {
+    --radius-paper: 26px;
+  }
+
+  @supports (corner-shape: squircle) {
+    .paper {
+      --radius-paper: 52px;
+    }
+  }
+}

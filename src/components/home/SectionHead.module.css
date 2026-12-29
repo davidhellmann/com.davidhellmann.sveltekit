@@ -1,0 +1,35 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-32);
+  margin-top: var(--gap-section);
+  margin-bottom: var(--gap-heading);
+}
+
+.head h2 {
+  margin-right: auto;
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+@media (width <= 790px) {
+  .head {
+    gap: var(--space-16);
+  }
+
+  .head h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .link {
+    font-size: var(--text-sm);
+  }
+
+  .link svg {
+    width: 18px;
+    height: 18px;
+  }
+}

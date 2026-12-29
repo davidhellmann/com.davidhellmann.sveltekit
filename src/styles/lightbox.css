@@ -1,0 +1,56 @@
+/* How much of a page has passed the bar of its window. Registered, so it can be animated. */
+@property --scrolled {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* PhotoSwipe in the colours of the site. */
+.pswp {
+  --pswp-bg: var(--color-milk);
+  --pswp-placeholder-bg: var(--color-mist);
+
+  /* PhotoSwipe asks for a layer of its own here, and then the glass below cannot see the page. */
+  will-change: auto;
+}
+
+/* Frosted glass: the page behind shows through a little. */
+.pswp__bg {
+  backdrop-filter: var(--blur-milk);
+}
+
+/* The preview is a small picture that PhotoSwipe scales up, --scale takes that out of its corners. */
+.pswp__img {
+  border-radius: calc(var(--radius-image) / var(--scale, 1));
+}
+
+/* Without it a white website would have no edge. */
+.pswp__img:not(.pswp__img--placeholder) {
+  box-shadow: 0 0 0 1px var(--color-edge);
+}
+
+/* A screenshot stands in a browser window, which has the corners. */
+.pswp__window {
+  position: absolute;
+  top: calc(var(--scrolled) - var(--bar));
+  left: 0;
+  height: calc(var(--height) - var(--scrolled) + var(--bar));
+  overflow: hidden;
+  border-radius: var(--radius-window);
+  background: var(--color-mist);
+  box-shadow: var(--shadow-window);
+}
+
+.pswp__window ~ .pswp__img {
+  border-radius: 0 0 calc(var(--radius-window) / var(--scale, 1)) calc(var(--radius-window) / var(--scale, 1));
+  box-shadow: none;
+  clip-path: inset(calc(var(--scrolled) / var(--scale, 1)) 0 0);
+}
+
+.pswp__panel {
+  transition: opacity var(--pswp-transition-duration) var(--ease);
+}
+
+.pswp :focus-visible {
+  outline-color: var(--color-ink);
+}

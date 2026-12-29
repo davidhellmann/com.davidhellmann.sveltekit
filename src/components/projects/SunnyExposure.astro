@@ -1,0 +1,30 @@
+---
+/* The display of a light meter. It shows the time for the aperture of the lens next to it. */
+import { stops, SUNNY } from "#lib/data/sunny.js";
+import styles from "./SunnyExposure.module.css";
+
+const stop = stops[SUNNY];
+const rays = Array.from({ length: 8 }, (_, i) => i * 45);
+---
+
+<div class={styles.meter} style={`--step:${SUNNY}`} aria-hidden="true" data-exposure>
+  <div class={styles.display}>
+    <svg class={styles.sun} viewBox="-12 -12 24 24">
+      <circle r="4"></circle>
+      {rays.map((angle) => (
+        <path d="M0-7.5v-3" transform={`rotate(${angle})`} />
+      ))}
+    </svg>
+    <span class={styles.film}>ISO 200</span>
+    <b class={styles.speed} data-speed>
+      {stop.speed}
+    </b>
+    <span data-stop>f/{stop.aperture}</span>
+    <span class={styles.scale}>
+      {stops.map(() => (
+        <i />
+      ))}
+    </span>
+  </div>
+  <div class={styles.wheel}></div>
+</div>

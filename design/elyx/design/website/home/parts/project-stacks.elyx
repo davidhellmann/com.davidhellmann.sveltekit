@@ -1,0 +1,65 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/space.elyx" as space
+import "./project-fieldbook.elyx" as p
+import "./project-cards.elyx" as st
+
+export flow = frame {
+  doc: "So liegen die Karten auf der Home. Beim Scrollen bleibt jede oben stehen, die nächste schiebt sich darüber.",
+  left: 0px,
+  top: 0px,
+  width: 1296px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  children: [fieldbookCard, sunnyCard, orreryCard, primerCard, galleryCard],
+
+  fieldbookCard = frame : p.fieldPad {
+    width: 100%
+  }
+
+  sunnyCard = frame : st.sunny {
+    width: 100%
+  }
+
+  orreryCard = frame : st.orrery {
+    width: 100%
+  }
+
+  primerCard = frame : st.primer {
+    width: 100%
+  }
+
+  galleryCard = frame : st.gallery {
+    width: 100%
+  }
+}
+
+export piled = frame {
+  doc: "Ende des Scrollens: Von den ersten vier Karten sind nur noch die Reiter zu sehen. Ein Klick scrollt zurück zur Karte.",
+  left: 0px,
+  top: 3600px,
+  width: 1296px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: -36px}},
+  children: [fieldbookTab, sunnyTab, orreryTab, primerTab, front],
+
+  fieldbookTab = frame : p.fieldbookTab {
+    width: 88.9%
+  }
+
+  sunnyTab = frame : p.sunnyTab {
+    width: 91.7%
+  }
+
+  orreryTab = frame : p.orreryTab {
+    width: 94.4%
+  }
+
+  primerTab = frame : p.primerTab {
+    width: 97.2%
+  }
+
+  front = frame : st.gallery {
+    width: 100%
+  }
+}

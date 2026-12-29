@@ -1,0 +1,56 @@
+---
+import { legal, pages, social } from "#lib/data/site.js";
+import styles from "./Footer.module.css";
+import Logo from "./Logo.astro";
+---
+
+<footer class={styles.footer} data-footer>
+  <Logo class={styles.loop} variant="mark" label="" />
+  <div class="wrap">
+    <div class={styles.columns}>
+      <div class={styles.id} data-footer-logo>
+        <Logo class={styles.logo} />
+        <span>Linz, Austria</span>
+      </div>
+      <nav aria-label="Pages">
+        {pages.map(({ name, href }) => (
+          <a href={href}>{name}</a>
+        ))}
+      </nav>
+      <nav aria-label="Social">
+        {social.map(({ name, href }) => (
+          <a href={href}>{name}</a>
+        ))}
+      </nav>
+    </div>
+    <div class={styles.legal}>
+      {legal.map(({ name, href }) => (
+        <a href={href}>{name}</a>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { find } from "../scripts/env.js";
+  import { flicker } from "../scripts/glitch.js";
+
+  const footer = find("[data-footer]");
+  const logo = footer && find("[data-footer-logo] [data-glitch]", footer);
+  const paper = find("[data-paper]");
+
+  /* The paper covers the footer, so its lower edge tells when the logo is free. */
+  if (footer && logo && paper) {
+    const end = document.createElement("i");
+    paper.after(end);
+    const margin = Math.floor(footer.getBoundingClientRect().bottom - logo.getBoundingClientRect().bottom);
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        void flicker(logo);
+      },
+      { rootMargin: `0px 0px -${margin}px 0px` }
+    ).observe(end);
+  }
+</script>

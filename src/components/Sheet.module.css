@@ -1,0 +1,31 @@
+.sheet {
+  position: relative;
+  padding: var(--space-128) 0 var(--space-96);
+  background: var(--color-sheet);
+}
+
+/* The edges lie outside of the box. Their height grows slower than the width: flat on a phone, still a curve in a wide window. */
+.edge {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: calc(8px + 1.5vw);
+  fill: var(--color-sheet);
+  pointer-events: none;
+}
+
+/* One pixel of overlap, so no hairline shows between the edge and the sheet. */
+.top {
+  bottom: calc(100% - 1px);
+}
+
+.bottom {
+  top: calc(100% - 1px);
+}
+
+@media (width <= 790px) {
+  .sheet {
+    padding: var(--space-64) 0;
+  }
+}

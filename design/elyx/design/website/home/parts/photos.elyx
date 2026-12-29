@@ -1,0 +1,169 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "./photo-cards.elyx" as cards
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/icons/arrow-left-outline.svg" as prev
+import "design/website/shared/pause-button.elyx" as halt
+
+export playback = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+  children: [previous, pause, following],
+
+  previous = frame : surface.button {
+    width: 44px,
+    height: 44px,
+    layout.stack.align-items: .center,
+    layout.stack.justify-content: .center,
+    overrides: [insert(arrow, after = .nil)],
+
+    arrow = asset {
+      width: 21px,
+      height: 21px,
+      fill: c.t.ink,
+      contents: prev
+    }
+  }
+
+  pause = frame : halt.pauseButton {}
+
+  following = frame : surface.button {
+    width: 44px,
+    height: 44px,
+    layout.stack.align-items: .center,
+    layout.stack.justify-content: .center,
+    overrides: [insert(arrow, after = .nil)],
+
+    arrow = asset {
+      width: 21px,
+      height: 21px,
+      fill: c.t.ink,
+      contents: next
+    }
+  }
+}
+
+export photos = frame {
+  left: 0px,
+  top: 140px,
+  width: 1440px,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: space.gap.heading
+    }
+  },
+  children: [heading, window],
+
+  heading = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, actions],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Photos",
+      font-size: font.size.x3,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    actions = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+      children: [player, more],
+
+      player = frame : playback {}
+
+      more = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [label, arrow],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "All photos",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  window = frame : cards.rowsWide {
+    width: 100%
+  }
+}
+
+export photosPhone = frame {
+  left: 0px,
+  top: 2210px,
+  width: 390px,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: space.gap.heading
+    }
+  },
+  children: [heading, window, buttons],
+
+  heading = frame {
+    width: 342px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, more],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Photos",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    more = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [label, arrow],
+
+      label = text {
+        fill: c.t.ink,
+        contents: "All photos",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      arrow = asset {
+        width: 18px,
+        height: 18px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  window = frame : cards.rowsPhone {}
+
+  buttons = frame : playback {}
+}

@@ -1,0 +1,94 @@
+import "./tokens/colors.elyx" as c
+import "./tokens/radius.elyx" as rad
+import "resources/images/icons/fieldbook.png" as fieldbookArt
+import "resources/images/icons/sunny16.png" as sunnyArt
+import "resources/images/projects/best-website-gallery-home.png" as galleryArt
+import "resources/images/icons/orrery.svg" as orreryArt
+import "resources/images/icons/primer.svg" as primerArt
+
+export fieldbook = frame {
+  left: 0px,
+  top: 0px,
+  width: 64px,
+  height: 64px,
+  fill: {image: {ref: fieldbookArt}},
+  border: c.t.edge,
+  corner-radius: rad.r.icon,
+  corner-smoothing: 1,
+  overflow: .clip
+}
+
+export sunny = frame {
+  left: 100px,
+  top: 0px,
+  width: 64px,
+  height: 64px,
+  fill: {image: {ref: sunnyArt}},
+  border: c.t.edge,
+  corner-radius: rad.r.icon,
+  corner-smoothing: 1,
+  overflow: .clip
+}
+
+export gallery = frame {
+  left: 200px,
+  top: 0px,
+  width: 64px,
+  height: 64px,
+  fill: c.t.black,
+  border: c.t.edge,
+  corner-radius: rad.r.icon,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: crop,
+
+  crop = frame {
+    left: -61px,
+    top: -55px,
+    width: 1739px,
+    height: 1630px,
+    fill: {image: {ref: galleryArt}}
+  }
+}
+
+export orrery = frame {
+  left: 300px,
+  top: 0px,
+  width: 64px,
+  height: 64px,
+  fill: c.t.black,
+  border: c.t.edge,
+  corner-radius: rad.r.icon,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: glyph,
+
+  glyph = asset {
+    left: 0px,
+    top: 0px,
+    width: 64px,
+    height: 64px,
+    contents: orreryArt
+  }
+}
+
+export primer = frame {
+  left: 400px,
+  top: 0px,
+  width: 64px,
+  height: 64px,
+  fill: c.t.black,
+  border: c.t.edge,
+  corner-radius: rad.r.icon,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: glyph,
+
+  glyph = asset {
+    left: 0px,
+    top: 0px,
+    width: 64px,
+    height: 64px,
+    contents: primerArt
+  }
+}

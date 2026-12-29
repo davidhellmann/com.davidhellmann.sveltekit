@@ -1,33 +1,13 @@
-import type { BlogEntry, ContentBlock } from "#lib/types/content.js";
 import { parse } from "node-html-parser";
+import { readBlocks, type Block, type Link } from "#lib/content/blocks.js";
+import { SITE_URL } from "#lib/data/site.js";
+import type { BlogFeedEntry, ImageAsset } from "#lib/types/content.js";
+import { toDate } from "#lib/utils/date.js";
 
-export type BlogFeedEntry = BlogEntry;
-
-type FeedContentBlock = ContentBlock | null | undefined;
-type RenderableContentBlock = FeedContentBlock | Record<string, unknown>;
-
-type RssLink = {
-  url?: string | null;
-  linkUrl?: string | null;
-  text?: string | null;
-  linkText?: string | null;
-  title?: string | null;
-};
-
-type FeedImage = {
-  url?: string | null;
-  srcset?: string | null;
-  alt?: string | null;
-  title?: string | null;
-  width?: number | string | null;
-  height?: number | string | null;
-};
-
-const SITE_URL = "https://davidhellmann.com";
 const FEED_URL = `${SITE_URL}/rss.xml`;
 const CHANNEL_TITLE = "David Hellmann - Digital Designer & Developer";
 const CHANNEL_DESCRIPTION =
-  "David is a self-taught Digital Designer & Developer with over fifteen years work experience. Currently he is working @fredmansky";
+  "David Hellmann is a self-taught designer and developer from Germany with over 20 years of experience. He lives in Linz, Austria, and works at Dynatrace.";
 const URL_PROTOCOL_PATTERN = /^[a-z][a-z\d+.-]*:/i;
 const LOCAL_SITE_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "davidhellmann.sveltekit.test"]);
 const LOCAL_ASSET_HOSTS = new Set(["content.davidhellmann.test"]);
@@ -105,16 +85,11 @@ function toLinkUrl(value: string | null | undefined): string | undefined {
 }
 
 export function toRssDate(value: unknown): string | undefined {
-  if (!value) return undefined;
-
-  const date = new Date(String(value));
-  if (Number.isNaN(date.getTime())) return undefined;
-
-  return date.toUTCString();
+  return toDate(value)?.toUTCString();
 }
 
 function getEntryTitle(entry: BlogFeedEntry): string {
-  return entry.title?.trim() || "Untitled";
+  return entry.customTitle?.trim() || entry.title?.trim() || "Untitled";
 }
 
 function getEntryUrl(entry: BlogFeedEntry): string {
@@ -175,14 +150,6 @@ function normalizeHtmlUrls(html: string): string {
   return sanitizeXmlText(root.toString());
 }
 
-function getLinkUrl(link: RssLink | null | undefined): string | undefined {
-  return toLinkUrl(link?.url || link?.linkUrl);
-}
-
-function getLinkText(link: RssLink | null | undefined): string {
-  return link?.text?.trim() || link?.linkText?.trim() || link?.title?.trim() || getLinkUrl(link) || "Link";
-}
-
 function getSrcsetUrl(srcset: string | null | undefined): string | undefined {
   const candidates =
     srcset
@@ -193,92 +160,52 @@ function getSrcsetUrl(srcset: string | null | undefined): string | undefined {
   return toAbsoluteUrl(candidates.at(-1));
 }
 
-function renderImage(image: FeedImage | null | undefined): string {
-  const src = getSrcsetUrl(image?.srcset) || toAbsoluteUrl(image?.url);
+function renderImage(image: ImageAsset): string {
+  const src = getSrcsetUrl(image.srcset) || toAbsoluteUrl(image.url);
   if (!src) return "";
 
-  const alt = image?.alt || image?.title || "";
-  const width = image?.width ? ` width="${escapeXml(image.width)}"` : "";
-  const height = image?.height ? ` height="${escapeXml(image.height)}"` : "";
+  const alt = image.alt || image.title || "";
+  const width = image.width ? ` width="${escapeXml(image.width)}"` : "";
+  const height = image.height ? ` height="${escapeXml(image.height)}"` : "";
 
   return `<figure><img src="${escapeXml(src)}" alt="${escapeXml(alt)}"${width}${height} /></figure>`;
 }
 
-function renderLinks(links: readonly (RssLink | null | undefined)[] | null | undefined): string {
-  const items =
-    links
-      ?.map((link) => {
-        const href = getLinkUrl(link);
-        if (!href) return "";
-        return `<li><a href="${escapeXml(href)}">${escapeXml(getLinkText(link))}</a></li>`;
-      })
-      .filter(Boolean) ?? [];
-
-  return items.length ? `<ul>${items.join("")}</ul>` : "";
+function renderLink({ url, text }: Link): string {
+  const href = toLinkUrl(url);
+  return href ? `<a href="${escapeXml(href)}">${escapeXml(text)}</a>` : escapeXml(text);
 }
 
-function renderBlock(block: RenderableContentBlock): string {
-  if (!block || typeof block !== "object" || !("__typename" in block)) return "";
+function renderBlock(block: Block): string {
+  switch (block.type) {
+    case "text":
+      return normalizeHtmlUrls(block.html);
 
-  switch (block.__typename) {
-    case "block_text_Entry":
-      return typeof block.richText === "string" ? normalizeHtmlUrls(block.richText) : "";
+    case "images":
+      return block.images.map(renderImage).join("");
 
-    case "block_image_Entry":
-      return renderImage((block.image as FeedImage[] | undefined)?.[0]);
-
-    case "block_images_Entry":
-      return ((block.images as FeedImage[] | undefined) ?? []).map((image) => renderImage(image)).join("");
-
-    case "block_quote_Entry": {
-      if (typeof block.quote !== "string" || !block.quote.trim()) return "";
-
-      const link = (block.hyperLink as RssLink[] | undefined)?.[0];
-      const href = getLinkUrl(link);
-      const source = typeof block.source === "string" ? block.source.trim() : "";
-      const cite = source
-        ? href
-          ? `<cite><a href="${escapeXml(href)}">${escapeXml(source)}</a></cite>`
-          : `<cite>${escapeXml(source)}</cite>`
-        : "";
-
-      return `<blockquote><p>${escapeXml(block.quote)}</p>${cite}</blockquote>`;
+    case "quote": {
+      const { quote, source, url } = block;
+      const cite = source ? `<cite>${url ? renderLink({ url, text: source }) : escapeXml(source)}</cite>` : "";
+      return `<blockquote><p>${escapeXml(quote)}</p>${cite}</blockquote>`;
     }
 
-    case "block_code_Entry": {
-      const snippet = block.codeSnippet as { language?: string | null; value?: string | null } | null | undefined;
-      if (!snippet?.value) return "";
-
-      const name =
-        typeof block.codeSnippetName === "string" && block.codeSnippetName.trim()
-          ? `<h2>${escapeXml(block.codeSnippetName)}</h2>`
-          : "";
-      const description =
-        typeof block.codeSnippetDescription === "string" ? normalizeHtmlUrls(block.codeSnippetDescription) : "";
-      const language = snippet.language ? ` class="language-${escapeXml(snippet.language)}"` : "";
-
-      return `${name}${description}<pre><code${language}>${escapeXml(snippet.value)}</code></pre>`;
+    case "code": {
+      const { code, language, name, description = "" } = block;
+      const attribute = language ? ` class="language-${escapeXml(language)}"` : "";
+      return `${name ? `<h2>${escapeXml(name)}</h2>` : ""}${normalizeHtmlUrls(description)}<pre><code${attribute}>${escapeXml(code)}</code></pre>`;
     }
 
-    case "block_cta_Entry": {
-      const headline =
-        typeof block.headline === "string" && block.headline.trim() ? `<h2>${escapeXml(block.headline)}</h2>` : "";
-      const description = typeof block.description === "string" ? normalizeHtmlUrls(block.description) : "";
-      const links = renderLinks(block.hyperLinks as RssLink[] | undefined);
-
-      return `${headline}${description}${links}`;
+    case "cta": {
+      const { headline, description = "", links } = block;
+      const items = links.map((link) => `<li>${renderLink(link)}</li>`).join("");
+      return `${headline ? `<h2>${escapeXml(headline)}</h2>` : ""}${normalizeHtmlUrls(description)}${items && `<ul>${items}</ul>`}`;
     }
-
-    default:
-      return "";
   }
 }
 
-export function renderContentBuilder(blocks: readonly RenderableContentBlock[] | null | undefined): string {
-  return (blocks ?? [])
-    .map((block) => renderBlock(block))
-    .filter(Boolean)
-    .join("");
+export function renderContentBuilder(blocks: Parameters<typeof readBlocks>[0]): string {
+  return readBlocks(blocks).map(renderBlock).join("");
 }
 
 export function renderBlogRssItem(entry: BlogFeedEntry): string {
@@ -287,15 +214,18 @@ export function renderBlogRssItem(entry: BlogFeedEntry): string {
   const pubDate = toRssDate(entry.postDate);
   const summary = normalizeHtmlUrls(getEntrySummary(entry));
   const content = renderContentBuilder(entry.contentBuilder);
+  const terms = [...(entry.category ?? []), ...(entry.topics ?? [])].flatMap((term) => term?.title ?? []);
 
   return [
     "    <item>",
     `      <title>${title}</title>`,
     `      <link>${escapeXml(url)}</link>`,
     pubDate ? `      <pubDate>${escapeXml(pubDate)}</pubDate>` : "",
-    `      <author>${escapeXml(getEntryAuthor(entry))}</author>`,
+    // `author` would have to be an e-mail address.
+    `      <dc:creator>${escapeXml(getEntryAuthor(entry))}</dc:creator>`,
+    ...terms.map((term) => `      <category>${escapeXml(term)}</category>`),
     `      <guid>${escapeXml(url)}</guid>`,
-    `      <description>${cdata(summary)}</description>`,
+    summary ? `      <description>${cdata(summary)}</description>` : "",
     content ? `      <content:encoded>${cdata(content)}</content:encoded>` : "",
     "    </item>"
   ]
@@ -304,11 +234,8 @@ export function renderBlogRssItem(entry: BlogFeedEntry): string {
 }
 
 function sortEntriesByPostDate(entries: readonly BlogFeedEntry[]): BlogFeedEntry[] {
-  return entries.toSorted((a, b) => {
-    const aDate = new Date(String(a.postDate ?? "")).getTime();
-    const bDate = new Date(String(b.postDate ?? "")).getTime();
-    return (Number.isNaN(bDate) ? 0 : bDate) - (Number.isNaN(aDate) ? 0 : aDate);
-  });
+  const getTime = ({ postDate }: BlogFeedEntry) => toDate(postDate)?.getTime() ?? 0;
+  return entries.toSorted((a, b) => getTime(b) - getTime(a));
 }
 
 export function renderBlogRssFeed(entries: readonly BlogFeedEntry[], buildDate = new Date()): string {
@@ -319,13 +246,13 @@ export function renderBlogRssFeed(entries: readonly BlogFeedEntry[], buildDate =
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     "  <channel>",
     `    <title>${escapeXml(CHANNEL_TITLE)}</title>`,
     `    <link>${SITE_URL}/</link>`,
     `    <atom:link href="${FEED_URL}" rel="self" type="application/rss+xml" />`,
     `    <description>${escapeXml(CHANNEL_DESCRIPTION)}</description>`,
-    "    <language>en-us</language>",
+    "    <language>en</language>",
     `    <pubDate>${escapeXml(newestPostDate ?? lastBuildDate)}</pubDate>`,
     `    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>`,
     items,

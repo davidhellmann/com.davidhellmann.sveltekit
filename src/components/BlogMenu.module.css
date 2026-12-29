@@ -1,0 +1,270 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding-top: var(--space-48);
+}
+
+/* A closed menu is an ordinary part of its page. */
+.toggle[aria-expanded="true"] {
+  view-transition-name: blog-menu-toggle;
+}
+
+.toggle [data-upright] {
+  transform-origin: center;
+  transition: transform var(--time-medium) var(--ease);
+}
+
+.toggle[aria-expanded="true"] [data-upright] {
+  transform: rotate(90deg) scaleY(0);
+}
+
+/* The menu stands in the page and pushes the list down, with a soft start because the list travels far. The inner edge leaves room for the shadow. */
+.fold {
+  --edge: var(--space-48);
+
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: calc(var(--edge) * -1);
+  transition: grid-template-rows var(--time-medium) cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: var(--edge);
+  visibility: hidden;
+  transition: visibility 0s var(--time-medium);
+}
+
+/* When it closes it only fades, because the list below already moves up. */
+.card {
+  position: relative;
+  margin: var(--space-24) 0 var(--space-64);
+  opacity: 0;
+  translate: var(--closed);
+  transition:
+    opacity var(--time-quick) ease-out,
+    translate 0s var(--time-quick);
+}
+
+.fold[data-blog-menu="open"],
+.fold[data-blog-menu="kept"] {
+  grid-template-rows: 1fr;
+}
+
+.fold[data-blog-menu="open"] .clip,
+.fold[data-blog-menu="kept"] .clip {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.fold[data-blog-menu="open"] .card,
+.fold[data-blog-menu="kept"] .card {
+  opacity: 1;
+  translate: none;
+}
+
+.fold[data-blog-menu="open"] .card {
+  transition-duration: var(--time-quick);
+  transition-delay: 0s;
+}
+
+.fold[data-blog-menu="kept"],
+.fold[data-blog-menu="kept"] * {
+  transition-duration: 0s;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card);
+}
+
+.cells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap-control);
+  padding: var(--pad-card);
+}
+
+/* Three layers that travel on their own from page to page: card, dark mark, words. */
+.fold[data-blog-menu="open"] .surface,
+.fold[data-blog-menu="kept"] .surface {
+  view-transition-name: blog-menu-surface;
+}
+
+.fold[data-blog-menu="open"] .mark,
+.fold[data-blog-menu="kept"] .mark {
+  view-transition-name: blog-menu-mark;
+}
+
+.fold[data-blog-menu="open"] .cells,
+.fold[data-blog-menu="kept"] .cells {
+  view-transition-name: blog-menu-cells;
+}
+
+.cells a,
+.glide,
+.mark {
+  border-radius: var(--radius-round);
+}
+
+.cells a {
+  position: relative;
+  padding: var(--space-16);
+}
+
+.cells b,
+.cells small {
+  position: relative;
+  display: block;
+}
+
+.cells b {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.cells small {
+  margin-top: var(--space-8);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
+}
+
+.cells [aria-current] {
+  color: var(--color-white);
+}
+
+.cells [aria-current] small {
+  color: var(--color-dim);
+}
+
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-mist);
+  opacity: 0;
+  transition: opacity var(--time-quick);
+}
+
+.fold .glide[data-glide="on"] {
+  opacity: 1;
+  transition:
+    opacity var(--time-quick),
+    translate var(--time-medium) var(--ease),
+    width var(--time-medium) var(--ease);
+}
+
+.fold[data-blog-menu="kept"] .glide {
+  transition-duration: var(--time-quick), var(--time-medium), var(--time-medium);
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+  background: var(--fill-pill);
+  box-shadow: var(--shadow-pill);
+}
+
+/* Tags: small words in running lines, only the number beside each, raised like the counts in the navigation. Screen readers still hear "posts". */
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.words a {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+}
+
+.words b {
+  font-size: var(--text-lg);
+}
+
+.words small {
+  align-self: start;
+  margin-top: 0;
+  font-size: var(--text-4xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+}
+
+.words small span {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+@media (width <= 1400px) {
+  .cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 1000px) {
+  .cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 790px) {
+  .line {
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+  }
+
+  .fold {
+    --edge: var(--space-24);
+  }
+
+  .card {
+    margin-bottom: var(--space-48);
+  }
+
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cells a {
+    padding: var(--space-16) var(--space-12);
+  }
+
+  .cells b {
+    font-size: min(20px, 5.1vw);
+  }
+
+  .words a {
+    padding: var(--space-8);
+  }
+
+  .words b {
+    font-size: var(--text-base);
+  }
+}
+
+@media (scripting: none) {
+  .fold {
+    grid-template-rows: 1fr;
+  }
+
+  .clip {
+    visibility: visible;
+  }
+
+  .card {
+    opacity: 1;
+    translate: none;
+  }
+}

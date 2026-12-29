@@ -1,0 +1,1638 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "./icons/chevron-down.svg" as down
+import "./icons/code.svg" as codeSign
+import "./icons/heading.svg" as headingSign
+import "./icons/branch.svg" as branchSign
+
+export contentsList = frame {
+  left: 0px,
+  top: 0px,
+  width: 280px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [title, files],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "In this post",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [
+      tree,
+      clamp,
+      settings,
+      screens,
+      fontSizes,
+      config,
+      output,
+      typography
+    ],
+
+    tree = frame {
+      left: 0px,
+      top: 0px,
+      width: 80px,
+      height: 219px,
+      ignore-stack: .true,
+      children: [stem5, twig6],
+
+      stem5 = frame {
+        left: 7.25px,
+        top: 186.5px,
+        width: 1.5px,
+        height: 14.75px,
+        fill: c.t.branch
+      }
+
+      twig6 = asset {
+        left: 7.25px,
+        top: 201.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+    }
+
+    clamp = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.accent,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.accent,
+        contents: "It looks like this",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    settings = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    screens = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.screens.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fontSizes = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.fontSizes.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    config = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.config.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    output = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Final output",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    typography = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "typography.css",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export contentsListReading = frame {
+  doc: "Dunkel ist die Stelle, an der man liest. Klick springt dorthin.",
+  left: 0px,
+  top: 360px,
+  width: 280px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [title, files],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "In this post",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [
+      tree,
+      clamp,
+      settings,
+      screens,
+      fontSizes,
+      config,
+      output,
+      typography
+    ],
+
+    tree = frame {
+      left: 0px,
+      top: 0px,
+      width: 80px,
+      height: 219px,
+      ignore-stack: .true,
+      children: [stem5, twig6],
+
+      stem5 = frame {
+        left: 7.25px,
+        top: 186.5px,
+        width: 1.5px,
+        height: 14.75px,
+        fill: c.t.branch
+      }
+
+      twig6 = asset {
+        left: 7.25px,
+        top: 201.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+    }
+
+    clamp = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "It looks like this",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    settings = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    screens = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.screens.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fontSizes = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.accent,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.accent,
+        contents: "tailwind.settings.fontSizes.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    config = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.config.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    output = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Final output",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    typography = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "typography.css",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export contentsHeadings = frame {
+  doc: "Nur Überschriften: keine Symbole, es gibt nichts zu unterscheiden.",
+  left: 520px,
+  top: 0px,
+  width: 280px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [title, files],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "In this post",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [which, caps, bluetooth, switches, us, rgb, verdict],
+
+    which = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.accent,
+        contents: "OK, was denn diesmal für eine",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    caps = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Key Caps",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    bluetooth = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Bluetooth",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    switches = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Switches",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    us = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.muted,
+        contents: "US Layout",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    rgb = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Programmierbar und RGB",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    verdict = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: label,
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Fazit",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export contentsCode = frame {
+  doc: "Nur Code: Das kleine Editorfenster sagt, dass man bei einem Codeblock landet.",
+  left: 1040px,
+  top: 0px,
+  width: 280px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [title, files],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "In this post",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [clamp, settings, screens, fontSizes, config, typography],
+
+    clamp = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.accent,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.accent,
+        contents: "It looks like this",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    settings = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    screens = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.screens.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fontSizes = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.fontSizes.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    config = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.config.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    typography = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "typography.css",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export contentsMixed = frame {
+  doc: "Gemischt: H für Überschrift, Editorfenster für Code. Code unter einer Überschrift hängt an einem Ast.",
+  left: 1560px,
+  top: 0px,
+  width: 280px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [title, files],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "In this post",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [
+      tree,
+      clamp,
+      settings,
+      screens,
+      fontSizes,
+      config,
+      output,
+      typography
+    ],
+
+    tree = frame {
+      left: 0px,
+      top: 0px,
+      width: 80px,
+      height: 219px,
+      ignore-stack: .true,
+      children: [stem5, twig6, stemActive, twigActive],
+
+      stem5 = frame {
+        left: 7.25px,
+        top: 186.5px,
+        width: 1.5px,
+        height: 14.75px,
+        fill: c.t.branch
+      }
+
+      twig6 = asset {
+        left: 7.25px,
+        top: 201.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      stemActive = frame {
+        left: 7.25px,
+        top: 186.5px,
+        width: 1.5px,
+        height: 14.75px,
+        fill: c.t.accent
+      }
+
+      twigActive = asset {
+        left: 7.25px,
+        top: 201.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.accent,
+        contents: branchSign
+      }
+    }
+
+    clamp = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "It looks like this",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    settings = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    screens = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.screens.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fontSizes = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.fontSizes.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    config = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.config.js",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    output = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Final output",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    typography = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.accent,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.accent,
+        contents: "typography.css",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export contentsLong = frame {
+  doc: "Platzhalter, kein echter Beitrag: Überschrift, Unterpunkt und Code in drei Ebenen. Der Weg zur aktuellen Stelle wird dunkel.",
+  left: 2080px,
+  top: 0px,
+  width: 280px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+  children: [title, files],
+
+  title = text {
+    fill: c.t.ink,
+    contents: "In this post",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [tree, one, fileA, fileB, two, sub, fileC, fileD, three],
+
+    tree = frame {
+      left: 0px,
+      top: 0px,
+      width: 80px,
+      height: 252px,
+      ignore-stack: .true,
+      children: [
+        stem0,
+        twig1,
+        twig2,
+        stem3,
+        twig4,
+        stem4,
+        twig5,
+        twig6,
+        stemActive,
+        twigActive
+      ],
+
+      stem0 = frame {
+        left: 7.25px,
+        top: 21.5px,
+        width: 1.5px,
+        height: 47.75px,
+        fill: c.t.branch
+      }
+
+      twig1 = asset {
+        left: 7.25px,
+        top: 36.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      twig2 = asset {
+        left: 7.25px,
+        top: 69.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      stem3 = frame {
+        left: 7.25px,
+        top: 120.5px,
+        width: 1.5px,
+        height: 14.75px,
+        fill: c.t.branch
+      }
+
+      twig4 = asset {
+        left: 7.25px,
+        top: 135.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      stem4 = frame {
+        left: 31.25px,
+        top: 153.5px,
+        width: 1.5px,
+        height: 47.75px,
+        fill: c.t.branch
+      }
+
+      twig5 = asset {
+        left: 31.25px,
+        top: 168.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      twig6 = asset {
+        left: 31.25px,
+        top: 201.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      stemActive = frame {
+        left: 31.25px,
+        top: 153.5px,
+        width: 1.5px,
+        height: 14.75px,
+        fill: c.t.accent
+      }
+
+      twigActive = asset {
+        left: 31.25px,
+        top: 168.25px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.accent,
+        contents: branchSign
+      }
+    }
+
+    one = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Erste Überschrift",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fileA = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "datei-a.ts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fileB = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "datei-b.css",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    two = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Zweite Überschrift",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    sub = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Unterpunkt",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fileC = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 48px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.accent,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.accent,
+        contents: "datei-c.svelte",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fileD = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 48px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "datei-d.ts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    three = frame {
+      height: 21px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Dritte Überschrift",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export contentsPhone = frame : surface.card {
+  left: 2600px,
+  top: 0px,
+  width: 342px,
+  height: .auto,
+  padding-left: space.step.s-16,
+  padding-right: space.step.s-16,
+  layout.stack.direction: .column,
+  overrides: [insert(bar, after = .nil)],
+
+  bar = frame {
+    width: 100%,
+    height: 56px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, sign],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "In this post",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    sign = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: down
+    }
+  }
+}
+
+export contentsPhoneOpen = frame : surface.card {
+  doc: "Klebt beim Lesen oben. Tippen öffnet die Liste, die aktuelle Stelle ist dunkel.",
+  left: 2600px,
+  top: 140px,
+  width: 342px,
+  height: .auto,
+  padding-left: space.step.s-16,
+  padding-right: space.step.s-16,
+  layout.stack.direction: .column,
+  overrides: [insert(bar, after = .nil), insert(files, after = bar)],
+
+  bar = frame {
+    width: 100%,
+    height: 56px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, sign],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "In this post",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    sign = asset {
+      width: 20px,
+      height: 20px,
+      transform: [-1, 0, 0, 0, -1, 0],
+      fill: c.t.ink,
+      contents: down
+    }
+  }
+
+  files = frame {
+    layout: {stack: {direction: .column}},
+    padding-bottom: space.step.s-12,
+    children: [
+      tree,
+      clamp,
+      settings,
+      screens,
+      fontSizes,
+      config,
+      output,
+      typography
+    ],
+
+    tree = frame {
+      left: 0px,
+      top: 0px,
+      width: 80px,
+      height: 308px,
+      ignore-stack: .true,
+      children: [stem5, twig6, stemActive, twigActive],
+
+      stem5 = frame {
+        left: 7.25px,
+        top: 253px,
+        width: 1.5px,
+        height: 25.75px,
+        fill: c.t.branch
+      }
+
+      twig6 = asset {
+        left: 7.25px,
+        top: 278.75px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.branch,
+        contents: branchSign
+      }
+
+      stemActive = frame {
+        left: 7.25px,
+        top: 253px,
+        width: 1.5px,
+        height: 25.75px,
+        fill: c.t.accent
+      }
+
+      twigActive = asset {
+        left: 7.25px,
+        top: 278.75px,
+        width: 12px,
+        height: 8px,
+        fill: c.t.accent,
+        contents: branchSign
+      }
+    }
+
+    clamp = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "It looks like this",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    settings = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.js",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    screens = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.screens.js",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    fontSizes = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.settings.fontSizes.js",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    config = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "tailwind.config.js",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    output = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 0px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.muted,
+        contents: headingSign
+      }
+
+      label = text {
+        fill: c.t.muted,
+        contents: "Final output",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    typography = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      padding-left: 24px,
+      children: [sign, label],
+
+      sign = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.t.accent,
+        contents: codeSign
+      }
+
+      label = text {
+        fill: c.t.accent,
+        contents: "typography.css",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}

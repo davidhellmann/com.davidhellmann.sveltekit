@@ -1,0 +1,28 @@
+---
+/* Camera values of a photo, shown on hover. */
+import type { PhotoData } from "#lib/content/photos.js";
+import styles from "./ExifCard.module.css";
+
+interface Props {
+  data: PhotoData;
+}
+
+const { focal, aperture, shutter, iso } = Astro.props.data;
+const values = [
+  ["Focal", focal],
+  ["Aperture", aperture],
+  ["Shutter", shutter],
+  ["ISO", iso]
+].filter(([, value]) => value);
+---
+
+{values.length === 4 && (
+  <span class={styles.card} data-exif>
+    {values.map(([name, value]) => (
+      <span>
+        <small>{name}</small>
+        <b>{value}</b>
+      </span>
+    ))}
+  </span>
+)}

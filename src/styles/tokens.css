@@ -1,0 +1,281 @@
+/*
+ * Design tokens. The names and values match the Elyx design system.
+ * Components only use these variables, a raw value in a component is a one-off that belongs to a single drawing.
+ */
+@layer tokens {
+  :root {
+    /* Colour: text and surfaces */
+    --color-ink: oklch(25.56% 0.0121 264.33);
+    --color-muted: oklch(48.38% 0.0177 260.7);
+    --color-soft: oklch(62% 0.016 260.7);
+    --color-felt: color-mix(in oklch, var(--color-ink) 50%, var(--color-muted));
+    --color-accent: oklch(65.2% 0.296 25.94);
+    --color-paper: oklch(96.67% 0.0017 247.84);
+    --color-sheet: oklch(94.7% 0.0029 247.88);
+    --color-white: oklch(100% 0 0);
+    --color-black: oklch(14.48% 0 0);
+    --color-line: oklch(91.74% 0.0053 247.88);
+    --color-mist: oklch(95.07% 0.0052 247.88);
+    --color-icon: oklch(33% 0.014 263);
+    --color-print: oklch(93% 0.005 256);
+    --color-blank: oklch(92.8% 0.005 250);
+    --color-tab: oklch(92% 0.005 248);
+    --color-dot: oklch(82.83% 0.0095 258.34);
+    /* The three buttons of a browser window */
+    --color-window-close: oklch(69.36% 0.1964 26.4);
+    --color-window-shrink: oklch(83.48% 0.1612 80.9);
+    --color-window-grow: oklch(72.8% 0.2173 144.7);
+    --color-dark: oklch(26.35% 0.0103 260.7);
+    --color-dark-mark: oklch(33.18% 0.0135 261.72);
+    --color-milk: oklch(100% 0 0 / 0.84);
+    --blur-milk: blur(28px) saturate(1.6);
+    --color-frost: oklch(100% 0 0 / 0.64);
+    --blur-frost: blur(16px) saturate(1.8);
+    --color-haze: color-mix(in oklch, var(--color-paper) 35%, transparent);
+    --blur-haze: blur(6px);
+    --color-dim: oklch(81.25% 0.0125 259.82);
+
+    /* Colour: code, the light side of Synthwave '84 */
+    --code-text: oklch(53% 0.21 345);
+    --code-comment: oklch(52% 0.09 280);
+    --code-keyword: oklch(52% 0.11 85);
+    --code-function: oklch(50% 0.09 195);
+    --code-string: oklch(54% 0.15 48);
+    --code-number: oklch(50% 0.12 235);
+    --code-type: oklch(53% 0.2 23);
+    --code-punctuation: oklch(50% 0.015 280);
+
+    /* Colour: the block around the code */
+    --code-fill: var(--fill-card);
+    --code-head: var(--color-white);
+    --code-line: var(--color-line);
+    --code-hover: var(--color-mist);
+    --code-title: var(--color-ink);
+    --code-label: var(--color-muted);
+    --code-print: oklch(93% 0.005 256);
+    --code-shadow: var(--shadow-card);
+
+    /* Channels only, for shadows and hairlines: oklch(var(--shade) / 0.06) */
+    --shade: 19.1% 0.0175 264.03;
+    --shine: 100% 0 0;
+    --color-edge: oklch(var(--shade) / 0.07);
+
+    /* Colour: soft vertical gradients */
+    --fill-card: linear-gradient(var(--color-white), oklch(97.59% 0.0029 264.54));
+    --fill-button: linear-gradient(var(--color-white), oklch(96.32% 0.0035 247.86));
+    --fill-pill: linear-gradient(oklch(42% 0.0145 261.73), oklch(29% 0.012 261) 55%, oklch(23% 0.0105 260.69));
+    --fill-well: linear-gradient(oklch(87.57% 0.0152 251.17), oklch(90.37% 0.0133 251.57));
+    --fill-well-dark: oklch(22.77% 0.0057 285.93);
+    --fill-fieldbook: linear-gradient(oklch(93.15% 0.0115 252.09), oklch(89.41% 0.0151 251.17));
+    --fill-sunny: linear-gradient(oklch(97.87% 0.0095 93.57), oklch(94.87% 0.0137 92.98));
+    --fill-gallery: linear-gradient(oklch(94.51% 0.0034 247.86), oklch(91.44% 0.0052 247.88));
+    --fill-primer: linear-gradient(var(--color-white), oklch(97% 0.0029 264.54));
+    --fill-orrery: linear-gradient(oklch(32.01% 0.0098 260.71), oklch(25.99% 0.008 264.43));
+
+    --fill-metal: linear-gradient(
+      115deg,
+      oklch(78% 0.008 255),
+      oklch(45% 0.01 258) 18%,
+      oklch(62% 0.01 256) 50%,
+      oklch(36% 0.01 258) 82%,
+      oklch(66% 0.009 255)
+    );
+
+    /* Colour: light behind the devices on the project cards */
+    --glow-white: oklch(100% 0 0 / 0.8);
+    --glow-sunny: oklch(88% 0.09 85 / 0.6);
+    --glow-orrery: oklch(62% 0.03 260 / 0.55);
+    --glow-primer: oklch(88% 0.05 255 / 0.7);
+
+    /* Space: ten steps, everything else is a name for one of them */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+    --space-64: 64px;
+    --space-96: 96px;
+    --space-128: 128px;
+
+    --gap-control: var(--space-8);
+    --gap-card: var(--space-12);
+    --gap-heading: var(--space-32);
+    --gap-entry: var(--space-96);
+    --gap-section: var(--space-128);
+    --pad-card: var(--space-12);
+    --pad-stage: var(--space-48);
+
+    /* Page */
+    --page-width: min(90%, 1380px);
+    --page-margin: max(5vw, calc((100vw - 1380px) / 2));
+    --header-height: 100px;
+    --control-size: 44px;
+
+    /* Corners. Browsers with corner-shape get the squircle values below.
+       A shape inside another: its radius = outer radius - distance * --corner-inset.
+       A radius inside a drawing has no token, it is multiplied by --corner-grow. */
+    --corner: round;
+    --corner-inset: 0.7;
+    --corner-grow: 1;
+    --radius-image: 12px;
+    --radius-small: 8px;
+    --radius-window: 16px;
+    --radius-icon: 17px;
+    --radius-card: 20px;
+    --radius-tab: 26px;
+    --radius-stage: 34px;
+    --radius-round: 22px;
+    --radius-dock: 28px;
+
+    /* Type */
+    --font-sans: "Figtree", "Figtree Fallback", sans-serif;
+    --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+    --text-4xs: 10px;
+    --text-label: 11px;
+    --text-3xs: 12px;
+    --text-2xs: 14px;
+    --text-xs: 15px;
+    --text-sm: 16px;
+    --text-base: 18px;
+    --text-lg: 20px;
+    --text-xl: 24px;
+    --text-2xl: 28px;
+    --text-3xl: 34px;
+    --text-4xl: 40px;
+    --text-sentence: clamp(42px, 5.7vw, 88px);
+    --text-headline: clamp(42px, 6.72vw, 116px);
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --leading-sentence: 1.04;
+    --leading-hero: 1.06;
+    --leading-tight: 1.14;
+    --leading-text: 1.3;
+    --leading-loose: 1.38;
+    --tracking-hero: -0.05em;
+    --tracking-tight: -0.035em;
+    --tracking-snug: -0.025em;
+    --tracking-text: -0.015em;
+
+    /* Motion. Fades always run. Whatever travels takes no time here, it is switched on at the end of this file. */
+    --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    --time-slow: 0s;
+    --time-medium: 0s;
+    --time-appear: 600ms;
+    --time-quick: 200ms;
+    --time-press: 60ms;
+    /* A page change: the old page goes, the new one comes. */
+    --time-leave: 340ms;
+    --time-enter: 800ms;
+    --travel: 0;
+    /* Everything that opens starts here: it fades in and slides up into its place. */
+    --closed: 0 calc(8px * var(--travel));
+    --lift: 0 0;
+
+    /* Light and shadow */
+    --shadow-contact:
+      0 0 0 1px oklch(var(--shade) / 0.031), 0 1px 2px -0.5px oklch(var(--shade) / 0.059),
+      0 3px 6px -1.5px oklch(var(--shade) / 0.063), 0 6px 12px -3px oklch(var(--shade) / 0.055);
+    --shadow-deep: 0 12px 24px -6px oklch(var(--shade) / 0.063), 0 24px 48px -12px oklch(var(--shade) / 0.071);
+    --shadow-raise:
+      var(--shadow-contact), inset 0 1px oklch(var(--shine)), inset 0 -1px 1px oklch(var(--shade) / 0.039),
+      inset 0 -5px 8px -4px oklch(var(--shade) / 0.031);
+    --shadow-raise-hover: var(--shadow-raise), 0 10px 20px -8px oklch(var(--shade) / 0.18);
+    --shadow-pressed:
+      0 0 0 1px oklch(var(--shade) / 0.07), 0 1px 1px oklch(var(--shade) / 0.22), inset 0 1px oklch(var(--shine));
+    --shadow-window: var(--shadow-contact), var(--shadow-deep);
+    --shadow-device:
+      0 2px 4px -1px oklch(var(--shade) / 0.1), 0 10px 20px -6px oklch(var(--shade) / 0.1),
+      0 28px 56px -14px oklch(var(--shade) / 0.14), 0 56px 96px -24px oklch(var(--shade) / 0.12);
+    --shadow-card:
+      var(--shadow-contact), 0 12px 24px -8px oklch(var(--shade) / 0.055),
+      0 22px 36px -14px oklch(var(--shade) / 0.055), inset 0 1px oklch(var(--shine)),
+      inset 0 -1px 1px oklch(var(--shade) / 0.039), inset 0 0 0 1px oklch(var(--shine) / 0.5);
+    --shadow-card-hover:
+      0 0 0 1px oklch(var(--shade) / 0.04), 0 1px 2px -0.5px oklch(var(--shade) / 0.1),
+      0 4px 8px -1.5px oklch(var(--shade) / 0.1), 0 10px 18px -3px oklch(var(--shade) / 0.09),
+      0 24px 40px -14px oklch(var(--shade) / 0.12), inset 0 1px oklch(var(--shine)),
+      inset 0 0 0 1px oklch(var(--shine) / 0.5);
+    --shadow-thumb:
+      0 0 0 1px oklch(var(--shade) / 0.031), 0 1px 2px -0.5px oklch(var(--shade) / 0.078),
+      0 4px 8px -2px oklch(var(--shade) / 0.11);
+    --light-stage:
+      inset 0 1px oklch(var(--shine)), inset 0 8px 16px -4px oklch(var(--shine) / 0.45),
+      inset 0 -1px 1px oklch(var(--shade) / 0.043), inset 0 -8px 16px -6px oklch(var(--shade) / 0.031),
+      inset 0 0 0 1px oklch(var(--shine) / 0.5);
+    --shadow-tile: 0 -2px 8px -2px oklch(var(--shade) / 0.063), var(--shadow-window), var(--light-stage);
+    --light-dark:
+      inset 0 1px oklch(var(--shine) / 0.27), inset 0 8px 18px -6px oklch(var(--shine) / 0.08),
+      inset 0 -1px 1px oklch(0% 0 0 / 0.3);
+    --shadow-pill:
+      0 1px 2px oklch(var(--shade) / 0.24), 0 5px 10px -2px oklch(var(--shade) / 0.28),
+      inset 0 1px 1px oklch(var(--shine) / 0.28), inset 0 -2px 3px oklch(0% 0 0 / 0.32);
+    --shadow-well:
+      inset 0 1px 2px oklch(var(--shade) / 0.12), inset 0 3px 6px oklch(var(--shade) / 0.05),
+      0 1px oklch(var(--shine) / 0.8);
+    --shadow-well-dark: inset 0 1px 2px oklch(0% 0 0 / 0.5), 0 1px oklch(var(--shine) / 0.12);
+  }
+
+  /* The visitor has switched code to dark, see src/scripts/code-theme.ts */
+  :root[data-code="dark"] {
+    --code-text: oklch(80% 0.15 345);
+    --code-comment: oklch(67% 0.06 280);
+    --code-keyword: oklch(89% 0.14 95);
+    --code-function: oklch(87% 0.11 195);
+    --code-string: oklch(79% 0.13 55);
+    --code-number: oklch(80% 0.1 235);
+    --code-type: oklch(74% 0.15 23);
+    --code-punctuation: oklch(78% 0.012 280);
+    --code-fill: linear-gradient(oklch(27.5% 0.0115 261), var(--color-dark));
+    --code-head: oklch(30% 0.012 261);
+    --code-line: oklch(var(--shine) / 0.08);
+    --code-hover: oklch(var(--shine) / 0.09);
+    --code-title: var(--color-white);
+    --code-label: var(--color-dim);
+    --code-print: oklch(var(--shine) / 0.16);
+    --code-shadow: var(--shadow-window), var(--light-dark);
+  }
+
+  @supports (corner-shape: squircle) {
+    /* A squircle looks smaller than a circle of the same radius, so its numbers are larger. */
+    :root {
+      --corner: superellipse(2.1);
+      --corner-inset: 1.15;
+      --corner-grow: 1.7;
+      --radius-image: 20px;
+      --radius-small: 13px;
+      --radius-window: 28px;
+      --radius-icon: 29px;
+      --radius-card: 34px;
+      --radius-tab: 44px;
+      --radius-stage: 58px;
+      --radius-dock: 48px;
+    }
+  }
+
+  @media (width <= 790px) {
+    :root {
+      --page-width: calc(100% - 48px);
+      --page-margin: 24px;
+      --header-height: 80px;
+      --gap-heading: var(--space-24);
+      --gap-entry: var(--space-48);
+      --gap-section: var(--space-96);
+      --pad-stage: var(--space-24);
+    }
+  }
+
+  /* Movement, only for visitors who did not ask for less of it */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      --time-slow: 900ms;
+      --time-medium: 500ms;
+      --time-appear: 900ms;
+      --travel: 1;
+      --lift: 0 -2px;
+    }
+  }
+}

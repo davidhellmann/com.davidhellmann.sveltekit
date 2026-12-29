@@ -1,0 +1,69 @@
+---
+/*
+ * One tile of a project on /projects. The whole tile leads to the project, with controls on top of that where there is
+ * something to leaf through. The link repeats the button of the project, so it stays out of the way of the keyboard.
+ */
+import { countFrames, type Tile } from "#lib/data/showcases.js";
+import RoundButton from "../RoundButton.astro";
+import Switch from "../Switch.astro";
+import ProjectLayer from "./ProjectLayer.astro";
+import styles from "./ProjectTile.module.css";
+import SunnyAperture from "./SunnyAperture.astro";
+import SunnyExposure from "./SunnyExposure.astro";
+
+interface Props extends Tile {
+  href: string;
+  isLarge?: boolean;
+  /** A single tile over the full width. */
+  isWide?: boolean;
+  /** For the one tile that is seen first. */
+  priority?: boolean;
+}
+
+const { href, isLarge, isWide, priority, isDark, glow, drawing, views = [], switchLabel, arrows } = Astro.props;
+const hasControls = Boolean(switchLabel || arrows);
+const name = views[0]?.names?.[0];
+---
+
+<div
+  class:list={[styles.tile, isLarge && styles.large, isWide && styles.wide]}
+  style={glow && `--glow:var(${glow})`}
+  data-dark={isDark}
+  data-tile-root
+>
+  {views.map((view, i) => (
+    <div
+      class:list={[styles.view, glow && styles.lit]}
+      role={view.alt ? "group" : undefined}
+      aria-label={view.alt || undefined}
+      inert={i > 0}
+      data-view
+      data-frames={countFrames(view.layers)}
+      data-names={view.names?.join("|")}
+    >
+      {view.layers?.map((layer) => (
+        <ProjectLayer {...layer} priority={priority && i === 0} />
+      ))}
+    </div>
+  ))}
+  {drawing === "aperture" && <SunnyAperture />}
+  {drawing === "exposure" && <SunnyExposure />}
+  <slot />
+  {drawing !== "aperture" && <a class={styles.link} href={href} tabindex="-1" aria-hidden="true" />}
+  {hasControls && (
+    <div class={styles.controls}>
+      {switchLabel && <Switch label={switchLabel} options={views.map((view) => view.name)} />}
+      {arrows && (
+        <>
+          {name && (
+            <output class={styles.name} data-name>
+              {name}
+            </output>
+          )}
+          <RoundButton icon="previous" label={`Previous ${arrows}`} data-step="-1" />
+          <RoundButton icon="next" label={`Next ${arrows}`} data-step="1" />
+        </>
+      )}
+    </div>
+  )}
+</div>

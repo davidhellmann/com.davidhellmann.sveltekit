@@ -1,0 +1,2218 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/type.elyx" as font
+import "./gallery-rows.elyx" as rows
+import "resources/images/photos/previews/glimmerglass-75-1.jpg" as pGlimmerglass75x1
+import "resources/images/photos/previews/glimmerglass-75-2.jpg" as pGlimmerglass75x2
+import "resources/images/photos/previews/glimmerglass-75-3.jpg" as pGlimmerglass75x3
+import "resources/images/photos/previews/glimmerglass-75-4.jpg" as pGlimmerglass75x4
+import "resources/images/photos/previews/gmunden-1.jpg" as pGmundenx1
+import "resources/images/photos/previews/gmunden-2.jpg" as pGmundenx2
+import "resources/images/photos/previews/gmunden-3.jpg" as pGmundenx3
+import "resources/images/photos/previews/gmunden-4.jpg" as pGmundenx4
+import "resources/images/photos/previews/wns-1.jpg" as pWnsx1
+import "resources/images/photos/previews/wns-2.jpg" as pWnsx2
+import "resources/images/photos/previews/wns-3.jpg" as pWnsx3
+import "resources/images/photos/previews/wns-4.jpg" as pWnsx4
+import "resources/images/photos/previews/vockla-1.jpg" as pVocklax1
+import "resources/images/photos/previews/vockla-2.jpg" as pVocklax2
+import "resources/images/photos/previews/vockla-3.jpg" as pVocklax3
+import "resources/images/photos/previews/vockla-4.jpg" as pVocklax4
+import "resources/images/photos/previews/au-donau-1.jpg" as pAuDonaux1
+import "resources/images/photos/previews/au-donau-2.jpg" as pAuDonaux2
+import "resources/images/photos/previews/au-donau-3.jpg" as pAuDonaux3
+import "resources/images/photos/previews/au-donau-4.jpg" as pAuDonaux4
+import "resources/images/photos/previews/pfenningberg-1.jpg" as pPfenningbergx1
+import "resources/images/photos/previews/pfenningberg-2.jpg" as pPfenningbergx2
+import "resources/images/photos/previews/pfenningberg-3.jpg" as pPfenningbergx3
+import "resources/images/photos/previews/pfenningberg-4.jpg" as pPfenningbergx4
+import "resources/images/photos/previews/weitra-1.jpg" as pWeitrax1
+import "resources/images/photos/previews/weitra-2.jpg" as pWeitrax2
+import "resources/images/photos/previews/weitra-3.jpg" as pWeitrax3
+import "resources/images/photos/previews/weitra-4.jpg" as pWeitrax4
+import "resources/images/photos/previews/hartkirchen-1.jpg" as pHartkirchenx1
+import "resources/images/photos/previews/hartkirchen-2.jpg" as pHartkirchenx2
+import "resources/images/photos/previews/hartkirchen-3.jpg" as pHartkirchenx3
+import "resources/images/photos/previews/hartkirchen-4.jpg" as pHartkirchenx4
+import "resources/images/photos/previews/linz-strolling-1.jpg" as pLinzStrollingx1
+import "resources/images/photos/previews/linz-strolling-2.jpg" as pLinzStrollingx2
+import "resources/images/photos/previews/linz-strolling-3.jpg" as pLinzStrollingx3
+import "resources/images/photos/previews/linz-strolling-4.jpg" as pLinzStrollingx4
+import "resources/images/photos/previews/weinland-1.jpg" as pWeinlandx1
+import "resources/images/photos/previews/weinland-2.jpg" as pWeinlandx2
+import "resources/images/photos/previews/weinland-3.jpg" as pWeinlandx3
+import "resources/images/photos/previews/weinland-4.jpg" as pWeinlandx4
+import "resources/images/photos/previews/weinland-2-1.jpg" as pWeinland2x1
+import "resources/images/photos/previews/weinland-2-2.jpg" as pWeinland2x2
+import "resources/images/photos/previews/weinland-2-3.jpg" as pWeinland2x3
+import "resources/images/photos/previews/weinland-2-4.jpg" as pWeinland2x4
+import "resources/images/photos/previews/pichling-1.jpg" as pPichlingx1
+import "resources/images/photos/previews/pichling-2.jpg" as pPichlingx2
+import "resources/images/photos/previews/pichling-3.jpg" as pPichlingx3
+import "resources/images/photos/previews/pichling-4.jpg" as pPichlingx4
+import "resources/images/photos/previews/analog-mix-1.jpg" as pAnalogMixx1
+import "resources/images/photos/previews/analog-mix-2.jpg" as pAnalogMixx2
+import "resources/images/photos/previews/analog-mix-3.jpg" as pAnalogMixx3
+import "resources/images/photos/previews/analog-mix-4.jpg" as pAnalogMixx4
+import "resources/images/photos/previews/stainz-1.jpg" as pStainzx1
+import "resources/images/photos/previews/stainz-2.jpg" as pStainzx2
+import "resources/images/photos/previews/stainz-3.jpg" as pStainzx3
+import "resources/images/photos/previews/stainz-4.jpg" as pStainzx4
+import "resources/images/photos/previews/voest-1.jpg" as pVoestx1
+import "resources/images/photos/previews/voest-2.jpg" as pVoestx2
+import "resources/images/photos/previews/voest-3.jpg" as pVoestx3
+import "resources/images/photos/previews/voest-4.jpg" as pVoestx4
+import "resources/images/photos/previews/skatepark-1.jpg" as pSkateparkx1
+import "resources/images/photos/previews/skatepark-2.jpg" as pSkateparkx2
+import "resources/images/photos/previews/skatepark-3.jpg" as pSkateparkx3
+import "resources/images/photos/previews/skatepark-4.jpg" as pSkateparkx4
+import "resources/images/photos/previews/september-randoms-1.jpg" as pSeptemberRandomsx1
+import "resources/images/photos/previews/september-randoms-2.jpg" as pSeptemberRandomsx2
+import "resources/images/photos/previews/september-randoms-3.jpg" as pSeptemberRandomsx3
+import "resources/images/photos/previews/september-randoms-4.jpg" as pSeptemberRandomsx4
+import "resources/images/photos/previews/strobl-cars-1.jpg" as pStroblCarsx1
+import "resources/images/photos/previews/strobl-cars-2.jpg" as pStroblCarsx2
+import "resources/images/photos/previews/strobl-cars-3.jpg" as pStroblCarsx3
+import "resources/images/photos/previews/strobl-cars-4.jpg" as pStroblCarsx4
+import "resources/images/photos/previews/mauthausen-1.jpg" as pMauthausenx1
+import "resources/images/photos/previews/mauthausen-2.jpg" as pMauthausenx2
+import "resources/images/photos/previews/mauthausen-3.jpg" as pMauthausenx3
+import "resources/images/photos/previews/mauthausen-4.jpg" as pMauthausenx4
+import "resources/images/photos/previews/attersee-1.jpg" as pAtterseex1
+import "resources/images/photos/previews/attersee-2.jpg" as pAtterseex2
+import "resources/images/photos/previews/attersee-3.jpg" as pAtterseex3
+import "resources/images/photos/previews/attersee-4.jpg" as pAtterseex4
+import "resources/images/photos/previews/home-1.jpg" as pHomex1
+import "resources/images/photos/previews/home-2.jpg" as pHomex2
+import "resources/images/photos/previews/home-3.jpg" as pHomex3
+import "resources/images/photos/previews/home-4.jpg" as pHomex4
+import "resources/images/photos/previews/salzburg-1.jpg" as pSalzburgx1
+import "resources/images/photos/previews/salzburg-2.jpg" as pSalzburgx2
+import "resources/images/photos/previews/salzburg-3.jpg" as pSalzburgx3
+import "resources/images/photos/previews/salzburg-4.jpg" as pSalzburgx4
+import "resources/images/photos/previews/us-cars-1.jpg" as pUsCarsx1
+import "resources/images/photos/previews/us-cars-2.jpg" as pUsCarsx2
+import "resources/images/photos/previews/us-cars-3.jpg" as pUsCarsx3
+import "resources/images/photos/previews/us-cars-4.jpg" as pUsCarsx4
+import "resources/images/photos/previews/us-cars-monochrom-1.jpg" as pUsCarsMonochromx1
+import "resources/images/photos/previews/us-cars-monochrom-2.jpg" as pUsCarsMonochromx2
+import "resources/images/photos/previews/us-cars-monochrom-3.jpg" as pUsCarsMonochromx3
+import "resources/images/photos/previews/us-cars-monochrom-4.jpg" as pUsCarsMonochromx4
+
+export december = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [year, month, galleries],
+
+  year = text {
+    left: 0px,
+    top: 24px,
+    ignore-stack: .true,
+    fill: c.t.ink,
+    contents: "2026",
+    font-size: font.size.x3,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.tight
+  }
+
+  month = text {
+    left: 0px,
+    top: 71px,
+    ignore-stack: .true,
+    fill: c.t.muted,
+    contents: "December",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [glimmerglass75, hairline1, gmunden],
+
+    glimmerglass75 = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pGlimmerglass75x1
+        }
+
+        picture2 {
+          fill[0].image.ref: pGlimmerglass75x2
+        }
+
+        picture3 {
+          fill[0].image.ref: pGlimmerglass75x3
+        }
+
+        picture4 {
+          fill[0].image.ref: pGlimmerglass75x4
+        }
+      }
+
+      words {
+        title {
+          contents: "Glimmerglass 75"
+        }
+
+        details {
+          contents: "6 Dec  ·  32 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    gmunden = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pGmundenx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pGmundenx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pGmundenx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pGmundenx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Gmunden"
+        }
+
+        details {
+          contents: "5 Dec  ·  38 photos"
+        }
+      }
+    }
+  }
+}
+
+export november = frame {
+  left: 0px,
+  top: 540px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [month, galleries],
+
+  month = text {
+    left: 0px,
+    top: 37px,
+    ignore-stack: .true,
+    fill: c.t.muted,
+    contents: "November",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [wns, hairline1, vockla],
+
+    wns = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWnsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWnsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWnsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWnsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "WNS"
+        }
+
+        details {
+          contents: "15 Nov  ·  71 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    vockla = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pVocklax1
+        }
+
+        picture2 {
+          fill[0].image.ref: pVocklax2
+        }
+
+        picture3 {
+          fill[0].image.ref: pVocklax3
+        }
+
+        picture4 {
+          fill[0].image.ref: pVocklax4
+        }
+      }
+
+      words {
+        title {
+          contents: "Vockla"
+        }
+
+        details {
+          contents: "14 Nov  ·  39 photos"
+        }
+      }
+    }
+  }
+}
+
+export october = frame {
+  left: 0px,
+  top: 1080px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [month, galleries],
+
+  month = text {
+    left: 0px,
+    top: 37px,
+    ignore-stack: .true,
+    fill: c.t.muted,
+    contents: "October",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      auDonau,
+      hairline1,
+      pfenningberg,
+      hairline2,
+      weitra,
+      hairline3,
+      hartkirchen,
+      hairline4,
+      linzStrolling,
+      hairline5,
+      weinland,
+      hairline6,
+      weinland2,
+      hairline7,
+      pichling,
+      hairline8,
+      analogMix,
+      hairline9,
+      stainz
+    ],
+
+    auDonau = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pAuDonaux1
+        }
+
+        picture2 {
+          fill[0].image.ref: pAuDonaux2
+        }
+
+        picture3 {
+          fill[0].image.ref: pAuDonaux3
+        }
+
+        picture4 {
+          fill[0].image.ref: pAuDonaux4
+        }
+      }
+
+      words {
+        title {
+          contents: "Au - Donau"
+        }
+
+        details {
+          contents: "24 Oct  ·  45 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    pfenningberg = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pPfenningbergx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pPfenningbergx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pPfenningbergx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pPfenningbergx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Pfenningberg"
+        }
+
+        details {
+          contents: "22 Oct  ·  15 photos"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    weitra = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWeitrax1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWeitrax2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWeitrax3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWeitrax4
+        }
+      }
+
+      words {
+        title {
+          contents: "Weitra"
+        }
+
+        details {
+          contents: "17 Oct  ·  50 photos"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    hartkirchen = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pHartkirchenx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pHartkirchenx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pHartkirchenx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pHartkirchenx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Hartkirchen"
+        }
+
+        details {
+          contents: "16 Oct  ·  40 photos"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    linzStrolling = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pLinzStrollingx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pLinzStrollingx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pLinzStrollingx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pLinzStrollingx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Linz Strolling"
+        }
+
+        details {
+          contents: "14 Oct  ·  36 photos"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    weinland = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWeinlandx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWeinlandx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWeinlandx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWeinlandx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Weinland"
+        }
+
+        details {
+          contents: "14 Oct  ·  34 photos"
+        }
+      }
+    }
+
+    hairline6 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    weinland2 = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWeinland2x1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWeinland2x2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWeinland2x3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWeinland2x4
+        }
+      }
+
+      words {
+        title {
+          contents: "Weinland 2"
+        }
+
+        details {
+          contents: "14 Oct  ·  38 photos"
+        }
+      }
+    }
+
+    hairline7 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    pichling = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pPichlingx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pPichlingx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pPichlingx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pPichlingx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Pichling"
+        }
+
+        details {
+          contents: "11 Oct  ·  21 photos"
+        }
+      }
+    }
+
+    hairline8 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    analogMix = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pAnalogMixx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pAnalogMixx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pAnalogMixx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pAnalogMixx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Analog Mix"
+        }
+
+        details {
+          contents: "1 Oct  ·  113 photos"
+        }
+      }
+    }
+
+    hairline9 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    stainz = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pStainzx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pStainzx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pStainzx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pStainzx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Stainz"
+        }
+
+        details {
+          contents: "1 Oct  ·  64 photos"
+        }
+      }
+    }
+  }
+}
+
+export september = frame {
+  left: 0px,
+  top: 3300px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [month, galleries],
+
+  month = text {
+    left: 0px,
+    top: 37px,
+    ignore-stack: .true,
+    fill: c.t.muted,
+    contents: "September",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      voest,
+      hairline1,
+      skatepark,
+      hairline2,
+      septemberRandoms,
+      hairline3,
+      stroblCars
+    ],
+
+    voest = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pVoestx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pVoestx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pVoestx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pVoestx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Voest"
+        }
+
+        details {
+          contents: "27 Sep  ·  62 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    skatepark = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pSkateparkx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pSkateparkx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pSkateparkx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pSkateparkx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Skatepark"
+        }
+
+        details {
+          contents: "26 Sep  ·  19 photos"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    septemberRandoms = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pSeptemberRandomsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pSeptemberRandomsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pSeptemberRandomsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pSeptemberRandomsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "September Randoms"
+        }
+
+        details {
+          contents: "20 Sep  ·  57 photos"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    stroblCars = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pStroblCarsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pStroblCarsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pStroblCarsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pStroblCarsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Strobl Cars"
+        }
+
+        details {
+          contents: "12 Sep  ·  47 photos"
+        }
+      }
+    }
+  }
+}
+
+export august = frame {
+  left: 0px,
+  top: 4260px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  padding-left: 224px,
+  children: [month, galleries],
+
+  month = text {
+    left: 0px,
+    top: 37px,
+    ignore-stack: .true,
+    fill: c.t.muted,
+    contents: "August",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      mauthausen,
+      hairline1,
+      attersee,
+      hairline2,
+      home,
+      hairline3,
+      salzburg,
+      hairline4,
+      usCars,
+      hairline5,
+      usCarsMonochrom
+    ],
+
+    mauthausen = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pMauthausenx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pMauthausenx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pMauthausenx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pMauthausenx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Mauthausen"
+        }
+
+        details {
+          contents: "31 Aug  ·  24 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    attersee = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pAtterseex1
+        }
+
+        picture2 {
+          fill[0].image.ref: pAtterseex2
+        }
+
+        picture3 {
+          fill[0].image.ref: pAtterseex3
+        }
+
+        picture4 {
+          fill[0].image.ref: pAtterseex4
+        }
+      }
+
+      words {
+        title {
+          contents: "Attersee"
+        }
+
+        details {
+          contents: "31 Aug  ·  31 photos"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    home = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pHomex1
+        }
+
+        picture2 {
+          fill[0].image.ref: pHomex2
+        }
+
+        picture3 {
+          fill[0].image.ref: pHomex3
+        }
+
+        picture4 {
+          fill[0].image.ref: pHomex4
+        }
+      }
+
+      words {
+        title {
+          contents: "Home"
+        }
+
+        details {
+          contents: "31 Aug  ·  33 photos"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    salzburg = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pSalzburgx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pSalzburgx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pSalzburgx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pSalzburgx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Salzburg"
+        }
+
+        details {
+          contents: "30 Aug  ·  20 photos"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    usCars = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pUsCarsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pUsCarsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pUsCarsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pUsCarsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "US Cars"
+        }
+
+        details {
+          contents: "29 Aug  ·  160 photos"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    usCarsMonochrom = frame : rows.gallery {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pUsCarsMonochromx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pUsCarsMonochromx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pUsCarsMonochromx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pUsCarsMonochromx4
+        }
+      }
+
+      words {
+        title {
+          contents: "US Cars Monochrom"
+        }
+
+        details {
+          contents: "29 Aug  ·  39 photos"
+        }
+      }
+    }
+  }
+}
+
+export decemberPhone = frame {
+  left: 1700px,
+  top: 0px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  children: [month, galleries],
+
+  month = text {
+    fill: c.t.muted,
+    contents: "December",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [glimmerglass75, hairline1, gmunden],
+
+    glimmerglass75 = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pGlimmerglass75x1
+        }
+
+        picture2 {
+          fill[0].image.ref: pGlimmerglass75x2
+        }
+
+        picture3 {
+          fill[0].image.ref: pGlimmerglass75x3
+        }
+
+        picture4 {
+          fill[0].image.ref: pGlimmerglass75x4
+        }
+      }
+
+      words {
+        title {
+          contents: "Glimmerglass 75"
+        }
+
+        details {
+          contents: "6 Dec  ·  32 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    gmunden = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pGmundenx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pGmundenx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pGmundenx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pGmundenx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Gmunden"
+        }
+
+        details {
+          contents: "5 Dec  ·  38 photos"
+        }
+      }
+    }
+  }
+}
+
+export novemberPhone = frame {
+  left: 1700px,
+  top: 500px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  children: [month, galleries],
+
+  month = text {
+    fill: c.t.muted,
+    contents: "November",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [wns, hairline1, vockla],
+
+    wns = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWnsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWnsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWnsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWnsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "WNS"
+        }
+
+        details {
+          contents: "15 Nov  ·  71 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    vockla = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pVocklax1
+        }
+
+        picture2 {
+          fill[0].image.ref: pVocklax2
+        }
+
+        picture3 {
+          fill[0].image.ref: pVocklax3
+        }
+
+        picture4 {
+          fill[0].image.ref: pVocklax4
+        }
+      }
+
+      words {
+        title {
+          contents: "Vockla"
+        }
+
+        details {
+          contents: "14 Nov  ·  39 photos"
+        }
+      }
+    }
+  }
+}
+
+export octoberPhone = frame {
+  left: 1700px,
+  top: 1000px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  children: [month, galleries],
+
+  month = text {
+    fill: c.t.muted,
+    contents: "October",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      auDonau,
+      hairline1,
+      pfenningberg,
+      hairline2,
+      weitra,
+      hairline3,
+      hartkirchen,
+      hairline4,
+      linzStrolling,
+      hairline5,
+      weinland,
+      hairline6,
+      weinland2,
+      hairline7,
+      pichling,
+      hairline8,
+      analogMix,
+      hairline9,
+      stainz
+    ],
+
+    auDonau = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pAuDonaux1
+        }
+
+        picture2 {
+          fill[0].image.ref: pAuDonaux2
+        }
+
+        picture3 {
+          fill[0].image.ref: pAuDonaux3
+        }
+
+        picture4 {
+          fill[0].image.ref: pAuDonaux4
+        }
+      }
+
+      words {
+        title {
+          contents: "Au - Donau"
+        }
+
+        details {
+          contents: "24 Oct  ·  45 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    pfenningberg = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pPfenningbergx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pPfenningbergx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pPfenningbergx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pPfenningbergx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Pfenningberg"
+        }
+
+        details {
+          contents: "22 Oct  ·  15 photos"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    weitra = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWeitrax1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWeitrax2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWeitrax3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWeitrax4
+        }
+      }
+
+      words {
+        title {
+          contents: "Weitra"
+        }
+
+        details {
+          contents: "17 Oct  ·  50 photos"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    hartkirchen = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pHartkirchenx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pHartkirchenx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pHartkirchenx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pHartkirchenx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Hartkirchen"
+        }
+
+        details {
+          contents: "16 Oct  ·  40 photos"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    linzStrolling = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pLinzStrollingx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pLinzStrollingx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pLinzStrollingx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pLinzStrollingx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Linz Strolling"
+        }
+
+        details {
+          contents: "14 Oct  ·  36 photos"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    weinland = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWeinlandx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWeinlandx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWeinlandx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWeinlandx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Weinland"
+        }
+
+        details {
+          contents: "14 Oct  ·  34 photos"
+        }
+      }
+    }
+
+    hairline6 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    weinland2 = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pWeinland2x1
+        }
+
+        picture2 {
+          fill[0].image.ref: pWeinland2x2
+        }
+
+        picture3 {
+          fill[0].image.ref: pWeinland2x3
+        }
+
+        picture4 {
+          fill[0].image.ref: pWeinland2x4
+        }
+      }
+
+      words {
+        title {
+          contents: "Weinland 2"
+        }
+
+        details {
+          contents: "14 Oct  ·  38 photos"
+        }
+      }
+    }
+
+    hairline7 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    pichling = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pPichlingx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pPichlingx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pPichlingx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pPichlingx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Pichling"
+        }
+
+        details {
+          contents: "11 Oct  ·  21 photos"
+        }
+      }
+    }
+
+    hairline8 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    analogMix = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pAnalogMixx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pAnalogMixx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pAnalogMixx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pAnalogMixx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Analog Mix"
+        }
+
+        details {
+          contents: "1 Oct  ·  113 photos"
+        }
+      }
+    }
+
+    hairline9 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    stainz = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pStainzx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pStainzx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pStainzx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pStainzx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Stainz"
+        }
+
+        details {
+          contents: "1 Oct  ·  64 photos"
+        }
+      }
+    }
+  }
+}
+
+export septemberPhone = frame {
+  left: 1700px,
+  top: 3260px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  children: [month, galleries],
+
+  month = text {
+    fill: c.t.muted,
+    contents: "September",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      voest,
+      hairline1,
+      skatepark,
+      hairline2,
+      septemberRandoms,
+      hairline3,
+      stroblCars
+    ],
+
+    voest = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pVoestx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pVoestx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pVoestx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pVoestx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Voest"
+        }
+
+        details {
+          contents: "27 Sep  ·  62 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    skatepark = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pSkateparkx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pSkateparkx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pSkateparkx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pSkateparkx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Skatepark"
+        }
+
+        details {
+          contents: "26 Sep  ·  19 photos"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    septemberRandoms = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pSeptemberRandomsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pSeptemberRandomsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pSeptemberRandomsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pSeptemberRandomsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "September Randoms"
+        }
+
+        details {
+          contents: "20 Sep  ·  57 photos"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    stroblCars = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pStroblCarsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pStroblCarsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pStroblCarsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pStroblCarsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Strobl Cars"
+        }
+
+        details {
+          contents: "12 Sep  ·  47 photos"
+        }
+      }
+    }
+  }
+}
+
+export augustPhone = frame {
+  left: 1700px,
+  top: 4200px,
+  width: 342px,
+  layout: {stack: {direction: .column}},
+  children: [month, galleries],
+
+  month = text {
+    fill: c.t.muted,
+    contents: "August",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  galleries = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      mauthausen,
+      hairline1,
+      attersee,
+      hairline2,
+      home,
+      hairline3,
+      salzburg,
+      hairline4,
+      usCars,
+      hairline5,
+      usCarsMonochrom
+    ],
+
+    mauthausen = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pMauthausenx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pMauthausenx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pMauthausenx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pMauthausenx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Mauthausen"
+        }
+
+        details {
+          contents: "31 Aug  ·  24 photos"
+        }
+      }
+    }
+
+    hairline1 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    attersee = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pAtterseex1
+        }
+
+        picture2 {
+          fill[0].image.ref: pAtterseex2
+        }
+
+        picture3 {
+          fill[0].image.ref: pAtterseex3
+        }
+
+        picture4 {
+          fill[0].image.ref: pAtterseex4
+        }
+      }
+
+      words {
+        title {
+          contents: "Attersee"
+        }
+
+        details {
+          contents: "31 Aug  ·  31 photos"
+        }
+      }
+    }
+
+    hairline2 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    home = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pHomex1
+        }
+
+        picture2 {
+          fill[0].image.ref: pHomex2
+        }
+
+        picture3 {
+          fill[0].image.ref: pHomex3
+        }
+
+        picture4 {
+          fill[0].image.ref: pHomex4
+        }
+      }
+
+      words {
+        title {
+          contents: "Home"
+        }
+
+        details {
+          contents: "31 Aug  ·  33 photos"
+        }
+      }
+    }
+
+    hairline3 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    salzburg = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pSalzburgx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pSalzburgx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pSalzburgx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pSalzburgx4
+        }
+      }
+
+      words {
+        title {
+          contents: "Salzburg"
+        }
+
+        details {
+          contents: "30 Aug  ·  20 photos"
+        }
+      }
+    }
+
+    hairline4 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    usCars = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pUsCarsx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pUsCarsx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pUsCarsx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pUsCarsx4
+        }
+      }
+
+      words {
+        title {
+          contents: "US Cars"
+        }
+
+        details {
+          contents: "29 Aug  ·  160 photos"
+        }
+      }
+    }
+
+    hairline5 = frame {
+      width: 100%,
+      height: 1px,
+      fill: c.t.line
+    }
+
+    usCarsMonochrom = frame : rows.galleryPhone {
+      width: 100%,
+
+      pictures {
+        picture1 {
+          fill[0].image.ref: pUsCarsMonochromx1
+        }
+
+        picture2 {
+          fill[0].image.ref: pUsCarsMonochromx2
+        }
+
+        picture3 {
+          fill[0].image.ref: pUsCarsMonochromx3
+        }
+
+        picture4 {
+          fill[0].image.ref: pUsCarsMonochromx4
+        }
+      }
+
+      words {
+        title {
+          contents: "US Cars Monochrom"
+        }
+
+        details {
+          contents: "29 Aug  ·  39 photos"
+        }
+      }
+    }
+  }
+}

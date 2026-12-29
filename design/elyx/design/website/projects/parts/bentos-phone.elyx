@@ -1,0 +1,1095 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/devices.elyx" as device
+import "design/system/surfaces.elyx" as surface
+import "design/system/icons.elyx" as ui
+import "resources/images/projects/best-website-gallery-home.png" as best
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/projects/fieldbook-ipad.jpg" as gear
+import "resources/images/apps/fieldbook-screenPhoto.png" as photoView
+import "resources/images/apps/fieldbook-screenYear.png" as yearView
+import "resources/images/apps/sunny16-paper-sky-main.jpg" as paperSky
+import "resources/images/apps/sunny16-iris-main.jpg" as iris
+import "resources/images/apps/sunny16-postcards-main.jpg" as postcards
+import "resources/images/apps/sunny16-top-plate-main.jpg" as topPlate
+import "resources/images/apps/orrery-banner-16x10.png" as graph
+import "resources/images/projects/orrery-layout.png" as layoutView
+import "resources/images/projects/primer-preset.png" as preset
+import "resources/images/apps/primer-2-new-entry-filled.png" as entryView
+
+export bentosPhone = frame {
+  doc: "Alle fünf Projekte teilen ein Raster: große Kachel, darunter zwei kleine nebeneinander. Name frei darüber, der Knopf darunter in voller Breite, gut mit dem Daumen erreichbar.",
+  left: 0px,
+  top: 0px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-96}},
+  children: [fieldbook, sunny, gallery, orrery, primer],
+
+  fieldbook = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [intro, bento],
+
+    intro = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [names, description],
+
+      names = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [mark, words],
+
+        mark = frame {
+          width: 64px,
+          height: 64px,
+          children: app,
+
+          app = frame : ui.fieldbook {
+            left: 0px,
+            top: 0px
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [title, status],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Fieldbook",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Public beta",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      description = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Find your photos by camera, lens and place.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [large, details, visit],
+
+      large = frame : surface.stageFieldbook {
+        left: 0px,
+        top: 0px,
+        width: 342px,
+        height: 320px,
+        corner-radius: rad.r.tab,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 342px,
+          height: 320px,
+          children: tablet,
+
+          tablet = frame : device.tablet {
+            left: 24px,
+            top: 32px,
+            padding-top: 11px,
+            padding-left: 11px,
+            padding-bottom: 11px,
+            padding-right: 11px,
+
+            display {
+              picture {
+                fill[0].image.ref: gear,
+                width: 470px,
+                height: 328px
+              }
+
+              width: 470px,
+              height: 328px
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 100%,
+        layout: {stack: {item-gap: space.step.s-12}},
+        children: [first, second],
+
+        first = frame : surface.stageFieldbook {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: handset,
+
+            handset = frame : device.phone {
+              left: 20px,
+              top: 24px,
+              corner-radius: 24px,
+              padding-top: 6px,
+              padding-left: 6px,
+              padding-bottom: 6px,
+              padding-right: 6px,
+
+              display {
+                picture {
+                  fill[0].image.ref: photoView,
+                  width: 113px,
+                  height: 245px
+                }
+
+                width: 113px,
+                height: 245px,
+                corner-radius: 18px
+              }
+            }
+          }
+        }
+
+        second = frame : surface.stageFieldbook {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: handset,
+
+            handset = frame : device.phone {
+              left: 20px,
+              top: 24px,
+              corner-radius: 24px,
+              padding-top: 6px,
+              padding-left: 6px,
+              padding-bottom: 6px,
+              padding-right: 6px,
+
+              display {
+                picture {
+                  fill[0].image.ref: yearView,
+                  width: 113px,
+                  height: 245px
+                }
+
+                width: 113px,
+                height: 245px,
+                corner-radius: 18px
+              }
+            }
+          }
+        }
+      }
+
+      visit = frame : surface.button {
+        meta: {href: "https://getfieldbook.app"},
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 48px,
+        corner-radius: 24px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-8,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(arrow, after = label)],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Join the beta",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  sunny = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [intro, bento],
+
+    intro = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [names, description],
+
+      names = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [mark, words],
+
+        mark = frame {
+          width: 64px,
+          height: 64px,
+          children: app,
+
+          app = frame : ui.sunny {
+            left: 0px,
+            top: 0px
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [title, status],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Sunny16",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Coming in January",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      description = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "A trusty old photo rule in your pocket.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [large, details, visit],
+
+      large = frame : surface.stageSunny {
+        left: 0px,
+        top: 0px,
+        width: 342px,
+        height: 320px,
+        corner-radius: rad.r.tab,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 342px,
+          height: 320px,
+          children: [left_, right_, mid],
+
+          left_ = frame : device.phone {
+            left: -72px,
+            top: 64px,
+            corner-radius: 29px,
+            padding-top: 6px,
+            padding-left: 6px,
+            padding-bottom: 6px,
+            padding-right: 6px,
+
+            display {
+              picture {
+                fill[0].image.ref: paperSky,
+                width: 140px,
+                height: 304px
+              }
+
+              width: 140px,
+              height: 304px,
+              corner-radius: 23px
+            }
+          }
+
+          mid = frame : device.phone {
+            left: 95px,
+            top: 32px,
+            corner-radius: 29px,
+            padding-top: 6px,
+            padding-left: 6px,
+            padding-bottom: 6px,
+            padding-right: 6px,
+
+            display {
+              picture {
+                fill[0].image.ref: postcards,
+                width: 140px,
+                height: 304px
+              }
+
+              width: 140px,
+              height: 304px,
+              corner-radius: 23px
+            }
+          }
+
+          right_ = frame : device.phone {
+            left: 262px,
+            top: 64px,
+            corner-radius: 29px,
+            padding-top: 6px,
+            padding-left: 6px,
+            padding-bottom: 6px,
+            padding-right: 6px,
+
+            display {
+              picture {
+                fill[0].image.ref: iris,
+                width: 140px,
+                height: 304px
+              }
+
+              width: 140px,
+              height: 304px,
+              corner-radius: 23px
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 100%,
+        layout: {stack: {item-gap: space.step.s-12}},
+        children: [first, second],
+
+        first = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: shot,
+
+            shot = frame {
+              left: -48.3px,
+              top: -54.7px,
+              width: 261.6px,
+              height: 568.6px,
+              fill: {image: {ref: iris}}
+            }
+          }
+        }
+
+        second = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: shot,
+
+            shot = frame {
+              left: -3.9px,
+              top: -1.4px,
+              width: 172.7px,
+              height: 375.5px,
+              fill: {image: {ref: topPlate}}
+            }
+          }
+        }
+      }
+
+      visit = frame : surface.button {
+        meta: {href: "https://getsunny16.app"},
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 48px,
+        corner-radius: 24px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-8,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(arrow, after = label)],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Visit website",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  gallery = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [intro, bento],
+
+    intro = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [names, description],
+
+      names = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [mark, words],
+
+        mark = frame {
+          width: 64px,
+          height: 64px,
+          children: app,
+
+          app = frame : ui.gallery {
+            left: 0px,
+            top: 0px
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [title, status],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Best Website Gallery",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Website",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      description = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Hand-picked web design inspiration since 2008.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [large, details, visit],
+
+      large = frame : surface.stageGallery {
+        left: 0px,
+        top: 0px,
+        width: 342px,
+        height: 320px,
+        corner-radius: rad.r.tab,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 342px,
+          height: 320px,
+          children: page,
+
+          page = frame : surface.window {
+            left: 24px,
+            top: 32px,
+            width: 400px,
+            height: 400px,
+            corner-radius: rad.r.window,
+            overflow: .clip,
+            overrides: [insert(shot, after = .nil)],
+
+            shot = frame {
+              left: 0px,
+              top: 0px,
+              width: 400px,
+              height: 375px,
+              fill: {image: {ref: best}}
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 100%,
+        layout: {stack: {item-gap: space.step.s-12}},
+        children: [first, second],
+
+        first = frame : surface.stageGallery {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: [shot, cover, foot],
+
+            shot = frame {
+              left: -91.5px,
+              top: 29.1px,
+              width: 348px,
+              height: 326.1px,
+              fill: {image: {ref: best}}
+            }
+
+            cover = frame {
+              left: 0px,
+              top: 0px,
+              width: 165px,
+              height: 62px,
+              fill: oklch(95.0414%, 0.0042, 236.4984deg)
+            }
+
+            foot = frame {
+              left: 0px,
+              top: 159px,
+              width: 165px,
+              height: 61px,
+              fill: oklch(95.0414%, 0.0042, 236.4984deg)
+            }
+          }
+        }
+
+        second = frame : surface.stageGallery {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: strip,
+
+            strip = frame : surface.window {
+              left: 16px,
+              top: 82px,
+              width: 310px,
+              height: 56px,
+              corner-radius: rad.r.photo,
+              overflow: .clip,
+              overrides: [insert(shot, after = .nil)],
+
+              shot = frame {
+                left: -424px,
+                top: -10px,
+                width: 730px,
+                height: 684px,
+                fill: {image: {ref: best}}
+              }
+            }
+          }
+        }
+      }
+
+      visit = frame : surface.button {
+        meta: {href: "https://bestwebsite.gallery"},
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 48px,
+        corner-radius: 24px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-8,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(arrow, after = label)],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Visit website",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  orrery = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [intro, bento],
+
+    intro = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [names, description],
+
+      names = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [mark, words],
+
+        mark = frame {
+          width: 64px,
+          height: 64px,
+          children: app,
+
+          app = frame : ui.orrery {
+            left: 0px,
+            top: 0px
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [title, status],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Orrery",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Craft CMS plugin",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      description = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "A live map of your Craft CMS content model.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [large, details, visit],
+
+      large = frame : surface.stageOrrery {
+        left: 0px,
+        top: 0px,
+        width: 342px,
+        height: 320px,
+        corner-radius: rad.r.tab,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 342px,
+          height: 320px,
+          children: shot,
+
+          shot = frame {
+            left: -323px,
+            top: -56px,
+            width: 700px,
+            height: 437px,
+            fill: {image: {ref: graph}}
+          }
+        }
+      }
+
+      details = frame {
+        width: 100%,
+        layout: {stack: {item-gap: space.step.s-12}},
+        children: [first, second],
+
+        first = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: shot,
+
+            shot = frame {
+              left: 0px,
+              top: -37.4px,
+              width: 897.8px,
+              height: 607.9px,
+              fill: {image: {ref: layoutView}}
+            }
+          }
+        }
+
+        second = frame : surface.stageOrrery {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: shot,
+
+            shot = frame {
+              left: -172px,
+              top: -22px,
+              width: 542.4px,
+              height: 367.3px,
+              fill: {image: {ref: layoutView}}
+            }
+          }
+        }
+      }
+
+      visit = frame : surface.button {
+        meta: {href: "https://plugins.craftcms.com/orrery"},
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 48px,
+        corner-radius: 24px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-8,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(arrow, after = label)],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "View in Plugin Store",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  primer = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [intro, bento],
+
+    intro = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+      children: [names, description],
+
+      names = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [mark, words],
+
+        mark = frame {
+          width: 64px,
+          height: 64px,
+          children: app,
+
+          app = frame : ui.primer {
+            left: 0px,
+            top: 0px
+          }
+        }
+
+        words = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+          children: [title, status],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Primer",
+            font-size: font.size.x2,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.tight,
+            letter-spacing: font.tracking.tight
+          }
+
+          status = text {
+            fill: c.t.muted,
+            contents: "Craft CMS plugin",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      description = text {
+        width: 100%,
+        fill: c.t.ink,
+        contents: "Set the right defaults for your entries, if needed.",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.loose,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    bento = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [large, details, visit],
+
+      large = frame : surface.stagePrimer {
+        left: 0px,
+        top: 0px,
+        width: 342px,
+        height: 320px,
+        corner-radius: rad.r.tab,
+        overflow: .clip,
+        overrides: [insert(scene, after = .nil)],
+
+        scene = frame {
+          left: 0px,
+          top: 0px,
+          width: 342px,
+          height: 320px,
+          children: page,
+
+          page = frame : surface.window {
+            left: 24px,
+            top: 32px,
+            width: 560px,
+            height: 350px,
+            corner-radius: rad.r.window,
+            overflow: .clip,
+            overrides: [insert(shot, after = .nil)],
+
+            shot = frame {
+              left: 0px,
+              top: 0px,
+              width: 560px,
+              height: 350px,
+              fill: {image: {ref: entryView}}
+            }
+          }
+        }
+      }
+
+      details = frame {
+        width: 100%,
+        layout: {stack: {item-gap: space.step.s-12}},
+        children: [first, second],
+
+        first = frame : surface.stagePrimer {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: shot,
+
+            shot = frame {
+              left: -247.4px,
+              top: -28px,
+              width: 412.4px,
+              height: 279.3px,
+              fill: {image: {ref: preset}}
+            }
+          }
+        }
+
+        second = frame : surface.stagePrimer {
+          left: 0px,
+          top: 0px,
+          width: 165px,
+          height: 220px,
+          corner-radius: rad.r.card,
+          overflow: .clip,
+          overrides: [insert(scene, after = .nil)],
+
+          scene = frame {
+            left: 0px,
+            top: 0px,
+            width: 165px,
+            height: 220px,
+            children: shot,
+
+            shot = frame {
+              left: 0px,
+              top: -28.6px,
+              width: 678px,
+              height: 459.1px,
+              fill: {image: {ref: preset}}
+            }
+          }
+        }
+      }
+
+      visit = frame : surface.button {
+        meta: {href: "https://plugins.craftcms.com/primer"},
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 48px,
+        corner-radius: 24px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-8,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(arrow, after = label)],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "View in Plugin Store",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+}

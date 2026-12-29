@@ -1,8 +1,10 @@
 import { graphql } from "./tada.js";
 import {
   AboutEntryFragment,
+  AboutIntroFragment,
   BlogCardFragment,
   BlogFeedEntryFragment,
+  BlogIndexEntryFragment,
   BlogListEntryFragment,
   BlogSingleFragment,
   CategoryEntryFragment,
@@ -28,21 +30,25 @@ export const GetHomePageQuery = graphql(
         __typename
         ...page_home
       }
+      aboutEntries: entries(site: $site, section: ["pages"], slug: ["about"], limit: 1) {
+        __typename
+        ...about_intro
+      }
       blogEntries: entries(site: $site, section: ["blog"], limit: 3, orderBy: "postDate DESC") {
         __typename
         ...blog_card
       }
-      workEntries: entries(site: $site, section: ["work"], limit: 4, orderBy: "postDate DESC") {
+      workEntries: entries(site: $site, section: ["work"], limit: 6, orderBy: "postDate DESC") {
         __typename
         ...work_card
       }
-      photoEntries: entries(site: $site, section: ["photos"], limit: 4, orderBy: "postDate DESC") {
+      photoEntries: entries(site: $site, section: ["photos"], limit: 12, orderBy: "postDate DESC") {
         __typename
         ...photo_card
       }
     }
   `,
-  [HomeEntryFragment, BlogCardFragment, WorkCardFragment, PhotoCardFragment]
+  [HomeEntryFragment, AboutIntroFragment, BlogCardFragment, WorkCardFragment, PhotoCardFragment]
 );
 
 export const GetAboutEntryQuery = graphql(
@@ -56,6 +62,19 @@ export const GetAboutEntryQuery = graphql(
   `,
   [AboutEntryFragment]
 );
+
+/** For the small numbers in the navigation: how much there is, and how much came in since a date. */
+export const GetSectionCountsQuery = graphql(`
+  query GetSectionCounts($site: [String] = ["davidhellmann_en"], $since: [String]!) {
+    work: entryCount(site: $site, section: ["work"])
+    workNew: entryCount(site: $site, section: ["work"], postDate: $since)
+    projectsNew: entryCount(site: $site, section: ["projects"], postDate: $since)
+    blog: entryCount(site: $site, section: ["blog"])
+    blogNew: entryCount(site: $site, section: ["blog"], postDate: $since)
+    photos: entryCount(site: $site, section: ["photos"])
+    photosNew: entryCount(site: $site, section: ["photos"], postDate: $since)
+  }
+`);
 
 export const GetPageByUriQuery = graphql(
   `
@@ -91,12 +110,24 @@ export const GetBlogArchivePageQuery = graphql(
   [BlogListEntryFragment, BlogCardFragment]
 );
 
+export const GetBlogIndexQuery = graphql(
+  `
+    query GetBlogIndex($site: [String] = ["davidhellmann_en"]) {
+      entries(site: $site, section: ["blog"], limit: 1000, orderBy: "postDate DESC") {
+        __typename
+        ...blog_index_entry
+      }
+    }
+  `,
+  [BlogIndexEntryFragment]
+);
+
 export const GetBlogCategoryPageQuery = graphql(
   `
     query GetBlogCategoryPage(
       $site: [String] = ["davidhellmann_en"]
       $slug: [String]!
-      $limit: Int = 48
+      $limit: Int = 24
       $offset: Int = 0
       $orderBy: String = "postDate DESC"
     ) {
@@ -126,7 +157,7 @@ export const GetBlogTopicPageQuery = graphql(
     query GetBlogTopicPage(
       $site: [String] = ["davidhellmann_en"]
       $slug: [String]!
-      $limit: Int = 48
+      $limit: Int = 24
       $offset: Int = 0
       $orderBy: String = "postDate DESC"
     ) {

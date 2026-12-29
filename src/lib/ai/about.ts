@@ -1,26 +1,14 @@
 import type { AboutEntry } from "#lib/types/content.js";
-import { SITE_URL, frontmatter, htmlBlock, join, linkMd } from "./helpers";
+import { cleanHtml, getLinks } from "#lib/content/blocks.js";
+import { SITE_URL } from "#lib/data/site.js";
+import { formatDate } from "#lib/utils/date.js";
+import { frontmatter, join, linkMd } from "./helpers.js";
 
-type Award = {
-  __typename?: string;
-  award?: string | null;
-  date?: string | null;
-  company?: { title?: string | null }[] | null;
-  hyperLink?: Parameters<typeof linkMd>[0];
-};
-
-type CvEntry = {
-  __typename?: string;
-  position?: string | null;
-  location?: string | null;
-  dateStart?: string | null;
-  dateEnd?: string | null;
-  currentPosition?: boolean | null;
-  company?: { title?: string | null }[] | null;
-};
+type Award = NonNullable<AboutEntry["awards"]>[number];
+type Job = NonNullable<AboutEntry["curriculumVitae"]>[number];
 
 export const renderAbout = (entry: AboutEntry): string => {
-  const title = entry.customTitle?.trim() || entry.title?.trim() || "About";
+  const title = entry.title?.trim() || "About";
   const description = entry.descriptionPlain?.trim();
 
   const fm = frontmatter({
@@ -30,14 +18,15 @@ export const renderAbout = (entry: AboutEntry): string => {
     section: "about"
   });
 
-  const aboutMe = htmlBlock(entry.aboutMeRichText as string | null);
-  const sliderI = renderSection(entry.sliderHeadingI, entry.sliderRichTextI as string | null);
-  const sliderII = renderSection(entry.sliderHeadingII, entry.sliderRichTextII as string | null);
-  const sliderIII = renderSection(entry.sliderHeadingIII, entry.sliderRichTextIII as string | null);
+  const aboutMe = cleanHtml(entry.aboutMeRichText);
+  const sliderI = renderSection(entry.sliderHeadingI, entry.sliderRichTextI);
+  const sliderII = renderSection(entry.sliderHeadingII, entry.sliderRichTextII);
+  const sliderIII = renderSection(entry.sliderHeadingIII, entry.sliderRichTextIII);
 
-  const awardsIntro = htmlBlock(entry.awardsRichText as string | null);
-  const awards = renderAwards((entry.awards ?? []) as Award[]);
-  const cv = renderCv((entry.curriculumVitae ?? []) as CvEntry[]);
+  // The third section is about the awards. Its older text only steps in when that one is empty.
+  const awardsIntro = sliderIII || renderSection("Awards", entry.awardsRichText);
+  const awards = renderAwards(entry.awards ?? []);
+  const cv = renderCv(entry.curriculumVitae ?? []);
 
   return join([
     fm,
@@ -46,42 +35,42 @@ export const renderAbout = (entry: AboutEntry): string => {
     aboutMe,
     sliderI,
     sliderII,
-    sliderIII,
-    awards || awardsIntro ? "## Awards" : null,
-    awardsIntro,
+    awardsIntro || (awards && "## Awards"),
     awards,
     cv ? "## Curriculum Vitae" : null,
     cv
   ]);
 };
 
-const renderSection = (heading: string | null | undefined, richText: string | null): string => {
+const renderSection = (heading: string | null | undefined, richText: string | null | undefined): string => {
   const h = heading?.trim();
   if (!h && !richText?.trim()) return "";
-  return join([h ? `## ${h}` : null, htmlBlock(richText)]);
+  return join([h ? `## ${h}` : null, cleanHtml(richText)]);
 };
 
-const renderAwards = (awards: Award[]): string => {
-  const lines = awards
-    .map((a) => {
-      const parts = [a.award, a.company?.[0]?.title, a.date].filter(Boolean);
-      if (!parts.length) return "";
-      const link = linkMd(a.hyperLink);
-      return link ? `- ${parts.join(" — ")} (${link})` : `- ${parts.join(" — ")}`;
-    })
-    .filter(Boolean);
-  return lines.join("\n");
+/** The fields of a company, whatever kind of entry it is. */
+const getCompany = (company: readonly ({ title?: string } | object | undefined)[] | null | undefined) => {
+  const [entry] = company ?? [];
+  return entry && "title" in entry ? entry.title : undefined;
 };
 
-const renderCv = (cv: CvEntry[]): string => {
-  const lines = cv
-    .map((c) => {
-      const head = [c.position, c.company?.[0]?.title, c.location].filter(Boolean).join(" · ");
-      const end = c.currentPosition ? "present" : c.dateEnd;
-      const dates = [c.dateStart, end].filter(Boolean).join(" – ");
-      if (!head && !dates) return "";
-      return dates ? `- **${head}** _(${dates})_` : `- **${head}**`;
+const renderAwards = (awards: readonly Award[]): string =>
+  awards
+    .flatMap((award) => {
+      if (!award || !("award" in award)) return [];
+      const text = [award.award, getCompany(award.company), formatDate(award.date)].filter(Boolean).join(" — ");
+      const [link] = getLinks(award.hyperLink);
+      return text ? [link ? `- ${text} (${linkMd(link)})` : `- ${text}`] : [];
     })
-    .filter(Boolean);
-  return lines.join("\n");
-};
+    .join("\n");
+
+const renderCv = (jobs: readonly Job[]): string =>
+  jobs
+    .flatMap((job) => {
+      if (!job || !("position" in job)) return [];
+      const text = [job.position, getCompany(job.company), job.location].filter(Boolean).join(" · ");
+      const end = job.currentPosition ? "present" : formatDate(job.dateEnd, "monthYear");
+      const time = [formatDate(job.dateStart, "monthYear"), end].filter(Boolean).join(" – ");
+      return text ? [time ? `- **${text}** _(${time})_` : `- **${text}**`] : [];
+    })
+    .join("\n");

@@ -1,0 +1,617 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "./word.elyx" as words
+import "resources/images/covers/fanatic.jpg" as fanaticPage
+import "resources/images/home/rb-leipzig-website-relaunch-2017-image-01.jpg" as rbLeipzigPage
+import "resources/images/covers/auto-raum-zeit-salzburg.jpg" as arzsPage
+import "resources/images/covers/red-bull-world.jpg" as redBullWorldPage
+import "resources/images/covers/hospitality-die-roten-bullen.jpg" as hospitalityPage
+import "resources/images/covers/concept-schwarzkopf.jpg" as schwarzkopfPage
+import "resources/images/covers/best-website-gallery.jpg" as websiteGalleryPage
+import "resources/images/covers/initiative-ich-kann-was.jpg" as ichKannWasPage
+import "resources/images/covers/millhaus.jpg" as millhausPage
+import "resources/images/covers/home-on-earth.jpg" as homeOnEarthPage
+import "resources/images/covers/betterdoc.jpg" as betterDocPage
+import "resources/images/covers/deutsches-obst-und-gemuse.jpg" as obstGemuesePage
+import "resources/images/covers/stempelwiese.jpg" as stempelwiesePage
+
+export stations = frame {
+  doc: "Die Station steht immer über ihren Arbeiten, mit Zeitraum. Oben steht die Station mit dem neuesten Projekt, darin ebenfalls das Neueste zuerst.",
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-96}},
+  children: [redBullCreative, clients, fork, nexum, onTheSide],
+
+  redBullCreative = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [place, rbLeipzig, redBullWorld, hospitality],
+
+    place = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "At Red Bull Creative",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2016 – 2017",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+    }
+
+    rbLeipzig = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: rbLeipzigPage,
+          left: -82px,
+          top: -42px,
+          width: 333px,
+          height: 192px
+        }
+
+        width: 150px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2017"
+        }
+
+        client {
+          contents: "RB Leipzig"
+        }
+      }
+
+      project {
+        contents: "RB Leipzig"
+      }
+    }
+
+    redBullWorld = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: redBullWorldPage,
+          left: -29px,
+          top: -23px,
+          width: 293px,
+          height: 411px
+        }
+
+        width: 88px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2016"
+        }
+
+        client {
+          contents: "Red Bull"
+        }
+      }
+
+      project {
+        contents: "Red Bull World"
+      }
+    }
+
+    hospitality = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: hospitalityPage,
+          left: -54px,
+          top: -28px,
+          width: 180px,
+          height: 252px
+        }
+
+        width: 72px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2016"
+        }
+
+        client {
+          contents: "RB Leipzig"
+        }
+      }
+
+      project {
+        contents: "Hospitality — Die Roten Bullen"
+      }
+    }
+  }
+
+  clients = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [place, arzs, homeOnEarth, betterDoc, obstGemuese, stempelwiese],
+
+    place = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "For clients directly",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2011 – 2016",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+    }
+
+    arzs = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: arzsPage,
+          left: -107px,
+          top: -354px,
+          width: 333px,
+          height: 467px
+        }
+
+        width: 120px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2016"
+        }
+
+        client {
+          contents: "ARZS"
+        }
+      }
+
+      project {
+        contents: "Auto Raum Zeit Salzburg"
+      }
+    }
+
+    homeOnEarth = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: homeOnEarthPage,
+          left: -99px,
+          top: -60px,
+          width: 300px,
+          height: 420px
+        }
+
+        width: 180px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2013"
+        }
+
+        client {
+          contents: "Home on Earth"
+        }
+      }
+
+      project {
+        contents: "Home on Earth"
+      }
+    }
+
+    betterDoc = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: betterDocPage,
+          left: -52px,
+          top: -89px,
+          width: 333px,
+          height: 467px
+        }
+
+        width: 150px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2013"
+        }
+
+        client {
+          contents: "at BetterDoc"
+        }
+      }
+
+      project {
+        contents: "BetterDoc"
+      }
+    }
+
+    obstGemuese = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: obstGemuesePage,
+          left: -103px,
+          top: -77px,
+          width: 293px,
+          height: 411px
+        }
+
+        width: 88px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2012"
+        }
+
+        client {
+          contents: "BVEO"
+        }
+      }
+
+      project {
+        contents: "Deutsches Obst und Gemüse"
+      }
+    }
+
+    stempelwiese = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: stempelwiesePage,
+          left: -101px,
+          top: -10px,
+          width: 180px,
+          height: 252px
+        }
+
+        width: 72px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2011"
+        }
+
+        client {
+          contents: "Stempelwiese"
+        }
+      }
+
+      project {
+        contents: "Stempelwiese"
+      }
+    }
+  }
+
+  fork = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [place, fanatic, ichKannWas, millhaus],
+
+    place = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "At Fork Unstable Media",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2014 – 2016",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+    }
+
+    fanatic = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: fanaticPage,
+          left: -107px,
+          top: -64px,
+          width: 333px,
+          height: 208px
+        }
+
+        width: 120px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2016"
+        }
+
+        client {
+          contents: "Boards & More GmbH"
+        }
+      }
+
+      project {
+        contents: "Fanatic"
+      }
+    }
+
+    ichKannWas = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: ichKannWasPage,
+          left: -60px,
+          top: -18px,
+          width: 300px,
+          height: 420px
+        }
+
+        width: 180px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2015"
+        }
+
+        client {
+          contents: "Deutsche Telekom AG"
+        }
+      }
+
+      project {
+        contents: "Initiative Ich kann was"
+      }
+    }
+
+    millhaus = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: millhausPage,
+          left: -92px,
+          top: -41px,
+          width: 333px,
+          height: 467px
+        }
+
+        width: 150px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2014"
+        }
+
+        client {
+          contents: "Millhaus"
+        }
+      }
+
+      project {
+        contents: "Millhaus"
+      }
+    }
+  }
+
+  nexum = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [place, schwarzkopf],
+
+    place = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "At nexum AG",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2015",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+    }
+
+    schwarzkopf = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: schwarzkopfPage,
+          left: -88px,
+          top: -43px,
+          width: 293px,
+          height: 411px
+        }
+
+        width: 88px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2015"
+        }
+
+        client {
+          contents: "Schwarzkopf"
+        }
+      }
+
+      project {
+        contents: "Concept: Schwarzkopf"
+      }
+    }
+  }
+
+  onTheSide = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [place, websiteGallery],
+
+    place = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-12}},
+      children: [station, years],
+
+      station = text {
+        fill: c.t.ink,
+        contents: "On the side",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+
+      years = text {
+        fill: c.t.muted,
+        contents: "2015",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.tight
+      }
+    }
+
+    websiteGallery = frame : words.word {
+      detail {
+        picture {
+          fill[0].image.ref: websiteGalleryPage,
+          left: -14px,
+          top: -54px,
+          width: 180px,
+          height: 252px
+        }
+
+        width: 72px,
+        height: 72px
+      }
+
+      notes {
+        agency {
+          display: .none
+        }
+
+        yearAndKind {
+          contents: "2015"
+        }
+
+        client {
+          contents: "Private"
+        }
+      }
+
+      project {
+        contents: "Best Website Gallery"
+      }
+    }
+  }
+}

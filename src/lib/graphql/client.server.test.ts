@@ -1,12 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { graphql } from "./tada.js";
 
-vi.mock("$app/env/private", () => ({
-  GQL_API_URL: "https://cms.example.test/api",
-  GQL_API_TOKEN: "secret-test-token"
-}));
+import {
+  clearCmsCache,
+  CmsBusyError,
+  executeCmsQuery,
+  FRESH_TTL_MS,
+  PATIENCE_MS,
+  SHORT_PATIENCE_MS,
+  STALE_TTL_MS,
+  stripNulls
+} from "./client.server.js";
 
-import { clearCmsCache, executeCmsQuery, FRESH_TTL_MS, stripNulls } from "./client.server.js";
+vi.stubEnv("GQL_API_URL", "https://cms.example.test/api");
+vi.stubEnv("GQL_API_TOKEN", "secret-test-token");
 
 const SampleFragment = graphql(`
   fragment SampleFields on Query {
@@ -102,6 +109,58 @@ describe("CMS GraphQL client & SWR cache", () => {
     const [r1, r2] = await Promise.all([p1, p2]);
     expect(r1.entryCount).toBe(5);
     expect(r2.entryCount).toBe(5);
+  });
+
+  it("stops waiting for a slow CMS but keeps its answer for the next visit", async () => {
+    let answer!: (value: unknown) => void;
+    const fetchMock = vi.fn(() => new Promise((resolve) => (answer = resolve)));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const visit = expect(executeCmsQuery(SampleQuery, { limit: 7 })).rejects.toBeInstanceOf(CmsBusyError);
+    await vi.advanceTimersByTimeAsync(PATIENCE_MS);
+    await visit;
+
+    const nextVisit = executeCmsQuery(SampleQuery, { limit: 7 });
+    answer({ ok: true, status: 200, statusText: "OK", json: async () => ({ data: { entryCount: 7 } }) });
+
+    expect((await nextVisit).entryCount).toBe(7);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows an old answer when the CMS is down", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", mockFetchJson({ data: { entryCount: 3 } }));
+    await executeCmsQuery(SampleQuery, { limit: 3 });
+
+    vi.advanceTimersByTime(STALE_TTL_MS + 1);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+    expect((await executeCmsQuery(SampleQuery, { limit: 3 })).entryCount).toBe(3);
+  });
+
+  it("hardly waits when there is a very old answer", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", mockFetchJson({ data: { entryCount: 3 } }));
+    await executeCmsQuery(SampleQuery, { limit: 3 });
+
+    vi.advanceTimersByTime(STALE_TTL_MS + 1);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {}))
+    );
+    const visit = executeCmsQuery(SampleQuery, { limit: 3 });
+    await vi.advanceTimersByTimeAsync(SHORT_PATIENCE_MS);
+    expect((await visit).entryCount).toBe(3);
+  });
+
+  it("shares a running preview request, but never keeps its answer", async () => {
+    const fetchMock = mockFetchJson({ data: { entryCount: 9 } });
+    vi.stubGlobal("fetch", fetchMock);
+    const load = (token: string) => executeCmsQuery(SampleQuery, { limit: 1 }, { token });
+
+    await Promise.all([load("a"), load("a")]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await Promise.all([load("a"), load("b")]);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it("bypasses cache when preview tokens are provided", async () => {

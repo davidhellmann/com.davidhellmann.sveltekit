@@ -1,0 +1,294 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/website/shared/page.elyx" as titles
+import "design/website/work/parts/window.elyx" as win
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as p02
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-03.jpg" as p03
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-04.jpg" as p04
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-05.jpg" as p05
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-06.jpg" as p06
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-07.jpg" as p07
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-08.jpg" as p08
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-09.jpg" as p09
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as p10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-16.jpg" as p16
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-18.jpg" as p18
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-19.jpg" as p19
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-20.jpg" as p20
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-23.jpg" as p23
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-26.jpg" as p26
+import "design/website/work/parts/viewer.elyx" as views
+import "design/website/photos/parts/close.svg" as closeIcon
+
+export WorkLightbox = frame {
+  doc: "Groß geöffnet: Das angeklickte Fenster wächst an seinen Platz. Gescrollt wird im Fenster, Pfeiltasten wechseln, Escape oder Klick daneben schließt.",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  height: 1080px,
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [pages, shotWindow, close, caption, steps],
+
+  pages = frame {
+    doc: "Alle Bilder des Projekts, zuerst die Seiten, dann die Handys. Die Leiste scrollt mit.",
+    left: 64px,
+    top: 68px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+    children: [
+      mini0,
+      mini1,
+      mini2,
+      mini3,
+      mini4,
+      mini5,
+      mini6,
+      mini7,
+      mini8,
+      mini9,
+      mini10,
+      mini11,
+      mini12,
+      mini13,
+      mini14
+    ],
+
+    mini0 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p02,
+          width: 40px,
+          height: 79.4px
+        }
+      }
+    }
+
+    mini1 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p07,
+          width: 40px,
+          height: 145.7px
+        }
+      }
+    }
+
+    mini2 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p03,
+          width: 40px,
+          height: 70.6px
+        }
+      }
+    }
+
+    mini3 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p06,
+          width: 45.5px,
+          height: 56px
+        }
+      }
+    }
+
+    mini4 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p08,
+          width: 40px,
+          height: 107.9px
+        }
+      }
+    }
+
+    mini5 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p05,
+          width: 40px,
+          height: 121.8px
+        }
+      }
+    }
+
+    mini6 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p04,
+          width: 40px,
+          height: 133.3px
+        }
+      }
+    }
+
+    mini7 = frame : views.miniActive {
+      ring {
+        border[0].color: c.t.white
+      }
+
+      crop {
+        shot {
+          fill[0].image.ref: p19,
+          width: 40px,
+          height: 163.7px
+        }
+      }
+    }
+
+    mini8 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p18,
+          width: 40px,
+          height: 186.4px
+        }
+      }
+    }
+
+    mini9 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p23,
+          width: 40px,
+          height: 166.5px
+        }
+      }
+    }
+
+    mini10 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p26,
+          width: 40px,
+          height: 122px
+        }
+      }
+    }
+
+    mini11 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p16,
+          width: 40px,
+          height: 135.8px
+        }
+      }
+    }
+
+    mini12 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p09,
+          width: 54.9px,
+          height: 56px
+        }
+      }
+    }
+
+    mini13 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p10,
+          width: 97.4px,
+          height: 56px
+        }
+      }
+    }
+
+    mini14 = frame : views.mini {
+      crop {
+        shot {
+          fill[0].image.ref: p20,
+          width: 40px,
+          height: 79.6px
+        }
+      }
+    }
+  }
+
+  shotWindow = frame : win.browserWithAddress {
+    left: 204px,
+    top: 68px,
+    width: 1320px,
+
+    viewport {
+      picture {
+        fill[0].image.ref: p19,
+        top: -1900px,
+        height: 5402.1px
+      }
+
+      thumb {
+        top: 318px,
+        height: 148.3px,
+        opacity: 1
+      }
+
+      height: 900px
+    }
+
+    bar {
+      address {
+        contents: "rbleipzig.com"
+      }
+    }
+  }
+
+  close = frame : titles.arrowLeft {
+    left: 1620px,
+    top: 68px,
+
+    arrow {
+      contents: closeIcon
+    }
+  }
+
+  caption = frame {
+    left: 1540px,
+    top: 818px,
+    width: 124px,
+    layout: {
+      stack: {direction: .column, align-items: .end, item-gap: space.step.s-4}
+    },
+    children: [name, count],
+
+    name = text {
+      width: 100%,
+      fill: c.t.white,
+      contents: "Football school",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text,
+      align: .right
+    }
+
+    count = text {
+      fill: c.t.dim,
+      contents: "8 of 34",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  steps = frame {
+    left: 1620px,
+    top: 912px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+    children: [back, forward],
+
+    back = frame : titles.arrowLeft {}
+
+    forward = frame : titles.arrowRight {}
+  }
+}

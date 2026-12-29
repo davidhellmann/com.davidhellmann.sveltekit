@@ -1,0 +1,26 @@
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/radius.elyx" as rad
+import "resources/images/covers/fanatic.jpg" as cover
+
+// Ausschnitt aus dem Titelbild, ohne Browserleiste und ohne Schatten.
+export detail = frame {
+  doc: "Der Platz auf der Seite bestimmt Format und Zoom, der Fokuspunkt des Bildes in Craft den Ausschnitt. So passt jedes neue Projekt ohne Handarbeit.",
+  left: 0px,
+  top: 0px,
+  width: 452px,
+  height: 300px,
+  fill: c.t.mist,
+  border: c.t.edge,
+  corner-radius: rad.r.card,
+  corner-smoothing: 1,
+  overflow: .clip,
+  children: picture,
+
+  picture = frame {
+    left: -100px,
+    top: -60px,
+    width: 800px,
+    height: 500px,
+    fill: {image: {ref: cover}}
+  }
+}

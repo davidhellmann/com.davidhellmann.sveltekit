@@ -1,0 +1,69 @@
+---
+import { cleanHtml, getOpening } from "#lib/content/blocks.js";
+import { getImages } from "#lib/content/images.js";
+import { toProjects } from "#lib/data/projects.js";
+import { getHomePage, getProjectsPage } from "#lib/graphql/cms-content.js";
+import Asset from "../components/Asset.astro";
+import ClientWork from "../components/home/ClientWork.astro";
+import LatestPosts from "../components/home/LatestPosts.astro";
+import PhotoRows from "../components/home/PhotoRows.astro";
+import ProjectDeck from "../components/home/ProjectDeck.astro";
+import SectionHead from "../components/home/SectionHead.astro";
+import MoreLink from "../components/MoreLink.astro";
+import Picture from "../components/Picture.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/HomePage.module.css";
+
+const [home, { projectEntries }] = await Promise.all([
+  getHomePage(Astro.locals.preview),
+  getProjectsPage(Astro.locals.preview)
+]);
+if (!home.entry) return new Response(null, { status: 404 });
+
+/* A `$` splits the title. On a phone every part stands on its own line. */
+const words = (home.entry.customTitle || "David Hellmann").split("$");
+const opening = getOpening(home.entry.description);
+const [avatar] = getImages(home.about?.avatar);
+const introText = cleanHtml(home.about?.introText);
+const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.title !== "Side Project");
+---
+
+<Page title="David Hellmann" seo={home.entry.seomatic}>
+  <section class={styles.intro}>
+    <Picture class={styles.portrait} name="david" sizes="92px" priority />
+    <h1>
+      {words.map((word) => (
+        <>
+          <span>{word.trim()}</span>{" "}
+        </>
+      ))}
+    </h1>
+    {opening && <p set:html={opening} />}
+  </section>
+
+  <ProjectDeck projects={toProjects(projectEntries)} />
+
+  <section class="wrap" aria-label="Client work">
+    <SectionHead title="Client work" href="/work" link="All work" />
+    <ClientWork entries={clientWork} />
+  </section>
+
+  <PhotoRows entries={home.photoEntries} />
+
+  {/* These words and the drawing are kept on the about page. */}
+  {home.about?.introHeading && (
+    <section class:list={["wrap", styles.about]} data-reveal>
+      {avatar && <Asset image={avatar} isCutOut sizes="(width <= 790px) 144px, 232px" />}
+      <div>
+        <h2>{home.about.introHeading}</h2>
+        {introText && <div class={styles.text} set:html={introText} />}
+        <MoreLink href="/about">About me</MoreLink>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap" aria-label="Blog">
+    <SectionHead title="Blog" href="/blog" link="All posts" />
+    <LatestPosts posts={home.blogEntries} />
+  </section>
+</Page>

@@ -1,0 +1,14 @@
+---
+/* The blog itself. `/blog` and `/blog/2` share it. */
+import type { loadBlogPage } from "#lib/routes/load-blog.js";
+import Page from "../layouts/Page.astro";
+import BlogArchive from "./BlogArchive.astro";
+
+type Props = Extract<Awaited<ReturnType<typeof loadBlogPage>>, { data: unknown }>;
+
+const { data, position, menu } = Astro.props;
+---
+
+<Page title="Blog" seo={data.entry.seomatic} page={position.page}>
+  <BlogArchive posts={data.entries} position={position} description={data.entry.description} {...menu} />
+</Page>

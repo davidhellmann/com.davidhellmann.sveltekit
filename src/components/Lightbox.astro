@@ -1,0 +1,52 @@
+---
+/* The buttons of the large view. The view itself (PhotoSwipe) only loads when someone reaches for an image. */
+import BrowserBar from "./BrowserBar.astro";
+import RoundButton from "./RoundButton.astro";
+import styles from "./Lightbox.module.css";
+---
+
+<template data-lightbox-panel>
+  <div class={styles.strip} role="group" aria-label="All images" data-lightbox-strip></div>
+  <div class={styles.panel}>
+    <RoundButton icon="close" label="Close" class={styles.close} data-lightbox="close" />
+    <p class={styles.caption}>
+      <span data-lightbox-caption></span>
+      <span data-lightbox-count></span>
+    </p>
+    <RoundButton icon="previous" label="Previous image" data-lightbox="prev" />
+    <RoundButton icon="next" label="Next image" data-lightbox="next" />
+  </div>
+</template>
+<template data-lightbox-window>
+  <div class="pswp__window">
+    <BrowserBar />
+  </div>
+</template>
+<script>
+  const load = () => import("../scripts/lightbox.js");
+
+  const getLink = ({ target }: Event) => (target as Element).closest<HTMLAnchorElement>("[data-zoom]");
+
+  // The first touch or hover fetches the code, so the click opens at once.
+  const warmUp = (event: Event) => {
+    if (!getLink(event)) return;
+    load().catch(() => {});
+    document.removeEventListener("pointerover", warmUp);
+    document.removeEventListener("focusin", warmUp);
+  };
+  document.addEventListener("pointerover", warmUp, { passive: true });
+  document.addEventListener("focusin", warmUp);
+
+  document.addEventListener("click", async (event) => {
+    const link = getLink(event);
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    try {
+      const { openLightbox } = await load();
+      openLightbox(link);
+    } catch {
+      // The site was updated since this page was opened, and the code has another address now.
+      location.href = link.href;
+    }
+  });
+</script>

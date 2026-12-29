@@ -1,0 +1,173 @@
+.code {
+  scroll-margin-top: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--code-fill);
+  box-shadow: var(--code-shadow);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color var(--time-slow) var(--ease);
+}
+
+/* Shows for a moment where a link of the outline has led. */
+.code[data-hit] {
+  outline: 2px solid var(--color-ink);
+  transition-duration: 0s;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 60px;
+  padding: 0 var(--space-12) 0 var(--space-24);
+  border-bottom: 1px solid var(--code-line);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--code-head);
+  color: var(--code-title);
+}
+
+.head b {
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.head small {
+  color: var(--code-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
+}
+
+.head button {
+  display: grid;
+  flex: none;
+  grid-template-columns: 20px auto;
+  align-items: center;
+  gap: var(--gap-control);
+  height: var(--control-size);
+  margin-left: auto;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-round);
+  color: var(--code-label);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition:
+    background var(--time-quick),
+    color var(--time-quick);
+}
+
+/* The switch for light and dark belongs to all blocks and keeps to the background. */
+.head .theme {
+  grid-template-columns: 20px;
+  margin-left: calc(-1 * var(--space-8));
+  opacity: 0.7;
+}
+
+.head {
+  --color-print: var(--code-print);
+}
+
+.head svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 150ms,
+    scale var(--time-medium) var(--ease);
+}
+
+.head svg + svg,
+.head [data-copy="done"] svg {
+  opacity: 0;
+  scale: 0.7;
+}
+
+.head [data-copy="done"] svg + svg {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Sun, moon or clock: what is chosen, not what a click would do. */
+:global(:root[data-code-mode]) .theme svg:first-child {
+  opacity: 0;
+  scale: 0.7;
+}
+
+:global(:root[data-code-mode="dark"]) .theme svg:nth-child(2),
+:global(:root[data-code-mode="auto"]) .theme svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+
+.head [data-copy="done"],
+.head button:focus-visible {
+  background: var(--code-hover);
+  color: var(--code-title);
+}
+
+.code pre {
+  padding: var(--space-24);
+  color: var(--code-punctuation);
+  font: var(--weight-regular) var(--text-sm) / 1.65 var(--font-mono);
+  letter-spacing: 0;
+}
+
+.code code {
+  font: inherit;
+  white-space: normal;
+}
+
+/* A long line continues two characters behind its own start. */
+.code [data-line] {
+  --hang: calc((var(--indent) + 2) * 1ch);
+
+  display: block;
+  min-height: 1lh;
+  padding-left: var(--hang);
+  overflow-wrap: anywhere;
+  text-indent: calc(var(--hang) * -1);
+  white-space: pre-wrap;
+}
+
+.description {
+  padding: 0 var(--space-24) var(--space-24);
+  color: var(--code-label);
+  font-size: var(--text-sm);
+}
+
+@media (hover: hover) {
+  .head button:hover {
+    background: var(--code-hover);
+    color: var(--code-title);
+  }
+}
+
+@media (width <= 1180px) {
+  .code {
+    scroll-margin-top: 84px;
+  }
+}
+
+@media (width <= 790px) {
+  .head {
+    padding: 0 var(--space-4) 0 var(--space-16);
+  }
+
+  .head b {
+    font-size: var(--text-sm);
+  }
+
+  .head small,
+  .head .theme,
+  .head button span {
+    display: none;
+  }
+
+  .head button {
+    grid-template-columns: 20px;
+  }
+
+  .code pre {
+    padding: var(--space-16);
+    font-size: var(--text-2xs);
+  }
+}

@@ -2,13 +2,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { extname, relative, resolve } from "node:path";
 
-const FORMATTABLE_EXTENSIONS = new Set([".ts", ".js", ".mjs", ".svelte", ".css", ".html", ".md", ".json"]);
-const IGNORED_PREFIXES = [".scratch/", ".delta/", "build/", ".svelte-kit/", "node_modules/"];
+const FORMATTABLE_EXTENSIONS = new Set([".ts", ".js", ".mjs", ".astro", ".css", ".html", ".md", ".json"]);
+const IGNORED_PREFIXES = [".scratch/", ".delta/", "build/", ".astro/", "node_modules/"];
 const GENERATED_FILES = new Set([
   "src/lib/graphql/schema.graphql",
   "src/lib/graphql/graphql-env.d.ts",
   "src/lib/graphql/graphql-cache.d.ts",
-  "src/lib/types/heroicons-icons.d.ts",
+  "src/lib/data/images.json",
   "pnpm-lock.yaml"
 ]);
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSEO } from "./parseSEO.js";
+import { parseSEO, toLaterPage } from "./parseSEO.js";
 
 describe("parseSEO", () => {
   it("parses SEOmatic JSON containers and filters empty entries", () => {
@@ -38,5 +38,42 @@ describe("parseSEO", () => {
       links: [],
       jsonLd: []
     });
+  });
+});
+
+describe("toLaterPage", () => {
+  const seo = {
+    seoTitle: "Blog | David Hellmann",
+    meta: [
+      { property: "og:title", content: "Blog" },
+      { property: "og:url", content: "https://davidhellmann.com/blog" },
+      { property: "og:site_name", content: "David Hellmann" }
+    ],
+    links: [
+      { rel: "canonical", href: "https://davidhellmann.com/blog" },
+      { rel: "home", href: "https://davidhellmann.com/" }
+    ],
+    jsonLd: []
+  };
+
+  it("gives a later page its own title and address", () => {
+    expect(toLaterPage(seo, 3)).toEqual({
+      seoTitle: "Blog, page 3 | David Hellmann",
+      meta: [
+        { property: "og:title", content: "Blog, page 3" },
+        { property: "og:url", content: "https://davidhellmann.com/blog/3" },
+        { property: "og:site_name", content: "David Hellmann" }
+      ],
+      links: [
+        { rel: "canonical", href: "https://davidhellmann.com/blog/3" },
+        { rel: "home", href: "https://davidhellmann.com/" }
+      ],
+      jsonLd: []
+    });
+  });
+
+  it("leaves the first page and pages without SEO data alone", () => {
+    expect(toLaterPage(seo, 1)).toBe(seo);
+    expect(toLaterPage({ seoTitle: "", meta: [], links: [], jsonLd: [] }, 2).seoTitle).toBe("");
   });
 });

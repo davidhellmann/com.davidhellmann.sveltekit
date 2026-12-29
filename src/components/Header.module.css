@@ -1,0 +1,344 @@
+.bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  font-weight: var(--weight-medium);
+}
+
+.logo {
+  display: block;
+}
+
+.full,
+.mark {
+  display: block;
+  height: 34px;
+  overflow: visible;
+}
+
+/* On the first visit the logo starts with the mark alone, see src/scripts/glitch.ts */
+:global([data-logo-intro]) .full [data-name] {
+  visibility: hidden;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-24);
+}
+
+.nav a {
+  color: var(--color-muted);
+  transition: color var(--time-quick);
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav svg {
+  flex: none;
+}
+
+/* Close to the word, like a power */
+.nav small {
+  margin: -1px 0 0 -4px;
+}
+
+.name {
+  position: relative;
+}
+
+.nav a[aria-current] {
+  color: var(--color-ink);
+}
+
+/* The open page is bolder. Every name keeps the room for that, so nothing moves from page to page. */
+.nav .name::after {
+  content: attr(data-name) / "";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  visibility: hidden;
+}
+
+.nav a[aria-current] .name {
+  font-weight: var(--weight-semibold);
+}
+
+/* The felt-tip stroke of the open page, see Stroke.astro */
+.stroke {
+  position: absolute;
+  top: calc(100% - 0.16em);
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  color: var(--color-felt);
+}
+
+/* A quick pull of the pen */
+@media (prefers-reduced-motion: no-preference) {
+  .stroke mask path {
+    stroke-dasharray: 1 2;
+    animation: draw 220ms 120ms both cubic-bezier(0.45, 0.05, 0.4, 1);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---- Small windows: the pages behind one button ---- */
+
+.toggle {
+  display: none;
+  align-items: center;
+  gap: var(--gap-control);
+  height: var(--control-size);
+  padding: 0 14px 0 18px;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.toggle:focus-visible {
+  border-radius: var(--radius-round);
+}
+
+/* Both words and both icons lie on top of each other, so the button keeps its size. */
+.toggle > * {
+  grid-row: 1;
+  grid-column: 2;
+  transition:
+    opacity var(--time-quick),
+    rotate var(--time-medium) var(--ease);
+}
+
+.toggle > .word {
+  grid-column: 1;
+}
+
+.toggle > .word + .word,
+.toggle svg + svg,
+.bar:has(+ .menu:popover-open) .toggle > .word:first-child,
+.bar:has(+ .menu:popover-open) .toggle > .word + .word + svg {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.toggle svg + svg {
+  rotate: -45deg;
+}
+
+.bar:has(+ .menu:popover-open) .toggle > .word + .word,
+.bar:has(+ .menu:popover-open) .toggle svg + svg {
+  visibility: visible;
+  opacity: 1;
+  rotate: none;
+}
+
+/*
+ * Milky glass over the whole page while the menu is open. Logo and button lie above it. It also catches the
+ * tap that closes. Not a part of the header: that has a name for the change of pages, and blur does not reach out of it.
+ */
+.glass {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  background: var(--color-haze);
+  backdrop-filter: var(--blur-haze);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--time-quick) ease-out,
+    visibility 0s var(--time-quick);
+}
+
+.menu:popover-open + .glass {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* Hangs below the button and scrolls away with it. */
+.menu {
+  position: absolute;
+  inset: calc(var(--header-height) - 6px) var(--page-margin) auto auto;
+  /* Stands here and not with the open menu, or the rows would jump together while it closes. */
+  gap: var(--space-4);
+  width: 248px;
+  margin: 0;
+  padding: var(--pad-card);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card), var(--shadow-deep);
+  color: var(--color-ink);
+  opacity: 0;
+  translate: var(--closed);
+  transition:
+    opacity var(--time-quick) ease-out,
+    translate var(--time-quick) ease-out,
+    display var(--time-quick) allow-discrete,
+    overlay var(--time-quick) allow-discrete;
+}
+
+.menu:popover-open {
+  display: grid;
+  opacity: 1;
+  translate: none;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+    translate: var(--closed);
+  }
+}
+
+.menu a,
+.glide {
+  border-radius: calc(var(--radius-card) - var(--pad-card) * var(--corner-inset));
+}
+
+.menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 46px;
+  padding: 0 var(--space-12);
+  font-weight: var(--weight-semibold);
+}
+
+.menu a:focus-visible {
+  border-radius: calc(var(--radius-card) - var(--pad-card) * var(--corner-inset));
+  outline-offset: -2px;
+}
+
+.menu svg {
+  flex: none;
+}
+
+.menu a small {
+  align-self: center;
+  margin-left: auto;
+  font-size: var(--text-3xs);
+}
+
+/* The open page, like the category in the menu of the blog */
+.menu [aria-current] {
+  --color-icon: var(--color-white);
+  --color-print: oklch(var(--shine) / 0.2);
+
+  background: var(--fill-pill);
+  box-shadow: var(--shadow-pill);
+  color: var(--color-white);
+}
+
+.menu [aria-current] small {
+  color: var(--color-dim);
+}
+
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-mist);
+  opacity: 0;
+  transition: opacity var(--time-quick);
+}
+
+.glide[data-glide="on"] {
+  opacity: 1;
+  transition:
+    opacity var(--time-quick),
+    translate var(--time-medium) var(--ease);
+}
+
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (790px < width <= 1000px) {
+  .nav {
+    gap: var(--space-16);
+  }
+}
+
+@media (width <= 790px) {
+  .nav {
+    display: none;
+  }
+
+  .toggle {
+    display: grid;
+  }
+}
+
+@media (width > 790px) {
+  .menu:popover-open,
+  .glass {
+    display: none;
+  }
+}
+
+/* The whole logo has room on tablets, phones show the mark. */
+@media (width < 600px) {
+  .bar .full {
+    display: none;
+  }
+}
+
+@media (width >= 600px) {
+  .bar .mark {
+    display: none;
+  }
+}
+
+/* Older browsers do not know popovers and get the links in lines instead. */
+@supports not selector(:popover-open) {
+  .menu {
+    display: none;
+  }
+
+  @media (width <= 790px) {
+    .bar {
+      flex-wrap: wrap;
+      gap: var(--space-8) var(--space-24);
+      height: auto;
+      padding-block: var(--space-24);
+    }
+
+    .toggle {
+      display: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-8) var(--space-16);
+    }
+
+    .nav svg:not(.stroke) {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@layer motion {
+  /* Waypoints, see src/scripts/reveal.ts */
+  [data-reveal="waiting"] {
+    opacity: 0;
+  }
+
+  [data-reveal="shown"] {
+    transition: opacity var(--time-appear) var(--ease) var(--reveal-delay, 0ms);
+  }
+
+  /* Pictures come a little too large and settle. Words stay where they are. */
+  [data-reveal="shown"] [data-picture] {
+    animation: settle var(--time-slow) var(--ease) var(--reveal-delay, 0ms) backwards;
+  }
+
+  @keyframes settle {
+    from {
+      scale: 1.05;
+    }
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1;
+    }
+  }
+
+  /* Page changes, see transitions.css. */
+  @view-transition {
+    navigation: auto;
+  }
+}

@@ -1,0 +1,23 @@
+.icon {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--radius-icon);
+  background: var(--color-black);
+}
+
+.icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--color-edge);
+}

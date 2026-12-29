@@ -1,0 +1,196 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "../../system/logo.elyx" as id
+
+MenuPhone = frame {
+  doc: "Offenes Menü auf dem Handy. Die zwei Striche drehen sich zum Kreuz, die Punkte blenden in 250 ms ein.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [header, content],
+
+  header = frame {
+    width: 342px,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [home, toggle],
+
+    home = frame : id.logoMark {}
+
+    toggle = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [title, cross],
+
+      title = text {
+        fill: c.t.ink,
+        contents: "Close",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      cross = frame {
+        width: 20px,
+        height: 20px,
+        children: [a, b],
+
+        a = frame {
+          left: 0px,
+          top: 9.25px,
+          width: 20px,
+          height: 1.5px,
+          transform: [0.7071, -0.7071, 3.46, 0.7071, 0.7071, -6.85],
+          fill: c.t.ink
+        }
+
+        b = frame {
+          left: 0px,
+          top: 9.25px,
+          width: 20px,
+          height: 1.5px,
+          transform: [0.7071, 0.7071, 2.4, -0.7071, 0.7071, 7.29],
+          fill: c.t.ink
+        }
+      }
+    }
+  }
+
+  content = frame {
+    width: 342px,
+    height: 740px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    padding-top: space.step.s-48,
+    children: [pages, social],
+
+    pages = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [p0, p1, p2, p3, p4, p5],
+
+      p0 = text {
+        fill: c.t.ink,
+        contents: "Home",
+        font-size: font.size.x4,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      p1 = text {
+        fill: c.t.muted,
+        contents: "Work",
+        font-size: font.size.x4,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      p2 = text {
+        fill: c.t.muted,
+        contents: "Projects",
+        font-size: font.size.x4,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      p3 = text {
+        fill: c.t.muted,
+        contents: "Blog",
+        font-size: font.size.x4,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      p4 = text {
+        fill: c.t.muted,
+        contents: "Photos",
+        font-size: font.size.x4,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      p5 = text {
+        fill: c.t.muted,
+        contents: "About",
+        font-size: font.size.x4,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+    }
+
+    social = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between}},
+      children: [s0, s1, s2, s3, s4],
+
+      s0 = text {
+        fill: c.t.ink,
+        contents: "GitHub",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      s1 = text {
+        fill: c.t.ink,
+        contents: "Instagram",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      s2 = text {
+        fill: c.t.ink,
+        contents: "Twitter",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      s3 = text {
+        fill: c.t.ink,
+        contents: "LinkedIn",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      s4 = text {
+        fill: c.t.ink,
+        contents: "RSS",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+---
+/* Page numbers in a bar. Phones show "Page 1 of 5" in their place. */
+import { getPageNumbers } from "#lib/routes/pagination.js";
+import Dock from "./Dock.astro";
+import Icon from "./Icon.astro";
+import styles from "./Pagination.module.css";
+
+interface Props {
+  page: number;
+  totalPages: number;
+  total: number;
+  pageSize: number;
+  /** Address of the first page, without a slash at the end. */
+  path: string;
+  /** Plural of what is counted, for example "posts". */
+  unit: string;
+}
+
+const { page, totalPages, total, pageSize, path, unit } = Astro.props;
+const url = (n: number) => (n === 1 ? path : `${path}/${n}`);
+const from = (page - 1) * pageSize + 1;
+const to = Math.min(total, page * pageSize);
+const steps = {
+  newer: { icon: "previous", href: page > 1 ? url(page - 1) : undefined },
+  older: { icon: "next", href: page < totalPages ? url(page + 1) : undefined }
+} as const;
+---
+
+{totalPages > 1 && (
+  <nav class={styles.pagination} aria-label="Pagination" data-reveal>
+    <Dock>
+      <div class={styles.controls}>
+        {/* Without an address it is no link, so nobody can reach it. */}
+        <a href={steps.newer.href} rel="prev" aria-label={`Newer ${unit}`} aria-hidden={!steps.newer.href || undefined}>
+          <Icon name={steps.newer.icon} size={24} />
+        </a>
+        <div class={styles.numbers}>
+          {getPageNumbers(page, totalPages).map((n) =>
+            n === 0 ? (
+              <span>…</span>
+            ) : (
+              <a href={url(n)} aria-label={`Page ${n}`} aria-current={n === page ? "page" : undefined}>
+                {n}
+              </a>
+            )
+          )}
+        </div>
+        <span class={styles.short}>
+          Page {page} of {totalPages}
+        </span>
+        <a href={steps.older.href} rel="next" aria-label={`Older ${unit}`} aria-hidden={!steps.older.href || undefined}>
+          <Icon name={steps.older.icon} size={24} />
+        </a>
+      </div>
+      <Fragment slot="label">{`${from}–${to} of ${total} ${unit}`}</Fragment>
+    </Dock>
+  </nav>
+)}

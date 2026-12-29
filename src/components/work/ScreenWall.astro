@@ -1,0 +1,53 @@
+---
+/* All pages of a project side by side, the first one of the window included. This is where they open large. The wall is cut off until someone wants to see everything. */
+import { toWall } from "#lib/content/work.js";
+import type { ImageAsset } from "#lib/types/content.js";
+import Button from "../Button.astro";
+import ZoomImage from "../ZoomImage.astro";
+import styles from "./ScreenWall.module.css";
+
+interface Props {
+  pages: readonly ImageAsset[];
+  /** Shown in the address bar of the large view. */
+  host?: string;
+}
+
+const { pages, host } = Astro.props;
+const columns = toWall(pages);
+---
+
+<section class={styles.section} aria-labelledby="pages">
+  <div class={styles.head}>
+    <h2 id="pages">Pages</h2>
+    <small>{pages.length}</small>
+  </div>
+  <div class={styles.wall} data-wall>
+    <div class={styles.cut} id="wall" tabindex="-1" data-wall-cut>
+      <div class={styles.columns} data-count={columns.length}>
+        {columns.map((column) => (
+          <div>
+            {column.map(({ image, index }) => (
+              <ZoomImage
+                class={styles.sheet}
+                image={image}
+                sizes="(width <= 790px) 44vw, 410px"
+                screen="page"
+                host={host}
+                order={index}
+                label={image.alt ? undefined : `Enlarge page ${index + 1}`}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <Button size="large" icon="down" class={styles.more} aria-controls="wall" data-wall-more>
+      View all {pages.length} pages
+    </Button>
+  </div>
+</section>
+<script>
+  import { initScreenWall } from "../../scripts/screen-wall.js";
+
+  initScreenWall();
+</script>

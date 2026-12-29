@@ -1,0 +1,12 @@
+.button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: 50%;
+}
+
+.button:focus-visible {
+  border-radius: 50%;
+}

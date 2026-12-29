@@ -1,0 +1,136 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/tokens/radius.elyx" as rad
+import "design/website/shared/header.elyx" as bar
+import "design/website/shared/footer.elyx" as chrome
+import "design/website/shared/page.elyx" as ui
+import "design/website/photos/parts/photo-grid.elyx" as photos
+import "design/website/shared/entry-navigation.elyx" as others
+
+export VocklaLaptop = frame {
+  doc: "Galerie: Satz aus Name, Anzahl, Kamera und Datum. Fehlt etwas, entfällt der Teil.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, align-items: .center}},
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.stage, rad.r.stage],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: inner,
+
+    inner = frame {
+      width: 1296px,
+      layout: {stack: {direction: .column}},
+      children: [header, opening, pictures, gap, related],
+
+      header = frame : bar.headerPhotos {
+        left: 0px,
+        top: 0px,
+        width: 1296px
+      }
+
+      opening = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        padding-top: space.step.s-32,
+        padding-bottom: space.step.s-64,
+        children: [back, title, meta],
+
+        back = frame {
+          layout: {stack: {}},
+          padding-bottom: space.step.s-16,
+          children: button,
+
+          button = frame : ui.backButton {
+            left: 0px,
+            top: 0px,
+
+            label {
+              contents: "All photos"
+            }
+          }
+        }
+
+        title = text {
+          width: 100%,
+          fill: c.t.muted,
+          subrange: {range: [0, 7], fill: c.t.ink},
+          contents: "Vockla. 39 photos,\ntaken with a Leica M11-P\non 14 November 2026.",
+          font-size: font.size.sentence-laptop,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.sentence,
+          letter-spacing: font.tracking.hero
+        }
+
+        meta = text {
+          width: 100%,
+          fill: c.t.muted,
+          contents: "Summilux-M 1:1.4/50 ASPH.",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      pictures = frame : photos.photoGridLaptop {
+        left: 0px,
+        top: 0px
+      }
+
+      gap = frame {
+        width: 100%,
+        height: 128px
+      }
+
+      related = frame : others.entryNavigation {
+        left: 0px,
+        top: 0px,
+        width: 100%,
+
+        pair {
+          newer {
+            words {
+              title {
+                contents: "WNS"
+              }
+
+              date {
+                contents: "15 Nov 2026  ·  71 photos"
+              }
+            }
+          }
+
+          older {
+            words {
+              title {
+                contents: "Au – Donau"
+              }
+
+              date {
+                contents: "24 Oct 2026  ·  45 photos"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : chrome.footer {
+    width: 100%
+  }
+}

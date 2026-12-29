@@ -1,0 +1,1468 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "resources/icons/chevron-left-outline.svg" as left
+import "resources/icons/chevron-right-outline.svg" as right
+
+export labelBelow = frame {
+  doc: "A: Ein Balken, die Angabe hängt als Etikett darunter",
+  left: 0px,
+  top: 0px,
+  width: 1000px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: [first, middle],
+
+  first = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: .auto,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-4,
+      overrides: [
+        insert(prev, after = .nil),
+        insert(numbers, after = prev),
+        insert(next, after = numbers)
+      ],
+
+      prev = frame {
+        width: 44px,
+        height: 44px,
+        opacity: 0.35,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: prevSign,
+
+        prevSign = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: left
+        }
+      }
+
+      numbers = frame {
+        layout: {stack: {align-items: .center}},
+        children: [n0, n1, n2, n3, n4],
+
+        n0 = frame : surface.pill {
+          width: 44px,
+          height: 44px,
+          corner-radius: rad.r.round,
+          layout.stack.align-items: .center,
+          layout.stack.justify-content: .center,
+          overrides: [insert(label, after = .nil)],
+
+          label = text {
+            fill: c.t.white,
+            contents: "1",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n1 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "2",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n2 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "3",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n3 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n4 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "5",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      next = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: nextSign,
+
+        nextSign = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: right
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 16px, 16px],
+      corner-smoothing: 1,
+      padding: [20px, 22px, 8px],
+      children: position,
+
+      position = text {
+        fill: c.t.muted,
+        contents: "1–24 of 100 posts",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  middle = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: .auto,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-4,
+      overrides: [
+        insert(prev, after = .nil),
+        insert(numbers, after = prev),
+        insert(next, after = numbers)
+      ],
+
+      prev = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: prevSign,
+
+        prevSign = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: left
+        }
+      }
+
+      numbers = frame {
+        layout: {stack: {align-items: .center}},
+        children: [n0, n1, n2, n3, n4, n5, n6],
+
+        n0 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "1",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n1 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n2 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "4",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n3 = frame : surface.pill {
+          width: 44px,
+          height: 44px,
+          corner-radius: rad.r.round,
+          layout.stack.align-items: .center,
+          layout.stack.justify-content: .center,
+          overrides: [insert(label, after = .nil)],
+
+          label = text {
+            fill: c.t.white,
+            contents: "5",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n4 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "6",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n5 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "…",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+
+        n6 = frame {
+          width: 44px,
+          height: 44px,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: rad.r.round,
+          children: label,
+
+          label = text {
+            fill: c.t.muted,
+            contents: "9",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+
+      next = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: nextSign,
+
+        nextSign = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: right
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 16px, 16px],
+      corner-smoothing: 1,
+      padding: [20px, 22px, 8px],
+      children: position,
+
+      position = text {
+        fill: c.t.muted,
+        contents: "97–120 of 208 posts",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export oneGroove = frame {
+  doc: "B: Alles in einer Mulde, die Angabe steht rechts mit drin",
+  left: 0px,
+  top: 460px,
+  width: 1000px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: [first, middle],
+
+  first = frame : surface.wellPaper {
+    width: .auto,
+    height: .auto,
+    corner-radius: 28px,
+    corner-smoothing: 0,
+    padding-top: 6px,
+    padding-left: 6px,
+    padding-bottom: 6px,
+    padding-right: 6px,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-4,
+    overrides: [
+      insert(prev, after = .nil),
+      insert(numbers, after = prev),
+      insert(next, after = numbers),
+      insert(gap, after = next),
+      insert(groove, after = gap),
+      insert(position, after = groove)
+    ],
+
+    prev = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      opacity: 0.35,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(prevSign, after = .nil)],
+
+      prevSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: left
+      }
+    }
+
+    numbers = frame {
+      layout: {stack: {align-items: .center}},
+      children: [n0, n1, n2, n3, n4],
+
+      n0 = frame : surface.pill {
+        width: 44px,
+        height: 44px,
+        corner-radius: rad.r.round,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n1 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "2",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n2 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "3",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n3 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n4 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "5",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    next = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(nextSign, after = .nil)],
+
+      nextSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: right
+      }
+    }
+
+    gap = frame {
+      width: 8px,
+      height: 1px
+    }
+
+    groove = frame {
+      width: 1px,
+      height: 20px,
+      fill: c.t.dot
+    }
+
+    position = frame {
+      layout: {stack: {item-gap: space.step.s-4}},
+      padding: [0px, 18px, 0px, 14px],
+      children: [range, total],
+
+      range = text {
+        fill: c.t.ink,
+        contents: "1–24",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      total = text {
+        fill: c.t.muted,
+        contents: "of 100 posts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  middle = frame : surface.wellPaper {
+    width: .auto,
+    height: .auto,
+    corner-radius: 28px,
+    corner-smoothing: 0,
+    padding-top: 6px,
+    padding-left: 6px,
+    padding-bottom: 6px,
+    padding-right: 6px,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-4,
+    overrides: [
+      insert(prev, after = .nil),
+      insert(numbers, after = prev),
+      insert(next, after = numbers),
+      insert(gap, after = next),
+      insert(groove, after = gap),
+      insert(position, after = groove)
+    ],
+
+    prev = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(prevSign, after = .nil)],
+
+      prevSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: left
+      }
+    }
+
+    numbers = frame {
+      layout: {stack: {align-items: .center}},
+      children: [n0, n1, n2, n3, n4, n5, n6],
+
+      n0 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n1 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n2 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "4",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n3 = frame : surface.pill {
+        width: 44px,
+        height: 44px,
+        corner-radius: rad.r.round,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "5",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n4 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "6",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n5 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n6 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "9",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    next = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(nextSign, after = .nil)],
+
+      nextSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: right
+      }
+    }
+
+    gap = frame {
+      width: 8px,
+      height: 1px
+    }
+
+    groove = frame {
+      width: 1px,
+      height: 20px,
+      fill: c.t.dot
+    }
+
+    position = frame {
+      layout: {stack: {item-gap: space.step.s-4}},
+      padding: [0px, 18px, 0px, 14px],
+      children: [range, total],
+
+      range = text {
+        fill: c.t.ink,
+        contents: "97–120",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      total = text {
+        fill: c.t.muted,
+        contents: "of 208 posts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export wideCurrent = frame {
+  doc: "C: Die aktive Seite wird breiter und trägt die Angabe selbst",
+  left: 0px,
+  top: 880px,
+  width: 1000px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: [first, middle],
+
+  first = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [prev, numbers, next],
+
+    prev = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      opacity: 0.35,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(prevSign, after = .nil)],
+
+      prevSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: left
+      }
+    }
+
+    numbers = frame {
+      layout: {stack: {align-items: .center}},
+      children: [n0, n1, n2, n3, n4],
+
+      n0 = frame : surface.pill {
+        width: .auto,
+        height: 44px,
+        corner-radius: rad.r.round,
+        padding-top: 0px,
+        padding-left: 18px,
+        padding-bottom: 0px,
+        padding-right: 18px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-12,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(range, after = label)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        range = text {
+          fill: c.t.dim,
+          contents: "1–24 of 100 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n1 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "2",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n2 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "3",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n3 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n4 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "5",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    next = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(nextSign, after = .nil)],
+
+      nextSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: right
+      }
+    }
+  }
+
+  middle = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [prev, numbers, next],
+
+    prev = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(prevSign, after = .nil)],
+
+      prevSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: left
+      }
+    }
+
+    numbers = frame {
+      layout: {stack: {align-items: .center}},
+      children: [n0, n1, n2, n3, n4, n5, n6],
+
+      n0 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n1 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n2 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "4",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n3 = frame : surface.pill {
+        width: .auto,
+        height: 44px,
+        corner-radius: rad.r.round,
+        padding-top: 0px,
+        padding-left: 18px,
+        padding-bottom: 0px,
+        padding-right: 18px,
+        layout.stack.align-items: .center,
+        layout.stack.item-gap: space.step.s-12,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil), insert(range, after = label)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "5",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        range = text {
+          fill: c.t.dim,
+          contents: "97–120 of 208 posts",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n4 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "6",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n5 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "…",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      n6 = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: label,
+
+        label = text {
+          fill: c.t.muted,
+          contents: "9",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    next = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(nextSign, after = .nil)],
+
+      nextSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: right
+      }
+    }
+  }
+}
+
+export labelBelowPhone = frame {
+  doc: "A am Handy",
+  left: 1400px,
+  top: 0px,
+  width: 390px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: first,
+
+  first = frame {
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: -12px,
+        reverse-overlap: .true
+      }
+    },
+    children: [bar, tab],
+
+    bar = frame : surface.card {
+      width: .auto,
+      height: .auto,
+      corner-radius: 28px,
+      corner-smoothing: 0,
+      padding-top: 6px,
+      padding-left: 6px,
+      padding-bottom: 6px,
+      padding-right: 6px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-4,
+      overrides: [
+        insert(prev, after = .nil),
+        insert(numbers, after = prev),
+        insert(next, after = numbers)
+      ],
+
+      prev = frame {
+        width: 44px,
+        height: 44px,
+        opacity: 0.35,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: prevSign,
+
+        prevSign = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: left
+        }
+      }
+
+      numbers = frame {
+        width: 120px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: page,
+
+        page = text {
+          fill: c.t.ink,
+          contents: "Page 1 of 5",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      next = frame {
+        width: 44px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: rad.r.round,
+        children: nextSign,
+
+        nextSign = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: right
+        }
+      }
+    }
+
+    tab = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {}},
+      fill: oklch(92%, 0.005, 247.9997deg),
+      corner-radius: [0px, 0px, 16px, 16px],
+      corner-smoothing: 1,
+      padding: [20px, 22px, 8px],
+      children: position,
+
+      position = text {
+        fill: c.t.muted,
+        contents: "1–24 of 100 posts",
+        font-size: font.size.xs,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+}
+
+export oneGroovePhone = frame {
+  doc: "B am Handy",
+  left: 1400px,
+  top: 460px,
+  width: 390px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: first,
+
+  first = frame : surface.wellPaper {
+    width: .auto,
+    height: .auto,
+    corner-radius: 28px,
+    corner-smoothing: 0,
+    padding-top: 6px,
+    padding-left: 6px,
+    padding-bottom: 6px,
+    padding-right: 6px,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-4,
+    overrides: [
+      insert(prev, after = .nil),
+      insert(position, after = prev),
+      insert(next, after = position)
+    ],
+
+    prev = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      opacity: 0.35,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(prevSign, after = .nil)],
+
+      prevSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: left
+      }
+    }
+
+    position = frame {
+      layout: {stack: {item-gap: space.step.s-4}},
+      padding: [0px, 14px],
+      children: [range, total],
+
+      range = text {
+        fill: c.t.ink,
+        contents: "1–24",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      total = text {
+        fill: c.t.muted,
+        contents: "of 100 posts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    next = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(nextSign, after = .nil)],
+
+      nextSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: right
+      }
+    }
+  }
+}
+
+export wideCurrentPhone = frame {
+  doc: "C am Handy",
+  left: 1400px,
+  top: 880px,
+  width: 390px,
+  layout: {
+    stack: {direction: .column, align-items: .center, item-gap: space.step.s-64}
+  },
+  fill: c.t.paper,
+  padding: [space.step.s-64, 24px],
+  children: first,
+
+  first = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [prev, n0, next],
+
+    prev = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      opacity: 0.35,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(prevSign, after = .nil)],
+
+      prevSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: left
+      }
+    }
+
+    n0 = frame : surface.pill {
+      width: .auto,
+      height: 44px,
+      corner-radius: rad.r.round,
+      padding-top: 0px,
+      padding-left: 18px,
+      padding-bottom: 0px,
+      padding-right: 18px,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-12,
+      layout.stack.justify-content: .center,
+      overrides: [insert(label, after = .nil), insert(range, after = label)],
+
+      label = text {
+        fill: c.t.white,
+        contents: "1",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      range = text {
+        fill: c.t.dim,
+        contents: "1–24 of 100 posts",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    next = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      corner-radius: rad.r.round,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(nextSign, after = .nil)],
+
+      nextSign = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.t.ink,
+        contents: right
+      }
+    }
+  }
+}

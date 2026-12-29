@@ -1,0 +1,1313 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/radius.elyx" as rad
+import "../../system/tokens/type.elyx" as font
+import "../../system/surfaces.elyx" as surface
+import "../shared/page.elyx" as titles
+import "resources/icons/arrow-right-outline.svg" as next
+import "./parts/tokens.elyx" as read
+import "./parts/prose.elyx" as prose
+import "./parts/post-code.elyx" as snippets
+import "./parts/icons/play.svg" as playSign
+import "resources/images/blog/vortex-new-75-race-3_04.jpg" as keyboard
+import "resources/images/blog/vortex-new-75-race-3_01.jpg" as keyboardRed
+import "resources/images/blog/vortex-new-75-race-3_02.jpg" as keyboardDark
+import "resources/images/blog/vortex-new-75-race-3_03.jpg" as keyboardAngle
+import "resources/images/blog/Triump-Bonneville-Ausfahre-1.jpg" as helmet
+import "resources/images/blog/Triump-Bonneville-Ausfahre-3.jpg" as rider
+import "resources/images/blog/Triump-Bonneville-Ausfahre-2.jpg" as roadside
+
+export ContentBlocks = frame {
+  doc: "Alle Bausteine eines Posts mit ihren drei Breiten. Auch Grundlage für Legal notice und Privacy policy.",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.t.paper,
+  padding-bottom: space.gap.section,
+  children: [heading, sheet],
+
+  heading = frame : titles.pageHeading {
+    width: 90%,
+    max-width: space.page.max,
+
+    back {
+      display: .none
+    }
+
+    title {
+      contents: "Content blocks"
+    }
+
+    meta {
+      contents: "Everything a post can hold, shown with words and pictures from the blog."
+    }
+  }
+
+  sheet = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column, item-gap: space.step.s-96}},
+    children: [
+      headings,
+      textBlock,
+      lists,
+      quoteBlock,
+      codeBlock,
+      noteBlock,
+      singlePicture,
+      widePicture,
+      picturePair,
+      pictureRow,
+      videoBlock,
+      tableBlock,
+      ctaBlock
+    ],
+
+    headings = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Überschriften",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Text",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [heading2, heading3],
+
+        heading2 = text : prose.heading2 {
+          contents: "OK, was denn diesmal für eine"
+        }
+
+        heading3 = text : prose.heading3 {
+          contents: "Key Caps"
+        }
+      }
+    }
+
+    textBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Text und Links",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Text",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: [paragraph1, paragraph2],
+
+        paragraph1 = text : prose.paragraph {
+          contents: "Ach man, sie haben mich angesteckt!!! Es ist passiert. Innerhalb kürzester Zeit ist das zweite Mechanical Keyboard hier eingetroffen. Das ist mir ja fast etwas unangenehm muss ich sagen aber die Jungs, ich sags euch… Die reden gefühlt über nichts anderes im Webdevs Discord Channel. Mir fällt es auch schwer da nicht mitzulesen, hehe.",
+          subrange[0].range: [258, 281],
+          subrange[0].underline: .single
+        }
+
+        paragraph2 = text : prose.paragraph {
+          contents: "Es war mal wieder Martin seine schuld. Er schwärmt die ganze Zeit von seiner Vortex. So toll von der Qualität her und so eine nette Größe. Ja zeig mal her hab ich mir gedacht. Es geht um eine Vortex New 75 (Race 3) und mein Fachwissen reicht soweit, dass es ein 75% Layout ist.",
+          subrange[0].font-style: "SemiBold",
+          subrange[0].range: [192, 214]
+        }
+      }
+    }
+
+    lists = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Listen",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Text",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+        children: [bullets, numbered],
+
+        bullets = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [item1, item2, item3, item4],
+
+          item1 = frame {
+            layout: {stack: {item-gap: space.step.s-8}},
+            children: [marker, entry],
+
+            marker = text {
+              width: 24px,
+              fill: c.t.muted,
+              contents: "•",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+
+            entry = text {
+              width: 688px,
+              fill: c.t.ink,
+              contents: "75% Layout, kein Num-Block",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          item2 = frame {
+            layout: {stack: {item-gap: space.step.s-8}},
+            children: [marker, entry],
+
+            marker = text {
+              width: 24px,
+              fill: c.t.muted,
+              contents: "•",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+
+            entry = text {
+              width: 688px,
+              fill: c.t.ink,
+              contents: "Cherry MX Blue",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          item3 = frame {
+            layout: {stack: {item-gap: space.step.s-8}},
+            children: [marker, entry],
+
+            marker = text {
+              width: 24px,
+              fill: c.t.muted,
+              contents: "•",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+
+            entry = text {
+              width: 688px,
+              fill: c.t.ink,
+              contents: "US-Layout",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          item4 = frame {
+            layout: {stack: {item-gap: space.step.s-8}},
+            children: [marker, entry],
+
+            marker = text {
+              width: 24px,
+              fill: c.t.muted,
+              contents: "•",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+
+            entry = text {
+              width: 688px,
+              fill: c.t.ink,
+              contents: "Kabelgebunden, kein Bluetooth",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+
+        numbered = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          children: [item1, item2],
+
+          item1 = frame {
+            layout: {stack: {item-gap: space.step.s-8}},
+            children: [marker, entry],
+
+            marker = text {
+              width: 24px,
+              fill: c.t.muted,
+              contents: "1.",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+
+            entry = text {
+              width: 688px,
+              fill: c.t.ink,
+              contents: "Hexgears X-1",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          item2 = frame {
+            layout: {stack: {item-gap: space.step.s-8}},
+            children: [marker, entry],
+
+            marker = text {
+              width: 24px,
+              fill: c.t.muted,
+              contents: "2.",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+
+            entry = text {
+              width: 688px,
+              fill: c.t.ink,
+              contents: "Vortex New 75 (Race 3)",
+              font-size: font.size.lg,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+    }
+
+    quoteBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Zitat",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Zitat mit Quelle und Link",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: quote,
+
+        quote = frame {
+          layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+          children: [rule, words],
+
+          rule = frame {
+            width: 2px,
+            height: 112px,
+            fill: c.t.ink,
+            corner-radius: 1px,
+            corner-smoothing: 1
+          }
+
+          words = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+            children: [saying, source],
+
+            saying = text {
+              width: 690px,
+              fill: c.t.ink,
+              contents: "Was man nicht probiert hat kann man nicht beurteilen.",
+              font-size: font.size.x3,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.tight
+            }
+
+            source = text {
+              fill: c.t.muted,
+              contents: "Vortex New 75 (Race 3), 5 March 2019",
+              font-size: font.size.sm,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+    }
+
+    codeBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Code",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Code, mit Name und Sprache",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: code,
+
+        code = frame : snippets.clamp {
+          width: 100%
+        }
+      }
+    }
+
+    noteBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Hinweis",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Neu, gibt es in Craft noch nicht",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: note,
+
+        note = frame {
+          width: 720px,
+          layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+          fill: c.t.well-paper-bottom,
+          corner-radius: rad.r.card,
+          corner-smoothing: 1,
+          padding: space.step.s-24,
+          children: [title, body],
+
+          title = text {
+            fill: c.t.ink,
+            contents: "Hinweis",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "SemiBold",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          body = text {
+            width: 100%,
+            fill: c.t.ink,
+            contents: "Das ist zwar eine Bewertung nach ein paar wenigen Tagen Nutzung aber es hätte ja auch richtig schlimm kommen können.",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Regular",
+            line-height: read.leading.body,
+            letter-spacing: font.tracking.text
+          }
+        }
+      }
+    }
+
+    singlePicture = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Einzelbild",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Bild, Breite „content“",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: figure,
+
+        figure = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [picture, caption],
+
+          picture = frame {
+            width: 720px,
+            height: 456px,
+            fill: {
+              image: {
+                ref: keyboard,
+                sizing: {scale: 0.4929, offset: [0px, 0px]}
+              }
+            },
+            corner-radius: rad.r.photo,
+            corner-smoothing: 1
+          }
+
+          caption = text : prose.caption {
+            contents: "Es gibt für Mac User wie mich auch eine Command Taste, toll!"
+          }
+        }
+      }
+    }
+
+    widePicture = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Breites Bild",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Bild, Breite „wide“ oder „full“",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: figure,
+
+        figure = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [picture, caption],
+
+          picture = frame {
+            width: 100%,
+            height: 656px,
+            fill: {
+              image: {
+                ref: keyboardDark,
+                sizing: {scale: 0.7188, offset: [0px, 0px]}
+              }
+            },
+            corner-radius: rad.r.window,
+            corner-smoothing: 1
+          }
+
+          caption = text : prose.caption {
+            contents: "Man kann hier wirklich RGB einstellen."
+          }
+        }
+      }
+    }
+
+    picturePair = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Bildpaar",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Bilder, 2 Spalten",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: figure,
+
+        figure = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [pictures, caption],
+
+          pictures = frame {
+            width: 100%,
+            layout: {stack: {justify-content: .space-between}},
+            children: [left, right],
+
+            left = frame {
+              width: 49.43%,
+              height: 346px,
+              fill: {
+                image: {
+                  ref: keyboardRed,
+                  sizing: {scale: 0.3553, offset: [0px, 0px]}
+                }
+              },
+              corner-radius: rad.r.photo,
+              corner-smoothing: 1
+            }
+
+            right = frame {
+              width: 49.43%,
+              height: 346px,
+              fill: {
+                image: {
+                  ref: keyboardAngle,
+                  sizing: {scale: 0.3553, offset: [0px, 0px]}
+                }
+              },
+              corner-radius: rad.r.photo,
+              corner-smoothing: 1
+            }
+          }
+
+          caption = text : prose.caption {
+            contents: "Richtig dickes Plastik."
+          }
+        }
+      }
+    }
+
+    pictureRow = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Bildreihe",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: Bilder, 3 bis 6 Spalten oder Galerie",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: figure,
+
+        figure = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [pictures, caption],
+
+          pictures = frame {
+            width: 100%,
+            layout: {stack: {justify-content: .space-between}},
+            children: [first, second, third],
+
+            first = frame {
+              width: 32.57%,
+              height: 456px,
+              fill: {image: {ref: rider}},
+              corner-radius: rad.r.photo,
+              corner-smoothing: 1
+            }
+
+            second = frame {
+              width: 32.57%,
+              height: 456px,
+              fill: {image: {ref: helmet}},
+              corner-radius: rad.r.photo,
+              corner-smoothing: 1
+            }
+
+            third = frame {
+              width: 32.57%,
+              height: 456px,
+              fill: {image: {ref: roadside}},
+              corner-radius: rad.r.photo,
+              corner-smoothing: 1
+            }
+          }
+
+          caption = text : prose.caption {
+            contents: "Bilder aus „Motorradfahren macht...“"
+          }
+        }
+      }
+    }
+
+    videoBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Video",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Neu, gibt es in Craft noch nicht. Hier nur ein Standbild.",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: figure,
+
+        figure = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+          children: [video, caption],
+
+          video = frame {
+            width: 100%,
+            height: 591px,
+            layout: {stack: {justify-content: .center, align-items: .center}},
+            fill: {
+              image: {
+                ref: keyboardAngle,
+                sizing: {scale: 0.7188, offset: [0px, 0px]}
+              }
+            },
+            corner-radius: rad.r.window,
+            corner-smoothing: 1,
+            children: play,
+
+            play = frame : surface.button {
+              width: 72px,
+              height: 72px,
+              corner-radius: 36px,
+              layout.stack.align-items: .center,
+              layout.stack.justify-content: .center,
+              overrides: [insert(sign, after = .nil)],
+
+              sign = asset {
+                width: 28px,
+                height: 28px,
+                fill: c.t.ink,
+                contents: playSign
+              }
+            }
+          }
+
+          caption = text : prose.caption {
+            contents: "Klick Klick Klick"
+          }
+        }
+      }
+    }
+
+    tableBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Tabelle",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Neu, gibt es in Craft noch nicht",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: table,
+
+        table = frame {
+          width: 720px,
+          layout: {stack: {direction: .column}},
+          children: [
+            head,
+            hairline1,
+            height,
+            hairline2,
+            weight,
+            hairline3,
+            price
+          ],
+
+          head = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+            padding-top: space.step.s-16,
+            padding-bottom: space.step.s-16,
+            children: [cell1, cell2, cell3],
+
+            cell1 = text {
+              width: 224px,
+              fill: c.t.ink,
+              contents: "",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell2 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "Hexgears X-1",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell3 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "Vortex Race 3",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          hairline1 = frame {
+            width: 100%,
+            height: 1px,
+            fill: c.t.line
+          }
+
+          height = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+            padding-top: space.step.s-16,
+            padding-bottom: space.step.s-16,
+            children: [cell1, cell2, cell3],
+
+            cell1 = text {
+              width: 224px,
+              fill: c.t.ink,
+              contents: "Höhe",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell2 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "flacher",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell3 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "einiges höher",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          hairline2 = frame {
+            width: 100%,
+            height: 1px,
+            fill: c.t.line
+          }
+
+          weight = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+            padding-top: space.step.s-16,
+            padding-bottom: space.step.s-16,
+            children: [cell1, cell2, cell3],
+
+            cell1 = text {
+              width: 224px,
+              fill: c.t.ink,
+              contents: "Gewicht",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell2 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "leichter",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell3 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "einige Gramm mehr",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          hairline3 = frame {
+            width: 100%,
+            height: 1px,
+            fill: c.t.line
+          }
+
+          price = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+            padding-top: space.step.s-16,
+            padding-bottom: space.step.s-16,
+            children: [cell1, cell2, cell3],
+
+            cell1 = text {
+              width: 224px,
+              fill: c.t.ink,
+              contents: "Preis",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell2 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "günstiger",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            cell3 = text {
+              width: 232px,
+              fill: c.t.ink,
+              contents: "paar Euro mehr",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+          }
+        }
+      }
+    }
+
+    ctaBlock = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding-left: 330px,
+      children: [about, example],
+
+      about = frame {
+        left: 0px,
+        top: 0px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [label, source],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "Aufruf",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        source = text {
+          width: 250px,
+          fill: c.t.muted,
+          contents: "Craft: CTA",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      example = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+        children: cta,
+
+        cta = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          fill: c.t.well-paper-bottom,
+          corner-radius: rad.r.card,
+          corner-smoothing: 1,
+          padding: space.step.s-48,
+          children: [words, link],
+
+          words = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+            children: [headline, description],
+
+            headline = text {
+              fill: c.t.ink,
+              contents: "Gekauft hab ich meine bei Candykeys",
+              font-size: font.size.x2,
+              font-family: "Figtree",
+              font-style: "SemiBold",
+              line-height: font.leading.tight,
+              letter-spacing: font.tracking.tight
+            }
+
+            description = text {
+              width: 560px,
+              fill: c.t.muted,
+              contents: "Ich musste ca. drei Wochen warten. Sie scheinen immer nur kleine Mengen zu produzieren bei Vortex.",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Regular",
+              line-height: read.leading.body,
+              letter-spacing: font.tracking.text
+            }
+          }
+
+          link = frame : surface.pill {
+            width: .auto,
+            height: 44px,
+            padding-left: space.step.s-24,
+            padding-right: space.step.s-24,
+            layout.stack.align-items: .center,
+            layout.stack.item-gap: space.step.s-8,
+            overrides: [
+              insert(label, after = .nil),
+              insert(arrow, after = label)
+            ],
+
+            label = text {
+              fill: c.t.white,
+              contents: "Candykeys",
+              font-size: font.size.base,
+              font-family: "Figtree",
+              font-style: "Medium",
+              line-height: font.leading.text,
+              letter-spacing: font.tracking.text
+            }
+
+            arrow = asset {
+              width: 20px,
+              height: 20px,
+              fill: c.t.white,
+              contents: next
+            }
+          }
+        }
+      }
+    }
+  }
+}

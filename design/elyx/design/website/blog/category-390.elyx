@@ -1,0 +1,376 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "../shared/page.elyx" as titles
+import "./parts/post-rows.elyx" as rows
+import "./overview-390.elyx" as base
+
+@with-context(viewport="mobile")
+file {}
+
+export BlogCategoryPhone = frame : base.BlogOverviewPhone {
+  doc: "Kategorieseite /blog/c/biking mit allen elf Beiträgen. Der Knopf bleibt beim Wechsel stehen, Wort, Zahl und Liste tauschen sich aus. Bei nur einer Seite entfällt die Pagination.",
+
+  page {
+    overrides: [
+      insert(posts, after = base.BlogOverviewPhone.page.opening),
+      remove(base.BlogOverviewPhone.page.archive),
+      remove(base.BlogOverviewPhone.page.paging)
+    ],
+
+    opening {
+      overrides: [
+        insert(word, after = base.BlogOverviewPhone.page.opening.header),
+        remove(base.BlogOverviewPhone.page.opening.pageTitle)
+      ],
+
+      controls {
+        overrides: [
+          insert(
+            count,
+            after = base.BlogOverviewPhone.page.opening.controls.button
+          )
+        ]
+      }
+    }
+  }
+
+  word = frame : titles.pageWordPhone {
+    width: 342px,
+
+    hold {
+      title {
+        left: -5px,
+        contents: "Biking"
+      }
+    }
+  }
+
+  count = text {
+    fill: c.t.muted,
+    contents: "11 posts since 2009",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  posts = frame {
+    width: 342px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-64}},
+    children: [y2018, y2017, y2016, y2011, y2009],
+
+    y2018 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [year, posts],
+
+      year = text {
+        fill: c.t.ink,
+        contents: "2018",
+        font-size: font.size.x3,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      posts = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: post0,
+
+        post0 = frame : rows.rowWithPicturePhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Fox DHX2 Performance Elite"
+            }
+
+            details {
+              contents: "11 Sep"
+            }
+          }
+        }
+      }
+    }
+
+    y2017 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [year, posts],
+
+      year = text {
+        fill: c.t.ink,
+        contents: "2017",
+        font-size: font.size.x3,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      posts = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: [
+          post0,
+          rule1,
+          post1,
+          rule2,
+          post2,
+          rule3,
+          post3,
+          rule4,
+          post4
+        ],
+
+        post0 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Salzburger Kreisel — Thomas und ich waren Radfahren"
+            }
+
+            details {
+              contents: "24 Aug"
+            }
+          }
+        }
+
+        rule1 = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        post1 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Projekt Traumrad #stahl IV — Fahren…"
+            }
+
+            details {
+              contents: "5 Jun"
+            }
+          }
+        }
+
+        rule2 = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        post2 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Projekt Traumrad #stahl III — Warten…"
+            }
+
+            details {
+              contents: "29 Apr"
+            }
+          }
+        }
+
+        rule3 = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        post3 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Projekt Traumrad #stahl II"
+            }
+
+            details {
+              contents: "17 Apr"
+            }
+          }
+        }
+
+        rule4 = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        post4 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Projekt Traumrad #stahl"
+            }
+
+            details {
+              contents: "26 Mar"
+            }
+          }
+        }
+      }
+    }
+
+    y2016 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [year, posts],
+
+      year = text {
+        fill: c.t.ink,
+        contents: "2016",
+        font-size: font.size.x3,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      posts = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: [post0, rule1, post1],
+
+        post0 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "New Bike: YT Capra AL Comp 1"
+            }
+
+            details {
+              contents: "26 Jul"
+            }
+          }
+        }
+
+        rule1 = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        post1 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Thomas fuhr. Ich machte Fotos. BMX in Barcelona."
+            }
+
+            details {
+              contents: "6 Jun"
+            }
+          }
+        }
+      }
+    }
+
+    y2011 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [year, posts],
+
+      year = text {
+        fill: c.t.ink,
+        contents: "2011",
+        font-size: font.size.x3,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      posts = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: post0,
+
+        post0 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Wir waren im Urlaub. Holland. Schön war es."
+            }
+
+            details {
+              contents: "13 Nov"
+            }
+          }
+        }
+      }
+    }
+
+    y2009 = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [year, posts],
+
+      year = text {
+        fill: c.t.ink,
+        contents: "2009",
+        font-size: font.size.x3,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.tight,
+        letter-spacing: font.tracking.tight
+      }
+
+      posts = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: [post0, rule1, post1],
+
+        post0 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Scheiss Urlaub, scheiss Deutsche Bahn"
+            }
+
+            details {
+              contents: "1 Aug"
+            }
+          }
+        }
+
+        rule1 = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        post1 = frame : rows.rowPhone {
+          width: 100%,
+
+          words {
+            title {
+              contents: "Ab in die Ferien"
+            }
+
+            details {
+              contents: "21 Jul"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1059 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/icons/arrow-left-outline.svg" as prevArrow
+import "resources/icons/arrow-right-outline.svg" as nextArrow
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-02.jpg" as shot2
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-10.jpg" as shot10
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-11.jpg" as shot11
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-12.jpg" as shot12
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-24.jpg" as shot24
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-27.jpg" as phone27
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as phone28
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-29.jpg" as phone29
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-30.jpg" as phone30
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-31.jpg" as phone31
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-32.jpg" as phone32
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-33.jpg" as phone33
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-34.jpg" as phone34
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-35.jpg" as phone35
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v1.jpg" as designOne
+import "resources/images/work/rb-leipzig/red-bull_die-roten-bullen-design-v2.jpg" as designTwo
+import "../../../system/devices.elyx" as devices
+import "./window.elyx" as win
+
+// Freie Bausteine für contentBuilderWork. Beschriftung und Überschrift sind immer optional.
+export blockText = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  children: richText,
+
+  richText = text {
+    width: 820px,
+    fill: c.t.ink,
+    contents: "Platzhalter für einen Textblock zwischen den Bildern. Er hat dieselbe Breite und Schrift wie die Projektbeschreibung und kann Links und Absätze enthalten.",
+    font-size: font.size.lg,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export blockImageWide = frame {
+  left: 0px,
+  top: 200px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+  children: image,
+
+  image = frame : surface.thumbnail {
+    width: 100%,
+    height: 793px,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: shot24
+  }
+}
+
+export blockImageContent = frame {
+  left: 0px,
+  top: 1100px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+  children: [image, caption],
+
+  image = frame : surface.thumbnail {
+    width: 820px,
+    height: 471.5px,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: shot24
+  }
+
+  caption = text {
+    fill: c.t.muted,
+    contents: "Tageskarten",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export blockImagesGrid2 = frame {
+  left: 0px,
+  top: 1700px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  children: images,
+
+  images = frame {
+    width: 100%,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr],
+        column-gap: space.gap.card,
+        row-gap: space.gap.card
+      }
+    },
+    children: [image0, image1, image2, image3],
+
+    image0 = frame : surface.thumbnail {
+      width: 100%,
+      height: 393px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot10
+    }
+
+    image1 = frame : surface.thumbnail {
+      width: 100%,
+      height: 393px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot11
+    }
+
+    image2 = frame : surface.thumbnail {
+      width: 100%,
+      height: 393px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot12
+    }
+
+    image3 = frame : surface.thumbnail {
+      width: 100%,
+      height: 393px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot24
+    }
+  }
+}
+
+export blockImagesGrid3 = frame {
+  left: 0px,
+  top: 2600px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  children: images,
+
+  images = frame {
+    width: 100%,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr, 1fr],
+        column-gap: space.gap.card,
+        row-gap: space.gap.card
+      }
+    },
+    children: [image0, image1, image2],
+
+    image0 = frame : surface.thumbnail {
+      width: 100%,
+      height: 260px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot10
+    }
+
+    image1 = frame : surface.thumbnail {
+      width: 100%,
+      height: 260px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot11
+    }
+
+    image2 = frame : surface.thumbnail {
+      width: 100%,
+      height: 260px,
+      corner-radius: rad.r.photo,
+      fill[0]: .nil,
+      fill[0].image.ref: shot12
+    }
+  }
+}
+
+export blockImagesPhones = frame {
+  left: 0px,
+  top: 3000px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+  children: [heading, screens],
+
+  heading = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [title, steps],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "On the phone",
+      font-size: font.size.x3,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+
+    steps = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [previous, following],
+
+      previous = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: prevArrow
+        }
+      }
+
+      following = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: nextArrow
+        }
+      }
+    }
+  }
+
+  screens = frame {
+    layout: {stack: {item-gap: space.step.s-16}},
+    children: [
+      screen27,
+      screen28,
+      screen29,
+      screen30,
+      screen31,
+      screen32,
+      screen33,
+      screen34,
+      screen35
+    ],
+
+    screen27 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone27,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen28 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone28,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen29 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone29,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen30 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone30,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen31 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone31,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen32 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone32,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen33 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone33,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen34 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone34,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+
+    screen35 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone35,
+          height: 420px
+        }
+
+        width: 236px,
+        height: 420px,
+        corner-radius: 28px
+      }
+    }
+  }
+}
+
+export blockImagesComparison = frame {
+  left: 0px,
+  top: 3700px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+  children: [heading, images],
+
+  heading = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: title,
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Early designs",
+      font-size: font.size.x3,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  images = frame {
+    width: 100%,
+    layout: {grid: {columns: [1fr, 1fr, 1fr], column-gap: space.gap.card}},
+    children: [first, second, third],
+
+    first = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [window, captionRow],
+
+      window = frame : win.browser {
+        width: 100%,
+
+        viewport {
+          picture {
+            fill[0].image.ref: designOne,
+            height: 1860px
+          }
+
+          height: 600px
+        }
+      }
+
+      captionRow = frame {
+        layout: {stack: {}},
+        padding: [0px, space.step.s-4],
+        children: caption,
+
+        caption = text {
+          fill: c.t.muted,
+          contents: "Design v1",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    second = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [window, captionRow],
+
+      window = frame : win.browser {
+        width: 100%,
+
+        viewport {
+          picture {
+            fill[0].image.ref: designTwo,
+            height: 1603px
+          }
+
+          height: 600px
+        }
+      }
+
+      captionRow = frame {
+        layout: {stack: {}},
+        padding: [0px, space.step.s-4],
+        children: caption,
+
+        caption = text {
+          fill: c.t.muted,
+          contents: "Design v2",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    third = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: space.step.s-12}},
+      children: [window, captionRow],
+
+      window = frame : win.browser {
+        width: 100%,
+
+        viewport {
+          picture {
+            fill[0].image.ref: shot2,
+            height: 898px
+          }
+
+          height: 600px
+        }
+      }
+
+      captionRow = frame {
+        layout: {stack: {}},
+        padding: [0px, space.step.s-4],
+        children: caption,
+
+        caption = text {
+          fill: c.t.muted,
+          contents: "Relaunch 2017",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+  }
+}
+
+export blockImagesComparisonScrolled = frame : blockImagesComparison {
+  doc: "Beim Scrollen: Alle Fenster laufen im selben Verhältnis mit, auch per Tastatur. So stehen gleiche Stellen nebeneinander.",
+  left: 0px,
+  top: 4600px,
+
+  images {
+    first {
+      window {
+        viewport {
+          picture {
+            top: -640px
+          }
+
+          thumb {
+            top: 215px,
+            opacity: 1
+          }
+        }
+      }
+    }
+
+    second {
+      window {
+        viewport {
+          picture {
+            top: -505px
+          }
+
+          thumb {
+            top: 215px,
+            opacity: 1
+          }
+        }
+      }
+    }
+
+    third {
+      window {
+        viewport {
+          picture {
+            top: -150px
+          }
+
+          thumb {
+            top: 215px,
+            opacity: 1
+          }
+        }
+      }
+    }
+  }
+}
+
+export blockImagesGridSmall = frame {
+  left: 3000px,
+  top: 1700px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.gap.card}},
+  children: [image0, image1, image2, image3],
+
+  image0 = frame : surface.thumbnail {
+    width: 100%,
+    height: 196.5px,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: shot10
+  }
+
+  image1 = frame : surface.thumbnail {
+    width: 100%,
+    height: 196.5px,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: shot11
+  }
+
+  image2 = frame : surface.thumbnail {
+    width: 100%,
+    height: 196.5px,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: shot12
+  }
+
+  image3 = frame : surface.thumbnail {
+    width: 100%,
+    height: 196.5px,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: shot24
+  }
+}
+
+export blockImagesPhonesSmall = frame {
+  left: 3000px,
+  top: 3000px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+  children: [heading, screens, controls],
+
+  heading = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: title,
+
+    title = text {
+      fill: c.t.ink,
+      contents: "On the phone",
+      font-size: font.size.x3,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  screens = frame {
+    layout: {stack: {item-gap: space.step.s-16}},
+    children: [
+      screen27,
+      screen28,
+      screen29,
+      screen30,
+      screen31,
+      screen32,
+      screen33,
+      screen34,
+      screen35
+    ],
+
+    screen27 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone27,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen28 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone28,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen29 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone29,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen30 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone30,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen31 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone31,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen32 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone32,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen33 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone33,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen34 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone34,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+
+    screen35 = frame : devices.phone {
+      corner-radius: 36px,
+      padding-top: 9px,
+      padding-left: 9px,
+      padding-bottom: 9px,
+      padding-right: 9px,
+      shadow[0].drop-shadow.blur-radius: 18px,
+      shadow[0].drop-shadow.offset: [0px, 10px],
+
+      display {
+        picture {
+          fill[0].image.ref: phone35,
+          height: 381px
+        }
+
+        width: 214px,
+        height: 381px,
+        corner-radius: 28px
+      }
+    }
+  }
+
+  controls = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .center}},
+    children: steps,
+
+    steps = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [previous, following],
+
+      previous = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: prevArrow
+        }
+      }
+
+      following = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: nextArrow
+        }
+      }
+    }
+  }
+}
+
+export blockImagesComparisonSmall = frame {
+  doc: "Handy: ein Fenster, der Schalter nimmt die Beschriftungen der Bilder. Die Scrollstelle bleibt beim Wechsel erhalten.",
+  left: 3000px,
+  top: 3700px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+  children: [heading, versions, window],
+
+  heading = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: title,
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Early designs",
+      font-size: font.size.x3,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.tight,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  versions = frame : surface.wellPaper {
+    width: .auto,
+    height: .auto,
+    padding-top: space.step.s-4,
+    padding-left: space.step.s-4,
+    padding-bottom: space.step.s-4,
+    padding-right: space.step.s-4,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-4,
+    overrides: [
+      insert(choice0, after = .nil),
+      insert(choice1, after = choice0),
+      insert(choice2, after = choice1)
+    ],
+
+    choice0 = frame : surface.pill {
+      width: .auto,
+      height: 36px,
+      padding-left: 11px,
+      padding-right: 11px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(label, after = .nil)],
+
+      label = text {
+        fill: c.t.white,
+        contents: "Design v1",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    choice1 = frame {
+      height: 36px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      corner-radius: 20px,
+      padding: [0px, 11px],
+      children: label,
+
+      label = text {
+        fill: c.t.ink,
+        contents: "Design v2",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+
+    choice2 = frame {
+      height: 36px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      corner-radius: 20px,
+      padding: [0px, 11px],
+      children: label,
+
+      label = text {
+        fill: c.t.ink,
+        contents: "Relaunch 2017",
+        font-size: font.size.sm,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+    }
+  }
+
+  window = frame : win.browser {
+    width: 100%,
+
+    viewport {
+      picture {
+        fill[0].image.ref: designOne,
+        height: 1407px
+      }
+
+      height: 420px
+    }
+  }
+}

@@ -1,0 +1,18 @@
+---
+/* How much there is on a page. Coloured when something came in during the last 30 days. */
+import type { SectionCount } from "#lib/routes/load-counts.js";
+import styles from "./NavCount.module.css";
+
+interface Props {
+  count?: SectionCount;
+}
+
+const { count } = Astro.props;
+---
+
+{count && count.total > 0 && (
+  <small class={styles.count} data-recent={count.recent > 0 ? "" : undefined}>
+    {count.total}
+    {count.recent > 0 && <span class="visually-hidden">, {count.recent} new</span>}
+  </small>
+)}

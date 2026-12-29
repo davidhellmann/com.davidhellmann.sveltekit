@@ -1,0 +1,52 @@
+---
+/*
+ * A row that runs slowly and never ends. It slows down under the pointer and can be dragged (src/scripts/belt.ts).
+ * Without JavaScript it is a plain row to scroll. Every slide is an <li>.
+ */
+import styles from "./Belt.module.css";
+
+interface Props {
+  label: string;
+  /** Pixels per second. Negative runs to the right. */
+  speed: number;
+  /** Where the row begins, on wide screens and on the phone. */
+  from?: readonly [wide: number, phone: number];
+  /** Stands still when all slides fit next to each other. Otherwise copies fill the row and it always runs. */
+  canRest?: boolean;
+  class?: string;
+}
+
+const { label, speed, from = [0, 0], canRest = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={[styles.belt, className]}
+  role="group"
+  aria-label={label}
+  data-belt
+  data-speed={speed}
+  data-from={from.join()}
+  data-can-rest={canRest ? "" : undefined}
+  style={`--from:${from[0]}px;--from-phone:${from[1]}px`}
+>
+  <ul class={styles.track}>
+    <slot />
+  </ul>
+</div>
+<script>
+  import { findAll } from "../scripts/env.js";
+
+  // The carousel only loads when the first row comes near.
+  const observer = new IntersectionObserver(
+    async (entries) => {
+      const near = entries.filter(({ isIntersecting }) => isIntersecting).map(({ target }) => target as HTMLElement);
+      if (!near.length) return;
+      for (const belt of near) observer.unobserve(belt);
+      const { startBelt } = await import("../scripts/belt.js");
+      for (const belt of near) startBelt(belt);
+    },
+    { rootMargin: "600px" }
+  );
+
+  for (const belt of findAll("[data-belt]")) observer.observe(belt);
+</script>

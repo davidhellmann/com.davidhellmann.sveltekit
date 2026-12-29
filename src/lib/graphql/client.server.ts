@@ -1,6 +1,6 @@
 import { print } from "@0no-co/graphql.web";
 import type { TadaDocumentNode } from "gql.tada";
-import { GQL_API_TOKEN, GQL_API_URL } from "$app/env/private";
+
 import { recordGqlTiming } from "./timing.server.js";
 
 export type PreviewTokens = {
@@ -24,10 +24,22 @@ type CacheEntry = {
   fetchedAt: number;
 };
 
+/** Up to this age an answer counts as new. */
 export const FRESH_TTL_MS = 60_000;
-export const STALE_TTL_MS = 600_000;
+/** Up to this age it is shown at once, and a new one is fetched in the background. */
+export const STALE_TTL_MS = 86_400_000;
 export const MAX_CACHE_ENTRIES = 200;
-const REQUEST_TIMEOUT_MS = 30_000;
+/** How long a page waits for the CMS. */
+export const PATIENCE_MS = 25_000;
+/** The same when there is a very old answer to fall back on. */
+export const SHORT_PATIENCE_MS = 1_500;
+/** How long the request itself may take. Craft makes missing picture sizes while it answers, that can take minutes. */
+const REQUEST_TIMEOUT_MS = 180_000;
+
+/** The CMS still works on its answer. It lands in the cache, so a later visit gets it. */
+export class CmsBusyError extends Error {
+  override name = "CmsBusyError";
+}
 
 const cache = new Map<string, CacheEntry>();
 const inflight = new Map<string, Promise<unknown>>();
@@ -107,10 +119,11 @@ async function fetchFromCms<Result>(
   variables: Record<string, unknown> | undefined,
   tokens?: PreviewTokens
 ): Promise<NullToUndefined<Result>> {
-  const baseUrl = GQL_API_URL ?? "";
+  // Read per request: the build runs without the CMS variables.
+  const { GQL_API_URL: baseUrl = "", GQL_API_TOKEN = "" } = process.env;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${GQL_API_TOKEN ?? ""}`
+    Authorization: `Bearer ${GQL_API_TOKEN}`
   };
 
   let apiUrl = baseUrl;
@@ -151,14 +164,16 @@ async function fetchFromCms<Result>(
 function startFetch<Result>(
   cacheKey: string,
   query: string,
-  variables: Record<string, unknown> | undefined
+  variables: Record<string, unknown> | undefined,
+  tokens?: PreviewTokens
 ): Promise<NullToUndefined<Result>> {
   const existing = inflight.get(cacheKey) as Promise<NullToUndefined<Result>> | undefined;
   if (existing) return existing;
 
-  const promise = fetchFromCms<Result>(query, variables)
+  const promise = fetchFromCms<Result>(query, variables, tokens)
     .then((data) => {
-      setCacheEntry(cacheKey, data, Date.now());
+      // Drafts are only shared while their request runs, never kept.
+      if (!tokens) setCacheEntry(cacheKey, data, Date.now());
       return data;
     })
     .finally(() => {
@@ -169,6 +184,20 @@ function startFetch<Result>(
   return promise;
 }
 
+/** Gives up on waiting, not on the request. */
+async function withPatience<T>(request: Promise<T>, patienceMs = PATIENCE_MS): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const patience = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new CmsBusyError("The CMS needs longer than a page can wait")), patienceMs);
+  });
+
+  try {
+    return await Promise.race([request, patience]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function executeCmsQuery<Result, Variables extends Record<string, unknown> | undefined>(
   document: TadaDocumentNode<Result, Variables>,
   ...args: Variables extends undefined
@@ -177,17 +206,19 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
 ): Promise<NullToUndefined<Result>> {
   const [variables, tokens] = args;
   const query = printDocument(document);
+  const cacheKey = `${query}::${stableStringify(variables ?? {})}`;
 
   if (hasPreviewTokens(tokens)) {
     const start = performance.now();
     try {
-      return await fetchFromCms<Result>(query, variables, tokens);
+      // A page that reloads while Craft still works on it joins the request that is already running.
+      const previewKey = `${stableStringify(tokens)}::${cacheKey}`;
+      return await withPatience(startFetch<Result>(previewKey, query, variables, tokens));
     } finally {
       recordGqlTiming(performance.now() - start, "miss");
     }
   }
 
-  const cacheKey = `${query}::${stableStringify(variables ?? {})}`;
   const now = Date.now();
   const cached = cache.get(cacheKey);
 
@@ -212,7 +243,13 @@ export async function executeCmsQuery<Result, Variables extends Record<string, u
 
   const start = performance.now();
   try {
-    return await startFetch<Result>(cacheKey, query, variables);
+    const request = startFetch<Result>(cacheKey, query, variables);
+    return await withPatience(request, cached ? SHORT_PATIENCE_MS : PATIENCE_MS);
+  } catch (error) {
+    if (!cached) throw error;
+    // An old answer is better than an error page.
+    console.error("The CMS did not answer, an old answer is shown:", error);
+    return cached.data as NullToUndefined<Result>;
   } finally {
     recordGqlTiming(performance.now() - start, "miss");
   }

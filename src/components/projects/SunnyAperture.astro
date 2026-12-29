@@ -1,0 +1,68 @@
+---
+/*
+ * A lens that can be turned (src/scripts/sunny.ts). The nine blades are one triangle, turned nine times: its tip lies
+ * on a corner of the opening, its sides run along the neighbours. Moving the tips outwards opens the lens.
+ */
+import { describe, getOpening, stops, SUNNY } from "#lib/data/sunny.js";
+import styles from "./SunnyAperture.module.css";
+
+const blades = Array.from({ length: 9 }, (_, i) => i);
+---
+
+<div class={styles.lens} style={`--step:${SUNNY};--open:${getOpening(SUNNY)}`}>
+  <svg class={styles.drawing} viewBox="-200 -200 400 400" aria-hidden="true">
+    <defs>
+      <linearGradient id="lens-barrel" x2="0" y2="1">
+        <stop class={styles.metalLight} />
+        <stop class={styles.metalDark} offset="1" />
+      </linearGradient>
+      <linearGradient id="lens-blade" gradientUnits="userSpaceOnUse" x1="0" y1="-50" x2="0" y2="50">
+        <stop class={styles.bladeDark} />
+        <stop class={styles.bladeLight} offset="1" />
+      </linearGradient>
+      <radialGradient id="lens-glass">
+        <stop class={styles.glassDeep} offset="0.2" />
+        <stop class={styles.glassEdge} offset="1" />
+      </radialGradient>
+      <linearGradient id="lens-shine" x2="0.5" y2="1">
+        <stop class={styles.shine} />
+        <stop class={styles.clear} offset="0.55" />
+      </linearGradient>
+      <clipPath id="lens-opening">
+        <circle r="124"></circle>
+      </clipPath>
+    </defs>
+    <circle r="198" fill="url(#lens-barrel)"></circle>
+    <circle class={styles.grip} r="192"></circle>
+    <circle class={styles.ring} r="184"></circle>
+    <g class={styles.numbers}>
+      {stops.map(({ aperture }, i) => (
+        <g transform={`rotate(${i * 30})`}>
+          <path d="M0-181v6" />
+          <text y="-151">{aperture}</text>
+        </g>
+      ))}
+    </g>
+    <circle r="135" fill="url(#lens-barrel)"></circle>
+    <g clip-path="url(#lens-opening)">
+      <circle r="124" fill="url(#lens-glass)"></circle>
+      <g class={styles.iris}>
+        {blades.map((i) => (
+          <path class={styles.blade} style={`--i:${i}`} d="M0 0 282 102.6V-102.6Z" fill="url(#lens-blade)" />
+        ))}
+      </g>
+      <circle r="124" fill="url(#lens-shine)"></circle>
+    </g>
+    <path class={styles.mark} d="M-7-200H7L0-187Z"></path>
+  </svg>
+  <input
+    class={styles.range}
+    type="range"
+    min="0"
+    max={stops.length - 1}
+    value={SUNNY}
+    aria-label="Aperture of the Sunny16 lens"
+    aria-valuetext={describe(SUNNY)}
+    data-aperture
+  />
+</div>

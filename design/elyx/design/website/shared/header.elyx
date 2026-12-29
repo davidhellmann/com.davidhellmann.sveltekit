@@ -1,0 +1,228 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/type.elyx" as font
+import "../../system/logo.elyx" as id
+
+// Startseite: alle Punkte gleich. Unterseiten: der aktive Punkt ist dunkel, die anderen sind grau.
+export header = frame {
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  height: 100px,
+  max-width: space.page.max,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  children: [home, nav],
+
+  home = frame : id.logoFull {}
+
+  nav = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [item0, item1, item2, item3, item4],
+
+    item0 = text {
+      fill: c.t.ink,
+      contents: "Work",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    item1 = text {
+      fill: c.t.ink,
+      contents: "Projects",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    item2 = text {
+      fill: c.t.ink,
+      contents: "Blog",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    item3 = text {
+      fill: c.t.ink,
+      contents: "Photos",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    item4 = text {
+      fill: c.t.ink,
+      contents: "About",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export headerWork = frame : header {
+  top: 140px,
+
+  nav {
+    item4 {
+      fill[0].color: c.t.muted
+    }
+
+    item3 {
+      fill[0].color: c.t.muted
+    }
+
+    item2 {
+      fill[0].color: c.t.muted
+    }
+
+    item1 {
+      fill[0].color: c.t.muted
+    }
+  }
+}
+
+export headerProjects = frame : header {
+  top: 280px,
+
+  nav {
+    item4 {
+      fill[0].color: c.t.muted
+    }
+
+    item3 {
+      fill[0].color: c.t.muted
+    }
+
+    item2 {
+      fill[0].color: c.t.muted
+    }
+
+    item0 {
+      fill[0].color: c.t.muted
+    }
+  }
+}
+
+export headerBlog = frame : header {
+  top: 420px,
+
+  nav {
+    item4 {
+      fill[0].color: c.t.muted
+    }
+
+    item3 {
+      fill[0].color: c.t.muted
+    }
+
+    item1 {
+      fill[0].color: c.t.muted
+    }
+
+    item0 {
+      fill[0].color: c.t.muted
+    }
+  }
+}
+
+export headerPhotos = frame : header {
+  top: 560px,
+
+  nav {
+    item4 {
+      fill[0].color: c.t.muted
+    }
+
+    item2 {
+      fill[0].color: c.t.muted
+    }
+
+    item1 {
+      fill[0].color: c.t.muted
+    }
+
+    item0 {
+      fill[0].color: c.t.muted
+    }
+  }
+}
+
+export headerAbout = frame : header {
+  top: 700px,
+
+  nav {
+    item3 {
+      fill[0].color: c.t.muted
+    }
+
+    item2 {
+      fill[0].color: c.t.muted
+    }
+
+    item1 {
+      fill[0].color: c.t.muted
+    }
+
+    item0 {
+      fill[0].color: c.t.muted
+    }
+  }
+}
+
+export headerPhone = frame {
+  left: 0px,
+  top: 900px,
+  width: 342px,
+  height: 80px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  children: [home, toggle],
+
+  home = frame : id.logoMark {}
+
+  toggle = frame {
+    height: 44px,
+    layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+    children: [title, menuLines],
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Menu",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    menuLines = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+      children: [topLine, bottomLine],
+
+      topLine = frame {
+        width: 20px,
+        height: 1.5px,
+        fill: c.t.ink
+      }
+
+      bottomLine = frame {
+        width: 20px,
+        height: 1.5px,
+        fill: c.t.ink
+      }
+    }
+  }
+}

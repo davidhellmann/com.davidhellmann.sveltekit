@@ -1,0 +1,53 @@
+---
+/* Leads to the neighbours of an entry and back to the overview. The same on every detail page. */
+import Dock from "./Dock.astro";
+import Icon from "./Icon.astro";
+import styles from "./EntryNav.module.css";
+
+export interface Neighbour {
+  href: string;
+  title: string;
+  meta?: string;
+}
+
+interface Props {
+  /** Name of the navigation, for example "More posts". */
+  label: string;
+  /** Hangs below as a label. */
+  overview: { href: string; name: string };
+  prev?: Neighbour;
+  next?: Neighbour;
+}
+
+const { label, overview, prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class:list={["wrap", styles.nav]} aria-label={label} data-reveal>
+    <Dock class={styles.dock}>
+      <div class={styles.links}>
+        {prev && (
+          <a href={prev.href} rel="prev">
+            <Icon name="previous" size={24} />
+            <span>
+              <b>{prev.title}</b>
+              <small>{prev.meta}</small>
+            </span>
+          </a>
+        )}
+        {next && (
+          <a class={styles.next} href={next.href} rel="next">
+            <span>
+              <b>{next.title}</b>
+              <small>{next.meta}</small>
+            </span>
+            <Icon name="next" size={24} />
+          </a>
+        )}
+      </div>
+      <a slot="label" class={styles.overview} href={overview.href}>
+        {overview.name}
+      </a>
+    </Dock>
+  </nav>
+)}

@@ -1,0 +1,741 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/images/icons/fieldbook.png" as fieldbookArt
+import "resources/icons/arrow-right-outline.svg" as next
+import "../../../system/icons.elyx" as ui
+import "../../../system/devices.elyx" as devices
+import "resources/images/projects/fieldbook-ipad.jpg" as gearShot
+import "resources/images/apps/fieldbook-screenFilter.png" as libraryShot
+import "resources/images/apps/fieldbook-screenPhoto.png" as photoShot
+import "resources/icons/arrow-left-outline.svg" as prev
+
+export fieldPad = frame : surface.stageFieldbook {
+  left: 0px,
+  top: 0px,
+  width: 1296px,
+  height: space.page.stage-height,
+  overflow: .clip,
+  overrides: [
+    insert(details, after = .nil),
+    insert(controls, after = details),
+    insert(tablet, after = controls)
+  ],
+
+  details = frame {
+    left: space.gap.pad-stage,
+    top: space.gap.pad-stage,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [app, copy, disclosure],
+
+    app = frame : ui.fieldbook {}
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [appName, summary],
+
+      appName = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [title, status],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Fieldbook",
+          font-size: font.size.x4,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        status = text {
+          fill: c.t.muted,
+          contents: "Public beta",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      summary = text {
+        fill: c.t.ink,
+        contents: "Find your photos by camera,\nlens and place.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    disclosure = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [toggle, sign],
+
+      toggle = text {
+        fill: c.t.ink,
+        contents: "More about Fieldbook",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      sign = asset {
+        width: 19px,
+        height: 19px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  controls = frame {
+    left: space.gap.pad-stage,
+    bottom: space.gap.pad-stage,
+    width: 364px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [device, slider],
+
+    device = frame : surface.well {
+      width: .auto,
+      height: .auto,
+      padding-top: space.step.s-4,
+      padding-left: space.step.s-4,
+      padding-bottom: space.step.s-4,
+      padding-right: space.step.s-4,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-4,
+      overrides: [insert(tab0, after = .nil), insert(tab1, after = tab0)],
+
+      tab0 = frame {
+        width: 83px,
+        height: 36px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: 20px,
+        children: label,
+
+        label = text {
+          fill: c.t.ink,
+          contents: "iPhone",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      tab1 = frame : surface.pill {
+        width: 83px,
+        height: 36px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "iPad",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    slider = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [previous, nextView],
+
+      previous = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: prev
+        }
+      }
+
+      nextView = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  tablet = frame : devices.tablet {
+    top: space.gap.pad-stage,
+    right: space.gap.pad-stage,
+    corner-radius: 26px,
+    padding-top: 14px,
+    padding-left: 14px,
+    padding-bottom: 14px,
+    padding-right: 14px,
+    border[0].color: c.t.device-edge,
+    border[0].width: 1.6px,
+    fill[0].color: c.t.device,
+    shadow[0].drop-shadow.blur-radius: 23px,
+    shadow[0].drop-shadow.color: oklch(24.435%, 0.0375, 245.31deg, 20%),
+    shadow[0].drop-shadow.offset: [0px, 16px],
+
+    display {
+      picture {
+        fill[0].image.ref: gearShot,
+        height: 436px
+      }
+
+      width: 624px,
+      height: 436px,
+      corner-radius: 13px
+    }
+  }
+}
+
+export fieldPhone = frame : surface.stageFieldbook {
+  left: 0px,
+  top: 760px,
+  width: 1296px,
+  height: space.page.stage-height,
+  overflow: .clip,
+  overrides: [
+    insert(details, after = .nil),
+    insert(controls, after = details),
+    insert(phones, after = controls)
+  ],
+
+  details = frame {
+    left: space.gap.pad-stage,
+    top: space.gap.pad-stage,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [app, copy, disclosure],
+
+    app = frame : ui.fieldbook {}
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+      children: [appName, summary],
+
+      appName = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+        children: [title, status],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Fieldbook",
+          font-size: font.size.x4,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        status = text {
+          fill: c.t.muted,
+          contents: "Public beta",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      summary = text {
+        fill: c.t.ink,
+        contents: "Find your photos by camera,\nlens and place.",
+        font-size: font.size.xl,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.snug
+      }
+    }
+
+    disclosure = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [toggle, sign],
+
+      toggle = text {
+        fill: c.t.ink,
+        contents: "More about Fieldbook",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      sign = asset {
+        width: 19px,
+        height: 19px,
+        fill: c.t.ink,
+        contents: next
+      }
+    }
+  }
+
+  controls = frame {
+    left: space.gap.pad-stage,
+    bottom: space.gap.pad-stage,
+    width: 364px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [device, slider],
+
+    device = frame : surface.well {
+      width: .auto,
+      height: .auto,
+      padding-top: space.step.s-4,
+      padding-left: space.step.s-4,
+      padding-bottom: space.step.s-4,
+      padding-right: space.step.s-4,
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: space.step.s-4,
+      overrides: [insert(tab0, after = .nil), insert(tab1, after = tab0)],
+
+      tab0 = frame : surface.pill {
+        width: 83px,
+        height: 36px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(label, after = .nil)],
+
+        label = text {
+          fill: c.t.white,
+          contents: "iPhone",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      tab1 = frame {
+        width: 83px,
+        height: 36px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: 20px,
+        children: label,
+
+        label = text {
+          fill: c.t.ink,
+          contents: "iPad",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+    }
+
+    slider = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [previous, nextView],
+
+      previous = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: prev
+        }
+      }
+
+      nextView = frame : surface.button {
+        width: 44px,
+        height: 44px,
+        layout.stack.align-items: .center,
+        layout.stack.justify-content: .center,
+        overrides: [insert(arrow, after = .nil)],
+
+        arrow = asset {
+          width: 21px,
+          height: 21px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+
+  phones = frame {
+    top: space.gap.pad-stage,
+    right: 120px,
+    layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+    children: [library, detail],
+
+    library = frame : devices.phone {
+      corner-radius: 32px,
+      padding-top: 7px,
+      padding-left: 7px,
+      padding-bottom: 7px,
+      padding-right: 7px,
+      border[0].color: c.t.device-edge,
+      border[0].width: 1.5px,
+      fill[0].color: c.t.device,
+      shadow[0].drop-shadow.blur-radius: 21px,
+      shadow[0].drop-shadow.color: oklch(24.435%, 0.0375, 245.31deg, 20%),
+      shadow[0].drop-shadow.offset: [0px, 12px],
+
+      display {
+        picture {
+          fill[0].image.ref: libraryShot,
+          height: 450px
+        }
+
+        width: 207px,
+        height: 450px,
+        corner-radius: 26px
+      }
+    }
+
+    detail = frame : devices.phone {
+      corner-radius: 32px,
+      padding-top: 7px,
+      padding-left: 7px,
+      padding-bottom: 7px,
+      padding-right: 7px,
+      border[0].color: c.t.device-edge,
+      border[0].width: 1.5px,
+      fill[0].color: c.t.device,
+      shadow[0].drop-shadow.blur-radius: 21px,
+      shadow[0].drop-shadow.color: oklch(24.435%, 0.0375, 245.31deg, 20%),
+      shadow[0].drop-shadow.offset: [0px, 12px],
+
+      display {
+        picture {
+          fill[0].image.ref: photoShot,
+          height: 450px
+        }
+
+        width: 207px,
+        height: 450px,
+        corner-radius: 26px
+      }
+    }
+  }
+}
+
+export galleryTab = frame : surface.tabGallery {
+  left: 0px,
+  top: 1600px,
+  width: 960px,
+  height: 90px,
+  padding-top: 0px,
+  padding-left: space.step.s-24,
+  padding-bottom: 36px,
+  padding-right: space.step.s-24,
+  layout.stack.align-items: .center,
+  layout.stack.justify-content: .space-between,
+  overrides: [
+    insert(project, after = .nil),
+    insert(description, after = project)
+  ],
+
+  project = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+    children: [app, title],
+
+    app = frame : ui.gallery {
+      width: 29px,
+      height: 29px,
+      corner-radius: rad.r.small,
+
+      crop {
+        left: -27.4737px,
+        top: -24.8026px,
+        width: 787.9605px,
+        height: 738.7368px
+      }
+    }
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Best Website Gallery",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+  }
+
+  description = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+    children: [summary, open],
+
+    summary = text {
+      fill: c.t.muted,
+      contents: "Hand-picked web design inspiration since 2008.",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    open = text {
+      fill: c.t.ink,
+      contents: "+",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export primerTab = frame : surface.tabPrimer {
+  left: 0px,
+  top: 1800px,
+  width: 996px,
+  height: 90px,
+  padding-top: 0px,
+  padding-left: space.step.s-24,
+  padding-bottom: 36px,
+  padding-right: space.step.s-24,
+  layout.stack.align-items: .center,
+  layout.stack.justify-content: .space-between,
+  overrides: [
+    insert(project, after = .nil),
+    insert(description, after = project)
+  ],
+
+  project = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+    children: [app, title],
+
+    app = frame : ui.primer {
+      width: 29px,
+      height: 29px,
+      corner-radius: rad.r.small,
+
+      glyph {
+        width: 29px,
+        height: 29px
+      }
+    }
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Primer",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+  }
+
+  description = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+    children: [summary, open],
+
+    summary = text {
+      fill: c.t.muted,
+      contents: "Set the right defaults for your entries, if needed.",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    open = text {
+      fill: c.t.ink,
+      contents: "+",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export orreryTab = frame : surface.tabOrrery {
+  left: 0px,
+  top: 2000px,
+  width: 1032px,
+  height: 90px,
+  padding-top: 0px,
+  padding-left: space.step.s-24,
+  padding-bottom: 36px,
+  padding-right: space.step.s-24,
+  layout.stack.align-items: .center,
+  layout.stack.justify-content: .space-between,
+  overrides: [
+    insert(project, after = .nil),
+    insert(description, after = project)
+  ],
+
+  project = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+    children: [app, title],
+
+    app = frame : ui.orrery {
+      width: 29px,
+      height: 29px,
+      corner-radius: rad.r.small,
+
+      glyph {
+        width: 29px,
+        height: 29px
+      }
+    }
+
+    title = text {
+      fill: c.t.white,
+      contents: "Orrery",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+  }
+
+  description = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+    children: [summary, open],
+
+    summary = text {
+      fill: c.t.fieldbook-bottom,
+      contents: "A live map of your Craft CMS content model.",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    open = text {
+      fill: c.t.white,
+      contents: "+",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export sunnyTab = frame : surface.tabSunny {
+  left: 0px,
+  top: 2200px,
+  width: 1068px,
+  height: 90px,
+  padding-top: 0px,
+  padding-left: space.step.s-24,
+  padding-bottom: 36px,
+  padding-right: space.step.s-24,
+  layout.stack.align-items: .center,
+  layout.stack.justify-content: .space-between,
+  overrides: [
+    insert(project, after = .nil),
+    insert(description, after = project)
+  ],
+
+  project = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+    children: [app, title],
+
+    app = frame : ui.sunny {
+      width: 29px,
+      height: 29px,
+      corner-radius: rad.r.small
+    }
+
+    title = text {
+      fill: c.t.ink,
+      contents: "Sunny16",
+      font-size: font.size.lg,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.snug
+    }
+  }
+
+  description = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-24}},
+    children: [summary, open],
+
+    summary = text {
+      fill: c.t.muted,
+      contents: "A trusty old photo rule in your pocket.",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    open = text {
+      fill: c.t.ink,
+      contents: "+",
+      font-size: font.size.xl,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export fieldbookTab = frame : sunnyTab {
+  left: 0px,
+  top: 2400px,
+  fill[0].linear-gradient.stops[0].color: c.t.fieldbook-top,
+  fill[0].linear-gradient.stops[1].color: c.t.fieldbook-bottom,
+
+  project {
+    app {
+      fill[0].image.ref: fieldbookArt
+    }
+
+    title {
+      contents: "Fieldbook"
+    }
+  }
+
+  description {
+    summary {
+      contents: "Find your photos by camera, lens and place."
+    }
+  }
+}

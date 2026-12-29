@@ -1,0 +1,31 @@
+---
+import { getMarkdownAlternate } from "#lib/ai/markdown-alternate.js";
+import type { ContentSeo } from "#lib/types/content.js";
+import { parseSEO, toLaterPage } from "#lib/utils/parseSEO.js";
+
+interface Props {
+  /** SEOmatic containers of the entry. Without them the page only gets a title and stays out of search engines. */
+  seo?: ContentSeo["seomatic"];
+  title: string;
+  /** Number of the page in a list. */
+  page?: number;
+}
+
+const { seo, title, page = 1 } = Astro.props;
+const { seoTitle, meta, links, jsonLd } = toLaterPage(parseSEO(seo ?? {}), page);
+const markdown = seo && getMarkdownAlternate(Astro.url.pathname);
+const toScript = (item: unknown) => JSON.stringify(item).replaceAll("<", "\\u003c");
+---
+
+<title>{seoTitle || (page > 1 ? `${title}, page ${page}` : title)}</title>
+{meta.map((item) => (
+  <meta {...item} />
+))}
+{links.map((item) => (
+  <link {...item} />
+))}
+{!seo && <meta name="robots" content="noindex" />}
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+{jsonLd.map((item) => (
+  <script is:inline type="application/ld+json" set:html={toScript(item)} />
+))}

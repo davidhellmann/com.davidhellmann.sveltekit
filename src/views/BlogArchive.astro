@@ -1,0 +1,59 @@
+---
+/* One page of posts: all of them, a category or a tag. */
+import { groupByDate, type BlogTerm } from "#lib/content/blog.js";
+import { PAGE_SIZE } from "#lib/routes/archive.js";
+import type { ArchivePosition } from "#lib/routes/load-archive.js";
+import type { BlogCardEntry } from "#lib/types/content.js";
+import BlogMenu from "../components/BlogMenu.astro";
+import Pagination from "../components/Pagination.astro";
+import PostRow from "../components/PostRow.astro";
+import Sentence from "../components/Sentence.astro";
+import styles from "./BlogArchive.module.css";
+
+interface Props {
+  posts: readonly BlogCardEntry[];
+  position: ArchivePosition;
+  /** What the menu above the list offers. */
+  kind: "categories" | "tags";
+  terms: readonly BlogTerm[];
+  /** Number of all posts in the blog. */
+  postCount: number;
+  /** The word that names a category or tag. Without it the page opens with the description. */
+  word?: string;
+  description?: string | null;
+  lead?: string;
+  showCategory?: boolean;
+}
+
+const { posts, position, kind, terms, postCount, word, description, lead, showCategory } = Astro.props;
+const years = groupByDate(posts, "year");
+// These letters start with a straight stem and look indented at this size.
+const isNudged = /^[BDEFHIKLMNPR]/.test(word ?? "");
+---
+
+<div class="wrap">
+  {word ? (
+    <h1 class:list={[styles.word, isNudged && styles.nudged]}>{word}</h1>
+  ) : (
+    <Sentence description={description}>
+      <b>Blog</b>
+    </Sentence>
+  )}
+  <BlogMenu kind={kind} terms={terms} total={postCount}>
+    {lead && <p class={styles.lead}>{lead}</p>}
+  </BlogMenu>
+
+  <div class={styles.list}>
+    {years.map(({ name, entries }) => (
+      <section class={styles.year}>
+        <h2>{name}</h2>
+        <ul>
+          {entries.map((post) => (
+            <PostRow post={post} showCategory={showCategory} isFirst={posts.indexOf(post) < 3} />
+          ))}
+        </ul>
+      </section>
+    ))}
+    <Pagination {...position} pageSize={PAGE_SIZE} unit="posts" />
+  </div>
+</div>

@@ -1,0 +1,36 @@
+---
+import Button from "../components/Button.astro";
+import Sentence from "../components/Sentence.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/Notice.module.css";
+
+interface Props {
+  error?: unknown;
+}
+
+/* The CMS still prepares the page, often its pictures. The browser asks again on its own. */
+const { error } = Astro.props;
+const isBusy = error instanceof Error && error.name === "CmsBusyError";
+if (isBusy) Astro.response.headers.set("Refresh", "5");
+---
+
+<Page title={isBusy ? "One moment" : "Something went wrong"}>
+  <div class:list={["wrap", styles.notice]}>
+    <Sentence>
+      {isBusy ? (
+        <>
+          <b>One moment.</b> This page is still being prepared. It opens on its own.
+        </>
+      ) : (
+        <>
+          <b>Something went wrong.</b> It is not your fault. Please try again in a minute.
+        </>
+      )}
+    </Sentence>
+    <div class={styles.links}>
+      <Button href={`${Astro.url.pathname}${Astro.url.search}`} size="large" data-reload>
+        Try again
+      </Button>
+    </div>
+  </div>
+</Page>

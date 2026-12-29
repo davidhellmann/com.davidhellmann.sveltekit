@@ -1,0 +1,10 @@
+import "./space.elyx" as base
+
+@context(viewport="mobile")
+file {}
+
+export gapMobile = tokens : base.gap {
+  heading: base.step.s-24,
+  section: base.step.s-96,
+  pad-stage: base.step.s-24
+}

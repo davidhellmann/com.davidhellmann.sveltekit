@@ -1,0 +1,21 @@
+import "design/system/tokens/colors.elyx" as c
+import "design/system/surfaces.elyx" as surface
+import "resources/icons/pause.svg" as pause
+
+export pauseButton = frame : surface.button {
+  doc: "Pause für alles, was von selbst läuft: rund, 44 px, wie die Pfeile. Bei Bändern über beide Ränder steht er mittig darunter.",
+  left: 0px,
+  top: 0px,
+  width: 44px,
+  height: 44px,
+  layout.stack.align-items: .center,
+  layout.stack.justify-content: .center,
+  overrides: [insert(sign, after = .nil)],
+
+  sign = asset {
+    width: 20px,
+    height: 20px,
+    fill: c.t.ink,
+    contents: pause
+  }
+}

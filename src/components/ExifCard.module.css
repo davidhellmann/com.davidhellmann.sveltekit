@@ -1,0 +1,72 @@
+/*
+ * Frosted glass like the lightbox, thinner because the surface is small. The glass itself fades in: opacity on the card
+ * would let the sharp photo through on the way. One thin line between the rows, it ends before the edge.
+ */
+.card {
+  --distance: 6px;
+
+  position: absolute;
+  inset: auto var(--distance) var(--distance);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-48);
+  padding: 0 var(--space-12);
+  border-radius: calc(var(--radius-image) - var(--distance) * var(--corner-inset));
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
+  pointer-events: none;
+  translate: 0 4px;
+  transition:
+    background-color var(--time-quick),
+    backdrop-filter var(--time-quick),
+    translate var(--time-medium) var(--ease);
+}
+
+.card > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+}
+
+.card > *,
+.card::before {
+  opacity: 0;
+  transition: opacity var(--time-quick);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 50% var(--space-12) auto;
+  height: 1px;
+  background: oklch(var(--shade) / 0.12);
+}
+
+.card small {
+  color: color-mix(in oklch, var(--color-ink) 70%, var(--color-muted));
+  font-size: inherit;
+}
+
+.card b {
+  font-weight: var(--weight-medium);
+}
+
+:is(:hover, :focus-visible) > .card {
+  background-color: var(--color-frost);
+  backdrop-filter: var(--blur-frost);
+  translate: none;
+
+  > *,
+  &::before {
+    opacity: 1;
+  }
+}
+
+/* Fingers do not hover, the lightbox shows the values there. */
+@media (width <= 790px) or (hover: none) {
+  .card {
+    display: none;
+  }
+}

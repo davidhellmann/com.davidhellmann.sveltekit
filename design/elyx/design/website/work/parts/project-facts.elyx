@@ -1,0 +1,1152 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "resources/icons/calendar-outline.svg" as icalendar
+import "resources/icons/building-office-outline.svg" as ibuildingoffice
+import "resources/icons/users-outline.svg" as iusers
+import "resources/icons/face-smile-outline.svg" as ifacesmile
+import "resources/icons/globe-alt-outline.svg" as iglobealt
+import "resources/icons/pencil-outline.svg" as ipencil
+import "resources/icons/arrow-up-right-outline.svg" as toSite
+
+// Angaben zum Projekt: Farb-Etiketten mittig, darunter das Raster mit Icons.
+export colourChip = frame : surface.button {
+  doc: "Projektfarbe. Klick kopiert den Wert, das Etikett zeigt kurz Copied.",
+  left: 0px,
+  top: 0px,
+  width: .auto,
+  height: 40px,
+  corner-radius: 20px,
+  padding-left: space.step.s-12,
+  padding-right: 18px,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: 10px,
+  overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+  sign = frame {
+    width: 20px,
+    height: 20px,
+    fill: c.t.ink,
+    border: c.t.edge,
+    corner-radius: 10px
+  }
+
+  label = text {
+    fill: c.t.ink,
+    contents: "#000000",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export colourChipPhone = frame : surface.button {
+  left: 200px,
+  top: 0px,
+  width: .auto,
+  height: 36px,
+  corner-radius: 18px,
+  padding-left: 10px,
+  padding-right: 14px,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: 6px,
+  overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+  sign = frame {
+    width: 16px,
+    height: 16px,
+    fill: c.t.ink,
+    border: c.t.edge,
+    corner-radius: 8px
+  }
+
+  label = text {
+    fill: c.t.ink,
+    contents: "#000000",
+    font-size: font.size.xs,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+export fact = frame {
+  doc: "Eine Angabe. Fehlt sie in Craft, entfällt sie. Vier Angaben stehen in vier Spalten, sonst in drei.",
+  left: 0px,
+  top: 200px,
+  width: 444px,
+  layout: {stack: {item-gap: space.step.s-16}},
+  children: [sign, words],
+
+  sign = asset {
+    width: 22px,
+    height: 22px,
+    fill: c.t.muted,
+    contents: ibuildingoffice
+  }
+
+  words = frame {
+    width: 288px,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [label, value],
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Label",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    value = text {
+      width: 100%,
+      fill: c.t.ink,
+      contents: "Value",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export factSite = frame {
+  doc: "Website, immer als letzte Angabe. Öffnet in einem neuen Tab.",
+  left: 600px,
+  top: 200px,
+  width: 444px,
+  layout: {stack: {item-gap: space.step.s-16}},
+  children: [sign, words],
+
+  sign = asset {
+    width: 22px,
+    height: 22px,
+    fill: c.t.muted,
+    contents: iglobealt
+  }
+
+  words = frame {
+    width: 288px,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [label, value],
+
+    label = text {
+      fill: c.t.muted,
+      contents: "Website",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    value = frame {
+      width: .auto,
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: [name, out],
+
+      name = text {
+        fill: c.t.ink,
+        contents: "example.com",
+        font-size: font.size.base,
+        font-family: "Figtree",
+        font-style: "Medium",
+        line-height: font.leading.text,
+        letter-spacing: font.tracking.text
+      }
+
+      out = asset {
+        width: 14px,
+        height: 14px,
+        fill: c.t.ink,
+        contents: toSite
+      }
+    }
+  }
+}
+
+export factsLeipzig = frame {
+  left: 0px,
+  top: 400px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [colours, grid],
+
+  colours = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-8
+      }
+    },
+    children: line0,
+
+    line0 = frame {
+      width: .auto,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [chip0, chip1, chip2],
+
+      chip0 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(63.11%, 0.2546, 22.82deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#FF0037"
+        }
+      }
+
+      chip1 = frame : colourChip {
+        sign {
+          fill[0].color: .white,
+          border[0].color: c.t.dot
+        }
+
+        label {
+          contents: "#FFFFFF"
+        }
+      }
+
+      chip2 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(18.76%, 0.0591, 259.2deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#03122D"
+        }
+      }
+    }
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [row0, row3],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: [fact0, fact1, fact2],
+
+      fact0 = frame : fact {
+        width: 444px,
+
+        words {
+          width: 406px,
+
+          label {
+            contents: "Client"
+          }
+
+          value {
+            contents: "RB Leipzig"
+          }
+        }
+
+        sign {
+          contents: ibuildingoffice
+        }
+      }
+
+      fact1 = frame : fact {
+        width: 444px,
+
+        words {
+          width: 406px,
+
+          label {
+            contents: "Made at"
+          }
+
+          value {
+            contents: "Red Bull Creative"
+          }
+        }
+
+        sign {
+          contents: iusers
+        }
+      }
+
+      fact2 = frame : fact {
+        width: 444px,
+
+        words {
+          width: 406px,
+
+          label {
+            contents: "With"
+          }
+
+          value {
+            contents: "Matthias, Stefan, Roland"
+          }
+        }
+
+        sign {
+          contents: ifacesmile
+        }
+      }
+    }
+
+    row3 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: [fact3, fact4, fact5],
+
+      fact3 = frame : fact {
+        width: 444px,
+
+        words {
+          width: 406px,
+
+          label {
+            contents: "My part"
+          }
+
+          value {
+            contents: "Design, Frontend Development, UX"
+          }
+        }
+
+        sign {
+          contents: ipencil
+        }
+      }
+
+      fact4 = frame : fact {
+        width: 444px,
+
+        words {
+          width: 406px,
+
+          label {
+            contents: "Year"
+          }
+
+          value {
+            contents: "2017"
+          }
+        }
+
+        sign {
+          contents: icalendar
+        }
+      }
+
+      fact5 = frame : factSite {
+        width: 444px,
+
+        words {
+          width: 406px,
+
+          value {
+            name {
+              contents: "rbleipzig.com"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export factsLeipzigLaptop = frame {
+  left: 0px,
+  top: 800px,
+  width: 1296px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [colours, grid],
+
+  colours = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-8
+      }
+    },
+    children: line0,
+
+    line0 = frame {
+      width: .auto,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [chip0, chip1, chip2],
+
+      chip0 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(63.11%, 0.2546, 22.82deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#FF0037"
+        }
+      }
+
+      chip1 = frame : colourChip {
+        sign {
+          fill[0].color: .white,
+          border[0].color: c.t.dot
+        }
+
+        label {
+          contents: "#FFFFFF"
+        }
+      }
+
+      chip2 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(18.76%, 0.0591, 259.2deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#03122D"
+        }
+      }
+    }
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: [row0, row3],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: [fact0, fact1, fact2],
+
+      fact0 = frame : fact {
+        width: 416px,
+
+        words {
+          width: 378px,
+
+          label {
+            contents: "Client"
+          }
+
+          value {
+            contents: "RB Leipzig"
+          }
+        }
+
+        sign {
+          contents: ibuildingoffice
+        }
+      }
+
+      fact1 = frame : fact {
+        width: 416px,
+
+        words {
+          width: 378px,
+
+          label {
+            contents: "Made at"
+          }
+
+          value {
+            contents: "Red Bull Creative"
+          }
+        }
+
+        sign {
+          contents: iusers
+        }
+      }
+
+      fact2 = frame : fact {
+        width: 416px,
+
+        words {
+          width: 378px,
+
+          label {
+            contents: "With"
+          }
+
+          value {
+            contents: "Matthias, Stefan, Roland"
+          }
+        }
+
+        sign {
+          contents: ifacesmile
+        }
+      }
+    }
+
+    row3 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: [fact3, fact4, fact5],
+
+      fact3 = frame : fact {
+        width: 416px,
+
+        words {
+          width: 378px,
+
+          label {
+            contents: "My part"
+          }
+
+          value {
+            contents: "Design, Frontend Development, UX"
+          }
+        }
+
+        sign {
+          contents: ipencil
+        }
+      }
+
+      fact4 = frame : fact {
+        width: 416px,
+
+        words {
+          width: 378px,
+
+          label {
+            contents: "Year"
+          }
+
+          value {
+            contents: "2017"
+          }
+        }
+
+        sign {
+          contents: icalendar
+        }
+      }
+
+      fact5 = frame : factSite {
+        width: 416px,
+
+        words {
+          width: 378px,
+
+          value {
+            name {
+              contents: "rbleipzig.com"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export factsLeipzigPhone = frame {
+  left: 0px,
+  top: 2000px,
+  width: 342px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+  children: [colours, grid],
+
+  colours = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-8
+      }
+    },
+    children: line0,
+
+    line0 = frame {
+      width: .auto,
+      layout: {stack: {item-gap: 6px}},
+      children: [chip0, chip1, chip2],
+
+      chip0 = frame : colourChipPhone {
+        sign {
+          fill[0].color: oklch(63.11%, 0.2546, 22.82deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#FF0037"
+        }
+      }
+
+      chip1 = frame : colourChipPhone {
+        sign {
+          fill[0].color: .white,
+          border[0].color: c.t.dot
+        }
+
+        label {
+          contents: "#FFFFFF"
+        }
+      }
+
+      chip2 = frame : colourChipPhone {
+        sign {
+          fill[0].color: oklch(18.76%, 0.0591, 259.2deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#03122D"
+        }
+      }
+    }
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+    children: [row0, row1, row2, row3, row4, row5],
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: fact0,
+
+      fact0 = frame : fact {
+        width: 342px,
+
+        words {
+          width: 304px,
+
+          label {
+            contents: "Client"
+          }
+
+          value {
+            contents: "RB Leipzig"
+          }
+        }
+
+        sign {
+          contents: ibuildingoffice
+        }
+      }
+    }
+
+    row1 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: fact1,
+
+      fact1 = frame : fact {
+        width: 342px,
+
+        words {
+          width: 304px,
+
+          label {
+            contents: "Made at"
+          }
+
+          value {
+            contents: "Red Bull Creative"
+          }
+        }
+
+        sign {
+          contents: iusers
+        }
+      }
+    }
+
+    row2 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: fact2,
+
+      fact2 = frame : fact {
+        width: 342px,
+
+        words {
+          width: 304px,
+
+          label {
+            contents: "With"
+          }
+
+          value {
+            contents: "Matthias, Stefan, Roland"
+          }
+        }
+
+        sign {
+          contents: ifacesmile
+        }
+      }
+    }
+
+    row3 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: fact3,
+
+      fact3 = frame : fact {
+        width: 342px,
+
+        words {
+          width: 304px,
+
+          label {
+            contents: "My part"
+          }
+
+          value {
+            contents: "Design, Frontend Development, UX"
+          }
+        }
+
+        sign {
+          contents: ipencil
+        }
+      }
+    }
+
+    row4 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: fact4,
+
+      fact4 = frame : fact {
+        width: 342px,
+
+        words {
+          width: 304px,
+
+          label {
+            contents: "Year"
+          }
+
+          value {
+            contents: "2017"
+          }
+        }
+
+        sign {
+          contents: icalendar
+        }
+      }
+    }
+
+    row5 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: fact5,
+
+      fact5 = frame : factSite {
+        width: 342px,
+
+        words {
+          width: 304px,
+
+          value {
+            name {
+              contents: "rbleipzig.com"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export factsHome = frame {
+  left: 0px,
+  top: 1200px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [colours, grid],
+
+  colours = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-8
+      }
+    },
+    children: line0,
+
+    line0 = frame {
+      width: .auto,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [chip0, chip1, chip2, chip3, chip4, chip5],
+
+      chip0 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(78.9601%, 0.1622, 83.2468deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#ECAF00"
+        }
+      }
+
+      chip1 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(96.12%, 0, 0deg),
+          border[0].color: c.t.dot
+        }
+
+        label {
+          contents: "#F2F2F2"
+        }
+      }
+
+      chip2 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(27.76%, 0.0373, 70.34deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#342513"
+        }
+      }
+
+      chip3 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(69.95%, 0.0289, 241.34deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#8FA1AF"
+        }
+      }
+
+      chip4 = frame : colourChip {
+        sign {
+          fill[0].color: .white,
+          border[0].color: c.t.dot
+        }
+
+        label {
+          contents: "#FFFFFF"
+        }
+      }
+
+      chip5 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(32.11%, 0, 0deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#333333"
+        }
+      }
+    }
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: row0,
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: [fact0, fact1, fact2, fact3],
+
+      fact0 = frame : fact {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          label {
+            contents: "Client"
+          }
+
+          value {
+            contents: "Home on Earth"
+          }
+        }
+
+        sign {
+          contents: ibuildingoffice
+        }
+      }
+
+      fact1 = frame : fact {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          label {
+            contents: "My part"
+          }
+
+          value {
+            contents: "Design, Frontend Development, UX"
+          }
+        }
+
+        sign {
+          contents: ipencil
+        }
+      }
+
+      fact2 = frame : fact {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          label {
+            contents: "Year"
+          }
+
+          value {
+            contents: "2013"
+          }
+        }
+
+        sign {
+          contents: icalendar
+        }
+      }
+
+      fact3 = frame : factSite {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          value {
+            name {
+              contents: "homeonearth.com"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export factsStempelwiese = frame {
+  doc: "Acht Farben, das meiste, was es gibt. Bis neun passen in eine Zeile.",
+  left: 0px,
+  top: 1600px,
+  width: 1380px,
+  layout: {stack: {direction: .column, item-gap: space.step.s-48}},
+  children: [colours, grid],
+
+  colours = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.step.s-8
+      }
+    },
+    children: line0,
+
+    line0 = frame {
+      width: .auto,
+      layout: {stack: {item-gap: space.step.s-8}},
+      children: [chip0, chip1, chip2, chip3, chip4, chip5, chip6, chip7],
+
+      chip0 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(60.44%, 0.1666, 8.69deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#D04D6D"
+        }
+      }
+
+      chip1 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(98.1%, 0.0093, 99.9799deg),
+          border[0].color: c.t.dot
+        }
+
+        label {
+          contents: "#FAF9F2"
+        }
+      }
+
+      chip2 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(83.93%, 0.0817, 15.17deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#FBB5B9"
+        }
+      }
+
+      chip3 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(85.92%, 0.0621, 17.2deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#F7C1C2"
+        }
+      }
+
+      chip4 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(84.47%, 0.0494, 188.23deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#A8D7D2"
+        }
+      }
+
+      chip5 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(54.87%, 0.0743, 216.21deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#367C8D"
+        }
+      }
+
+      chip6 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(91.74%, 0.019, 96.88deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#E7E4D6"
+        }
+      }
+
+      chip7 = frame : colourChip {
+        sign {
+          fill[0].color: oklch(31.9%, 0.0231, 44.39deg),
+          border[0].color: c.t.edge
+        }
+
+        label {
+          contents: "#3D2F29"
+        }
+      }
+    }
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: space.step.s-32}},
+    children: row0,
+
+    row0 = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 24px}},
+      children: [fact0, fact1, fact2, fact3],
+
+      fact0 = frame : fact {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          label {
+            contents: "Client"
+          }
+
+          value {
+            contents: "Stempelwiese"
+          }
+        }
+
+        sign {
+          contents: ibuildingoffice
+        }
+      }
+
+      fact1 = frame : fact {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          label {
+            contents: "My part"
+          }
+
+          value {
+            contents: "Design, Frontend Development, UX"
+          }
+        }
+
+        sign {
+          contents: ipencil
+        }
+      }
+
+      fact2 = frame : fact {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          label {
+            contents: "Year"
+          }
+
+          value {
+            contents: "2011"
+          }
+        }
+
+        sign {
+          contents: icalendar
+        }
+      }
+
+      fact3 = frame : factSite {
+        width: 327px,
+
+        words {
+          width: 289px,
+
+          value {
+            name {
+              contents: "stempelwiese.de"
+            }
+          }
+        }
+      }
+    }
+  }
+}

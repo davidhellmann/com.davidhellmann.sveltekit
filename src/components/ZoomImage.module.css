@@ -1,0 +1,11 @@
+.zoom {
+  position: relative;
+  display: block;
+  overflow: clip;
+  background: var(--color-mist);
+  cursor: zoom-in;
+}
+
+.zoom img {
+  width: 100%;
+}

@@ -1,0 +1,26 @@
+---
+/* `/photos/2` is a page of the list, everything else is a gallery. */
+import { getGalleryTitle } from "#lib/content/photos.js";
+import { getPhotoGallery } from "#lib/graphql/cms-content.js";
+import { isPageParam } from "#lib/routes/archive.js";
+import { loadPhotosPage } from "#lib/routes/load-photos.js";
+import Page from "../../layouts/Page.astro";
+import PhotoGallery from "../../views/PhotoGallery.astro";
+import PhotosPage from "../../views/PhotosPage.astro";
+
+const { slug = "" } = Astro.params;
+const { preview } = Astro.locals;
+
+const list = isPageParam(slug) ? await loadPhotosPage(slug, preview) : undefined;
+if (list && "redirect" in list) return Astro.redirect(...list.redirect);
+
+const gallery = isPageParam(slug) ? undefined : await getPhotoGallery(slug, preview);
+if (!list && !gallery) return new Response(null, { status: 404 });
+---
+
+{list && <PhotosPage {...list} />}
+{gallery && (
+  <Page title={getGalleryTitle(gallery.title)} seo={gallery.seomatic}>
+    <PhotoGallery gallery={gallery} />
+  </Page>
+)}

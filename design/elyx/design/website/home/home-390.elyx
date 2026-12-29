@@ -1,0 +1,647 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "resources/images/ink/david.png" as davidInk
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/covers/fanatic.jpg" as surf
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "../../system/tokens/radius.elyx" as rad
+import "../../system/tokens/type.elyx" as font
+import "../../system/surfaces.elyx" as surface
+import "./parts/intro-blog.elyx" as blocks
+import "./parts/photos.elyx" as strip
+import "../shared/footer.elyx" as chrome
+import "../shared/header.elyx" as bar
+import "./parts/project-tiles.elyx" as tiles
+
+@with-context(viewport="mobile")
+file {}
+
+HomePhone = frame {
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.dark,
+  overflow: .clip,
+  children: [page, footer],
+
+  page = frame {
+    width: 390px,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: space.gap.section
+      }
+    },
+    fill: c.t.paper,
+    corner-radius: [0px, 0px, rad.r.tab, rad.r.tab],
+    corner-smoothing: 1,
+    padding-bottom: space.gap.section,
+    children: [top, work, photos, profile, blog],
+
+    top = frame {
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: space.step.s-32
+        }
+      },
+      children: [header, intro, projects],
+
+      header = frame : bar.headerPhone {}
+
+      intro = frame : blocks.introPhone {}
+
+      projects = frame : tiles.phone {}
+    }
+
+    work = frame {
+      layout: {stack: {direction: .column, item-gap: space.gap.heading}},
+      children: [heading, entries],
+
+      heading = frame {
+        width: 342px,
+        layout: {stack: {justify-content: .space-between, align-items: .center}},
+        children: [title, more],
+
+        title = text {
+          fill: c.t.ink,
+          contents: "Client work",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight
+        }
+
+        more = frame {
+          layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+          children: [label, arrow],
+
+          label = text {
+            fill: c.t.ink,
+            contents: "All work",
+            font-size: font.size.sm,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          arrow = asset {
+            width: 18px,
+            height: 18px,
+            fill: c.t.ink,
+            contents: next
+          }
+        }
+      }
+
+      entries = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+        children: [
+          entry1,
+          hairline1,
+          entry0,
+          hairline2,
+          entry2,
+          hairline3,
+          entry3,
+          hairline4,
+          entry4
+        ],
+
+        hairline1 = frame {
+          width: 342px,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        hairline2 = frame {
+          width: 342px,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        hairline3 = frame {
+          width: 342px,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        hairline4 = frame {
+          width: 342px,
+          height: 1px,
+          fill: c.t.line
+        }
+
+        entry1 = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: button,
+
+          button = frame {
+            width: 342px,
+            layout: {
+              stack: {justify-content: .space-between, align-items: .center}
+            },
+            children: [title, toggle],
+
+            title = frame {
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [year, name],
+
+              year = text {
+                fill: c.t.muted,
+                contents: "2017",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+
+              name = text {
+                width: 282px,
+                fill: c.t.ink,
+                contents: "RB Leipzig",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.snug
+              }
+            }
+
+            toggle = frame : surface.button {
+              width: 44px,
+              height: 44px,
+              layout.stack.align-items: .center,
+              layout.stack.justify-content: .center,
+              overrides: [insert(sign, after = .nil)],
+
+              sign = text {
+                fill: c.t.ink,
+                contents: "+",
+                font-size: font.size.xl,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+
+        entry0 = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: [button, fanatic, info],
+
+          button = frame {
+            width: 342px,
+            layout: {
+              stack: {justify-content: .space-between, align-items: .center}
+            },
+            children: [title, toggle],
+
+            title = frame {
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [year, name],
+
+              year = text {
+                fill: c.t.muted,
+                contents: "2016",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+
+              name = text {
+                width: 282px,
+                fill: c.t.ink,
+                contents: "Fanatic",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.snug
+              }
+            }
+
+            toggle = frame : surface.button {
+              width: 44px,
+              height: 44px,
+              layout.stack.align-items: .center,
+              layout.stack.justify-content: .center,
+              overrides: [insert(sign, after = .nil)],
+
+              sign = text {
+                fill: c.t.ink,
+                contents: "−",
+                font-size: font.size.xl,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+
+          fanatic = frame : surface.window {
+            width: .auto,
+            height: .auto,
+            overflow: .clip,
+            layout.stack.direction: .column,
+            overrides: [
+              insert(bar, after = .nil),
+              insert(viewport, after = bar)
+            ],
+
+            bar = frame {
+              width: 342px,
+              height: 19px,
+              layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+              fill: c.t.mist,
+              padding: [0px, 9px],
+              children: [leftDot, middleDot, rightDot],
+
+              leftDot = frame {
+                width: 5px,
+                height: 5px,
+                fill: c.t.dot,
+                corner-radius: 2.5px
+              }
+
+              middleDot = frame {
+                width: 5px,
+                height: 5px,
+                fill: c.t.dot,
+                corner-radius: 2.5px
+              }
+
+              rightDot = frame {
+                width: 5px,
+                height: 5px,
+                fill: c.t.dot,
+                corner-radius: 2.5px
+              }
+            }
+
+            viewport = frame {
+              width: 342px,
+              height: 214px,
+              overflow: .clip,
+              children: screen,
+
+              screen = frame {
+                left: 0px,
+                top: 0px,
+                width: 342px,
+                height: 214px,
+                fill: {image: {ref: surf}}
+              }
+            }
+          }
+
+          info = frame {
+            layout: {stack: {direction: .column, item-gap: space.step.s-8}},
+            children: [fact0, fact1, detail],
+
+            fact0 = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [key, value],
+
+              key = text {
+                width: 77px,
+                fill: c.t.muted,
+                contents: "Client",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.loose,
+                letter-spacing: font.tracking.text
+              }
+
+              value = text {
+                fill: c.t.ink,
+                contents: "Boards & More GmbH",
+                font-size: font.size.base,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+
+            fact1 = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              children: [key, value],
+
+              key = text {
+                width: 77px,
+                fill: c.t.muted,
+                contents: "Agency",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.loose,
+                letter-spacing: font.tracking.text
+              }
+
+              value = text {
+                fill: c.t.ink,
+                contents: "Fork Unstable Media",
+                font-size: font.size.base,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+
+            detail = frame {
+              layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+              padding-top: 7px,
+              children: [label, arrow],
+
+              label = text {
+                fill: c.t.ink,
+                contents: "View project",
+                font-size: font.size.base,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+
+              arrow = asset {
+                width: 19px,
+                height: 19px,
+                fill: c.t.ink,
+                contents: next
+              }
+            }
+          }
+        }
+
+        entry2 = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: button,
+
+          button = frame {
+            width: 342px,
+            layout: {
+              stack: {justify-content: .space-between, align-items: .center}
+            },
+            children: [title, toggle],
+
+            title = frame {
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [year, name],
+
+              year = text {
+                fill: c.t.muted,
+                contents: "2016",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+
+              name = text {
+                width: 282px,
+                fill: c.t.ink,
+                contents: "Auto Raum Zeit Salzburg",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.snug
+              }
+            }
+
+            toggle = frame : surface.button {
+              width: 44px,
+              height: 44px,
+              layout.stack.align-items: .center,
+              layout.stack.justify-content: .center,
+              overrides: [insert(sign, after = .nil)],
+
+              sign = text {
+                fill: c.t.ink,
+                contents: "+",
+                font-size: font.size.xl,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+
+        entry3 = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: button,
+
+          button = frame {
+            width: 342px,
+            layout: {
+              stack: {justify-content: .space-between, align-items: .center}
+            },
+            children: [title, toggle],
+
+            title = frame {
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [year, name],
+
+              year = text {
+                fill: c.t.muted,
+                contents: "2016",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+
+              name = text {
+                width: 282px,
+                fill: c.t.ink,
+                contents: "Red Bull World",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.snug
+              }
+            }
+
+            toggle = frame : surface.button {
+              width: 44px,
+              height: 44px,
+              layout.stack.align-items: .center,
+              layout.stack.justify-content: .center,
+              overrides: [insert(sign, after = .nil)],
+
+              sign = text {
+                fill: c.t.ink,
+                contents: "+",
+                font-size: font.size.xl,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+
+        entry4 = frame {
+          layout: {stack: {direction: .column, item-gap: space.step.s-16}},
+          children: button,
+
+          button = frame {
+            width: 342px,
+            layout: {
+              stack: {justify-content: .space-between, align-items: .center}
+            },
+            children: [title, toggle],
+
+            title = frame {
+              layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+              children: [year, name],
+
+              year = text {
+                fill: c.t.muted,
+                contents: "2016",
+                font-size: font.size.sm,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+
+              name = text {
+                width: 282px,
+                fill: c.t.ink,
+                contents: "Hospitality — Die Roten Bullen",
+                font-size: font.size.lg,
+                font-family: "Figtree",
+                font-style: "Medium",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.snug
+              }
+            }
+
+            toggle = frame : surface.button {
+              width: 44px,
+              height: 44px,
+              layout.stack.align-items: .center,
+              layout.stack.justify-content: .center,
+              overrides: [insert(sign, after = .nil)],
+
+              sign = text {
+                fill: c.t.ink,
+                contents: "+",
+                font-size: font.size.xl,
+                font-family: "Figtree",
+                font-style: "Regular",
+                line-height: font.leading.text,
+                letter-spacing: font.tracking.text
+              }
+            }
+          }
+        }
+      }
+    }
+
+    photos = frame : strip.photosPhone {
+      doc: "Zwei Reihen laufen langsam gegeneinander. Hover, Fokus und Pause halten beide an. Die Pfeile schieben jede Reihe um eine Karte. Jede Karte öffnet ihre Galerie."
+    }
+
+    profile = frame {
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: space.step.s-16
+        }
+      },
+      children: [portrait, about],
+
+      portrait = frame {
+        width: 144px,
+        height: 169px,
+        fill: {image: {ref: davidInk}}
+      }
+
+      about = frame {
+        layout: {
+          stack: {
+            direction: .column,
+            align-items: .center,
+            item-gap: space.step.s-16
+          }
+        },
+        children: [intro, job, more],
+
+        intro = text {
+          width: 342px,
+          fill: c.t.ink,
+          contents: "I’m a self-taught designer and developer from Germany with over 20 years of experience.",
+          font-size: font.size.x2,
+          font-family: "Figtree",
+          font-style: "SemiBold",
+          line-height: font.leading.tight,
+          letter-spacing: font.tracking.tight,
+          align: .center
+        }
+
+        job = text {
+          width: 342px,
+          fill: c.t.muted,
+          contents: "I work at Dynatrace as a Senior Web Developer & Design Manager. Before that I was at Fredmansky, Red Bull Creative, Fork and nexum.",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.loose,
+          letter-spacing: font.tracking.text,
+          align: .center
+        }
+
+        more = frame {
+          layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+          children: [label, arrow],
+
+          label = text {
+            fill: c.t.ink,
+            contents: "About me",
+            font-size: font.size.base,
+            font-family: "Figtree",
+            font-style: "Medium",
+            line-height: font.leading.text,
+            letter-spacing: font.tracking.text
+          }
+
+          arrow = asset {
+            width: 19px,
+            height: 19px,
+            fill: c.t.ink,
+            contents: next
+          }
+        }
+      }
+    }
+
+    blog = frame : blocks.blogPhone {}
+  }
+
+  footer = frame : chrome.footerPhone {}
+}

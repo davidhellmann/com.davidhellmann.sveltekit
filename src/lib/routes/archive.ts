@@ -1,77 +1,37 @@
-type BaseRouteParams = {
-  page?: string;
-  slug?: string;
+/** Entries per page, the same for posts and photos. */
+export const PAGE_SIZE = 24;
+
+/** Reads the page number of an address. No number means the first page, anything but a positive number is not a page.
+ * Five digits are more than any list will ever have, and Craft breaks on numbers that are too large. */
+export const parsePage = (param: string | undefined): number | undefined => {
+  if (param === undefined) return 1;
+  return /^[1-9]\d{0,3}$/.test(param) ? Number(param) : undefined;
 };
 
-type ArchiveWindow<T> = {
-  entries: T[];
-  entryCount: number;
-  offset: number;
+export const isPageParam = (param: string | undefined): boolean => /^\d+$/.test(param ?? "");
+
+export const getWindow = (page: number) => ({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE });
+
+type ArchiveRequest = {
+  /** The page as it stands in the address. */
+  param: string | undefined;
   page: number;
-  totalPages: number;
+  total: number;
+  /** Address of the first page. */
+  path: string;
 };
 
-export const getTotalPages = (entryCount: number, limit: number): number => {
-  if (limit <= 0) {
-    throw new Error("Archive page limit must be greater than 0.");
-  }
+/** `/blog/1` belongs to `/blog`, and a page behind the last one leads to the last one. */
+export const getArchiveRedirect = ({
+  param,
+  page,
+  total,
+  path
+}: ArchiveRequest): [path: string, status: 301 | 307] | undefined => {
+  if (page === 1 && param !== undefined) return [path, 301];
 
-  return Math.ceil(entryCount / limit);
+  const totalPages = getTotalPages(total);
+  if (totalPages > 0 && page > totalPages) return [totalPages === 1 ? path : `${path}/${totalPages}`, 307];
 };
 
-export const parseArchivePage = (page: string | undefined): number => {
-  const parsedPage = page ? Number.parseInt(page, 10) : 1;
-  return Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
-};
-
-export const getPagedArchiveRoutes = <TParams extends BaseRouteParams>(
-  totalPages: number,
-  params?: Omit<TParams, "page">
-): TParams[] => {
-  const routes: TParams[] = [];
-
-  for (let i = 1; i <= totalPages; i++) {
-    if (i === 1) {
-      routes.push({ ...params, page: undefined } as TParams);
-      routes.push({ ...params, page: "1" } as TParams);
-    } else {
-      routes.push({ ...params, page: i.toString() } as TParams);
-    }
-  }
-
-  return routes;
-};
-
-export const getArchiveWindow = <T>(allEntries: T[], page: number, limit: number): ArchiveWindow<T> => {
-  const entryCount = allEntries.length;
-  const totalPages = getTotalPages(entryCount, limit);
-  const offset = (page - 1) * limit;
-
-  return {
-    entries: allEntries.slice(offset, offset + limit),
-    entryCount,
-    offset,
-    page,
-    totalPages
-  };
-};
-
-export const getCanonicalFirstPageRedirect = (
-  page: number,
-  pageParam: string | undefined,
-  canonicalPath: string | undefined
-): string | undefined => {
-  if (page === 1 && pageParam === "1" && canonicalPath) {
-    return canonicalPath;
-  }
-};
-
-export const getOutOfRangeRedirect = (
-  page: number,
-  totalPages: number,
-  canonicalPath: string | undefined
-): string | undefined => {
-  if (totalPages > 0 && page > totalPages && canonicalPath) {
-    return `${canonicalPath}/${totalPages}`;
-  }
-};
+export const getTotalPages = (total: number): number => Math.ceil(total / PAGE_SIZE);

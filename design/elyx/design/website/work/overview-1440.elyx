@@ -1,0 +1,16 @@
+import "../../system/tokens/type.elyx" as font
+import "./overview-1728.elyx" as large
+
+WorkOverviewLaptop = frame : large.WorkOverview {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+
+  page {
+    opener {
+      title {
+        font-size: font.size.sentence-laptop
+      }
+    }
+  }
+}

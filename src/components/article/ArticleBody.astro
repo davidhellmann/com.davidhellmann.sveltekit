@@ -1,0 +1,80 @@
+---
+/* The content of posts and simple pages, block by block. */
+import type { ArticleBlock } from "#lib/content/article.js";
+import Button from "../Button.astro";
+import ZoomImage from "../ZoomImage.astro";
+import CodeBlock from "./CodeBlock.astro";
+import styles from "./ArticleBody.module.css";
+
+interface Props {
+  blocks: readonly ArticleBlock[];
+}
+
+const { blocks } = Astro.props;
+const hasCode = blocks.some(({ type }) => type === "code");
+const isExternal = (url: string) => /^https?:/.test(url) && !url.includes("//davidhellmann.com");
+const getSizes = (share: number) => `(width <= 1180px) ${Math.ceil(95 * share)}vw, ${Math.ceil(1050 * share)}px`;
+---
+
+{hasCode && <script is:inline>
+  /* Before anything is painted, so dark code never flashes. The rest is in src/scripts/code-theme.ts */
+  try {
+    const mode = localStorage.codeTheme;
+    const hour = new Date().getHours();
+    const { dataset } = document.documentElement;
+    if (mode === "dark" || mode === "auto") dataset.codeMode = mode;
+    if (mode === "dark" || (mode === "auto" && (hour >= 20 || hour < 7))) dataset.code = "dark";
+  } catch {
+    /* Storage is blocked: code stays light. */
+  }
+</script>}
+<div class={styles.body}>
+  {blocks.map((block) => {
+    switch (block.type) {
+      case "text":
+        return <div class={styles.prose} set:html={block.html} />;
+      case "code":
+        return <CodeBlock {...block} />;
+      case "images":
+        return (
+          <div class={styles.images}>
+            {block.rows.map((row) => (
+              <div
+                class={styles.row}
+                style={`grid-template-columns:${row.map(({ share }) => `${(share * 100).toFixed(3)}fr`).join(" ")}`}
+                data-reveal
+              >
+                {row.map(({ image, share }) => (
+                  <ZoomImage class={styles.image} image={image} sizes={getSizes(share)} caption={image.caption} />
+                ))}
+              </div>
+            ))}
+          </div>
+        );
+      case "quote":
+        return (
+          <figure class={styles.quote} data-reveal>
+            <blockquote>{block.quote}</blockquote>
+            {block.source && (
+              <figcaption>{block.url ? <a href={block.url}>{block.source}</a> : block.source}</figcaption>
+            )}
+          </figure>
+        );
+      case "cta":
+        return (
+          <div class={styles.cta} data-reveal>
+            {block.headline && <h2>{block.headline}</h2>}
+            {block.description && <Fragment set:html={block.description} />}
+            <div class={styles.links}>
+              {block.links.map(({ url, text }) => (
+                <Button href={url} size="large" icon={isExternal(url) ? "out" : "next"}>
+                  {text}
+                </Button>
+              ))}
+            </div>
+          </div>
+        );
+    }
+  })}
+  <slot />
+</div>

@@ -1,0 +1,68 @@
+---
+/* The list of galleries. `/photos` and `/photos/2` share it. */
+import { groupByDate } from "#lib/content/blog.js";
+import { getImages } from "#lib/content/images.js";
+import { getGalleryTitle } from "#lib/content/photos.js";
+import { PAGE_SIZE } from "#lib/routes/archive.js";
+import type { loadPhotosPage } from "#lib/routes/load-photos.js";
+import { formatDate, toIsoDate } from "#lib/utils/date.js";
+import Asset from "../components/Asset.astro";
+import Pagination from "../components/Pagination.astro";
+import Sentence from "../components/Sentence.astro";
+import Page from "../layouts/Page.astro";
+import styles from "./PhotosPage.module.css";
+
+type Props = Extract<Awaited<ReturnType<typeof loadPhotosPage>>, { data: unknown }>;
+
+const { data, position } = Astro.props;
+const years = groupByDate(data.entries, "year").map(({ name, entries }) => ({
+  name,
+  months: groupByDate(entries, "month")
+}));
+---
+
+<Page title="Photos" seo={data.entry.seomatic} page={position.page}>
+  <div class="wrap">
+    <Sentence description={data.entry.description}>
+      <b>Photos</b>
+    </Sentence>
+    <div class={styles.list}>
+      {years.map(({ name: year, months }) => (
+        <section class={styles.year}>
+          <h2>{year}</h2>
+          <div class={styles.months}>
+            {months.map(({ name: month, entries }) => (
+              <section class={styles.month}>
+                <h3>{month}</h3>
+                <ul>
+                  {entries.map((gallery) => (
+                    <li data-reveal>
+                      <a href={`/${gallery.uri}`}>
+                        <b class={styles.title}>{getGalleryTitle(gallery.title)}</b>
+                        <span class={styles.meta}>
+                          <time datetime={toIsoDate(gallery.postDate)}>{formatDate(gallery.postDate, "dayMonth")}</time>
+                          <span>{gallery.archiveImages?.length ?? 0} photos</span>
+                        </span>
+                        <span class={styles.images}>
+                          {getImages(gallery.previewImages).map((image) => (
+                            <Asset
+                              image={image}
+                              sizes="(width <= 790px) 24vw, 240px"
+                              isFirst={data.entries.indexOf(gallery) < 2}
+                              alt=""
+                            />
+                          ))}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <Pagination {...position} pageSize={PAGE_SIZE} unit="galleries" />
+  </div>
+</Page>

@@ -1,0 +1,97 @@
+---
+import { detectLanguage, toArticle } from "#lib/content/article.js";
+import type { BlogSingleEntry } from "#lib/types/content.js";
+import { formatDate, toIsoDate } from "#lib/utils/date.js";
+import ArticleBody from "../components/article/ArticleBody.astro";
+import Outline from "../components/article/Outline.astro";
+import BackLink from "../components/BackLink.astro";
+import EntryNav from "../components/EntryNav.astro";
+import Headline from "../components/Headline.astro";
+import Icon from "../components/Icon.astro";
+import Lightbox from "../components/Lightbox.astro";
+import styles from "./BlogPost.module.css";
+
+interface Props {
+  post: BlogSingleEntry;
+}
+
+const { post } = Astro.props;
+const { blocks, outline } = toArticle(post.contentBuilder);
+const title = post.customTitle || post.title || "";
+const language = detectLanguage(blocks, title);
+const category = post.category?.[0];
+const topics = (post.topics ?? []).filter((topic) => topic?.slug);
+const date = { text: formatDate(post.postDate), iso: toIsoDate(post.postDate) };
+const outlineRows = outline.reduce((sum, { children }) => sum + 1 + children.length, 0);
+
+const toNeighbour = (entry: BlogSingleEntry["prev"]) =>
+  entry?.uri
+    ? {
+        href: `/${entry.uri}`,
+        title: entry.title ?? "",
+        meta: [
+          "postDate" in entry && formatDate(entry.postDate, "date"),
+          "category" in entry && entry.category?.[0]?.title
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      }
+    : undefined;
+---
+
+<div class="wrap">
+  <BackLink href="/blog">All posts</BackLink>
+  <Headline text={title} lang={language} />
+  <p class={styles.posted}>
+    <time datetime={date.iso}>{date.text}</time>
+    {category && <a href={`/blog/c/${category.slug}`}>{category.title}</a>}
+  </p>
+  <article class={styles.article}>
+    <aside class={styles.aside}>
+      {outline.length > 1 && <Outline items={outline} />}
+      <div class:list={[styles.space, outline.length <= 1 && styles.alone]} style={`--rows:${outlineRows}`}>
+        <div class={styles.facts}>
+          <p>
+            <Icon name="calendar" size={16} />
+            <time datetime={date.iso}>{date.text}</time>
+          </p>
+          {category && (
+            <p>
+              <Icon name="folder" size={16} />
+              <a href={`/blog/c/${category.slug}`}>{category.title}</a>
+            </p>
+          )}
+          {topics.length > 0 && (
+            <p>
+              <Icon name="tag" size={16} />
+              <span class={styles.topics}>
+                {topics.map((topic) => (
+                  <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
+                ))}
+              </span>
+            </p>
+          )}
+        </div>
+      </div>
+    </aside>
+    <div class={styles.content} lang={language}>
+      <ArticleBody blocks={blocks}>
+        {topics.length > 0 && (
+          <p class:list={[styles.topics, styles.below]} lang="en">
+            <span>Tags</span>
+            {topics.map((topic) => (
+              <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
+            ))}
+          </p>
+        )}
+      </ArticleBody>
+    </div>
+  </article>
+</div>
+<EntryNav
+  label="More posts"
+  overview={{ href: "/blog", name: "All posts" }}
+  prev={toNeighbour(post.prev)}
+  next={toNeighbour(post.next)}
+/>
+<Lightbox />

@@ -1,0 +1,90 @@
+---
+import type { DeckCard } from "#lib/data/deck.js";
+import type { Project } from "#lib/data/projects.js";
+import { countFrames } from "#lib/data/showcases.js";
+import Icon from "../Icon.astro";
+import MoreLink from "../MoreLink.astro";
+import PhoneRow from "./PhoneRow.astro";
+import ProjectIcon from "../projects/ProjectIcon.astro";
+import ProjectLayer from "../projects/ProjectLayer.astro";
+import RoundButton from "../RoundButton.astro";
+import Switch from "../Switch.astro";
+import styles from "./DeckCard.module.css";
+
+interface Props {
+  card: DeckCard;
+  project: Project;
+  index: number;
+}
+
+const { card, project, index } = Astro.props;
+const { slug, title, label, text, url, fill } = project;
+const { views, arrows, switchLabel, tileScale } = card;
+const id = `deck-${slug}`;
+const href = card.isExternal ? url : `/projects#${slug}`;
+---
+
+<article
+  class:list={[styles.card, index === 0 && styles.large]}
+  style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}`}
+  aria-labelledby={id}
+  data-card
+  data-dark={card.isDark}
+>
+  <button class={styles.tab} type="button" data-tab inert>
+    <ProjectIcon slug={slug} class={styles.tabIcon} />
+    <b>{title}</b>
+    <span>{text}</span>
+    <Icon name="plus" size={22} />
+  </button>
+  <div class={styles.stage} data-stage>
+    <div class={styles.copy}>
+      <ProjectIcon slug={slug} class={styles.icon} />
+      <div class={styles.title}>
+        <h2 id={id} tabindex="-1" data-title>
+          {title}
+        </h2>
+        {!card.hasNoLabel && <small>{label}</small>}
+      </div>
+      <p>{text}</p>
+    </div>
+    <MoreLink
+      class={styles.link}
+      href={href}
+      aria-label={card.action.includes(title) ? undefined : `${card.action}: ${title}`}
+    >
+      {card.action}
+    </MoreLink>
+    {(switchLabel || arrows) && (
+      <div class={styles.controls}>
+        {switchLabel && <Switch label={switchLabel} options={views.map(({ name }) => name)} />}
+        {!switchLabel && <output data-name>{views[0]?.names?.[0]}</output>}
+        {arrows && (
+          <div class={styles.arrows}>
+            <RoundButton icon="previous" label={`Previous ${arrows}`} data-step="-1" />
+            <RoundButton icon="next" label={`Next ${arrows}`} data-step="1" />
+          </div>
+        )}
+      </div>
+    )}
+    <div class={styles.media}>
+      {views.map((view, i) => (
+        <div
+          class={styles.view}
+          role="group"
+          aria-label={view.alt}
+          inert={i > 0}
+          data-view
+          data-tile={view.isTile}
+          data-frames={countFrames(view.layers)}
+          data-names={view.names?.join("|")}
+        >
+          {view.phones && <PhoneRow screens={view.phones} tileScale={tileScale} />}
+          {view.layers?.map((layer) => (
+            <ProjectLayer {...layer} tileScale={tileScale} />
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</article>

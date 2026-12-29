@@ -1,0 +1,41 @@
+---
+/* The phone screens of a project. If they do not fit next to each other, the row runs. */
+import type { ImageAsset } from "#lib/types/content.js";
+import Belt from "../Belt.astro";
+import BrowserBar from "../BrowserBar.astro";
+import BeltToggle from "../BeltToggle.astro";
+import ZoomImage from "../ZoomImage.astro";
+import styles from "./PhoneScreens.module.css";
+
+interface Props {
+  screens: readonly ImageAsset[];
+  /** Shown in the address bar. */
+  host?: string;
+  /** Position of the first screen in the large view. */
+  order: number;
+}
+
+const { screens, host, order } = Astro.props;
+---
+
+<section class={styles.section} aria-label="On the phone">
+  <Belt label="Phone screens" speed={28} from={[24, 24]} canRest class={styles.belt}>
+    {screens.map((image, index) => (
+      <li class={styles.slide}>
+        <ZoomImage
+          class={styles.window}
+          image={image}
+          sizes="(width <= 790px) 232px, 300px"
+          screen="phone"
+          host={host}
+          order={order + index}
+          caption="On the phone"
+          label={`Enlarge phone screen ${index + 1}`}
+        >
+          <BrowserBar address={host} />
+        </ZoomImage>
+      </li>
+    ))}
+  </Belt>
+  <BeltToggle subject="phone screens" class={styles.toggle} />
+</section>

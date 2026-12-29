@@ -1,0 +1,104 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/surfaces.elyx" as surface
+import "./post-rows.elyx" as rows
+import "resources/images/blog/Fox-DHX2.jpg" as forest
+import "resources/images/blog/Fox-DHX2-2.jpg" as shock
+
+pictureOnHover = frame {
+  doc: "Das Bild folgt dem Zeiger, andere Titel werden grau. Über einem kleinen Bild erscheint genau dieses, per Tastatur das erste.",
+  left: 0px,
+  top: 0px,
+  width: 1380px,
+  layout: {stack: {direction: .column}},
+  fill: c.t.paper,
+  padding: space.step.s-48,
+  children: [
+    appleKeynote2018Gather,
+    hairline1,
+    foxDhx2PerformanceElite,
+    hairline2,
+    podcastRadtourUndBest,
+    followPicture
+  ],
+
+  appleKeynote2018Gather = frame : rows.row {
+    width: 100%,
+
+    words {
+      title {
+        fill[0].color: c.t.muted,
+        contents: "Apple Keynote 2018 — Gather Round"
+      }
+
+      details {
+        contents: "13 Sep  ·  Gadgets"
+      }
+    }
+  }
+
+  hairline1 = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  foxDhx2PerformanceElite = frame : rows.rowWithTwoPictures {
+    width: 100%,
+
+    pictures {
+      thumbnail1 {
+        fill[0].image.ref: forest
+      }
+
+      thumbnail2 {
+        fill[0].image.ref: shock
+      }
+    }
+
+    words {
+      title {
+        contents: "Fox DHX2 Performance Elite"
+      }
+
+      details {
+        contents: "12 Sep  ·  Biking"
+      }
+    }
+  }
+
+  hairline2 = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  podcastRadtourUndBest = frame : rows.row {
+    width: 100%,
+
+    words {
+      title {
+        fill[0].color: c.t.muted,
+        contents: "Podcast, Radtour und Best Website Links"
+      }
+
+      details {
+        contents: "11 Sep  ·  Blogging"
+      }
+    }
+  }
+
+  followPicture = frame : surface.window {
+    left: 520px,
+    top: 30px,
+    width: 300px,
+    height: 200px,
+    ignore-stack: .true,
+    corner-radius: rad.r.photo,
+    fill[0]: .nil,
+    fill[0].image.ref: forest
+  }
+}

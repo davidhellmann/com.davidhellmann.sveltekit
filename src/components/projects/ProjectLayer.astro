@@ -1,0 +1,66 @@
+---
+/* One layer of a project tile: a picture, or a device or window that holds more layers. */
+import type { Box, Layer } from "#lib/data/showcases.js";
+import BrowserBar from "../BrowserBar.astro";
+import Picture from "../Picture.astro";
+import styles from "./ProjectLayer.module.css";
+
+type Props = Layer & {
+  priority?: boolean;
+  /** For the home page: takes over the `phone` box up to 1000 px instead of 790 px, at this scale. */
+  tileScale?: number;
+};
+
+const {
+  wide,
+  phone = wide,
+  frame,
+  picture,
+  inside = [],
+  isWideOnly,
+  isDark,
+  address,
+  priority,
+  tileScale
+} = Astro.props;
+
+const toStyle = ([x, y, width, height, radius = 0]: Box, names: string) =>
+  [x, y, width, height, radius].map((value, i) => `--${names[i]}:${value}`).join(";");
+
+const attributes = {
+  class: [
+    styles.layer,
+    frame && styles[frame],
+    tileScale ? styles.early : styles.late,
+    isWideOnly && styles.wideOnly,
+    isDark && styles.dark
+  ]
+    .filter(Boolean)
+    .join(" "),
+  style: `${toStyle(wide, "xywhr")};${toStyle(phone, "XYWHR")}`
+};
+
+const pictures = picture ? [picture].flat() : [];
+const sizes = `(width <= ${tileScale ? 1000 : 790}px) ${Math.round(phone[2] * (tileScale ?? 1.15))}px, ${Math.round(wide[2])}px`;
+---
+
+{pictures.map((name, i) => (
+  <Picture
+    name={name}
+    sizes={sizes}
+    priority={priority && i === 0}
+    hidden={i > 0}
+    data-frame={pictures.length > 1 ? i : undefined}
+    {...attributes}
+  />
+))}
+{!picture && (
+  <i {...attributes}>
+    {frame === "browser" && <BrowserBar address={address} />}
+    <i class={frame === "browser" ? styles.page : styles.inside}>
+      {inside.map((layer) => (
+        <Astro.self {...layer} priority={priority} tileScale={tileScale} />
+      ))}
+    </i>
+  </i>
+)}

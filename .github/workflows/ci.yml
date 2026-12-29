@@ -31,3 +31,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
+      # deploy.sh starts the build without the dev dependencies, so a package in the wrong list only shows here.
+      - name: Start the build with production packages only
+        run: |
+          pnpm prune --prod
+          HOST=127.0.0.1 PORT=3999 node build &
+          curl --silent --output /dev/null --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:3999/robots.txt

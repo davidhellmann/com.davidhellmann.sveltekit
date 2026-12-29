@@ -1,0 +1,563 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/radius.elyx" as rad
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/images/photos/covers/glimmerglass-75.jpg" as pglimmerglass75
+import "resources/images/photos/covers/gmunden.jpg" as pgmunden
+import "resources/images/photos/covers/wns.jpg" as pwns
+import "resources/images/photos/covers/vockla.jpg" as pvockla
+import "resources/images/photos/covers/au-donau.jpg" as paudonau
+import "resources/images/photos/covers/pfenningberg.jpg" as ppfenningberg
+import "resources/images/photos/covers/weitra.jpg" as pweitra
+import "resources/images/photos/covers/hartkirchen.jpg" as phartkirchen
+import "resources/images/photos/covers/linz-strolling.jpg" as plinzstrolling
+import "resources/images/photos/covers/weinland.jpg" as pweinland
+import "resources/images/photos/covers/weinland-2.jpg" as pweinland2
+import "resources/images/photos/covers/pichling.jpg" as ppichling
+
+export photoCard = frame : surface.card {
+  left: 0px,
+  top: 0px,
+  width: 344px,
+  height: 192px,
+  overrides: [
+    insert(photo, after = .nil),
+    insert(name, after = photo),
+    insert(meta, after = name)
+  ],
+
+  photo = frame {
+    left: space.gap.pad-card,
+    top: space.gap.pad-card,
+    width: 144px,
+    height: 168px,
+    fill: {image: {ref: pglimmerglass75}},
+    border: c.t.edge,
+    corner-radius: rad.r.photo,
+    corner-smoothing: 1
+  }
+
+  name = text {
+    left: 172px,
+    top: 14px,
+    width: 160px,
+    fill: c.t.ink,
+    contents: "Glimmerglass 75",
+    font-size: font.size.lg,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  meta = frame {
+    left: 172px,
+    bottom: 14px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+    children: [amount, camera],
+
+    amount = text {
+      fill: c.t.ink,
+      contents: "32 photos",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    camera = text {
+      fill: c.t.muted,
+      contents: "Leica M11 Monochrom",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export photoCardPhone = frame : surface.card {
+  left: 800px,
+  top: 0px,
+  width: 312px,
+  height: 172px,
+  overrides: [
+    insert(photo, after = .nil),
+    insert(name, after = photo),
+    insert(meta, after = name)
+  ],
+
+  photo = frame {
+    left: space.gap.pad-card,
+    top: space.gap.pad-card,
+    width: 118px,
+    height: 148px,
+    fill: {image: {ref: pglimmerglass75}},
+    border: c.t.edge,
+    corner-radius: rad.r.photo,
+    corner-smoothing: 1
+  }
+
+  name = text {
+    left: 146px,
+    top: 14px,
+    width: 154px,
+    fill: c.t.ink,
+    contents: "Glimmerglass 75",
+    font-size: font.size.lg,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+
+  meta = frame {
+    left: 146px,
+    bottom: 14px,
+    layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+    children: [amount, camera],
+
+    amount = text {
+      fill: c.t.ink,
+      contents: "32 photos",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    camera = text {
+      fill: c.t.muted,
+      contents: "Leica M11 Monochrom",
+      font-size: font.size.xs,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}
+
+export rowsWide = frame {
+  left: 0px,
+  top: 300px,
+  width: 1440px,
+  height: 396px,
+  children: [upper, lower],
+
+  upper = frame {
+    left: -96px,
+    top: 0px,
+    layout: {stack: {item-gap: space.gap.card}},
+    children: [
+      pglimmerglass75Card,
+      pwnsCard,
+      paudonauCard,
+      pweitraCard,
+      plinzstrollingCard,
+      pweinland2Card
+    ],
+
+    pglimmerglass75Card = frame : photoCard {
+      photo {
+        fill[0].image.ref: pglimmerglass75
+      }
+
+      name {
+        contents: "Glimmerglass 75"
+      }
+
+      meta {
+        amount {
+          contents: "32 photos"
+        }
+
+        camera {
+          contents: "Leica M11 Monochrom"
+        }
+      }
+    }
+
+    pwnsCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: pwns
+      }
+
+      name {
+        contents: "WNS"
+      }
+
+      meta {
+        amount {
+          contents: "71 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P,\nM11 Monochrom"
+        }
+      }
+    }
+
+    paudonauCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: paudonau
+      }
+
+      name {
+        contents: "Au - Donau"
+      }
+
+      meta {
+        amount {
+          contents: "45 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+
+    pweitraCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: pweitra
+      }
+
+      name {
+        contents: "Weitra"
+      }
+
+      meta {
+        amount {
+          contents: "50 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+
+    plinzstrollingCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: plinzstrolling
+      }
+
+      name {
+        contents: "Linz Strolling"
+      }
+
+      meta {
+        amount {
+          contents: "36 photos"
+        }
+
+        camera {
+          contents: "Leica M-A"
+        }
+      }
+    }
+
+    pweinland2Card = frame : photoCard {
+      photo {
+        fill[0].image.ref: pweinland2
+      }
+
+      name {
+        contents: "Weinland 2"
+      }
+
+      meta {
+        amount {
+          contents: "38 photos"
+        }
+
+        camera {
+          contents: "Leica M-A"
+        }
+      }
+    }
+  }
+
+  lower = frame {
+    left: -250px,
+    top: 204px,
+    layout: {stack: {item-gap: space.gap.card}},
+    children: [
+      pgmundenCard,
+      pvocklaCard,
+      ppfenningbergCard,
+      phartkirchenCard,
+      pweinlandCard,
+      ppichlingCard
+    ],
+
+    pgmundenCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: pgmunden
+      }
+
+      name {
+        contents: "Gmunden"
+      }
+
+      meta {
+        amount {
+          contents: "38 photos"
+        }
+
+        camera {
+          contents: "Leica M11 Monochrom"
+        }
+      }
+    }
+
+    pvocklaCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: pvockla
+      }
+
+      name {
+        contents: "Vockla"
+      }
+
+      meta {
+        amount {
+          contents: "39 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+
+    ppfenningbergCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: ppfenningberg
+      }
+
+      name {
+        contents: "Pfenningberg"
+      }
+
+      meta {
+        amount {
+          contents: "15 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+
+    phartkirchenCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: phartkirchen
+      }
+
+      name {
+        contents: "Hartkirchen"
+      }
+
+      meta {
+        amount {
+          contents: "40 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+
+    pweinlandCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: pweinland
+      }
+
+      name {
+        contents: "Weinland"
+      }
+
+      meta {
+        amount {
+          contents: "34 photos"
+        }
+
+        camera {
+          contents: "Leica M-A"
+        }
+      }
+    }
+
+    ppichlingCard = frame : photoCard {
+      photo {
+        fill[0].image.ref: ppichling
+      }
+
+      name {
+        contents: "Pichling"
+      }
+
+      meta {
+        amount {
+          contents: "21 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+  }
+}
+
+export rowsPhone = frame {
+  left: 2100px,
+  top: 300px,
+  width: 390px,
+  height: 356px,
+  children: [upper, lower],
+
+  upper = frame {
+    left: 24px,
+    top: 0px,
+    layout: {stack: {item-gap: space.gap.card}},
+    children: [pglimmerglass75Card, pwnsCard, paudonauCard],
+
+    pglimmerglass75Card = frame : photoCardPhone {
+      photo {
+        fill[0].image.ref: pglimmerglass75
+      }
+
+      name {
+        contents: "Glimmerglass 75"
+      }
+
+      meta {
+        amount {
+          contents: "32 photos"
+        }
+
+        camera {
+          contents: "Leica M11 Monochrom"
+        }
+      }
+    }
+
+    pwnsCard = frame : photoCardPhone {
+      photo {
+        fill[0].image.ref: pwns
+      }
+
+      name {
+        contents: "WNS"
+      }
+
+      meta {
+        amount {
+          contents: "71 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P,\nM11 Monochrom"
+        }
+      }
+    }
+
+    paudonauCard = frame : photoCardPhone {
+      photo {
+        fill[0].image.ref: paudonau
+      }
+
+      name {
+        contents: "Au - Donau"
+      }
+
+      meta {
+        amount {
+          contents: "45 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+  }
+
+  lower = frame {
+    left: -196px,
+    top: 184px,
+    layout: {stack: {item-gap: space.gap.card}},
+    children: [pgmundenCard, pvocklaCard, ppfenningbergCard],
+
+    pgmundenCard = frame : photoCardPhone {
+      photo {
+        fill[0].image.ref: pgmunden
+      }
+
+      name {
+        contents: "Gmunden"
+      }
+
+      meta {
+        amount {
+          contents: "38 photos"
+        }
+
+        camera {
+          contents: "Leica M11 Monochrom"
+        }
+      }
+    }
+
+    pvocklaCard = frame : photoCardPhone {
+      photo {
+        fill[0].image.ref: pvockla
+      }
+
+      name {
+        contents: "Vockla"
+      }
+
+      meta {
+        amount {
+          contents: "39 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+
+    ppfenningbergCard = frame : photoCardPhone {
+      photo {
+        fill[0].image.ref: ppfenningberg
+      }
+
+      name {
+        contents: "Pfenningberg"
+      }
+
+      meta {
+        amount {
+          contents: "15 photos"
+        }
+
+        camera {
+          contents: "Leica M11-P"
+        }
+      }
+    }
+  }
+}

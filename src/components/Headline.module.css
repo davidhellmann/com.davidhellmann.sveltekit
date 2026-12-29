@@ -1,0 +1,15 @@
+.headline {
+  margin-top: 40px;
+  font-size: min(var(--text-headline), max(28px, calc((100vw - 48px) / var(--letters) / 0.56)));
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-sentence);
+  letter-spacing: var(--tracking-hero);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+@media (width <= 790px) {
+  .headline {
+    margin-top: var(--space-32);
+  }
+}

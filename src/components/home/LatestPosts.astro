@@ -1,0 +1,22 @@
+---
+import type { BlogCardEntry } from "#lib/types/content.js";
+import { formatDate, toIsoDate } from "#lib/utils/date.js";
+import styles from "./LatestPosts.module.css";
+
+interface Props {
+  posts: readonly BlogCardEntry[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class={styles.list}>
+  {posts.map((post) => (
+    <li data-reveal>
+      <a href={`/${post.uri}`}>
+        <b>{post.title}</b>
+        <time datetime={toIsoDate(post.postDate)}>{formatDate(post.postDate)}</time>
+      </a>
+    </li>
+  ))}
+</ul>

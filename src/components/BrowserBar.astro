@@ -1,0 +1,16 @@
+---
+/* The bar of a browser window. Every window on the site uses it, the parent sets its height as --bar. */
+import styles from "./BrowserBar.module.css";
+
+interface Props {
+  address?: string;
+}
+---
+
+<span class={styles.bar}>
+  <i></i>
+  <i></i>
+  <i></i>
+  <b data-address>{Astro.props.address}</b>
+  <slot />
+</span>

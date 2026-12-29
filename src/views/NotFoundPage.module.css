@@ -1,0 +1,163 @@
+/* A large 404 stands behind a browser window. The window covers it at first, then slides down and uncovers it. */
+.page {
+  --size: clamp(150px, 32vw, 460px);
+  --number: calc(0.86 * var(--size));
+  --overlap: clamp(14px, 4.2vw, 64px);
+  /* The window waits until the page has arrived, then takes its time. */
+  --wait: calc(500ms * var(--travel));
+  --slide: calc(1300ms * var(--travel));
+
+  padding-top: clamp(20px, 3vw, 40px);
+}
+
+/* The window runs out at the bottom, behind the round corners of the paper. */
+:global([data-paper]):has(.page) {
+  padding-bottom: 0;
+  overflow: clip;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--number);
+  font-size: var(--size);
+  font-weight: var(--weight-semibold);
+  line-height: 0.74;
+  letter-spacing: var(--tracking-hero);
+  user-select: none;
+}
+
+.mark {
+  flex: none;
+  width: auto;
+  height: var(--number);
+  margin-left: 0.05em;
+  overflow: visible;
+}
+
+.window {
+  --bar: 64px;
+  --bar-text: var(--text-lg);
+
+  position: relative;
+  margin-top: calc(-1 * var(--overlap));
+  /* Longer than the page, so its lower end never shows: not on the way and not on tall windows. */
+  margin-bottom: -100lvh;
+  padding-bottom: 100lvh;
+  overflow: clip;
+  border-radius: var(--radius-stage) var(--radius-stage) 0 0;
+  background: var(--fill-card);
+  box-shadow:
+    0 -10px 40px -12px oklch(var(--shade) / 0.16),
+    var(--shadow-card);
+  animation: uncover var(--slide) cubic-bezier(0.7, 0, 0.15, 1) var(--wait) backwards;
+}
+
+@keyframes uncover {
+  from {
+    translate: 0 calc((var(--overlap) - var(--number)) * var(--travel));
+  }
+}
+
+.address {
+  display: flex;
+  min-width: 0;
+  font-size: var(--bar-text);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.path {
+  position: relative;
+  min-width: 0;
+  padding-right: var(--space-8);
+  color: var(--color-ink);
+}
+
+.path > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The felt-tip stroke, pulled from left to right when the window has arrived. */
+.path svg {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 0;
+  width: 100%;
+  height: 12px;
+  animation: strike calc(420ms * var(--travel)) ease-in-out calc(var(--wait) + var(--slide)) backwards;
+}
+
+@keyframes strike {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.body {
+  padding: var(--space-32) var(--space-48) var(--space-64);
+}
+
+.body h1 {
+  color: var(--color-muted);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: pretty;
+}
+
+.body b {
+  color: var(--color-ink);
+  font-weight: inherit;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-48);
+  margin-top: var(--space-24);
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-hero);
+}
+
+.links a {
+  display: flex;
+  gap: var(--space-4);
+  width: max-content;
+  transition: color var(--time-quick);
+}
+
+.links small {
+  margin-top: 1em;
+}
+
+@media (hover: hover) {
+  .links a:hover {
+    color: var(--color-muted);
+  }
+}
+
+@media (width <= 790px) {
+  .window {
+    --bar: 50px;
+    --bar-text: var(--text-xs);
+  }
+
+  .body {
+    padding: var(--space-24) var(--space-24) var(--space-48);
+  }
+
+  .body h1 {
+    font-size: var(--text-xl);
+  }
+
+  .links {
+    display: grid;
+  }
+}

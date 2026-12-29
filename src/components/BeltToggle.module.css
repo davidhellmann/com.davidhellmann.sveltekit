@@ -1,0 +1,23 @@
+.toggle svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--time-quick),
+    scale var(--time-medium) var(--ease);
+}
+
+.toggle svg:last-child,
+.toggle[data-paused] svg:first-child {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.toggle[data-paused] svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (scripting: none) {
+  .toggle {
+    display: none;
+  }
+}

@@ -1,0 +1,304 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/type.elyx" as font
+import "resources/images/work/rb-leipzig/rb-leipzig-website-relaunch-2017-image-28.jpg" as p28
+import "resources/icons/phone-status.svg" as statusIcons
+
+// Handy im Stil der Fieldbook-Seite: schmaler Rand, Metallkante, weicher Schatten.
+export workPhone = frame {
+  doc: "Statuszeile in der Farbe der obersten Bildzeile, Adresszeile unten. Alte Screens sind kürzer als heutige Displays, die beiden Leisten füllen das auf.",
+  left: 0px,
+  top: 0px,
+  width: 320px,
+  height: 669.6px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, oklch(66%, 0.008, 258deg)),
+        stop(12%, oklch(42%, 0.008, 258deg)),
+        stop(88%, oklch(42%, 0.008, 258deg)),
+        stop(100%, oklch(58%, 0.008, 258.0001deg))
+      ]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.1%, 0.0175, 264deg, 10%),
+        offset: point(0px, 4px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.1%, 0.0175, 264deg, 16%),
+        offset: point(0px, 24px),
+        blur-radius: 40px,
+        spread: -8px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.1%, 0.0175, 264deg, 18%),
+        offset: point(0px, 48px),
+        blur-radius: 64px,
+        spread: -24px
+      }
+    }
+  ],
+  corner-radius: 58px,
+  corner-smoothing: 1,
+  children: [body, screen],
+
+  body = frame {
+    left: 2px,
+    top: 2px,
+    width: 316px,
+    height: 665.6px,
+    fill: oklch(14%, 0.005, 258deg),
+    corner-radius: 56px,
+    corner-smoothing: 1
+  }
+
+  screen = frame {
+    left: 10px,
+    top: 10px,
+    width: 300px,
+    height: 649.6px,
+    fill: oklch(57.3%, 0.2284, 18.6deg),
+    corner-radius: 48px,
+    corner-smoothing: 1,
+    overflow: .clip,
+    children: [clock, island, signs, picture, browserBar],
+
+    clock = text {
+      left: 34px,
+      top: 12px,
+      fill: c.t.white,
+      contents: "09:41",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    island = frame {
+      left: 104px,
+      top: 9px,
+      width: 92px,
+      height: 27px,
+      fill: .black,
+      corner-radius: 13.5px
+    }
+
+    signs = asset {
+      left: 210px,
+      top: 16px,
+      width: 61px,
+      height: 11px,
+      fill: c.t.white,
+      contents: statusIcons
+    }
+
+    picture = frame {
+      left: 0px,
+      top: 42px,
+      width: 300px,
+      height: 533.6px,
+      fill: {image: {ref: p28}}
+    }
+
+    browserBar = frame {
+      left: 0px,
+      top: 575.6px,
+      width: 300px,
+      height: 74px,
+      fill: c.t.mist,
+      children: [address, homeLine],
+
+      address = frame {
+        left: 16px,
+        top: 12px,
+        width: 268px,
+        height: 36px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: c.t.white,
+        corner-radius: 12px,
+        corner-smoothing: 1,
+        children: label,
+
+        label = text {
+          fill: c.t.ink,
+          contents: "rbleipzig.com",
+          font-size: 15,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      homeLine = frame {
+        left: 98px,
+        top: 62px,
+        width: 104px,
+        height: 4px,
+        fill: c.t.ink,
+        corner-radius: 2px
+      }
+    }
+  }
+}
+
+export workPhoneSmall = frame {
+  doc: "Für kleine Bildschirme.",
+  left: 900px,
+  top: 0px,
+  width: 247.5px,
+  height: 517.9px,
+  fill: {
+    linear-gradient: {
+      angle: 180deg,
+      stops: [
+        stop(0%, oklch(66%, 0.008, 258deg)),
+        stop(12%, oklch(42%, 0.008, 258deg)),
+        stop(88%, oklch(42%, 0.008, 258deg)),
+        stop(100%, oklch(58%, 0.008, 258.0001deg))
+      ]
+    }
+  },
+  shadow: [
+    {
+      drop-shadow: {
+        color: oklch(19.1%, 0.0175, 264deg, 10%),
+        offset: point(0px, 4px),
+        blur-radius: 8px,
+        spread: -2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.1%, 0.0175, 264deg, 16%),
+        offset: point(0px, 18.6px),
+        blur-radius: 30.9px,
+        spread: -6.2px
+      }
+    },
+    {
+      drop-shadow: {
+        color: oklch(19.1%, 0.0175, 264deg, 18%),
+        offset: point(0px, 37.1px),
+        blur-radius: 49.5px,
+        spread: -18.6px
+      }
+    }
+  ],
+  corner-radius: 44.9px,
+  corner-smoothing: 1,
+  children: [body, screen],
+
+  body = frame {
+    left: 2px,
+    top: 2px,
+    width: 243.5px,
+    height: 513.9px,
+    fill: oklch(14%, 0.005, 258deg),
+    corner-radius: 43.3px,
+    corner-smoothing: 1
+  }
+
+  screen = frame {
+    left: 7.7px,
+    top: 7.7px,
+    width: 232px,
+    height: 502.4px,
+    fill: oklch(57.3%, 0.2284, 18.6deg),
+    corner-radius: 37.1px,
+    corner-smoothing: 1,
+    overflow: .clip,
+    children: [clock, island, signs, picture, browserBar],
+
+    clock = text {
+      left: 26.3px,
+      top: 9.3px,
+      fill: c.t.white,
+      contents: "09:41",
+      font-size: 11.6,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    island = frame {
+      left: 80.4px,
+      top: 7px,
+      width: 71.1px,
+      height: 20.9px,
+      fill: .black,
+      corner-radius: 10.4px
+    }
+
+    signs = asset {
+      left: 162.4px,
+      top: 12.4px,
+      width: 47.2px,
+      height: 8.5px,
+      fill: c.t.white,
+      contents: statusIcons
+    }
+
+    picture = frame {
+      left: 0px,
+      top: 32.5px,
+      width: 232px,
+      height: 412.7px,
+      fill: {image: {ref: p28}}
+    }
+
+    browserBar = frame {
+      left: 0px,
+      top: 445.2px,
+      width: 232px,
+      height: 57.2px,
+      fill: c.t.mist,
+      children: [address, homeLine],
+
+      address = frame {
+        left: 12.4px,
+        top: 9.3px,
+        width: 207.3px,
+        height: 27.8px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: c.t.white,
+        corner-radius: 9.3px,
+        corner-smoothing: 1,
+        children: label,
+
+        label = text {
+          fill: c.t.ink,
+          contents: "rbleipzig.com",
+          font-size: 11.6,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      homeLine = frame {
+        left: 75.8px,
+        top: 47.9px,
+        width: 80.4px,
+        height: 3.1px,
+        fill: c.t.ink,
+        corner-radius: 1.5px
+      }
+    }
+  }
+}

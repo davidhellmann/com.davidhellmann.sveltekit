@@ -1,0 +1,1746 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "resources/images/photos/pichling-LEICA-M11-P_L1007925.jpg" as foto
+import "resources/images/brand/set/signet.svg" as signet
+import "resources/images/brand/set/signetKlein.svg" as signetKlein
+import "resources/images/brand/set/einzeilig.svg" as einzeilig
+import "resources/images/brand/set/zweizeilig.svg" as zweizeilig
+
+varianten = frame {
+  left: 0px,
+  top: 0px,
+  width: 1680px,
+  height: 480px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [cell1, cell4, cell7],
+
+  cell1 = frame {
+    left: 40px,
+    top: 40px,
+    width: 525.3px,
+    height: 400px,
+    fill: .white,
+    children: [logo2, text3],
+
+    logo2 = asset {
+      left: 208.77px,
+      top: 134px,
+      width: 107.79px,
+      height: 112px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text3 = text {
+      left: 24px,
+      top: 354px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Signet",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell4 = frame {
+    left: 577.3px,
+    top: 40px,
+    width: 525.3px,
+    height: 400px,
+    fill: .white,
+    children: [logo5, text6],
+
+    logo5 = asset {
+      left: 55.68px,
+      top: 134px,
+      width: 413.98px,
+      height: 112px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text6 = text {
+      left: 24px,
+      top: 354px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Einzeilig",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell7 = frame {
+    left: 1114.7px,
+    top: 40px,
+    width: 525.3px,
+    height: 400px,
+    fill: .white,
+    children: [logo8, text9],
+
+    logo8 = asset {
+      left: 88.88px,
+      top: 134px,
+      width: 347.58px,
+      height: 112px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text9 = text {
+      left: 24px,
+      top: 354px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Zweizeilig",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+}
+
+farben = frame {
+  left: 0px,
+  top: 590px,
+  width: 1680px,
+  height: 1328px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [band10, band15, band20, band27, band32],
+
+  band10 = frame {
+    left: 40px,
+    top: 40px,
+    width: 1600px,
+    height: 240px,
+    fill: oklch(96.6672%, 0.0018, 247.8332deg),
+    overflow: .clip,
+    children: [logo11, logo12, logo13, text14],
+
+    logo11 = asset {
+      left: 228.02px,
+      top: 84px,
+      width: 69.3px,
+      height: 72px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    logo12 = asset {
+      left: 666.94px,
+      top: 84px,
+      width: 266.13px,
+      height: 72px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    logo13 = asset {
+      left: 1225.61px,
+      top: 84px,
+      width: 223.44px,
+      height: 72px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text14 = text {
+      left: 24px,
+      top: 198px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Normal",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  band15 = frame {
+    left: 40px,
+    top: 292px,
+    width: 1600px,
+    height: 240px,
+    fill: oklch(26.3506%, 0.0103, 260.6991deg),
+    overflow: .clip,
+    children: [logo16, logo17, logo18, text19],
+
+    logo16 = asset {
+      left: 228.02px,
+      top: 84px,
+      width: 69.3px,
+      height: 72px,
+      fill: .white,
+      contents: signet
+    }
+
+    logo17 = asset {
+      left: 666.94px,
+      top: 84px,
+      width: 266.13px,
+      height: 72px,
+      fill: .white,
+      contents: einzeilig
+    }
+
+    logo18 = asset {
+      left: 1225.61px,
+      top: 84px,
+      width: 223.44px,
+      height: 72px,
+      fill: .white,
+      contents: zweizeilig
+    }
+
+    text19 = text {
+      left: 24px,
+      top: 198px,
+      fill: oklch(92.653%, 0.0052, 247.8827deg),
+      contents: "Invertiert",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  band20 = frame {
+    left: 40px,
+    top: 544px,
+    width: 1600px,
+    height: 240px,
+    fill: oklch(91.2837%, 0.0133, 251.5663deg),
+    overflow: .clip,
+    children: [logo21, logo22, logo23, text24],
+
+    logo21 = asset {
+      left: 228.02px,
+      top: 84px,
+      width: 69.3px,
+      height: 72px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    logo22 = asset {
+      left: 666.94px,
+      top: 84px,
+      width: 266.13px,
+      height: 72px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    logo23 = asset {
+      left: 1225.61px,
+      top: 84px,
+      width: 223.44px,
+      height: 72px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text24 = text {
+      left: 24px,
+      top: 198px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Auf Farbe",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  band27 = frame {
+    left: 40px,
+    top: 796px,
+    width: 1600px,
+    height: 240px,
+    fill: oklch(25.5638%, 0.0121, 264.333deg),
+    overflow: .clip,
+    children: [bild25, abdunkeln26, logo28, logo29, logo30, text31],
+
+    bild25 = frame {
+      left: 0px,
+      top: -340px,
+      width: 1600px,
+      height: 1067px,
+      fill: {image: {ref: foto}}
+    }
+
+    abdunkeln26 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1600px,
+      height: 240px,
+      opacity: 0.45,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    logo28 = asset {
+      left: 228.02px,
+      top: 84px,
+      width: 69.3px,
+      height: 72px,
+      fill: .white,
+      contents: signet
+    }
+
+    logo29 = asset {
+      left: 666.94px,
+      top: 84px,
+      width: 266.13px,
+      height: 72px,
+      fill: .white,
+      contents: einzeilig
+    }
+
+    logo30 = asset {
+      left: 1225.61px,
+      top: 84px,
+      width: 223.44px,
+      height: 72px,
+      fill: .white,
+      contents: zweizeilig
+    }
+
+    text31 = text {
+      left: 24px,
+      top: 198px,
+      fill: oklch(92.653%, 0.0052, 247.8827deg),
+      contents: "Auf Foto",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  band32 = frame {
+    left: 40px,
+    top: 1048px,
+    width: 1600px,
+    height: 240px,
+    fill: .white,
+    overflow: .clip,
+    children: [logo33, logo34, logo35, text36],
+
+    logo33 = asset {
+      left: 228.02px,
+      top: 84px,
+      width: 69.3px,
+      height: 72px,
+      fill: .black,
+      contents: signet
+    }
+
+    logo34 = asset {
+      left: 666.94px,
+      top: 84px,
+      width: 266.13px,
+      height: 72px,
+      fill: .black,
+      contents: einzeilig
+    }
+
+    logo35 = asset {
+      left: 1225.61px,
+      top: 84px,
+      width: 223.44px,
+      height: 72px,
+      fill: .black,
+      contents: zweizeilig
+    }
+
+    text36 = text {
+      left: 24px,
+      top: 198px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Einfarbig, für Druck und Stempel",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+}
+
+schutzraum = frame {
+  left: 0px,
+  top: 2028px,
+  width: 1680px,
+  height: 470px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [cell37, cell42, cell47],
+
+  cell37 = frame {
+    left: 40px,
+    top: 40px,
+    width: 525.3px,
+    height: 390px,
+    fill: .white,
+    children: [zone38, kern39, logo40, text41],
+
+    zone38 = frame {
+      left: 192.5px,
+      top: 93px,
+      width: 140.4px,
+      height: 144px,
+      fill: oklch(88.3599%, 0.0204, 250.4018deg)
+    }
+
+    kern39 = frame {
+      left: 216.5px,
+      top: 117px,
+      width: 92.4px,
+      height: 96px,
+      fill: .white
+    }
+
+    logo40 = asset {
+      left: 216.47px,
+      top: 117px,
+      width: 92.39px,
+      height: 96px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text41 = text {
+      left: 24px,
+      top: 344px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Rundherum mindestens ein Viertel der Signethöhe frei",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell42 = frame {
+    left: 577.3px,
+    top: 40px,
+    width: 525.3px,
+    height: 390px,
+    fill: .white,
+    children: [zone43, kern44, logo45, text46],
+
+    zone43 = frame {
+      left: 61.2px,
+      top: 93px,
+      width: 402.8px,
+      height: 144px,
+      fill: oklch(88.3599%, 0.0204, 250.4018deg)
+    }
+
+    kern44 = frame {
+      left: 85.2px,
+      top: 117px,
+      width: 354.8px,
+      height: 96px,
+      fill: .white
+    }
+
+    logo45 = asset {
+      left: 85.25px,
+      top: 117px,
+      width: 354.84px,
+      height: 96px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text46 = text {
+      left: 24px,
+      top: 344px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Einzeilig",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell47 = frame {
+    left: 1114.7px,
+    top: 40px,
+    width: 525.3px,
+    height: 390px,
+    fill: .white,
+    children: [zone48, kern49, logo50, text51],
+
+    zone48 = frame {
+      left: 89.7px,
+      top: 93px,
+      width: 345.9px,
+      height: 144px,
+      fill: oklch(88.3599%, 0.0204, 250.4018deg)
+    }
+
+    kern49 = frame {
+      left: 113.7px,
+      top: 117px,
+      width: 297.9px,
+      height: 96px,
+      fill: .white
+    }
+
+    logo50 = asset {
+      left: 113.7px,
+      top: 117px,
+      width: 297.93px,
+      height: 96px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text51 = text {
+      left: 24px,
+      top: 344px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Zweizeilig",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+}
+
+groessen = frame {
+  left: 0px,
+  top: 2608px,
+  width: 1680px,
+  height: 350px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [cell52, cell66, cell74],
+
+  cell52 = frame {
+    left: 40px,
+    top: 40px,
+    width: 525.3px,
+    height: 270px,
+    fill: .white,
+    children: [
+      logo53,
+      text54,
+      logo55,
+      text56,
+      logo57,
+      text58,
+      logo59,
+      text60,
+      logo61,
+      text62,
+      logo63,
+      text64,
+      text65
+    ],
+
+    logo53 = asset {
+      left: 32px,
+      top: 54px,
+      width: 92.39px,
+      height: 96px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text54 = text {
+      left: 32px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "96",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo55 = asset {
+      left: 150.39px,
+      top: 86px,
+      width: 61.6px,
+      height: 64px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text56 = text {
+      left: 150.4px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "64",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo57 = asset {
+      left: 237.99px,
+      top: 102px,
+      width: 46.2px,
+      height: 48px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text58 = text {
+      left: 238px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "48",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo59 = asset {
+      left: 310.19px,
+      top: 118px,
+      width: 30.8px,
+      height: 32px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text60 = text {
+      left: 310.2px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "32",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo61 = asset {
+      left: 366.99px,
+      top: 126px,
+      width: 23.12px,
+      height: 24px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signetKlein
+    }
+
+    text62 = text {
+      left: 367px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "24",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo63 = asset {
+      left: 416.11px,
+      top: 134px,
+      width: 15.41px,
+      height: 16px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signetKlein
+    }
+
+    text64 = text {
+      left: 416.1px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "16",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text65 = text {
+      left: 24px,
+      top: 224px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Bis 24 px mit kräftigerem Strich. Kleinste Größe 16 px",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell66 = frame {
+    left: 577.3px,
+    top: 40px,
+    width: 525.3px,
+    height: 270px,
+    fill: .white,
+    children: [logo67, text68, logo69, text70, logo71, text72, text73],
+
+    logo67 = asset {
+      left: 32px,
+      top: 102px,
+      width: 177.42px,
+      height: 48px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text68 = text {
+      left: 32px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "48",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo69 = asset {
+      left: 239.42px,
+      top: 122px,
+      width: 103.5px,
+      height: 28px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text70 = text {
+      left: 239.4px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "28",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo71 = asset {
+      left: 372.92px,
+      top: 130px,
+      width: 73.92px,
+      height: 20px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text72 = text {
+      left: 372.9px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "20",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text73 = text {
+      left: 24px,
+      top: 224px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Kleinste Größe 20 px",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell74 = frame {
+    left: 1114.7px,
+    top: 40px,
+    width: 525.3px,
+    height: 270px,
+    fill: .white,
+    children: [logo75, text76, logo77, text78, logo79, text80, text81],
+
+    logo75 = asset {
+      left: 32px,
+      top: 94px,
+      width: 173.79px,
+      height: 56px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text76 = text {
+      left: 32px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "56",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo77 = asset {
+      left: 235.79px,
+      top: 110px,
+      width: 124.14px,
+      height: 40px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text78 = text {
+      left: 235.8px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "40",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    logo79 = asset {
+      left: 389.93px,
+      top: 122px,
+      width: 86.89px,
+      height: 28px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text80 = text {
+      left: 389.9px,
+      top: 166px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "28",
+      font-size: 15,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text81 = text {
+      left: 24px,
+      top: 224px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Kleinste Größe 28 px",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+}
+
+icons = frame {
+  left: 0px,
+  top: 3068px,
+  width: 1680px,
+  height: 370px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [cell82, cell88, cell94],
+
+  cell82 = frame {
+    left: 40px,
+    top: 40px,
+    width: 525.3px,
+    height: 290px,
+    fill: .white,
+    children: [icon83, icon85, text87],
+
+    icon83 = frame {
+      left: 80px,
+      top: 50px,
+      width: 150px,
+      height: 150px,
+      fill: oklch(26.3506%, 0.0103, 260.6991deg),
+      corner-radius: 34px,
+      children: logo84,
+
+      logo84 = asset {
+        left: 34.58px,
+        top: 33px,
+        width: 80.84px,
+        height: 84px,
+        fill: .white,
+        contents: signet
+      }
+    }
+
+    icon85 = frame {
+      left: 295.3px,
+      top: 50px,
+      width: 150px,
+      height: 150px,
+      fill: oklch(96.6672%, 0.0018, 247.8332deg),
+      corner-radius: 34px,
+      children: logo86,
+
+      logo86 = asset {
+        left: 34.58px,
+        top: 33px,
+        width: 80.84px,
+        height: 84px,
+        fill: oklch(25.5638%, 0.0121, 264.333deg),
+        contents: signet
+      }
+    }
+
+    text87 = text {
+      left: 24px,
+      top: 244px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "App-Icon",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell88 = frame {
+    left: 577.3px,
+    top: 40px,
+    width: 525.3px,
+    height: 290px,
+    fill: .white,
+    children: [icon89, icon91, text93],
+
+    icon89 = frame {
+      left: 80px,
+      top: 50px,
+      width: 150px,
+      height: 150px,
+      fill: oklch(26.3506%, 0.0103, 260.6991deg),
+      corner-radius: 75px,
+      children: logo90,
+
+      logo90 = asset {
+        left: 38.91px,
+        top: 37.5px,
+        width: 72.18px,
+        height: 75px,
+        fill: .white,
+        contents: signet
+      }
+    }
+
+    icon91 = frame {
+      left: 295.3px,
+      top: 50px,
+      width: 150px,
+      height: 150px,
+      fill: oklch(91.2837%, 0.0133, 251.5663deg),
+      corner-radius: 75px,
+      children: logo92,
+
+      logo92 = asset {
+        left: 38.91px,
+        top: 37.5px,
+        width: 72.18px,
+        height: 75px,
+        fill: oklch(25.5638%, 0.0121, 264.333deg),
+        contents: signet
+      }
+    }
+
+    text93 = text {
+      left: 24px,
+      top: 244px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Profilbild",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  cell94 = frame {
+    left: 1114.7px,
+    top: 40px,
+    width: 525.3px,
+    height: 290px,
+    fill: .white,
+    children: [browser95, browser99, text103],
+
+    browser95 = frame {
+      left: 40px,
+      top: 50px,
+      width: 445.3px,
+      height: 68px,
+      fill: oklch(92.653%, 0.0052, 247.8827deg),
+      corner-radius: 10px,
+      children: tab96,
+
+      tab96 = frame {
+        left: 12px,
+        top: 11px,
+        width: 300px,
+        height: 46px,
+        fill: .white,
+        corner-radius: 10px,
+        children: [logo97, text98],
+
+        logo97 = asset {
+          left: 14.29px,
+          top: 15px,
+          width: 15.41px,
+          height: 16px,
+          fill: oklch(25.5638%, 0.0121, 264.333deg),
+          contents: signetKlein
+        }
+
+        text98 = text {
+          left: 42px,
+          top: 12px,
+          fill: oklch(25.5638%, 0.0121, 264.333deg),
+          contents: "David Hellmann",
+          font-size: 16,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: 1.3,
+          letter-spacing: -1%
+        }
+      }
+    }
+
+    browser99 = frame {
+      left: 40px,
+      top: 132px,
+      width: 445.3px,
+      height: 68px,
+      fill: oklch(26.3506%, 0.0103, 260.6991deg),
+      corner-radius: 10px,
+      children: tab100,
+
+      tab100 = frame {
+        left: 12px,
+        top: 11px,
+        width: 300px,
+        height: 46px,
+        fill: oklch(36.276%, 0.0132, 261.7368deg),
+        corner-radius: 10px,
+        children: [logo101, text102],
+
+        logo101 = asset {
+          left: 14.29px,
+          top: 15px,
+          width: 15.41px,
+          height: 16px,
+          fill: .white,
+          contents: signetKlein
+        }
+
+        text102 = text {
+          left: 42px,
+          top: 12px,
+          fill: .white,
+          contents: "David Hellmann",
+          font-size: 16,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: 1.3,
+          letter-spacing: -1%
+        }
+      }
+    }
+
+    text103 = text {
+      left: 24px,
+      top: 244px,
+      fill: oklch(48.3796%, 0.0177, 260.7048deg),
+      contents: "Favicon, hell und dunkel",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+}
+
+desktop = frame {
+  left: 0px,
+  top: 3548px,
+  width: 1680px,
+  height: 516px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [header104, header111, header118, header125],
+
+  header104 = frame {
+    left: 40px,
+    top: 40px,
+    width: 1600px,
+    height: 100px,
+    fill: oklch(96.6672%, 0.0018, 247.8332deg),
+    children: [logo105, text106, text107, text108, text109, text110],
+
+    logo105 = asset {
+      left: 96px,
+      top: 35px,
+      width: 110.89px,
+      height: 30px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text106 = text {
+      left: 1116px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Work",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text107 = text {
+      left: 1194px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Projects",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text108 = text {
+      left: 1295px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Blog",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text109 = text {
+      left: 1366px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Photos",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text110 = text {
+      left: 1457px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "About",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  header111 = frame {
+    left: 40px,
+    top: 152px,
+    width: 1600px,
+    height: 100px,
+    fill: oklch(96.6672%, 0.0018, 247.8332deg),
+    children: [logo112, text113, text114, text115, text116, text117],
+
+    logo112 = asset {
+      left: 96px,
+      top: 33px,
+      width: 105.52px,
+      height: 34px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text113 = text {
+      left: 1116px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Work",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text114 = text {
+      left: 1194px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Projects",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text115 = text {
+      left: 1295px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Blog",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text116 = text {
+      left: 1366px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Photos",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text117 = text {
+      left: 1457px,
+      top: 38px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "About",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  header118 = frame {
+    left: 40px,
+    top: 264px,
+    width: 1600px,
+    height: 100px,
+    fill: oklch(26.3506%, 0.0103, 260.6991deg),
+    children: [logo119, text120, text121, text122, text123, text124],
+
+    logo119 = asset {
+      left: 96px,
+      top: 35px,
+      width: 110.89px,
+      height: 30px,
+      fill: .white,
+      contents: einzeilig
+    }
+
+    text120 = text {
+      left: 1116px,
+      top: 38px,
+      fill: .white,
+      contents: "Work",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text121 = text {
+      left: 1194px,
+      top: 38px,
+      fill: .white,
+      contents: "Projects",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text122 = text {
+      left: 1295px,
+      top: 38px,
+      fill: .white,
+      contents: "Blog",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text123 = text {
+      left: 1366px,
+      top: 38px,
+      fill: .white,
+      contents: "Photos",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text124 = text {
+      left: 1457px,
+      top: 38px,
+      fill: .white,
+      contents: "About",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+
+  header125 = frame {
+    left: 40px,
+    top: 376px,
+    width: 1600px,
+    height: 100px,
+    fill: oklch(26.3506%, 0.0103, 260.6991deg),
+    children: [logo126, text127, text128, text129, text130, text131],
+
+    logo126 = asset {
+      left: 96px,
+      top: 33px,
+      width: 105.52px,
+      height: 34px,
+      fill: .white,
+      contents: zweizeilig
+    }
+
+    text127 = text {
+      left: 1116px,
+      top: 38px,
+      fill: .white,
+      contents: "Work",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text128 = text {
+      left: 1194px,
+      top: 38px,
+      fill: .white,
+      contents: "Projects",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text129 = text {
+      left: 1295px,
+      top: 38px,
+      fill: .white,
+      contents: "Blog",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text130 = text {
+      left: 1366px,
+      top: 38px,
+      fill: .white,
+      contents: "Photos",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    text131 = text {
+      left: 1457px,
+      top: 38px,
+      fill: .white,
+      contents: "About",
+      font-size: 18,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+  }
+}
+
+mobil = frame {
+  left: 0px,
+  top: 4174px,
+  width: 1680px,
+  height: 572px,
+  fill: oklch(93.9107%, 0.0035, 247.8599deg),
+  children: [handy132, fuss140, handy142, fuss150, handy152, fuss160],
+
+  handy132 = frame {
+    left: 107.7px,
+    top: 40px,
+    width: 390px,
+    height: 330px,
+    fill: oklch(96.6672%, 0.0018, 247.8332deg),
+    children: [
+      logo133,
+      text134,
+      strich135,
+      strich136,
+      text137,
+      text138,
+      text139
+    ],
+
+    logo133 = asset {
+      left: 24px,
+      top: 24px,
+      width: 32.72px,
+      height: 34px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: signet
+    }
+
+    text134 = text {
+      left: 292px,
+      top: 30px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Menu",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    strich135 = frame {
+      left: 344px,
+      top: 37px,
+      width: 22px,
+      height: 1.6px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    strich136 = frame {
+      left: 344px,
+      top: 44px,
+      width: 22px,
+      height: 1.6px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    text137 = text {
+      left: 107px,
+      top: 122px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Designer.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+
+    text138 = text {
+      left: 90px,
+      top: 176px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Developer.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+
+    text139 = text {
+      left: 122px,
+      top: 230px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Cyclist.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+  }
+
+  fuss140 = frame {
+    left: 107.7px,
+    top: 382px,
+    width: 390px,
+    height: 150px,
+    fill: oklch(26.3506%, 0.0103, 260.6991deg),
+    children: logo141,
+
+    logo141 = asset {
+      left: 24px,
+      top: 58px,
+      width: 32.72px,
+      height: 34px,
+      fill: .white,
+      contents: signet
+    }
+  }
+
+  handy142 = frame {
+    left: 645px,
+    top: 40px,
+    width: 390px,
+    height: 330px,
+    fill: oklch(96.6672%, 0.0018, 247.8332deg),
+    children: [
+      logo143,
+      text144,
+      strich145,
+      strich146,
+      text147,
+      text148,
+      text149
+    ],
+
+    logo143 = asset {
+      left: 24px,
+      top: 27px,
+      width: 103.5px,
+      height: 28px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: einzeilig
+    }
+
+    text144 = text {
+      left: 292px,
+      top: 30px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Menu",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    strich145 = frame {
+      left: 344px,
+      top: 37px,
+      width: 22px,
+      height: 1.6px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    strich146 = frame {
+      left: 344px,
+      top: 44px,
+      width: 22px,
+      height: 1.6px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    text147 = text {
+      left: 107px,
+      top: 122px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Designer.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+
+    text148 = text {
+      left: 90px,
+      top: 176px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Developer.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+
+    text149 = text {
+      left: 122px,
+      top: 230px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Cyclist.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+  }
+
+  fuss150 = frame {
+    left: 645px,
+    top: 382px,
+    width: 390px,
+    height: 150px,
+    fill: oklch(26.3506%, 0.0103, 260.6991deg),
+    children: logo151,
+
+    logo151 = asset {
+      left: 24px,
+      top: 61px,
+      width: 103.5px,
+      height: 28px,
+      fill: .white,
+      contents: einzeilig
+    }
+  }
+
+  handy152 = frame {
+    left: 1182.3px,
+    top: 40px,
+    width: 390px,
+    height: 330px,
+    fill: oklch(96.6672%, 0.0018, 247.8332deg),
+    children: [
+      logo153,
+      text154,
+      strich155,
+      strich156,
+      text157,
+      text158,
+      text159
+    ],
+
+    logo153 = asset {
+      left: 24px,
+      top: 24px,
+      width: 105.52px,
+      height: 34px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: zweizeilig
+    }
+
+    text154 = text {
+      left: 292px,
+      top: 30px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Menu",
+      font-size: 17,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: 1.3,
+      letter-spacing: -1%
+    }
+
+    strich155 = frame {
+      left: 344px,
+      top: 37px,
+      width: 22px,
+      height: 1.6px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    strich156 = frame {
+      left: 344px,
+      top: 44px,
+      width: 22px,
+      height: 1.6px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg)
+    }
+
+    text157 = text {
+      left: 107px,
+      top: 122px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Designer.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+
+    text158 = text {
+      left: 90px,
+      top: 176px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Developer.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+
+    text159 = text {
+      left: 122px,
+      top: 230px,
+      fill: oklch(25.5638%, 0.0121, 264.333deg),
+      contents: "Cyclist.",
+      font-size: 48,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: 1.3,
+      letter-spacing: -4%
+    }
+  }
+
+  fuss160 = frame {
+    left: 1182.3px,
+    top: 382px,
+    width: 390px,
+    height: 150px,
+    fill: oklch(26.3506%, 0.0103, 260.6991deg),
+    children: logo161,
+
+    logo161 = asset {
+      left: 24px,
+      top: 58px,
+      width: 105.52px,
+      height: 34px,
+      fill: .white,
+      contents: zweizeilig
+    }
+  }
+}

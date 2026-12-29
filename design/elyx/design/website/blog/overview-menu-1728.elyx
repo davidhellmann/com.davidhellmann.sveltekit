@@ -1,0 +1,36 @@
+import "../../system/tokens/space.elyx" as space
+import "./overview-1728.elyx" as large
+import "./parts/categories.elyx" as cats
+import "resources/icons/minus.svg" as minus
+
+export BlogMenu = frame : large.BlogOverview {
+  doc: "Blog mit offenem Menü. Es klappt im Seitenfluss auf und schiebt die Liste nach unten.",
+
+  page {
+    opening {
+      overrides: [
+        insert(menu, after = large.BlogOverview.page.opening.controls)
+      ],
+
+      controls {
+        button {
+          sign {
+            contents: minus
+          }
+        }
+      }
+    }
+  }
+
+  menu = frame {
+    width: 90%,
+    max-width: space.page.max,
+    layout: {stack: {direction: .column}},
+    padding-top: space.step.s-24,
+    children: panel,
+
+    panel = frame : cats.panelAll {
+      width: 100%
+    }
+  }
+}

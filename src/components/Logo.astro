@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** `full`: mark and name in two lines, `mark`: only the mark. */
+  variant?: "full" | "mark";
+  /** Empty when the name stands next to it or the logo is only decoration. */
+  label?: string;
+  class?: string;
+}
+
+const { variant = "full", label = "David Hellmann", class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox={variant === "full" ? "0 0 173.79 56" : "0 0 54 56"}
+  fill="currentColor"
+  role={label ? "img" : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : "true"}
+  data-glitch
+>
+  <use href="#brand-mark"></use>
+  {variant === "full" && (
+    <g data-name>
+      <use href="#brand-letters"></use>
+    </g>
+  )}
+</svg>

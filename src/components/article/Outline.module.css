@@ -1,0 +1,208 @@
+.outline {
+  position: sticky;
+  z-index: 2;
+  top: var(--space-32);
+  max-height: calc(100dvh - var(--space-64));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.title {
+  display: block;
+  margin-bottom: var(--space-16);
+  font-weight: var(--weight-semibold);
+}
+
+.toggle {
+  display: none;
+}
+
+/* One line runs from icon to icon. `--middle` is where the middle of an icon lies in its row. */
+.list {
+  --line: 21px;
+  --pad: 6px;
+  --middle: calc(var(--pad) + var(--line) / 2);
+}
+
+.list li {
+  position: relative;
+}
+
+.list > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--middle) + 11px);
+  bottom: calc(11px - var(--middle));
+  left: 7px;
+  width: 1px;
+  background: var(--color-line);
+}
+
+.list a {
+  display: flex;
+  gap: var(--gap-control);
+  padding: var(--pad) 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: var(--line);
+  overflow-wrap: anywhere;
+  transition: color var(--time-quick);
+}
+
+.list svg {
+  flex: none;
+  margin-top: calc((var(--line) - 16px) / 2);
+}
+
+.list [data-line] {
+  transition: stroke var(--time-quick);
+}
+
+/* The active item is bolder. Its bold twin lies hidden in the same cell and keeps the room, so nothing moves. */
+.label {
+  display: grid;
+}
+
+.label > span,
+.label::after {
+  grid-area: 1 / 1;
+}
+
+.label > span {
+  transition: font-weight var(--time-quick);
+}
+
+.label::after {
+  content: attr(data-label) / "";
+  font-weight: var(--weight-semibold);
+  visibility: hidden;
+}
+
+.list [aria-current] {
+  color: var(--color-ink);
+}
+
+.list [aria-current] .label > span {
+  font-weight: var(--weight-semibold);
+}
+
+.list [aria-current] [data-line] {
+  stroke: var(--color-accent);
+}
+
+/* What belongs to a heading leaves the line in a curve. */
+.branch {
+  padding-left: var(--space-24);
+}
+
+.branch li::before {
+  content: "";
+  position: absolute;
+  top: calc(11px - var(--middle));
+  left: -17px;
+  width: 13px;
+  height: calc(2 * var(--middle) - 11px);
+  border: solid var(--color-line);
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 6px;
+}
+
+.branch li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -17px;
+  width: 1px;
+  background: var(--color-line);
+}
+
+@media (hover: hover) {
+  .list a:not([aria-current]):hover {
+    color: var(--color-ink);
+  }
+}
+
+/* Next to the text there is no room, so it becomes a bar that stays at the top. */
+@media (width <= 1180px) {
+  .outline {
+    top: var(--space-12);
+    border-radius: var(--radius-card);
+    background: var(--fill-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .title {
+    display: none;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    width: 100%;
+    height: 56px;
+    padding: 0 var(--space-16);
+    font-weight: var(--weight-semibold);
+  }
+
+  .toggle span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .toggle svg {
+    flex: none;
+    transition: rotate var(--time-medium) var(--ease);
+  }
+
+  .toggle[aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+
+  .list {
+    --line: 24px;
+    --pad: 10px;
+
+    display: none;
+    padding: 0 var(--space-16) var(--space-12);
+  }
+
+  .toggle[aria-expanded="true"] + .list {
+    display: block;
+    transition:
+      opacity var(--time-quick) ease-out,
+      translate var(--time-quick) ease-out;
+  }
+
+  @starting-style {
+    .toggle[aria-expanded="true"] + .list {
+      opacity: 0;
+      translate: var(--closed);
+    }
+  }
+
+  .list a {
+    font-size: var(--text-base);
+  }
+}
+
+@media (scripting: none) and (width <= 1180px) {
+  .outline {
+    position: static;
+    max-height: none;
+    padding-top: var(--space-16);
+  }
+
+  .title {
+    display: block;
+    margin: 0;
+    padding: 0 var(--space-16) var(--space-8);
+  }
+
+  .list {
+    display: block;
+  }
+}

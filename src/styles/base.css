@@ -1,0 +1,125 @@
+@layer base {
+  html {
+    /*
+     * Overscrolling shows the colour of the footer, so there is never a light edge below the page. The window itself is
+     * paper: a page that shrinks while it changes brings it into view.
+     */
+    background: linear-gradient(var(--color-paper) 0 0) var(--color-dark);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /*
+     * For those who always see scrollbars: a slim one in the colours of the page. It is there on short pages too, so
+     * nothing moves sideways from page to page and no empty strip shows the dark colour.
+     */
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--shade) / 0.28) var(--color-paper);
+  }
+
+  /* The large pictures cover the page, so its surroundings and the scrollbar take their colour. */
+  html:has(.pswp--open) {
+    background: var(--color-white);
+    scrollbar-color: oklch(var(--shade) / 0.28) var(--color-white);
+  }
+
+  /* The page rests below the open menu of phones. In a flat window it still scrolls, or the last links would be cut off. */
+  @media (width <= 790px) and (height > 440px) {
+    html:has([data-menu]:popover-open) {
+      overflow-y: hidden;
+      /* The place of the scrollbar stays free, so nothing moves sideways. Without this it would show the dark colour. */
+      scrollbar-gutter: stable;
+      background: var(--color-paper);
+    }
+  }
+
+  /* On a short page the paper grows, so the footer always ends with the window. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin: 0;
+    color: var(--color-ink);
+    font: var(--weight-regular) var(--text-base) / var(--leading-text) var(--font-sans);
+    letter-spacing: var(--tracking-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  [tabindex="-1"]:focus {
+    outline: 0;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .wrap {
+    width: var(--page-width);
+    margin-inline: auto;
+  }
+
+  /* A picture from Craft is a quiet grey area until it has loaded, see src/scripts/pictures.ts */
+  [data-picture] {
+    background: var(--color-blank);
+  }
+
+  .visually-hidden:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer base {
+  /* Everything you can press: a light, raised surface. Hover lifts it, pressing lays it flat. Its shape never changes. */
+  .raised {
+    background: var(--fill-button);
+    box-shadow: var(--shadow-raise);
+    color: var(--color-ink);
+    transition:
+      translate var(--time-medium) var(--ease),
+      box-shadow var(--time-medium) var(--ease);
+  }
+
+  @media (hover: hover) {
+    :is(a, button).raised:hover,
+    :is(a, button):hover > .raised {
+      translate: var(--lift);
+      box-shadow: var(--shadow-raise-hover);
+    }
+  }
+
+  :is(a, button).raised:active,
+  :is(a, button):active > .raised {
+    translate: none;
+    box-shadow: var(--shadow-pressed);
+    transition-duration: var(--time-press);
+  }
+}
+
+/* Without JavaScript these do nothing, so they are not there. What they would open is open. */
+@layer base {
+  @media (scripting: none) {
+    [data-blog-menu-toggle],
+    [data-outline-toggle],
+    [data-wall-more],
+    [data-switch],
+    [data-step],
+    [data-belt-prev],
+    [data-belt-next],
+    [data-copy],
+    [data-code-switch] {
+      display: none !important;
+    }
+  }
+}

@@ -1,0 +1,101 @@
+.controls {
+  display: flex;
+  gap: var(--gap-control);
+}
+
+.below {
+  display: none;
+}
+
+.row ~ .row {
+  margin-top: var(--gap-card);
+}
+
+.row li {
+  margin-right: var(--gap-card);
+}
+
+.card {
+  display: flex;
+  gap: var(--space-16);
+  width: 344px;
+  height: 192px;
+  padding: var(--pad-card);
+  border-radius: var(--radius-card);
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    translate var(--time-medium) var(--ease),
+    box-shadow var(--time-medium) var(--ease);
+}
+
+.card:focus-visible {
+  border-radius: var(--radius-card);
+}
+
+.card img {
+  flex: none;
+  width: 144px;
+  height: 168px;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+}
+
+.card > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2px 0;
+  font-size: var(--text-xs);
+}
+
+.card b {
+  margin-bottom: auto;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.card em {
+  margin-bottom: var(--space-4);
+  font-weight: var(--weight-medium);
+}
+
+.camera {
+  color: var(--color-muted);
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@media (width <= 790px) {
+  .controls {
+    display: none;
+  }
+
+  .below {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-24);
+  }
+
+  .card {
+    width: 312px;
+    height: 172px;
+  }
+
+  .card img {
+    width: 118px;
+    height: 148px;
+  }
+}
+
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}

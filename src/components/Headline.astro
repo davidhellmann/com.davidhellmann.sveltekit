@@ -1,0 +1,16 @@
+---
+/* The large title of a post or a simple page. Very long words make it smaller instead of breaking apart. */
+import styles from "./Headline.module.css";
+
+interface Props {
+  text: string;
+  lang?: string;
+}
+
+const { text, lang } = Astro.props;
+const longest = Math.max(...text.split(/[\s-]+/).map(({ length }) => length));
+---
+
+<h1 class={styles.headline} style={`--letters:${longest}`} lang={lang}>
+  {text}
+</h1>

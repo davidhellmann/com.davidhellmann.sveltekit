@@ -33,3 +33,6 @@ vite.config.ts.timestamp-*
 # Local Claude Code personal state
 .claude/settings.local.json
 .claude/.cc-writes/
+
+# Astro
+.astro

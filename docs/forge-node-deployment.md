@@ -25,6 +25,8 @@ PORT=3001
 ORIGIN=https://stage.davidhellmann.com
 ```
 
+`ORIGIN` is only read by `deploy.sh`, which checks that a site carries the right environment. The site itself takes its address from the proxy headers, and `astro.config.mjs` lists the domains it accepts there (`security.allowedDomains`).
+
 The Craft URL and read-only token may deliberately be identical in both files. Keep Forge's “Make `.env` variables available to deployment script” setting disabled.
 
 ## Supervisor
@@ -101,6 +103,23 @@ location / {
 
 Use port `3000` in production. Keep staging's `X-Robots-Tag` rules. Test with `sudo nginx -t` before reloading Nginx.
 
+The site sends everything uncompressed, nginx does that part. Put this into the `server` block, above `location /`:
+
+```nginx
+gzip on;
+gzip_vary on;
+gzip_proxied any;
+gzip_comp_level 5;
+gzip_min_length 1024;
+gzip_types text/css text/javascript application/javascript application/json application/manifest+json application/xml application/rss+xml text/plain text/markdown image/svg+xml;
+```
+
+`text/html` is always part of it. Afterwards a script from `/_astro/`, `/rss.xml` and `/about.md` must answer with `content-encoding: gzip`:
+
+```bash
+curl -sI -H 'Accept-Encoding: gzip' https://stage.davidhellmann.com/rss.xml | grep -i content-encoding
+```
+
 The proxy must own every application request. Remove the old route and file-serving blocks for:
 
 - `/about`, `/blog/*`, and `/work/*`
@@ -109,7 +128,7 @@ The proxy must own every application request. Remove the old route and file-serv
 - CSS, JavaScript, images, fonts, HTML, and other static extensions
 - the exact `/favicon.ico` and `/robots.txt` locations
 
-Also remove the static trailing-slash rewrite and `error_page 404 /index.php`. Otherwise Nginx's more-specific locations can bypass the Node server even though `location /` is proxied. The hidden-file deny block may remain. SvelteKit then owns assets, redirects, 404s, Markdown, RSS, robots, and sitemap responses consistently.
+Also remove the static trailing-slash rewrite and `error_page 404 /index.php`. Otherwise Nginx's more-specific locations can bypass the Node server even though `location /` is proxied. The hidden-file deny block may remain. Astro then owns assets, redirects, 404s, Markdown, RSS, robots, and sitemap responses consistently.
 
 ## Manual rollback
 
@@ -130,3 +149,7 @@ bash deploy.sh --rollback 20260804190548
 ```
 
 When using an explicit name, keep the same three environment variables from the first command. The script refuses incomplete, outside-root, and already-active targets, and restores the original release if the requested target fails its homepage healthcheck.
+
+## Back to the old site
+
+The last SvelteKit version is the tag `v1-sveltekit` and the branch `v1`. As long as its release is still on the server, `--rollback` is the fastest way. After that, set the branch of the Forge site to `v1` and deploy.

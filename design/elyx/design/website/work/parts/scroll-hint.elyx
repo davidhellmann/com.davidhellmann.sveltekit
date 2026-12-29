@@ -1,0 +1,104 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/space.elyx" as space
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "design/website/work/parts/dial-start.svg" as begin
+import "design/website/work/parts/dial-half.svg" as half
+import "design/website/work/parts/arrow-down.svg" as down
+
+ScrollHint = frame {
+  doc: "Hinweis am Mauszeiger über dem großen Fenster. Beim ersten Mal rückt die Seite dazu 15 % weiter und wieder zurück. Nach 0,8 s Stillhalten ist das Fenster frei, der Hinweis verschwindet beim Scrollen oder nach 1,6 s.",
+  left: 0px,
+  top: 0px,
+  width: 760px,
+  height: 172px,
+  fill: c.t.paper,
+  children: [start, waiting, ready],
+
+  start = frame : surface.buttonHover {
+    left: 64px,
+    top: 64px,
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-12,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    sign = asset {
+      width: 24px,
+      height: 24px,
+      contents: begin
+    }
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Activate scroll",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  waiting = frame : surface.buttonHover {
+    left: 312px,
+    top: 64px,
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-12,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    sign = asset {
+      width: 24px,
+      height: 24px,
+      contents: half
+    }
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Activate scroll",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+
+  ready = frame : surface.buttonHover {
+    left: 560px,
+    top: 64px,
+    width: .auto,
+    height: 44px,
+    padding-left: space.step.s-12,
+    padding-right: space.step.s-16,
+    layout.stack.align-items: .center,
+    layout.stack.item-gap: space.step.s-8,
+    overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+    sign = asset {
+      width: 20px,
+      height: 20px,
+      fill: c.t.ink,
+      contents: down
+    }
+
+    label = text {
+      fill: c.t.ink,
+      contents: "Scroll",
+      font-size: font.size.sm,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+  }
+}

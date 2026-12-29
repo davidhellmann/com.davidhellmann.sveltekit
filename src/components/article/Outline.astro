@@ -1,0 +1,51 @@
+---
+/* What is in the post, as a tree: headings and the code files below them. */
+import type { OutlineItem } from "#lib/content/article.js";
+import Icon from "../Icon.astro";
+import styles from "./Outline.module.css";
+
+interface Props {
+  items: readonly OutlineItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class={styles.outline} aria-label="In this post" data-outline>
+  <b class={styles.title}>In this post</b>
+  <button class={styles.toggle} type="button" aria-expanded="false" aria-controls="outline" data-outline-toggle>
+    <span data-outline-current>In this post</span>
+    <Icon name="down" />
+  </button>
+  <ul class={styles.list} id="outline">
+    {items.map(({ id, label, type, children }) => (
+      <li>
+        <a href={`#${id}`}>
+          <Icon name={type} size={16} />
+          <span class={styles.label} data-label={label}>
+            <span>{label}</span>
+          </span>
+        </a>
+        {children.length > 0 && (
+          <ul class={styles.branch}>
+            {children.map((child) => (
+              <li>
+                <a href={`#${child.id}`}>
+                  <Icon name="code" size={16} />
+                  <span class={styles.label} data-label={child.label}>
+                    <span>{child.label}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+<script>
+  import { initOutline } from "../../scripts/outline.js";
+
+  initOutline();
+</script>

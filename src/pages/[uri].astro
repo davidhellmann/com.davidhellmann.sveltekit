@@ -1,0 +1,33 @@
+---
+/* Simple pages from Craft, like the legal notice. */
+import { detectLanguage, toArticle } from "#lib/content/article.js";
+import { getPageByUri } from "#lib/graphql/cms-content.js";
+import ArticleBody from "../components/article/ArticleBody.astro";
+import Outline from "../components/article/Outline.astro";
+import Headline from "../components/Headline.astro";
+import Lightbox from "../components/Lightbox.astro";
+import Page from "../layouts/Page.astro";
+import styles from "../views/BlogPost.module.css";
+
+const { uri = "" } = Astro.params;
+const page = await getPageByUri(uri, Astro.locals.preview);
+if (!page) return new Response(null, { status: 404 });
+
+const title = page.customTitle || page.title || "";
+// Sections only group blocks in Craft, the page shows them as one flow.
+const { blocks, outline } = toArticle(page.pageBuilder?.flatMap((section) => section?.contentBuilder ?? []));
+const language = detectLanguage(blocks, title);
+---
+
+<Page title={title} seo={page.seomatic}>
+  <div class="wrap">
+    <Headline text={title} lang={language} />
+    <article class={styles.article}>
+      <aside class={styles.aside}>{outline.length > 1 && <Outline items={outline} />}</aside>
+      <div class={styles.content} lang={language}>
+        <ArticleBody blocks={blocks} />
+      </div>
+    </article>
+  </div>
+  <Lightbox />
+</Page>

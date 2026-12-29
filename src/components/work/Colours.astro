@@ -1,0 +1,44 @@
+---
+/* The colours of a project. A click copies the value. */
+import styles from "./Colours.module.css";
+
+interface Props {
+  colours: readonly string[];
+}
+---
+
+<ul class={styles.colours} aria-label="Project colours" style={`--count:${Astro.props.colours.length}`}>
+  {Astro.props.colours.map((colour) => {
+    const code = colour.toUpperCase();
+    return (
+      <li>
+        <button
+          class={styles.chip}
+          type="button"
+          aria-label={`Copy ${code}`}
+          data-copy-colour={code}
+          style={`--colour:${colour}`}
+        >
+          <i />
+          <span>
+            <u>{code}</u>
+            <em aria-hidden="true">Copied</em>
+          </span>
+        </button>
+      </li>
+    );
+  })}
+</ul>
+<script>
+  import { findAll } from "../../scripts/env.js";
+
+  for (const chip of findAll("[data-copy-colour]")) {
+    let timer: number;
+    chip.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(chip.dataset.copyColour ?? "");
+      chip.toggleAttribute("data-copied", true);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => chip.toggleAttribute("data-copied", false), 1400);
+    });
+  }
+</script>

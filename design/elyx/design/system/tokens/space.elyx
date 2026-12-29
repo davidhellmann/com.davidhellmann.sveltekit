@@ -1,0 +1,34 @@
+import "./space-mobile.elyx" as mobile
+
+// Zehn feste Stufen. Alles andere ist ein Name für eine Stufe.
+export step = tokens {
+  s-4: 4,
+  s-8: 8,
+  s-12: 12,
+  s-16: 16,
+  s-24: 24,
+  s-32: 32,
+  s-48: 48,
+  s-64: 64,
+  s-96: 96,
+  s-128: 128
+}
+
+// Was zusammengehört, steht eng. Was neu beginnt, bekommt viel Luft.
+@variants(mobile.gapMobile)
+export gap = tokens {
+  control: step.s-8,
+  card: step.s-12,
+  heading: step.s-32,
+  section: step.s-128,
+  pad-card: step.s-12,
+  pad-stage: step.s-48
+}
+
+// Inhalt: 90 % der Breite, also 5 % Rand je Seite, höchstens 1380 px.
+// Die 90 % stehen direkt an den Flächen, weil Elyx Prozent nicht als Token kann.
+export page = tokens {
+  max: 1380,
+  stage-height: 560,
+  control-size: 44
+}

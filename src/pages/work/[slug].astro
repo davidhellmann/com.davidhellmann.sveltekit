@@ -1,0 +1,13 @@
+---
+import { getWorkProject } from "#lib/graphql/cms-content.js";
+import Page from "../../layouts/Page.astro";
+import WorkDetail from "../../views/WorkDetail.astro";
+
+const { slug = "" } = Astro.params;
+const entry = await getWorkProject(slug, Astro.locals.preview);
+if (!entry) return new Response(null, { status: 404 });
+---
+
+<Page title={entry.customTitle || entry.title || "Work"} seo={entry.seomatic}>
+  <WorkDetail entry={entry} />
+</Page>

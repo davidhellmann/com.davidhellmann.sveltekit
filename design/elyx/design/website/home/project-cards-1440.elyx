@@ -1,0 +1,24 @@
+use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
+
+import "../../system/tokens/colors.elyx" as c
+import "../../system/tokens/space.elyx" as space
+import "./parts/project-stacks.elyx" as d
+
+scrolled = frame {
+  doc: "Home nach dem Scrollen · Alle Karten liegen übereinander, der Stapel scrollt ab hier gemeinsam weiter.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  layout: {
+    stack: {direction: .column, justify-content: .center, align-items: .center}
+  },
+  fill: c.t.paper,
+  children: stack,
+
+  stack = frame : d.piled {
+    width: 90%,
+    max-width: space.page.max
+  }
+}

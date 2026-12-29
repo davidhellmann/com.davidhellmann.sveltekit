@@ -1,0 +1,472 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "../../../system/tokens/colors.elyx" as c
+import "../../../system/tokens/space.elyx" as space
+import "../../../system/tokens/type.elyx" as font
+import "../../../system/surfaces.elyx" as surface
+import "resources/icons/arrow-right-outline.svg" as next
+import "resources/images/covers/fanatic.jpg" as surf
+import "resources/images/covers/rb-leipzig.jpg" as soccer
+import "resources/images/covers/auto-raum-zeit-salzburg.jpg" as cars
+import "resources/images/covers/red-bull-world.jpg" as world
+import "resources/images/covers/hospitality-die-roten-bullen.jpg" as vip
+
+export closed = frame {
+  left: 0px,
+  top: 0px,
+  width: 1296px,
+  height: 88px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  children: [nameAndYear, preview],
+
+  nameAndYear = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+    children: [year, project],
+
+    year = text {
+      width: space.step.s-96,
+      fill: c.t.muted,
+      contents: "2016",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    project = text {
+      fill: c.t.ink,
+      contents: "Fanatic",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  preview = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: [shots, action],
+
+    shots = frame {
+      layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+      children: thumbnail,
+
+      thumbnail = frame : surface.thumbnail {
+        width: 90px,
+        height: 53px,
+        fill[0]: .nil,
+        fill[0].image.ref: surf
+      }
+    }
+
+    action = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = text {
+        fill: c.t.ink,
+        contents: "+",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.tight
+      }
+    }
+  }
+}
+
+export hovered = frame : closed {
+  left: 0px,
+  top: 141px,
+
+  preview {
+    action {
+      transform: [1, 0, 0, 0, 1, -2]
+    }
+  }
+}
+
+export expanded = frame {
+  left: 0px,
+  top: 282px,
+  width: 1296px,
+  height: 88px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  children: [nameAndYear, preview],
+
+  nameAndYear = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-16}},
+    children: [year, project],
+
+    year = text {
+      width: space.step.s-96,
+      fill: c.t.muted,
+      contents: "2016",
+      font-size: font.size.base,
+      font-family: "Figtree",
+      font-style: "Regular",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.text
+    }
+
+    project = text {
+      fill: c.t.ink,
+      contents: "Fanatic",
+      font-size: font.size.x2,
+      font-family: "Figtree",
+      font-style: "Medium",
+      line-height: font.leading.text,
+      letter-spacing: font.tracking.tight
+    }
+  }
+
+  preview = frame {
+    layout: {stack: {align-items: .center, item-gap: space.step.s-32}},
+    children: action,
+
+    action = frame : surface.button {
+      width: 44px,
+      height: 44px,
+      layout.stack.align-items: .center,
+      layout.stack.justify-content: .center,
+      overrides: [insert(sign, after = .nil)],
+
+      sign = text {
+        fill: c.t.ink,
+        contents: "−",
+        font-size: font.size.x2,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.tight
+      }
+    }
+  }
+}
+
+export fanaticOpen = frame {
+  left: 0px,
+  top: 445px,
+  width: 1296px,
+  layout: {
+    stack: {direction: .column, align-items: .end, item-gap: space.step.s-16}
+  },
+  padding-bottom: space.step.s-48,
+  children: [heading, caseStudy],
+
+  heading = frame : expanded {
+    width: 100%
+  }
+
+  caseStudy = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding-left: 112px,
+    children: [browser, facts],
+
+    browser = frame : surface.window {
+      width: .auto,
+      height: .auto,
+      overflow: .clip,
+      layout.stack.direction: .column,
+      overrides: [insert(bar, after = .nil), insert(viewport, after = bar)],
+
+      bar = frame {
+        width: 792px,
+        height: 32px,
+        layout: {stack: {align-items: .center, item-gap: space.step.s-4}},
+        fill: c.t.mist,
+        padding: [0px, space.step.s-12],
+        children: [leftDot, middleDot, rightDot],
+
+        leftDot = frame {
+          width: 7px,
+          height: 7px,
+          fill: c.t.dot,
+          corner-radius: 3.5px
+        }
+
+        middleDot = frame {
+          width: 7px,
+          height: 7px,
+          fill: c.t.dot,
+          corner-radius: 3.5px
+        }
+
+        rightDot = frame {
+          width: 7px,
+          height: 7px,
+          fill: c.t.dot,
+          corner-radius: 3.5px
+        }
+      }
+
+      viewport = frame {
+        width: 792px,
+        height: 495px,
+        overflow: .clip,
+        children: screen,
+
+        screen = frame {
+          left: 0px,
+          top: 0px,
+          width: 792px,
+          height: 495px,
+          fill: {image: {ref: surf}}
+        }
+      }
+    }
+
+    facts = frame {
+      width: 275px,
+      layout: {stack: {direction: .column, item-gap: space.step.s-24}},
+      children: [fact0, fact1, fact2, detail],
+
+      fact0 = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [key, value],
+
+        key = text {
+          fill: c.t.muted,
+          contents: "Client",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        value = text {
+          fill: c.t.ink,
+          contents: "Boards & More GmbH",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      fact1 = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [key, value],
+
+        key = text {
+          fill: c.t.muted,
+          contents: "Agency",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        value = text {
+          fill: c.t.ink,
+          contents: "Fork Unstable Media",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      fact2 = frame {
+        layout: {stack: {direction: .column, item-gap: space.step.s-4}},
+        children: [key, value],
+
+        key = text {
+          fill: c.t.muted,
+          contents: "Role",
+          font-size: font.size.sm,
+          font-family: "Figtree",
+          font-style: "Regular",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        value = text {
+          fill: c.t.ink,
+          contents: "Design, UX and frontend",
+          font-size: font.size.lg,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+      }
+
+      detail = frame {
+        layout: {stack: {align-items: .center, item-gap: space.step.s-8}},
+        children: [label, arrow],
+
+        label = text {
+          fill: c.t.ink,
+          contents: "View project",
+          font-size: font.size.base,
+          font-family: "Figtree",
+          font-style: "Medium",
+          line-height: font.leading.text,
+          letter-spacing: font.tracking.text
+        }
+
+        arrow = asset {
+          width: 20px,
+          height: 20px,
+          fill: c.t.ink,
+          contents: next
+        }
+      }
+    }
+  }
+}
+
+export soccerRow = frame : closed {
+  left: 0px,
+  top: 1250px,
+  width: 1296px,
+
+  preview {
+    shots {
+      thumbnail {
+        fill[0].image.ref: soccer
+      }
+    }
+  }
+
+  nameAndYear {
+    project {
+      contents: "RB Leipzig"
+    }
+
+    year {
+      contents: "2017"
+    }
+  }
+}
+
+export carsRow = frame : closed {
+  left: 0px,
+  top: 1380px,
+  width: 1296px,
+
+  preview {
+    shots {
+      thumbnail {
+        fill[0].image.ref: cars
+      }
+    }
+  }
+
+  nameAndYear {
+    project {
+      contents: "Auto Raum Zeit Salzburg"
+    }
+  }
+}
+
+export worldRow = frame : closed {
+  left: 0px,
+  top: 1510px,
+  width: 1296px,
+
+  preview {
+    shots {
+      thumbnail {
+        fill[0].image.ref: world
+      }
+    }
+  }
+
+  nameAndYear {
+    project {
+      contents: "Red Bull World"
+    }
+  }
+}
+
+export vipRow = frame : closed {
+  left: 0px,
+  top: 1640px,
+  width: 1296px,
+
+  preview {
+    shots {
+      thumbnail {
+        fill[0].image.ref: vip
+      }
+    }
+  }
+
+  nameAndYear {
+    project {
+      contents: "Hospitality — Die Roten Bullen"
+    }
+  }
+}
+
+export clientList = frame {
+  left: 1460px,
+  top: 0px,
+  layout: {stack: {direction: .column}},
+  children: [
+    leipzig,
+    hairline1,
+    fanatic,
+    hairline2,
+    salzburg,
+    hairline3,
+    redBull,
+    hairline4,
+    hospitality
+  ],
+
+  hairline1 = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  hairline2 = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  hairline3 = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  hairline4 = frame {
+    width: 100%,
+    height: 1px,
+    fill: c.t.line
+  }
+
+  leipzig = frame : soccerRow {
+    width: 100%
+  }
+
+  fanatic = frame : fanaticOpen {
+    width: 100%
+  }
+
+  salzburg = frame : carsRow {
+    width: 100%
+  }
+
+  redBull = frame : worldRow {
+    width: 100%
+  }
+
+  hospitality = frame : vipRow {
+    width: 100%
+  }
+}

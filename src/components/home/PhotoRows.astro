@@ -1,0 +1,65 @@
+---
+/* The newest galleries in two rows that run in opposite directions. */
+import { getImages } from "#lib/content/images.js";
+import { getGalleryTitle, getGear } from "#lib/content/photos.js";
+import type { PhotoCardEntry } from "#lib/types/content.js";
+import Asset from "../Asset.astro";
+import Belt from "../Belt.astro";
+import BeltToggle from "../BeltToggle.astro";
+import RoundButton from "../RoundButton.astro";
+import SectionHead from "./SectionHead.astro";
+import styles from "./PhotoRows.module.css";
+
+interface Props {
+  entries: readonly PhotoCardEntry[];
+}
+
+const { entries } = Astro.props;
+
+const everySecond = (start: 0 | 1) => entries.filter((_, i) => i % 2 === start);
+const rows = [
+  { label: "Newest galleries", speed: 28, from: [-96, 24], entries: everySecond(0) },
+  { label: "More galleries", speed: -19, from: [-250, -224], entries: everySecond(1) }
+] as const;
+
+/** At most two cameras, the maker only once: "Leica M11-P, M11 Monochrom". */
+const getCameras = (images: PhotoCardEntry["archiveImages"]) => {
+  const [first, second] = getGear(images ?? []).cameras;
+  const maker = first?.split(" ")[0] ?? "";
+  return [first, second?.replace(`${maker} `, "")].filter(Boolean).join(", ");
+};
+---
+
+<section aria-label="Photos">
+  <SectionHead title="Photos" href="/photos" link="All photos" class="wrap">
+    <div class={styles.controls}>
+      <RoundButton icon="previous" label="Previous photos" data-belt-prev />
+      <BeltToggle subject="photos" />
+      <RoundButton icon="next" label="Next photos" data-belt-next />
+    </div>
+  </SectionHead>
+  {rows.map((row) => (
+    <Belt label={row.label} speed={row.speed} from={row.from} class={styles.row}>
+      {row.entries.map((gallery) => {
+        const [image] = getImages(gallery.image);
+        return (
+          <li>
+            <a class={styles.card} href={`/${gallery.uri}`} draggable="false">
+              {image && <Asset image={image} sizes="(width <= 790px) 118px, 144px" isScaled alt="" draggable="false" />}
+              <span>
+                <b>{getGalleryTitle(gallery.title)}</b>
+                <em>{gallery.archiveImages?.length ?? 0} photos</em>
+                <span class={styles.camera}>{getCameras(gallery.archiveImages)}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </Belt>
+  ))}
+  <div class:list={[styles.controls, styles.below]}>
+    <RoundButton icon="previous" label="Previous photos" data-belt-prev />
+    <BeltToggle subject="photos" />
+    <RoundButton icon="next" label="Next photos" data-belt-next />
+  </div>
+</section>
