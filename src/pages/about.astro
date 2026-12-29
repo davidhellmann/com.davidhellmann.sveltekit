@@ -2,9 +2,9 @@
 import { getImages } from "#lib/content/images.js";
 import { splitStory } from "#lib/content/work.js";
 import { getAbout, getWorkArchivePage } from "#lib/graphql/cms-content.js";
+import Asset from "../components/Asset.astro";
 import Career from "../components/about/Career.astro";
 import Prints from "../components/about/Prints.astro";
-import Picture from "../components/Picture.astro";
 import Sentence from "../components/Sentence.astro";
 import Sheet from "../components/Sheet.astro";
 import Page from "../layouts/Page.astro";
@@ -16,6 +16,7 @@ const [entry, { workEntries }] = await Promise.all([
 ]);
 if (!entry) return new Response(null, { status: 404 });
 
+const [avatar] = getImages(entry.avatar);
 const { intro, rest } = splitStory(entry.aboutMeRichText);
 
 /* The rows run in turns to the left and to the right. */
@@ -54,13 +55,7 @@ const first = sections.find(({ title, images }) => title && images.length > 0);
       <b>About</b>
     </Sentence>
     <div class={styles.story}>
-      <Picture
-        class={styles.portrait}
-        name="david-glasses"
-        sizes="144px"
-        alt="Drawing of David with a beanie and glasses, winking"
-        priority
-      />
+      {avatar && <Asset class={styles.portrait} image={avatar} isCutOut sizes="144px" priority />}
       <div class={styles.statement} set:html={intro} />
       <div class={styles.details} set:html={rest} />
     </div>

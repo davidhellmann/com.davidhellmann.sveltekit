@@ -315,6 +315,21 @@ export const HomeEntryFragment = graphql(
   [EntryDataFragment, EntrySeoFragment, AssetImageFragment, AssetCustomFieldsFragment]
 );
 
+/** What David says about himself in short. It is kept on the about page, and Home shows it too. */
+export const AboutIntroFragment = graphql(
+  `
+    fragment about_intro on page_about_Entry {
+      __typename
+      avatar {
+        ...asset_image
+      }
+      introHeading
+      introText
+    }
+  `,
+  [AssetImageFragment]
+);
+
 export const AboutEntryFragment = graphql(
   `
     fragment page_about on page_about_Entry {
@@ -326,6 +341,9 @@ export const AboutEntryFragment = graphql(
       heroImage {
         ...asset_image
         ...asset_customFields
+      }
+      avatar {
+        ...asset_image
       }
       aboutMeRichText
       sliderHeadingI

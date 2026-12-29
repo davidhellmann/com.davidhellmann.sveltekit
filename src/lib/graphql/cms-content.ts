@@ -28,6 +28,7 @@ export const getHomePage = async (tokens?: PreviewTokens) => {
   const data = await executeCmsQuery(GetHomePageQuery, {}, tokens);
   return {
     entry: getEntryOfType(data.homeEntries, "page_home_Entry"),
+    about: getEntryOfType(data.aboutEntries, "page_about_Entry"),
     blogEntries: getEntriesOfType(data.blogEntries, "page_blogSingle_Entry"),
     workEntries: getEntriesOfType(data.workEntries, "page_workSingle_Entry"),
     photoEntries: getEntriesOfType(data.photoEntries, "page_photosSingle_Entry")

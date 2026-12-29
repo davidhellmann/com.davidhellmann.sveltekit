@@ -53,7 +53,7 @@
   text-wrap: balance;
 }
 
-.about p {
+.text {
   max-width: 605px;
   margin: var(--space-24) 0;
   color: var(--color-muted);
@@ -102,7 +102,7 @@
     font-size: var(--text-2xl);
   }
 
-  .about p {
+  .text {
     margin: var(--space-16) 0;
     font-size: var(--text-base);
   }

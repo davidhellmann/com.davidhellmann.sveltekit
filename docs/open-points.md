@@ -8,10 +8,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 - [ ] Alt-Texte für die Bilder in den Galerien und für die Screenshots der übrigen Projekte.
 - [ ] Alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
 
-## Neue Felder in Craft
-
-- [ ] Home: Der Abschnitt über David soll von About kommen. Die Felder `avatar`, `introHeading` und `introText` sind lokal im Craft-Projekt angelegt. Nach dem Deploy dort live füllen, dann Home und About umstellen.
-
 ## Bilder
 
 - [ ] Best Website Gallery auf der Projektseite zeigt eine Seite in mehreren Ausschnitten. Neue Screenshots der ganzen Seiten liegen in Craft und können sie ersetzen.
@@ -19,6 +15,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Vor dem Livegang, in dieser Reihenfolge
 
+- [ ] SEO und LLM mit der alten Seite vergleichen, Seite für Seite: Titel, Beschreibung, Canonical, Open Graph, Twitter, JSON-LD, robots, Sitemap, RSS, `llms.txt` und die Markdown-Fassungen.
 - [ ] nginx komprimiert `text/javascript` und `application/rss+xml`.
 - [ ] Zuerst auf `stage.davidhellmann.com` deployen.
 - [ ] Dort prüfen, mit den Inhalten aus dem Live-Craft:

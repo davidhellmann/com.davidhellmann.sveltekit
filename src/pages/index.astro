@@ -1,7 +1,9 @@
 ---
-import { getOpening } from "#lib/content/blocks.js";
+import { cleanHtml, getOpening } from "#lib/content/blocks.js";
+import { getImages } from "#lib/content/images.js";
 import { toProjects } from "#lib/data/projects.js";
 import { getHomePage, getProjectsPage } from "#lib/graphql/cms-content.js";
+import Asset from "../components/Asset.astro";
 import ClientWork from "../components/home/ClientWork.astro";
 import LatestPosts from "../components/home/LatestPosts.astro";
 import PhotoRows from "../components/home/PhotoRows.astro";
@@ -21,6 +23,8 @@ if (!home.entry) return new Response(null, { status: 404 });
 /* A `$` splits the title. On a phone every part stands on its own line. */
 const words = (home.entry.customTitle || "David Hellmann").split("$");
 const opening = getOpening(home.entry.description);
+const [avatar] = getImages(home.about?.avatar);
+const introText = cleanHtml(home.about?.introText);
 const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.title !== "Side Project");
 ---
 
@@ -46,17 +50,17 @@ const clientWork = home.workEntries.filter(({ workType }) => workType?.[0]?.titl
 
   <PhotoRows entries={home.photoEntries} />
 
-  <section class:list={["wrap", styles.about]} data-reveal>
-    <Picture name="david-glasses" sizes="(width <= 790px) 144px, 232px" alt="Ink drawing of David Hellmann" />
-    <div>
-      <h2>I’m a self-taught designer and developer from Germany with over 20 years of experience.</h2>
-      <p>
-        I work at Dynatrace as a Senior Web Developer & Design Manager. Before that I was at Fredmansky, Red Bull
-        Creative, Fork and nexum.
-      </p>
-      <MoreLink href="/about">About me</MoreLink>
-    </div>
-  </section>
+  {/* These words and the drawing are kept on the about page. */}
+  {home.about?.introHeading && (
+    <section class:list={["wrap", styles.about]} data-reveal>
+      {avatar && <Asset image={avatar} isCutOut sizes="(width <= 790px) 144px, 232px" />}
+      <div>
+        <h2>{home.about.introHeading}</h2>
+        {introText && <div class={styles.text} set:html={introText} />}
+        <MoreLink href="/about">About me</MoreLink>
+      </div>
+    </section>
+  )}
 
   <section class="wrap" aria-label="Blog">
     <SectionHead title="Blog" href="/blog" link="All posts" />

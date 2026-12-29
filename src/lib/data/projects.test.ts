@@ -47,6 +47,6 @@ describe("countFrames", () => {
     const wide = [0, 0, 1, 1] as const;
     expect(countFrames()).toBe(1);
     expect(countFrames([{ wide, picture: "david" }])).toBe(1);
-    expect(countFrames([{ wide, frame: "phone", inside: [{ wide, picture: ["david", "david-glasses"] }] }])).toBe(2);
+    expect(countFrames([{ wide, frame: "phone", inside: [{ wide, picture: ["david", "david"] }] }])).toBe(2);
   });
 });

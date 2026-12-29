@@ -13,6 +13,8 @@ interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" |
   isFirst?: boolean;
   /** For images that are laid out larger than they are shown: `sizes` counts, not the layout. */
   isScaled?: boolean;
+  /** For a drawing without background: no grey area while it loads, it would show through. */
+  isCutOut?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   priority = false,
   isFirst = priority,
   isScaled = false,
+  isCutOut = false,
   style,
   ...rest
 } = Astro.props;
@@ -39,7 +42,7 @@ const position = x === 0.5 && y === 0.5 ? undefined : `object-position:${x * 100
   loading={isFirst ? "eager" : "lazy"}
   fetchpriority={priority ? "high" : undefined}
   decoding="async"
-  data-picture
+  data-picture={isCutOut ? undefined : ""}
   style={[position, style].filter(Boolean).join(";") || undefined}
   {...rest}
 />

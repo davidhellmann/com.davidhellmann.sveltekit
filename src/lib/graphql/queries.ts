@@ -1,6 +1,7 @@
 import { graphql } from "./tada.js";
 import {
   AboutEntryFragment,
+  AboutIntroFragment,
   BlogCardFragment,
   BlogFeedEntryFragment,
   BlogIndexEntryFragment,
@@ -29,6 +30,10 @@ export const GetHomePageQuery = graphql(
         __typename
         ...page_home
       }
+      aboutEntries: entries(site: $site, section: ["pages"], slug: ["about"], limit: 1) {
+        __typename
+        ...about_intro
+      }
       blogEntries: entries(site: $site, section: ["blog"], limit: 3, orderBy: "postDate DESC") {
         __typename
         ...blog_card
@@ -43,7 +48,7 @@ export const GetHomePageQuery = graphql(
       }
     }
   `,
-  [HomeEntryFragment, BlogCardFragment, WorkCardFragment, PhotoCardFragment]
+  [HomeEntryFragment, AboutIntroFragment, BlogCardFragment, WorkCardFragment, PhotoCardFragment]
 );
 
 export const GetAboutEntryQuery = graphql(
