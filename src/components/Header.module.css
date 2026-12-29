@@ -154,6 +154,7 @@
 /*
  * Milky glass over the whole page while the menu is open. Logo and button lie above it. It also catches the
  * tap that closes. Not a part of the header: that has a name for the change of pages, and blur does not reach out of it.
+ * Gone while the menu is closed: iPhones colour the space below their own bars after fixed layers, even unseen ones.
  */
 .glass {
   position: fixed;
@@ -161,17 +162,22 @@
   inset: 0;
   background: var(--color-haze);
   backdrop-filter: var(--blur-haze);
-  visibility: hidden;
+  display: none;
   opacity: 0;
   transition:
     opacity var(--time-quick) ease-out,
-    visibility 0s var(--time-quick);
+    display var(--time-quick) allow-discrete;
 }
 
 .menu:popover-open + .glass {
-  visibility: visible;
+  display: block;
   opacity: 1;
-  transition-delay: 0s;
+}
+
+@starting-style {
+  .menu:popover-open + .glass {
+    opacity: 0;
+  }
 }
 
 /* Hangs below the button and scrolls away with it. */
@@ -295,7 +301,7 @@
 
 @media (width > 790px) {
   .menu:popover-open,
-  .glass {
+  .menu:popover-open + .glass {
     display: none;
   }
 }
