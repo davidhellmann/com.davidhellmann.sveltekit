@@ -960,6 +960,7 @@ type Query {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -1327,6 +1328,7 @@ type Query {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -1694,6 +1696,7 @@ type Query {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -4541,6 +4544,7 @@ type Query {
     description: [QueryArgument]
     image: [QueryArgument]
     images: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -8505,6 +8509,7 @@ input EntryRelationCriteriaInput {
   images: [QueryArgument]
   label: [QueryArgument]
   device: [QueryArgument]
+  imagesMobile: [QueryArgument]
   projectDescription: [QueryArgument]
   clientWords: [QueryArgument]
   projectLink: [QueryArgument]
@@ -9646,6 +9651,7 @@ interface EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -9985,6 +9991,7 @@ interface EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -10353,6 +10360,9 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -10671,6 +10681,9 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -10987,6 +11000,9 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -11305,6 +11321,9 @@ interface EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -11633,6 +11652,7 @@ interface EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -12002,6 +12022,7 @@ interface EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -12371,6 +12392,7 @@ interface EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -14088,6 +14110,7 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -14427,6 +14450,7 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -14795,6 +14819,9 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -15113,6 +15140,9 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -15429,6 +15459,9 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -15747,6 +15780,9 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -16075,6 +16111,7 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -16444,6 +16481,7 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -16813,6 +16851,7 @@ type page_blogSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -18489,6 +18528,7 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -18828,6 +18868,7 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -19196,6 +19237,9 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -19514,6 +19558,9 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -19830,6 +19877,9 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -20148,6 +20198,9 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -20476,6 +20529,7 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -20845,6 +20899,7 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -21214,6 +21269,7 @@ type block_code_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -21729,6 +21785,7 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -22068,6 +22125,7 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -22436,6 +22494,9 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -22754,6 +22815,9 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -23070,6 +23134,9 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -23388,6 +23455,9 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -23716,6 +23786,7 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -24085,6 +24156,7 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -24454,6 +24526,7 @@ type block_codepen_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -24957,6 +25030,7 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -25296,6 +25370,7 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -25664,6 +25739,9 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -25982,6 +26060,9 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -26298,6 +26379,9 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -26616,6 +26700,9 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -26944,6 +27031,7 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -27313,6 +27401,7 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -27682,6 +27771,7 @@ type block_cta_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -28280,6 +28370,7 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -28619,6 +28710,7 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -28987,6 +29079,9 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -29305,6 +29400,9 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -29621,6 +29719,9 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -29939,6 +30040,9 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -30267,6 +30371,7 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -30636,6 +30741,7 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -31005,6 +31111,7 @@ type block_links_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -31511,6 +31618,7 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -31850,6 +31958,7 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -32218,6 +32327,9 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -32536,6 +32648,9 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -32852,6 +32967,9 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -33170,6 +33288,9 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -33498,6 +33619,7 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -33867,6 +33989,7 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -34236,6 +34359,7 @@ type block_quote_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -34744,6 +34868,7 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -35083,6 +35208,7 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -35451,6 +35577,9 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -35769,6 +35898,9 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -36085,6 +36217,9 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -36403,6 +36538,9 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -36731,6 +36869,7 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -37100,6 +37239,7 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -37469,6 +37609,7 @@ type block_text_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -37970,6 +38111,7 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -38309,6 +38451,7 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -38677,6 +38820,9 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -38995,6 +39141,9 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -39311,6 +39460,9 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -39629,6 +39781,9 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -39957,6 +40112,7 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -40326,6 +40482,7 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -40695,6 +40852,7 @@ type block_textImage_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -41395,6 +41553,7 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -41734,6 +41893,7 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -42102,6 +42262,9 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -42420,6 +42583,9 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -42736,6 +42902,9 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -43054,6 +43223,9 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -43382,6 +43554,7 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -43751,6 +43924,7 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -44120,6 +44294,7 @@ type block_image_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -44819,6 +44994,7 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -45158,6 +45334,7 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -45526,6 +45703,9 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -45844,6 +46024,9 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -46160,6 +46343,9 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -46478,6 +46664,9 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -46806,6 +46995,7 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -47175,6 +47365,7 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -47544,6 +47735,7 @@ type block_images_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -48243,6 +48435,7 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -48582,6 +48775,7 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -48950,6 +49144,9 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -49268,6 +49465,9 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -49584,6 +49784,9 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -49902,6 +50105,9 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -50230,6 +50436,7 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -50599,6 +50806,7 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -50968,6 +51176,7 @@ type block_video_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -51475,6 +51684,7 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -51814,6 +52024,7 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -52182,6 +52393,9 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -52500,6 +52714,9 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -52816,6 +53033,9 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -53134,6 +53354,9 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -53462,6 +53685,7 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -53831,6 +54055,7 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -54200,6 +54425,7 @@ type block_spacer_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -54706,6 +54932,7 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -55045,6 +55272,7 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -55413,6 +55641,9 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -55731,6 +55962,9 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -56047,6 +56281,9 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -56365,6 +56602,9 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -56693,6 +56933,7 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -57062,6 +57303,7 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -57431,6 +57673,7 @@ type page_category_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -57934,6 +58177,7 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -58273,6 +58517,7 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -58641,6 +58886,9 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -58959,6 +59207,9 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -59275,6 +59526,9 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -59593,6 +59847,9 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -59921,6 +60178,7 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -60290,6 +60548,7 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -60659,6 +60918,7 @@ type page_company_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -61547,6 +61807,7 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -61886,6 +62147,7 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -62254,6 +62516,9 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -62572,6 +62837,9 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -62888,6 +63156,9 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -63206,6 +63477,9 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -63534,6 +63808,7 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -63903,6 +64178,7 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -64272,6 +64548,7 @@ type page_home_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -65580,6 +65857,7 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -65919,6 +66197,7 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -66287,6 +66566,9 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -66605,6 +66887,9 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -66921,6 +67206,9 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -67239,6 +67527,9 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -67567,6 +67858,7 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -67936,6 +68228,7 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -68305,6 +68598,7 @@ type page_about_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -70375,6 +70669,7 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -70714,6 +71009,7 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -71082,6 +71378,9 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -71400,6 +71699,9 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -71716,6 +72018,9 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -72034,6 +72339,9 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -72362,6 +72670,7 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -72731,6 +73040,7 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -73100,6 +73410,7 @@ type block_award_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -74101,6 +74412,7 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -74440,6 +74752,7 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -74808,6 +75121,9 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -75126,6 +75442,9 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -75442,6 +75761,9 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -75760,6 +76082,9 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -76088,6 +76413,7 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -76457,6 +76783,7 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -76826,6 +77153,7 @@ type block_curriculumVitae_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -77632,6 +77960,7 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -77971,6 +78300,7 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -78339,6 +78669,9 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -78657,6 +78990,9 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -78973,6 +79309,9 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -79291,6 +79630,9 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -79619,6 +79961,7 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -79988,6 +80331,7 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -80357,6 +80701,7 @@ type page_contentBuilder_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -81354,6 +81699,7 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -81693,6 +82039,7 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -82061,6 +82408,9 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -82379,6 +82729,9 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -82695,6 +83048,9 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -83013,6 +83369,9 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -83341,6 +83700,7 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -83710,6 +84070,7 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -84079,6 +84440,7 @@ type block_section_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -84916,6 +85278,7 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -85255,6 +85618,7 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -85623,6 +85987,9 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -85941,6 +86308,9 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -86257,6 +86627,9 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -86575,6 +86948,9 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -86903,6 +87279,7 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -87272,6 +87649,7 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -87641,6 +88019,7 @@ type page_blogList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -88334,6 +88713,7 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -88673,6 +89053,7 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -89041,6 +89422,9 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -89359,6 +89743,9 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -89675,6 +90062,9 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -89993,6 +90383,9 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -90321,6 +90714,7 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -90690,6 +91084,7 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -91059,6 +91454,7 @@ type page_photosList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -91752,6 +92148,7 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -92091,6 +92488,7 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -92459,6 +92857,9 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -92777,6 +93178,9 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -93093,6 +93497,9 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -93411,6 +93818,9 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -93739,6 +94149,7 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -94108,6 +94519,7 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -94477,6 +94889,7 @@ type page_projectList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -95170,6 +95583,7 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -95509,6 +95923,7 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -95877,6 +96292,9 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -96195,6 +96613,9 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -96511,6 +96932,9 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -96829,6 +97253,9 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -97157,6 +97584,7 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -97526,6 +97954,7 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -97895,6 +98324,7 @@ type page_workList_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -98590,6 +99020,7 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -98929,6 +99360,7 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -99297,6 +99729,9 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -99615,6 +100050,9 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -99931,6 +100369,9 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -100249,6 +100690,9 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -100577,6 +101021,7 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -100946,6 +101391,7 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -101315,6 +101761,7 @@ type page_photosSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -102200,6 +102647,7 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -102539,6 +102987,7 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -102907,6 +103356,9 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -103225,6 +103677,9 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -103541,6 +103996,9 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -103859,6 +104317,9 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -104187,6 +104648,7 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -104556,6 +105018,7 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -104925,6 +105388,7 @@ type page_projectSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -105631,6 +106095,7 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -105970,6 +106435,7 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -106338,6 +106804,9 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -106656,6 +107125,9 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -106972,6 +107444,9 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -107290,6 +107765,9 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -107618,6 +108096,7 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -107987,6 +108466,7 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -108356,6 +108836,7 @@ type page_topic_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -108859,6 +109340,7 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -109198,6 +109680,7 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -109566,6 +110049,9 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -109884,6 +110370,9 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -110200,6 +110689,9 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -110518,6 +111010,9 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -110846,6 +111341,7 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -111215,6 +111711,7 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -111584,6 +112081,7 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -112030,7 +112528,6 @@ type page_workSingle_Entry implements ElementInterface & EntryInterface {
     """
     uploader: QueryArgument
   ): [AssetInterface]!
-
   imagesMobile(
     """Narrows the query results based on the elements’ IDs."""
     id: [QueryArgument]
@@ -114178,6 +114675,7 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -114517,6 +115015,7 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -114885,6 +115384,9 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -115203,6 +115705,9 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -115519,6 +116024,9 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -115837,6 +116345,9 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -116165,6 +116676,7 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -116534,6 +117046,7 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -116903,6 +117416,7 @@ type page_workArea_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -117405,6 +117919,7 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -117744,6 +118259,7 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -118112,6 +118628,9 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """
@@ -118430,6 +118949,9 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The entry’s parent, if the section is a structure."""
@@ -118746,6 +119268,9 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): EntryInterface
 
   """
@@ -119064,6 +119589,9 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     imageSliderIII: [QueryArgument]
     awardsRichText: [QueryArgument]
     seo: [QueryArgument]
+    label: [QueryArgument]
+    device: [QueryArgument]
+    hyperLink: [QueryArgument]
   ): [EntryInterface!]!
 
   """The element’s full URL"""
@@ -119392,6 +119920,7 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -119761,6 +120290,7 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
@@ -120130,6 +120660,7 @@ type page_workType_Entry implements ElementInterface & EntryInterface {
     images: [QueryArgument]
     label: [QueryArgument]
     device: [QueryArgument]
+    imagesMobile: [QueryArgument]
     projectDescription: [QueryArgument]
     clientWords: [QueryArgument]
     projectLink: [QueryArgument]
