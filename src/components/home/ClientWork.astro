@@ -4,6 +4,7 @@ import { getImages } from "#lib/content/images.js";
 import { getYear } from "#lib/content/work.js";
 import type { WorkCardEntry } from "#lib/types/content.js";
 import Asset from "../Asset.astro";
+import BrowserBar from "../BrowserBar.astro";
 import Icon from "../Icon.astro";
 import MoreLink from "../MoreLink.astro";
 import styles from "./ClientWork.module.css";
@@ -55,7 +56,7 @@ const projects = entries.map((entry) => {
           <div class={styles.case}>
             {image && (
               <a class={styles.window} href={href} tabindex="-1" aria-hidden="true" data-hero={href}>
-                <i class={styles.dots} />
+                <BrowserBar />
                 <Asset image={image} sizes="(width <= 790px) 88vw, 792px" alt="" />
               </a>
             )}

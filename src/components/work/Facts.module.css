@@ -2,13 +2,19 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-32) var(--space-24);
+  align-content: center;
   align-items: start;
+  padding: var(--space-32);
 }
 
 .facts div {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 2px var(--space-16);
+}
+
+.facts .row {
+  grid-column: 1 / -1;
 }
 
 .facts div > svg {
@@ -47,7 +53,8 @@
 
 @media (width <= 790px) {
   .facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-24);
+    padding: var(--space-24);
   }
 }

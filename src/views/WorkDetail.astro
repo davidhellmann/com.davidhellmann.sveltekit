@@ -42,10 +42,10 @@ const host = link && URL.canParse(link) ? new URL(link).host.replace(/^www\./, "
 const facts = [
   { icon: "building", label: "Client", value: client },
   { icon: "people", label: "Made at", value: entry.agency?.[0]?.title },
-  { icon: "smile", label: "With", value: note.team },
   {
     icon: "pencil",
     label: "My part",
+    isLong: true,
     value: entry.workAreas
       ?.map((area) => area?.title)
       .filter(Boolean)
@@ -82,8 +82,10 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
       <ScreenWindow image={hero} host={host} name={getName(hero) ?? title} caption={getName(hero)} />
     </div>
   )}
-  {colours.length > 0 && <Colours colours={colours} />}
-  <Facts facts={facts} />
+  <div class={styles.cards}>
+    <Facts facts={facts} />
+    {colours.length > 0 && <Colours colours={colours} />}
+  </div>
   {intro && (
     <section class={styles.story} lang={language} data-reveal>
       <Fragment set:html={intro} />
@@ -96,7 +98,7 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
       <figcaption>{client ?? title}</figcaption>
     </figure>
   )}
-  {others.length > 0 && <ScreenWall pages={others} getName={getName} />}
+  {others.length > 0 && <ScreenWall pages={others} host={host} getName={getName} />}
 </div>
 {screens.phones.length > 0 && (
   <PhoneScreens screens={screens.phones} host={host} bar={note.phoneBar} order={pages.length} />

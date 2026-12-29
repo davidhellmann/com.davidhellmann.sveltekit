@@ -5,6 +5,7 @@
  */
 import type { ImageAsset } from "#lib/types/content.js";
 import Asset from "../Asset.astro";
+import BrowserBar from "../BrowserBar.astro";
 import Icon from "../Icon.astro";
 import styles from "./ScreenWindow.module.css";
 
@@ -20,16 +21,13 @@ const { image, host, name, caption } = Astro.props;
 ---
 
 <div class={styles.window} data-zoom-area data-hero-window>
-  <div class={styles.bar}>
-    <i></i>
-    <i></i>
-    <i></i>
-    <span class={styles.host}>{host}</span>
+  <BrowserBar address={host}>
     <a
       class={styles.enlarge}
       href={image.url}
       aria-label={`Enlarge ${name}`}
-      data-zoom="width"
+      data-zoom="page"
+      data-host={host}
       data-order="0"
       data-width={image.width}
       data-height={image.height}
@@ -37,7 +35,7 @@ const { image, host, name, caption } = Astro.props;
     >
       <Icon name="expand" size={16} />
     </a>
-  </div>
+  </BrowserBar>
   <div class={styles.port} data-scroll-window tabindex="0" role="region" aria-label={`${name}, scrollable`}>
     <Asset image={image} sizes="(width <= 790px) 88vw, min(90vw, 1380px)" alt="" priority draggable="false" />
   </div>

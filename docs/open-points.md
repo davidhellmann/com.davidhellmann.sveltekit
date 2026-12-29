@@ -4,7 +4,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Inhalte in Craft
 
-- [ ] Bei drei Projekten fehlt deine Rolle: Auto Raum Zeit Salzburg, Red Bull World, Hospitality — Die Roten Bullen.
 - [ ] Einleitungssätze und Alt-Texte gegenlesen. Sie sind aus den Bildern und den alten Texten entstanden.
 - [ ] Alt-Texte für die Bilder in den Galerien.
 - [ ] Tippfehler und alte Links nach der fertigen Liste korrigieren: [craft-korrekturen.md](craft-korrekturen.md). Eine Weiterleitung kommt nicht.
@@ -13,7 +12,8 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 ## Neue Felder in Craft
 
 - [ ] Einleitungstexte von Home und About. Sie stehen im Moment im Code.
-- [ ] Kundenprojekte: Team, Namen der Screens.
+- [ ] Kundenprojekte: Namen der Screens. Sie stehen im Moment im Code.
+- [ ] Kundenprojekte: mit wem du gearbeitet hast („With“). Die Angabe ist von der Seite genommen, bis es Feld und Inhalte gibt. Bisher bekannt: RB Leipzig mit Matthias, Stefan, Roland, BetterDoc mit Frank, Thomas, Deutsches Obst und Gemüse mit Christian, Indra.
 
 ## Bilder
 

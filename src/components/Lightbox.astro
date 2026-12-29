@@ -1,5 +1,6 @@
 ---
 /* The buttons of the large view. The view itself (PhotoSwipe) only loads when someone reaches for an image. */
+import BrowserBar from "./BrowserBar.astro";
 import RoundButton from "./RoundButton.astro";
 import styles from "./Lightbox.module.css";
 ---
@@ -14,6 +15,11 @@ import styles from "./Lightbox.module.css";
     </p>
     <RoundButton icon="previous" label="Previous image" data-lightbox="prev" />
     <RoundButton icon="next" label="Next image" data-lightbox="next" />
+  </div>
+</template>
+<template data-lightbox-window>
+  <div class="pswp__window">
+    <BrowserBar />
   </div>
 </template>
 <script>

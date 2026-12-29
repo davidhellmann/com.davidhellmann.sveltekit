@@ -63,34 +63,6 @@ img.layer {
   --bar: calc(38 * var(--u));
 }
 
-/* The same bar as the window of a client project, in pixels of the design. */
-.bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(5 * var(--u));
-  height: var(--bar);
-  padding-left: calc(16 * var(--u));
-  background: var(--color-mist);
-}
-
-.bar > i {
-  width: calc(8 * var(--u));
-  height: calc(8 * var(--u));
-  border-radius: 50%;
-  corner-shape: round;
-  background: var(--color-dot);
-}
-
-.bar > b {
-  position: absolute;
-  left: calc(56 * var(--u));
-  color: var(--color-muted);
-  font-size: calc(13 * var(--u));
-  font-style: normal;
-  font-weight: var(--weight-medium);
-}
-
 .page {
   position: absolute;
   inset: var(--bar) 0 0;
@@ -98,19 +70,10 @@ img.layer {
 }
 
 .dark {
+  --bar-fill: var(--color-dark);
+  --bar-ink: var(--color-dot);
+
   background: var(--color-black);
-}
-
-.dark > .bar {
-  background: var(--color-dark);
-}
-
-.dark > .bar > i {
-  background: var(--color-muted);
-}
-
-.dark > .bar > b {
-  color: var(--color-dot);
 }
 
 /* The edge of a dark window on a dark tile lies above its pictures. */
@@ -133,21 +96,7 @@ img.layer {
 
   .late.browser {
     --bar: calc(24 * var(--u));
-  }
-
-  .late > .bar {
-    gap: calc(4 * var(--u));
-    padding-left: calc(10 * var(--u));
-  }
-
-  .late > .bar > i {
-    width: calc(5 * var(--u));
-    height: calc(5 * var(--u));
-  }
-
-  .late > .bar > b {
-    left: calc(38 * var(--u));
-    font-size: calc(10 * var(--u));
+    --bar-text: calc(10 * var(--u));
   }
 
   .late::before {

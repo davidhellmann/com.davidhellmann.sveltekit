@@ -4,7 +4,11 @@ import "../styles/lightbox.css";
 import { EASE, find, findAll, motion } from "./env.js";
 
 const isNarrow = () => innerWidth <= 790;
-const isTall = ({ element }: SlideData) => element?.closest<HTMLElement>("[data-zoom]")?.dataset.zoom === "width";
+/** Height of the bar on a browser window. */
+const BAR = 38;
+const getScreen = ({ element }: SlideData) => element?.dataset.zoom;
+/** Whole websites are much taller than the window. */
+const isTall = (slide: SlideData) => getScreen(slide) === "page";
 
 /** The button of a browser window belongs to the picture inside of that window. */
 const getImage = (link: Element) => find<HTMLImageElement>("img", link.closest("[data-zoom-area]") ?? link);
@@ -104,17 +108,32 @@ export function openLightbox(link: HTMLAnchorElement) {
     secondaryZoomLevel: ({ itemData, fit }) => (isTall(itemData) ? 1 : Math.max(1, fit * 2)),
     maxZoomLevel: 3,
     paddingFn: (_, slide) => {
-      if (isNarrow()) return { top: 76, bottom: 84, left: 12, right: 12 };
-      const edge = isTall(slide) ? 0 : 64;
-      return { top: edge, bottom: edge, left: 168, right: 168 };
+      const bar = getScreen(slide) ? BAR : 0;
+      if (isNarrow()) return { top: 76 + bar, bottom: 84, left: 12, right: 12 };
+      return { top: 64 + bar, bottom: isTall(slide) ? 0 : 64, left: 168, right: 168 };
     }
   });
 
   lightbox.addFilter("thumbEl", (_, slide) => getVisibleImage(slide) as HTMLElement);
 
   // PhotoSwipe gives the preview a width of 250 pixels and scales it to the size of the picture.
-  lightbox.on("contentResize", ({ content, width }) => {
+  lightbox.on("contentResize", ({ content, width, height }) => {
     content.placeholder?.element?.style.setProperty("--scale", String(width / 250));
+
+    // Screenshots stand in a browser window. It lies behind the picture and moves and grows with it.
+    const { slide } = content;
+    if (!slide || !getScreen(slide.data)) return;
+    let frame = find(".pswp__window", slide.container);
+    if (!frame) {
+      const template = find<HTMLTemplateElement>("template[data-lightbox-window]");
+      frame = template?.content.firstElementChild?.cloneNode(true) as HTMLElement;
+      const address = find("[data-address]", frame);
+      if (address) address.textContent = slide.data.element?.dataset.host ?? "";
+      slide.container.prepend(frame);
+    }
+    const bar = (BAR * width) / (slide.width * slide.zoomLevels.initial);
+    slide.container.style.setProperty("--bar", `${bar}px`);
+    Object.assign(frame.style, { width: `${width}px`, height: `${height + bar}px` });
   });
 
   // A website begins at its top, not in the middle.

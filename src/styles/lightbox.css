@@ -22,6 +22,22 @@
   box-shadow: 0 0 0 1px var(--color-edge);
 }
 
+/* A screenshot stands in a browser window, which has the corners. */
+.pswp__window {
+  position: absolute;
+  top: calc(-1 * var(--bar));
+  left: 0;
+  overflow: hidden;
+  border-radius: var(--radius-window);
+  background: var(--color-mist);
+  box-shadow: var(--shadow-window);
+}
+
+.pswp__window ~ .pswp__img {
+  border-radius: 0 0 calc(var(--radius-window) / var(--scale, 1)) calc(var(--radius-window) / var(--scale, 1));
+  box-shadow: none;
+}
+
 .pswp__panel {
   transition: opacity var(--pswp-transition-duration) var(--ease);
 }

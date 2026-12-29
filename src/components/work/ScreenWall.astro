@@ -8,10 +8,12 @@ import styles from "./ScreenWall.module.css";
 
 interface Props {
   pages: readonly ImageAsset[];
+  /** Shown in the address bar of the large view. */
+  host?: string;
   getName: (image: ImageAsset) => string | undefined;
 }
 
-const { pages, getName } = Astro.props;
+const { pages, host, getName } = Astro.props;
 const columns = toWall(pages);
 ---
 
@@ -30,7 +32,8 @@ const columns = toWall(pages);
                 class={styles.sheet}
                 image={image}
                 sizes="(width <= 790px) 44vw, 410px"
-                isTall
+                screen="page"
+                host={host}
                 order={index + 1}
                 caption={getName(image)}
                 label={`Enlarge ${getName(image) ?? `page ${index + 2}`}`}

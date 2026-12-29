@@ -1,6 +1,7 @@
 ---
 /* One layer of a project tile: a picture, or a device or window that holds more layers. */
 import type { Box, Layer } from "#lib/data/showcases.js";
+import BrowserBar from "../BrowserBar.astro";
 import Picture from "../Picture.astro";
 import styles from "./ProjectLayer.module.css";
 
@@ -55,14 +56,7 @@ const sizes = `(width <= ${tileScale ? 1000 : 790}px) ${Math.round(phone[2] * (t
 ))}
 {!picture && (
   <i {...attributes}>
-    {frame === "browser" && (
-      <span class={styles.bar}>
-        <i></i>
-        <i></i>
-        <i></i>
-        <b>{address}</b>
-      </span>
-    )}
+    {frame === "browser" && <BrowserBar address={address} />}
     <i class={frame === "browser" ? styles.page : styles.inside}>
       {inside.map((layer) => (
         <Astro.self {...layer} priority={priority} tileScale={tileScale} />

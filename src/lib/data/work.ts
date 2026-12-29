@@ -1,10 +1,9 @@
 /*
- * What Craft does not know about the projects yet: the team, names of the screens and
+ * What Craft does not know about the projects yet: names of the screens and
  * which part of a screenshot the overview shows. Every value is optional, a new project works without an entry here.
  */
 
 export interface WorkNote {
-  team?: string;
   /** File name of the screenshot in the large window, when it is not the main picture. */
   hero?: string;
   /** Screenshots that stay out, by file name. */
@@ -19,7 +18,6 @@ const leipzig = (number: string) => `rb-leipzig-website-relaunch-2017-image-${nu
 
 export const workNotes: Record<string, WorkNote> = {
   "rb-leipzig": {
-    team: "Matthias, Stefan, Roland",
     hero: leipzig("02"),
     hidden: [leipzig("01"), "red-bull_die-roten-bullen-design-v1", "red-bull_die-roten-bullen-design-v2"],
     phoneBar: ["#dd013f", "#ffffff"],
@@ -68,12 +66,6 @@ export const workNotes: Record<string, WorkNote> = {
       "best-website-gallery-2026-05-tags": "Tags",
       "best-website-gallery-2026-06-mobile": "Home on a phone"
     }
-  },
-  betterdoc: {
-    team: "Frank, Thomas"
-  },
-  "deutsches-obst-und-gemuse": {
-    team: "Christian, Indra"
   }
 };
 

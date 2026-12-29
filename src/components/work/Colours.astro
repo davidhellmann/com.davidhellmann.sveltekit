@@ -7,13 +7,13 @@ interface Props {
 }
 ---
 
-<ul class={styles.colours} aria-label="Project colours">
+<ul class={styles.colours} aria-label="Project colours" style={`--count:${Astro.props.colours.length}`}>
   {Astro.props.colours.map((colour) => {
     const code = colour.toUpperCase();
     return (
       <li>
         <button
-          class:list={[styles.chip, "raised"]}
+          class={styles.chip}
           type="button"
           aria-label={`Copy ${code}`}
           data-copy-colour={code}

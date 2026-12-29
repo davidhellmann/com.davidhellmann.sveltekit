@@ -11,13 +11,15 @@ interface Props extends Pick<ComponentProps<typeof Asset>, "sizes" | "priority" 
   /** Shown below the large image. */
   caption?: string;
   label?: string;
-  /** Whole websites are much taller than the window. They fill its width and scroll. */
-  isTall?: boolean;
+  /** Screenshots open in a browser window. A whole page fills its width and scrolls, a phone screen fits in. */
+  screen?: "page" | "phone";
+  /** Address in the bar of that window. */
+  host?: string;
   /** Place in the large view, when the page shows the images in another order. */
   order?: number;
 }
 
-const { image, class: className, caption, isTall = false, order, ...rest } = Astro.props;
+const { image, class: className, caption, screen, host, order, ...rest } = Astro.props;
 const { label = image.alt ? `Enlarge: ${image.alt}` : "Enlarge the picture", ...asset } = rest;
 ---
 
@@ -25,7 +27,8 @@ const { label = image.alt ? `Enlarge: ${image.alt}` : "Enlarge the picture", ...
   class:list={[styles.zoom, className]}
   href={image.url}
   aria-label={label}
-  data-zoom={isTall ? "width" : ""}
+  data-zoom={screen ?? ""}
+  data-host={host}
   data-order={order}
   data-width={image.width}
   data-height={image.height}

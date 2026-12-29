@@ -21,6 +21,10 @@
     --color-blank: oklch(92.8% 0.005 250);
     --color-tab: oklch(92% 0.005 248);
     --color-dot: oklch(82.83% 0.0095 258.34);
+    /* The three buttons of a browser window */
+    --color-window-close: oklch(69.36% 0.1964 26.4);
+    --color-window-shrink: oklch(83.48% 0.1612 80.9);
+    --color-window-grow: oklch(72.8% 0.2173 144.7);
     --color-dark: oklch(26.35% 0.0103 260.7);
     --color-dark-mark: oklch(33.18% 0.0135 261.72);
     --color-milk: oklch(100% 0 0 / 0.84);
