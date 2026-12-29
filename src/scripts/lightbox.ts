@@ -214,10 +214,10 @@ export async function openLightbox(link: HTMLAnchorElement) {
     });
   });
 
-  // The page behind stands still. PhotoSwipe itself leaves it scrollable. The place of the scrollbar stays free, or the
-  // page would get wider and jump.
-  const { style: page } = document.documentElement;
-  Object.assign(page, { overflow: "hidden", scrollbarGutter: "stable" });
+  // The page behind stands still. PhotoSwipe itself leaves it scrollable. A scrollbar that takes room leaves it free, or
+  // the page would get wider and jump.
+  const { style: page, clientWidth } = document.documentElement;
+  Object.assign(page, { overflow: "hidden", scrollbarGutter: clientWidth < innerWidth ? "stable" : "" });
 
   // The view lies on the page, not on the window: Chrome on iPhones paints over both ends of a fixed layer, where the
   // buttons stand. Turning the phone or a bar that shrinks changes the window, so the place is set again.
