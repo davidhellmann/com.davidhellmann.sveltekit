@@ -132,6 +132,7 @@
     /* Type */
     --font-sans: "Figtree", "Figtree Fallback", sans-serif;
     --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+    --font-digits: "JetBrains Mono Digits", "JetBrains Mono Fallback", monospace;
     --text-4xs: 10px;
     --text-label: 11px;
     --text-3xs: 12px;

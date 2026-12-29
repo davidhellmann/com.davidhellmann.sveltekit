@@ -130,6 +130,8 @@ The proxy must own every application request. Remove the old route and file-serv
 
 Also remove the static trailing-slash rewrite and `error_page 404 /index.php`. Otherwise Nginx's more-specific locations can bypass the Node server even though `location /` is proxied. The hidden-file deny block may remain. Astro then owns assets, redirects, 404s, Markdown, RSS, robots, and sitemap responses consistently.
 
+The site sets `Strict-Transport-Security` and `Referrer-Policy` itself (`src/middleware.ts`), so Nginx must not add them a second time.
+
 ## Manual rollback
 
 The default target is the last health-checked predecessor:

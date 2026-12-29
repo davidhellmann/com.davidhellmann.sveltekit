@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { highlightCode } from "./shiki.js";
+import { highlightCode, languageMap, warmUpHighlighter } from "./shiki.js";
+import { samples } from "./shiki-samples.js";
 
 describe("highlightCode", () => {
   it("highlights known languages and their short names", () => {
@@ -18,5 +19,10 @@ describe("highlightCode", () => {
 
   it("marks the indentation of every line", () => {
     expect(highlightCode(".a {\n  color: red;\n}", "css")).toContain('data-line="" style="--indent:2"');
+  });
+
+  it("warms up every language", async () => {
+    expect(Object.keys(samples).sort()).toEqual(Object.keys(languageMap).sort());
+    await expect(warmUpHighlighter(0)).resolves.toBeUndefined();
   });
 });

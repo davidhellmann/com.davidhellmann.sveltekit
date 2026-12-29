@@ -17,8 +17,9 @@ import twig from "shiki/langs/twig.mjs";
 import typescript from "shiki/langs/typescript.mjs";
 import yaml from "shiki/langs/yaml.mjs";
 import theme from "shiki/themes/synthwave-84.mjs";
+import { samples } from "./shiki-samples.js";
 
-const languageMap: Record<string, LanguageRegistration[]> = {
+export const languageMap: Record<string, LanguageRegistration[]> = {
   javascript: js,
   css,
   graphql,
@@ -104,4 +105,15 @@ export function highlightCode(code: string, language?: string): string {
     colorReplacements: colors,
     transformers: [cleanUp]
   });
+}
+
+/**
+ * Shiki prepares the rules of a language when it meets them for the first time, for Twig that takes a fifth of a second.
+ * This does it before a visitor has to wait. Between two languages the server has time for its visitors.
+ */
+export async function warmUpHighlighter(pauseMs = 50): Promise<void> {
+  for (const [language, sample] of Object.entries(samples)) {
+    highlightCode(sample, language);
+    await new Promise((resolve) => setTimeout(resolve, pauseMs).unref());
+  }
 }
