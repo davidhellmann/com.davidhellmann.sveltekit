@@ -44,7 +44,12 @@ export const parseSEO = (seo: IParseSEO): ISEO => {
   const parsed: TSEO = {};
   for (const [key, value] of Object.entries(seo)) {
     if (typeof value === "string" && value.length > 0) {
-      parsed[key as keyof TSEO] = JSON.parse(value);
+      try {
+        parsed[key as keyof TSEO] = JSON.parse(value);
+      } catch (error) {
+        // A page without some of its SEO data is better than no page.
+        console.error(`SEOmatic sent a broken ${key}:`, error);
+      }
     }
   }
 
@@ -63,6 +68,7 @@ export const toLaterPage = (seo: ISEO, page: number): ISEO => {
   if (page < 2) return seo;
 
   const addPage = (value: unknown) => `${String(value).replace(/\/$/, "")}/${page}`;
+  const address = seo.links.find(({ rel }) => rel === "canonical")?.href;
   return {
     ...seo,
     seoTitle: seo.seoTitle && seo.seoTitle.replace(/^(.*?)(?= \| |$)/, `$1, page ${page}`),
@@ -71,6 +77,10 @@ export const toLaterPage = (seo: ISEO, page: number): ISEO => {
       if (/:title$/.test(name)) return { ...item, content: `${String(item.content)}, page ${page}` };
       return name === "og:url" ? { ...item, content: addPage(item.content) } : item;
     }),
-    links: seo.links.map((item) => (item.rel === "canonical" ? { ...item, href: addPage(item.href) } : item))
+    links: seo.links.map((item) => (item.rel === "canonical" ? { ...item, href: addPage(item.href) } : item)),
+    jsonLd: seo.jsonLd.map((item) => {
+      const own = ["url", "mainEntityOfPage"].filter((key) => address && item[key] === address);
+      return own.length ? { ...item, ...Object.fromEntries(own.map((key) => [key, addPage(address)])) } : item;
+    })
   };
 };

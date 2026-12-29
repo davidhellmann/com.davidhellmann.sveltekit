@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { parseSEO, toLaterPage } from "./parseSEO.js";
 
 describe("parseSEO", () => {
@@ -39,6 +39,17 @@ describe("parseSEO", () => {
       jsonLd: []
     });
   });
+
+  it("leaves out a container it cannot read", () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const seo = parseSEO({
+      metaTitleContainer: JSON.stringify({ title: { title: "Hello" } }),
+      metaJsonLdContainer: '{"cut off'
+    });
+    expect(seo).toEqual({ seoTitle: "Hello", meta: [], links: [], jsonLd: [] });
+    expect(log).toHaveBeenCalledOnce();
+    log.mockRestore();
+  });
 });
 
 describe("toLaterPage", () => {
@@ -53,7 +64,10 @@ describe("toLaterPage", () => {
       { rel: "canonical", href: "https://davidhellmann.com/blog" },
       { rel: "home", href: "https://davidhellmann.com/" }
     ],
-    jsonLd: []
+    jsonLd: [
+      { "@type": "WebSite", url: "https://davidhellmann.com/blog", mainEntityOfPage: "https://davidhellmann.com/blog" },
+      { "@type": "Person", url: "https://davidhellmann.com" }
+    ]
   };
 
   it("gives a later page its own title and address", () => {
@@ -68,7 +82,14 @@ describe("toLaterPage", () => {
         { rel: "canonical", href: "https://davidhellmann.com/blog/3" },
         { rel: "home", href: "https://davidhellmann.com/" }
       ],
-      jsonLd: []
+      jsonLd: [
+        {
+          "@type": "WebSite",
+          url: "https://davidhellmann.com/blog/3",
+          mainEntityOfPage: "https://davidhellmann.com/blog/3"
+        },
+        { "@type": "Person", url: "https://davidhellmann.com" }
+      ]
     });
   });
 
