@@ -27,13 +27,13 @@ type CacheEntry = {
 /** Up to this age an answer counts as new. */
 export const FRESH_TTL_MS = 60_000;
 /** Up to this age it is shown at once, and a new one is fetched in the background. */
-export const STALE_TTL_MS = 86_400_000;
+export const STALE_TTL_MS = 600_000;
 export const MAX_CACHE_ENTRIES = 500;
 /** Answers without entries have their own, smaller place, so invented addresses never push out real pages. */
 export const MAX_EMPTY_ENTRIES = 100;
 /** How long a page waits for the CMS. */
 export const PATIENCE_MS = 25_000;
-/** The same when there is a very old answer to fall back on. */
+/** The same when there is an old answer to fall back on. */
 export const SHORT_PATIENCE_MS = 1_500;
 /** How long the request itself may take. Craft makes missing picture sizes while it answers, that can take minutes. */
 const REQUEST_TIMEOUT_MS = 180_000;
