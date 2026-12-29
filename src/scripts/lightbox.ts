@@ -102,7 +102,7 @@ export async function openLightbox(link: HTMLAnchorElement) {
     index: links.indexOf(link),
     bgOpacity: 1,
     // Without the strip of the scrollbar, which the window counts as its own.
-    getViewportSizeFn: () => ({ x: document.documentElement.clientWidth, y: innerHeight }),
+    getViewportSizeFn: () => ({ x: document.body.clientWidth, y: innerHeight }),
     easing: EASE,
     showHideAnimationType: motion.matches ? "zoom" : "fade",
     showAnimationDuration: 600,
@@ -214,9 +214,10 @@ export async function openLightbox(link: HTMLAnchorElement) {
     });
   });
 
-  // The page behind stands still. PhotoSwipe itself leaves it scrollable.
-  const root = document.documentElement;
-  root.style.overflow = "hidden";
+  // The page behind stands still. PhotoSwipe itself leaves it scrollable. A scrollbar that takes room leaves it free, or
+  // the page would get wider and jump.
+  const { style: page, clientWidth } = document.documentElement;
+  Object.assign(page, { overflow: "hidden", scrollbarGutter: clientWidth < innerWidth ? "stable" : "" });
 
   // The view lies on the page, not on the window: Chrome on iPhones paints over both ends of a fixed layer, where the
   // buttons stand. Turning the phone or a bar that shrinks changes the window, so the place is set again.
@@ -225,7 +226,7 @@ export async function openLightbox(link: HTMLAnchorElement) {
   };
   for (const type of ["scroll", "resize"]) addEventListener(type, place);
   lightbox.on("destroy", () => {
-    root.style.overflow = "";
+    page.overflow = page.scrollbarGutter = "";
     delete link.dataset.opening;
     for (const type of ["scroll", "resize"]) removeEventListener(type, place);
   });
