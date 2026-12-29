@@ -5,6 +5,7 @@ import type { BlogSingleEntry, BlogTeaserEntry } from "#lib/types/content.js";
 import { formatDate, toIsoDate } from "#lib/utils/date.js";
 import ArticleBody from "../components/article/ArticleBody.astro";
 import Outline from "../components/article/Outline.astro";
+import ReadingProgress from "../components/article/ReadingProgress.astro";
 import BackLink from "../components/BackLink.astro";
 import EntryNav from "../components/EntryNav.astro";
 import Headline from "../components/Headline.astro";
@@ -37,7 +38,8 @@ const readNeighbour = (entry: BlogTeaserEntry) => ({
     <time datetime={date.iso}>{date.text}</time>
     {category && <a href={`/blog/c/${category.slug}`}>{category.title}</a>}
   </p>
-  <article class={styles.article}>
+  <article class:list={[styles.article, styles.reading]}>
+    <ReadingProgress />
     <aside class={styles.aside}>
       {outline.length > 1 && <Outline items={outline} />}
       <div class:list={[styles.space, outline.length <= 1 && styles.alone]} style={`--rows:${outlineRows}`}>

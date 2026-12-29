@@ -1,0 +1,24 @@
+---
+/*
+ * How far the reader has come: the line above the text stays at the top of the window. A ball of wool rolls along it,
+ * a cat runs after it and catches it at the end of the text. Narrow windows only have the plain line of the article.
+ * src/scripts/reading-cat.ts draws and moves both.
+ */
+import styles from "./ReadingProgress.module.css";
+---
+
+<div class={styles.track} aria-hidden="true">
+  <div class={styles.line} data-reading>
+    <svg class={styles.stage} fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+  </div>
+</div>
+<script>
+  import { find } from "../../scripts/env.js";
+
+  const line = find("[data-reading]");
+  // The same width as in the style sheets.
+  const roomy = matchMedia("(width >= 768px)");
+  const start = async () => line && (await import("../../scripts/reading-cat.js")).startReading(line);
+  if (roomy.matches) void start();
+  else roomy.addEventListener("change", start, { once: true });
+</script>

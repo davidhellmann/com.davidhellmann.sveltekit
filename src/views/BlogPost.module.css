@@ -15,6 +15,8 @@
 /* The text column sits in the middle of the page, the outline in the space on its left. */
 .article {
   --pad-top: var(--space-96);
+  /* Where the outline sticks */
+  --outline-top: var(--space-32);
 
   position: relative;
   margin-top: var(--space-96);
@@ -23,10 +25,27 @@
   padding-left: max(288px, calc((min(90vw, 1380px) - 720px) / 2));
 }
 
+/* The line above the text stays at the top of the window. --lane is its distance to the edge, the cat runs in there. */
+@media (width >= 768px) {
+  .reading {
+    --lane: 44px;
+    --outline-top: calc(var(--lane) + var(--space-64));
+
+    border-top-color: transparent;
+  }
+}
+
 .aside {
   position: absolute;
   inset: var(--pad-top) auto 0 0;
   width: 250px;
+}
+
+/* At the end of the post the outline stops above them. */
+@media (width > 1180px) {
+  .aside > nav {
+    margin-bottom: 160px;
+  }
 }
 
 /* Date, category and topics stick to the bottom of the window but never climb over the outline. */
@@ -56,7 +75,7 @@
 }
 
 .alone .facts {
-  top: var(--space-32);
+  top: var(--outline-top);
   bottom: auto;
 }
 
