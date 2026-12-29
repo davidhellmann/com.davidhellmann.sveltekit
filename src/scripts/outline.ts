@@ -25,7 +25,7 @@ export function initOutline() {
     const update = () => {
       frame = 0;
       if (performance.now() < quietUntil) return;
-      const line = narrow.matches ? 110 : innerHeight * 0.3;
+      const line = narrow.matches ? parseFloat(getComputedStyle(outline).top) + 98 : innerHeight * 0.3;
       mark(targets.findLastIndex((target) => target && target.getBoundingClientRect().top <= line));
     };
     const request = () => (frame ||= requestAnimationFrame(update));

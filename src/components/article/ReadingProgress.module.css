@@ -1,0 +1,77 @@
+/* As high as the article, so the line leaves together with its end. It lies above the text and the outline. */
+.track {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.line {
+  position: sticky;
+  top: var(--lane);
+  height: 1px;
+}
+
+/*
+ * Paper around the line. The text fades out before it gets there and is fully there where the outline starts. A little
+ * wider than the page because of the shadows.
+ */
+.line::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--lane)) calc(-1 * var(--space-24)) calc(-1 * var(--space-64));
+  background: linear-gradient(
+    to top,
+    transparent,
+    color-mix(in oklch, var(--color-paper) 30%, transparent) 16px,
+    color-mix(in oklch, var(--color-paper) 78%, transparent) 32px,
+    var(--color-paper) 48px
+  );
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-line);
+}
+
+.stage {
+  --cat-line: var(--color-icon);
+  --cat-fill: var(--color-paper);
+  --cat-print: var(--color-print);
+
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+
+/* The outline is a bar right below the line here and lies above the fading text. */
+@media (width <= 1180px) {
+  .track {
+    z-index: 1;
+  }
+}
+
+/* No room for a cat. The article keeps its plain line. */
+@media (width < 768px) {
+  .track {
+    display: none;
+  }
+}
+
+/* Without a script nothing moves here, so the line stays where it is. */
+@media (scripting: none) {
+  .line {
+    position: static;
+  }
+
+  .line::before {
+    display: none;
+  }
+}

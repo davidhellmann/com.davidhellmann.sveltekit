@@ -1,8 +1,8 @@
 .outline {
   position: sticky;
   z-index: 2;
-  top: var(--space-32);
-  max-height: calc(100dvh - var(--space-64));
+  top: var(--outline-top);
+  max-height: calc(100dvh - var(--outline-top) - var(--space-32));
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -126,7 +126,7 @@
 /* Next to the text there is no room, so it becomes a bar that stays at the top. */
 @media (width <= 1180px) {
   .outline {
-    top: var(--space-12);
+    top: calc(var(--space-12) + var(--lane, 0px));
     border-radius: var(--radius-card);
     background: var(--fill-card);
     box-shadow: var(--shadow-card);
