@@ -16,13 +16,12 @@
 - **CSS:** tokens in `src/styles/tokens.css`, global styles in cascade layers, components in CSS Modules outside the layers.
 - **Not found:** a page returns `new Response(null, { status: 404 })`, Astro then renders `src/pages/404.astro`.
 - **Generated artifacts:** Change GraphQL fragments/operations in `src/lib/graphql/{fragments,queries}.ts` and refresh with `pnpm gql:schema` (requires CMS access) and `pnpm gql:turbo`. Pictures of the site itself: change `src/assets/originals` and run `pnpm images`, never edit `src/assets/images` or `src/lib/data/images.json`.
-- **Without CMS access:** `pnpm dev:demo` and `pnpm preview:demo` run the site with content read from the public pages. That ends when the old site goes, see [docs/open-points.md](docs/open-points.md).
 
 ## Context pointers
 
 Read only when the task enters that branch:
 
-- **UI, layout, or styling changes:** read [DESIGN.md](DESIGN.md) and run an independent browser verification pass against `pnpm preview` (or `pnpm preview:demo`) across narrow and wide viewports before calling the change done. The Elyx files and the logo are in [design/](design/README.md).
+- **UI, layout, or styling changes:** read [DESIGN.md](DESIGN.md) and run an independent browser verification pass against `pnpm preview` across narrow and wide viewports before calling the change done. The Elyx files and the logo are in [design/](design/README.md).
 - **Deployment work:** check [docs/forge-node-deployment.md](docs/forge-node-deployment.md) against current `astro.config.mjs` and `package.json`.
 - **Planning what comes next, or finishing a point on the list:** read and update [docs/open-points.md](docs/open-points.md).
 - **Continuing a tracked effort or external tracker workflow:** check `.scratch/<slug>/` and [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).

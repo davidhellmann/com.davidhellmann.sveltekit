@@ -26,6 +26,5 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Aufräumen
 
-- [ ] `pnpm dev:demo` und `pnpm preview:demo` lesen die Inhalte der alten Seite und gehen nicht mehr, sobald sie weg ist. Sie brauchen dann ein paar gespeicherte Inhalte oder kommen weg.
 - [ ] `docs/nginx-link-headers.conf` stammt aus der Zeit mit statischen Markdown-Dateien. Auf dem Node-Server würde der Block 404 auslösen. Löschen?
 - [ ] `.pi/alias-usage.txt` ist von der alten Seite übrig. Behalten oder löschen?
