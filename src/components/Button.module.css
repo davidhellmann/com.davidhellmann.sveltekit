@@ -7,12 +7,14 @@
   height: var(--control-size);
   padding: 0 18px 0 20px;
   border-radius: var(--radius-round);
+  corner-shape: round;
   font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
 
 .button:focus-visible {
   border-radius: var(--radius-round);
+  corner-shape: round;
 }
 
 .button[data-size="small"] {

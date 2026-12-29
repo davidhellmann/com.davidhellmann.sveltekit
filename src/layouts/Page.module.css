@@ -25,6 +25,7 @@
   left: var(--page-margin);
   padding: var(--space-12) var(--space-24);
   border-radius: var(--radius-round);
+  corner-shape: round;
   background: var(--color-ink);
   color: var(--color-white);
 }

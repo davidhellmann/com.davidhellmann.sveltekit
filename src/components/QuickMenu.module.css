@@ -1,0 +1,215 @@
+.quick {
+  --distance: var(--space-32);
+  --right: max(var(--distance), env(safe-area-inset-right));
+  --bottom: max(var(--distance), env(safe-area-inset-bottom));
+  --tile: 38px;
+
+  /* As large as the paper. The button stays with the window inside of it and stops at its end, above the footer. */
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 var(--right) var(--right) 0;
+  pointer-events: none;
+}
+
+.button,
+.menu {
+  pointer-events: auto;
+}
+
+/* The dark sister of the light buttons: the same light from above. The fine edge shows it on dark pictures. */
+.button {
+  --color-print: oklch(var(--shine) / 0.2);
+
+  position: sticky;
+  bottom: var(--bottom);
+  display: none;
+  flex: none;
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--fill-pill);
+  box-shadow:
+    0 0 0 1px oklch(var(--shine) / 0.12),
+    var(--shadow-pill),
+    var(--shadow-deep);
+  color: var(--color-white);
+  anchor-name: --quick;
+  opacity: 0;
+  translate: 0 calc((var(--control-size) + var(--bottom)) * var(--travel));
+  transition:
+    opacity var(--time-quick),
+    translate var(--time-medium) var(--ease),
+    scale var(--time-quick),
+    display var(--time-medium) allow-discrete;
+}
+
+.quick[data-shown] .button,
+.quick:has(:popover-open) .button {
+  display: block;
+  opacity: 1;
+  translate: none;
+}
+
+@starting-style {
+  .quick[data-shown] .button {
+    opacity: 0;
+    translate: 0 calc((var(--control-size) + var(--bottom)) * var(--travel));
+  }
+}
+
+.button:active {
+  scale: calc(1 - 0.05 * var(--travel));
+}
+
+.button:focus-visible {
+  border-radius: 50%;
+  corner-shape: round;
+  outline-color: var(--color-ink);
+}
+
+.button svg {
+  position: absolute;
+  inset: 11px;
+  transition:
+    opacity var(--time-quick),
+    rotate var(--time-medium) var(--ease);
+}
+
+.button svg + svg {
+  opacity: 0;
+  rotate: calc(-45deg * var(--travel));
+}
+
+.button:has(+ .menu:popover-open) svg:first-child {
+  opacity: 0;
+  rotate: calc(30deg * var(--travel));
+}
+
+.button:has(+ .menu:popover-open) svg + svg {
+  opacity: 1;
+  rotate: none;
+}
+
+.menu {
+  position: fixed;
+  inset: auto var(--right) calc(var(--bottom) + var(--control-size) + var(--space-4)) auto;
+  justify-items: end;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  /* Stays until the last row has gone. */
+  transition:
+    display var(--time-quick) allow-discrete,
+    overlay var(--time-quick) allow-discrete;
+}
+
+.menu:popover-open {
+  display: grid;
+}
+
+/* A tap beside the open menu closes it and does nothing else. A layer to catch it would trouble Chrome on iPhones. */
+:global(body):has(.menu:popover-open) {
+  pointer-events: none;
+}
+
+/* The rows touch each other, so no tap falls between them. They rise out of the button one after the other. */
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 44px;
+  padding-right: calc((var(--control-size) - var(--tile)) / 2);
+  font-size: var(--text-3xs);
+  font-weight: var(--weight-semibold);
+  opacity: 0;
+  translate: 0 calc((12px + var(--i) * 8px) * var(--travel));
+  transition:
+    opacity 140ms,
+    translate var(--time-quick) ease-in;
+}
+
+.menu:popover-open a {
+  --delay: calc(var(--i) * 30ms * var(--travel));
+
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--time-quick) var(--delay),
+    translate var(--time-medium) var(--delay) var(--ease);
+}
+
+@starting-style {
+  .menu:popover-open a {
+    opacity: 0;
+    translate: 0 calc((12px + var(--i) * 8px) * var(--travel));
+  }
+}
+
+.menu a:focus-visible {
+  border-radius: var(--radius-round);
+  corner-shape: round;
+  outline-offset: 0;
+}
+
+.menu span {
+  padding: 2px 8px;
+  border-radius: var(--radius-round);
+  corner-shape: round;
+  background: var(--color-milk);
+  backdrop-filter: var(--blur-frost);
+  box-shadow: var(--shadow-contact);
+}
+
+.menu i {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 50%;
+  corner-shape: round;
+  box-shadow: var(--shadow-raise), var(--shadow-deep);
+}
+
+/* The open page, like in the menu of the header. The light edge shows it on the dark footer. */
+.menu [aria-current] i {
+  --color-icon: var(--color-white);
+  --color-print: oklch(var(--shine) / 0.2);
+
+  background: var(--fill-pill);
+  box-shadow:
+    0 0 0 1px oklch(var(--shine) / 0.16),
+    var(--shadow-pill);
+}
+
+/* In line with the content of the page */
+@media (width <= 790px) {
+  .quick {
+    --distance: var(--space-24);
+  }
+}
+
+/* It hangs on the button and opens downwards where the footer leaves no room above. */
+@supports (bottom: anchor(top)) {
+  .menu {
+    position-anchor: --quick;
+    position-try-fallbacks: flip-block;
+    bottom: anchor(top);
+    margin-block: var(--space-4);
+  }
+}
+
+/* Older browsers do not know popovers. */
+@supports not selector(:popover-open) {
+  .quick {
+    display: none;
+  }
+}

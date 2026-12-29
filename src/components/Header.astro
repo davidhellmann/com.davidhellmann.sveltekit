@@ -1,6 +1,7 @@
 ---
 import { pages } from "#lib/data/site.js";
 import { loadCounts } from "#lib/routes/load-counts.js";
+import { isWithin } from "#lib/utils/path.js";
 import styles from "./Header.module.css";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
@@ -9,7 +10,7 @@ import Stroke from "./Stroke.astro";
 
 const counts = await loadCounts();
 const { pathname } = Astro.url;
-const isCurrent = (href: string) => (href === "/" ? pathname === "/" : `${pathname}/`.startsWith(`${href}/`));
+const isCurrent = (href: string) => isWithin(pathname, href);
 const current = (href: string) => (isCurrent(href) ? "page" : undefined);
 ---
 
@@ -60,13 +61,3 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
   ))}
 </nav>
 <div class={styles.glass}></div>
-
-<script>
-  import { find } from "../scripts/env.js";
-  import { initGlide } from "../scripts/glide.js";
-
-  const menu = find("[data-menu]");
-  if (menu) initGlide(menu);
-  // Coming back with the browser button must not show an open menu.
-  addEventListener("pagehide", () => menu?.hidePopover?.());
-</script>

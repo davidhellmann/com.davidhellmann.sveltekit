@@ -4,6 +4,7 @@ import figtree from "../assets/fonts/figtree-latin.woff2?url";
 import BrandSprite from "../components/BrandSprite.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import QuickMenu from "../components/QuickMenu.astro";
 import Seo from "../components/Seo.astro";
 import type { ComponentProps } from "astro/types";
 import styles from "./Page.module.css";
@@ -45,16 +46,19 @@ const speculation = {
       <main id="content" tabindex="-1">
         <slot />
       </main>
+      <QuickMenu />
     </div>
     <Footer />
     <script>
       import { initLogo } from "../scripts/glitch.js";
       import { initHero } from "../scripts/hero.js";
+      import { initMenus } from "../scripts/menus.js";
       import { initPictures } from "../scripts/pictures.js";
       import { initReveal } from "../scripts/reveal.js";
       import { initSamePage } from "../scripts/same-page.js";
 
       initHero();
+      initMenus();
       initPictures();
       initReveal();
       initSamePage();
