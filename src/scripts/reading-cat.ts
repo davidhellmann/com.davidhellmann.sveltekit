@@ -212,9 +212,9 @@ export function startReading(line: HTMLElement) {
     const seconds = Math.min(now - last, 50) / 1000;
     last = now;
 
-    // The text is read when its end comes into the window.
+    // The text is read when its end comes into the window. In the calm version the cat stays at the start.
     const length = height - innerHeight + lane;
-    const read = length > 0 ? clamp((lane - top) / length, 0, 1) : 0;
+    const read = length > 0 && motion.matches ? clamp((lane - top) / length, 0, 1) : 0;
     // However fast the page moves: the wool waits for the cat and always lands right behind it. Then both hurry on.
     const wantsTurn = motion.matches && (furthest - read) * way * length > TURN;
     if (!motion.matches) {
@@ -294,9 +294,14 @@ export function startReading(line: HTMLElement) {
     frame = requestAnimationFrame(update);
   };
 
+  const follow = () => {
+    if (motion.matches) request();
+  };
+
+  motion.addEventListener("change", request);
   new IntersectionObserver(([entry]) => {
-    if (entry?.isIntersecting) addEventListener("scroll", request, { passive: true });
-    else removeEventListener("scroll", request);
+    if (entry?.isIntersecting) addEventListener("scroll", follow, { passive: true });
+    else removeEventListener("scroll", follow);
     request();
   }).observe(article);
   addEventListener("resize", request);
