@@ -4,6 +4,8 @@ const files = import.meta.glob<string>("../../assets/images/*.avif", { eager: tr
 
 export type PictureName = keyof typeof sizes;
 
+export const isPicture = (name: string): name is PictureName => name in sizes;
+
 const getUrl = (name: string, width: number) => files[`../../assets/images/${name}-${width}.avif`] ?? "";
 
 /** A picture from src/assets/images with all its widths. scripts/build-images.mjs makes the files. */

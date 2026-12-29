@@ -101,6 +101,8 @@ class Belt {
       .on("slidefocus", () => {
         this.#isFocused = true;
         this.#hold();
+        // Embla does not report when it has settled on a focused slide.
+        this.#isBusy = false;
       });
     this.update();
   }

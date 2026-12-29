@@ -7,16 +7,17 @@ interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" |
   name: PictureName;
   sizes: string;
   alt?: string;
+  /** For the one image that is seen first: loads at once and with priority. */
   priority?: boolean;
 }
 
-const { name, alt = "", priority = false, ...rest } = Astro.props;
+const { name, alt = "", priority = false, loading = priority ? "eager" : "lazy", ...rest } = Astro.props;
 ---
 
 <img
   {...getPicture(name)}
   alt={alt}
-  loading={priority ? "eager" : "lazy"}
+  loading={loading}
   fetchpriority={priority ? "high" : undefined}
   decoding="async"
   {...rest}
