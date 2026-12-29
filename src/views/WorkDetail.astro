@@ -1,9 +1,8 @@
 ---
 import { detectLanguage } from "#lib/content/article.js";
 import { cleanHtml } from "#lib/content/blocks.js";
-import { getClientName, getFileKey, getOpening, getScreens, getYear, splitStory } from "#lib/content/work.js";
-import { workNotes } from "#lib/data/work.js";
-import type { ImageAsset, WorkSingleEntry } from "#lib/types/content.js";
+import { getClientName, getOpening, getScreens, getYear, splitStory } from "#lib/content/work.js";
+import type { WorkSingleEntry } from "#lib/types/content.js";
 import BackLink from "../components/BackLink.astro";
 import EntryNav from "../components/EntryNav.astro";
 import Lightbox from "../components/Lightbox.astro";
@@ -20,16 +19,12 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const note = workNotes[entry.slug ?? ""] ?? {};
 const title = entry.customTitle || entry.title || "";
 const year = getYear(entry);
 const client = entry.client?.[0]?.title;
 
-const screens = getScreens(entry);
-const pages = screens.pages.filter((image) => !note.hidden?.includes(getFileKey(image)));
-const hero = pages.find((image) => getFileKey(image) === note.hero) ?? pages[0];
-const others = pages.filter((image) => image !== hero);
-const getName = (image: ImageAsset) => note.screens?.[getFileKey(image)];
+const { pages, phones } = getScreens(entry);
+const [hero, ...others] = pages;
 
 const opening = getOpening(entry.description);
 const { intro, rest } = splitStory(entry.projectDescription);
@@ -78,7 +73,7 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
   </Sentence>
   {hero && (
     <div class={styles.hero}>
-      <ScreenWindow image={hero} host={host} name={getName(hero) ?? title} caption={getName(hero)} />
+      <ScreenWindow image={hero} host={host} name={title} />
     </div>
   )}
   <div class={styles.cards}>
@@ -97,11 +92,9 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
       <figcaption>{client ?? title}</figcaption>
     </figure>
   )}
-  {others.length > 0 && <ScreenWall pages={others} host={host} getName={getName} />}
+  {others.length > 0 && <ScreenWall pages={others} host={host} />}
 </div>
-{screens.phones.length > 0 && (
-  <PhoneScreens screens={screens.phones} host={host} bar={note.phoneBar} order={pages.length} />
-)}
+{phones.length > 0 && <PhoneScreens screens={phones} host={host} order={pages.length} />}
 <EntryNav
   label="More projects"
   overview={{ href: "/work", name: "All work" }}

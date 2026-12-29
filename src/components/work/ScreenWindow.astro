@@ -14,10 +14,9 @@ interface Props {
   /** Shown in the address bar. */
   host?: string;
   name: string;
-  caption?: string;
 }
 
-const { image, host, name, caption } = Astro.props;
+const { image, host, name } = Astro.props;
 ---
 
 <div class={styles.window} data-zoom-area data-hero-window>
@@ -31,7 +30,6 @@ const { image, host, name, caption } = Astro.props;
       data-order="0"
       data-width={image.width}
       data-height={image.height}
-      data-caption={caption}
     >
       <Icon name="expand" size={16} />
     </a>

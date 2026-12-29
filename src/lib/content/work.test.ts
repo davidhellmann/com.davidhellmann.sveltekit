@@ -48,15 +48,18 @@ describe("getOpening", () => {
 });
 
 describe("getScreens", () => {
-  it("separates pages from phone screens and shows every picture once", () => {
+  it("separates pages from phone screens and leaves the preview picture out", () => {
     const asset = (url: string, width: number) => ({ url, width });
-    const { pages, phones } = getScreens({
-      image: [asset("a.jpg", 1600)],
-      images: [asset("a.jpg", 1600), asset("b.jpg", 1200), asset("c.jpg", 375), undefined]
-    } as unknown as Parameters<typeof getScreens>[0]);
+    const split = (image: unknown[], images: unknown[]) =>
+      getScreens({ image, images } as unknown as Parameters<typeof getScreens>[0]);
+    const { pages, phones } = split(
+      [asset("preview.jpg", 1600)],
+      [asset("a.jpg", 1600), asset("b.jpg", 1200), asset("c.jpg", 375), undefined]
+    );
 
     expect(pages.map(({ url }) => url)).toEqual(["a.jpg", "b.jpg"]);
     expect(phones.map(({ url }) => url)).toEqual(["c.jpg"]);
+    expect(split([asset("preview.jpg", 1600)], []).pages).toHaveLength(1);
   });
 });
 

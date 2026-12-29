@@ -47,11 +47,10 @@ export function groupWork(entries: readonly WorkCardEntry[]): WorkGroup[] {
 /** Phone screens are narrower than any page of a website. */
 const PHONE_WIDTH = 500;
 
-/** Splits the screenshots of a project into pages and phone screens. */
+/** Splits the screenshots of a project into pages and phone screens. The preview picture only stands in when there are none. */
 export function getScreens({ image, images }: Pick<WorkSingleEntry, "image" | "images">) {
-  const unique = new Map<string, ImageAsset>();
-  for (const asset of [...getImages(image), ...getImages(images)]) unique.set(asset.url ?? "", asset);
-  const all = [...unique.values()];
+  const screenshots = getImages(images);
+  const all = screenshots.length ? screenshots : getImages(image);
   const isPhone = ({ width }: ImageAsset) => (width ?? 0) < PHONE_WIDTH;
   return { pages: all.filter((asset) => !isPhone(asset)), phones: all.filter(isPhone) };
 }

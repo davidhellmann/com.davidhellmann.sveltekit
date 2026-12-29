@@ -1,10 +1,6 @@
 # Korrekturen in Craft
 
-Stand: 28. Dezember 2026, aus dem Live-Craft gelesen. Es sind 26 Links in 20 Beiträgen, dazu ein Tippfehler. Erledigtes abhaken, danach kann die Datei weg.
-
-## Tippfehler
-
-- [ ] [„Informations Architecture“](https://content.davidhellmann.com/admin/content/taxonomies/workAreas/8618-informations-architecture) → „Information Architecture“. Ein Eintrag, die Korrektur gilt für alle Projekte.
+Stand: 28. Dezember 2026, aus dem Live-Craft gelesen. Es sind 26 Links in 20 Beiträgen. Erledigtes abhaken, danach kann die Datei weg.
 
 ## Links zwischen Beiträgen
 

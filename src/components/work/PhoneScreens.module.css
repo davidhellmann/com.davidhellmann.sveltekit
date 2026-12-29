@@ -1,4 +1,3 @@
-/* A thin rim, a metal edge and a soft shadow. All sizes depend on the width of the display. */
 .section {
   --w: 300px;
 
@@ -22,105 +21,32 @@
   margin-right: var(--space-48);
 }
 
-.phone {
-  display: block;
-  width: calc(var(--w) * 1.067);
-  padding: 2px;
-  border-radius: calc(var(--w) * 0.193);
-  background: linear-gradient(oklch(66% 0.008 258), oklch(42% 0.008 258) 12% 88%, oklch(58% 0.008 258));
-  box-shadow:
-    0 4px 8px -2px oklch(var(--shade) / 0.1),
-    0 24px 40px -8px oklch(var(--shade) / 0.16),
-    0 56px 80px -24px oklch(var(--shade) / 0.18);
+/* The same window as for a whole page, only narrow. */
+.section .window {
+  --bar: 32px;
+
+  display: flex;
+  flex-direction: column;
+  width: var(--w);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
   transition: translate var(--time-medium) var(--ease);
 }
 
 @media (hover: hover) {
-  .phone:hover {
+  .section .window:hover {
     translate: var(--lift);
   }
 }
 
-.body {
-  display: block;
-  padding: calc(var(--w) * 0.0267);
-  border-radius: calc(var(--w) * 0.187);
-  background: oklch(14% 0.005 258);
+.window > :last-child {
+  order: -1;
 }
 
-.display {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: calc(var(--w) * 0.16);
-  background: var(--bar);
-  color: var(--on-bar);
-}
-
-.display:focus-visible {
-  border-radius: calc(var(--w) * 0.16);
-}
-
-.display img {
-  aspect-ratio: 375 / 667;
+.window img {
+  max-height: calc(var(--w) * 2.2);
   object-fit: cover;
   object-position: top;
-}
-
-.status {
-  position: relative;
-  display: flex;
-  order: -1;
-  align-items: center;
-  justify-content: space-between;
-  height: calc(var(--w) * 0.14);
-  padding: calc(var(--w) * 0.01) calc(var(--w) * 0.107) 0;
-  font-size: calc(var(--w) * 0.05);
-  font-weight: var(--weight-semibold);
-}
-
-.status::before {
-  content: "";
-  position: absolute;
-  top: 21%;
-  left: 34.6%;
-  width: 30.8%;
-  height: 64%;
-  border-radius: 99px;
-  corner-shape: round;
-  background: oklch(0% 0 0);
-}
-
-.status svg {
-  width: calc(var(--w) * 0.203);
-}
-
-.address {
-  display: grid;
-  align-content: space-between;
-  justify-items: center;
-  height: calc(var(--w) * 0.247);
-  padding: calc(var(--w) * 0.04) calc(var(--w) * 0.053) calc(var(--w) * 0.027);
-  background: var(--color-mist);
-  color: var(--color-ink);
-}
-
-.address b {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: calc(var(--w) * 0.12);
-  border-radius: calc(var(--w) * 0.04 * var(--corner-grow));
-  background: var(--color-white);
-  font-size: calc(var(--w) * 0.05);
-  font-weight: var(--weight-medium);
-}
-
-.address i {
-  width: 35%;
-  height: calc(var(--w) * 0.0133);
-  border-radius: 9px;
-  background: var(--color-ink);
 }
 
 .section .toggle {
@@ -129,27 +55,6 @@
 
 .section:not(:has([data-running])) .toggle {
   display: none;
-}
-
-@supports (corner-shape: squircle) {
-  .phone,
-  .body,
-  .display {
-    corner-shape: superellipse(1.7);
-  }
-
-  .phone {
-    border-radius: calc(var(--w) * 0.3);
-  }
-
-  .body {
-    border-radius: calc(var(--w) * 0.295);
-  }
-
-  .display,
-  .display:focus-visible {
-    border-radius: calc(var(--w) * 0.27);
-  }
 }
 
 @media (width <= 790px) {
