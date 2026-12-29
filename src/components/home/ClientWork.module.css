@@ -1,3 +1,8 @@
+/* Room above the row when the page scrolls to an open project. */
+.list li {
+  scroll-margin-top: var(--space-24);
+}
+
 .list li + li {
   border-top: 1px solid var(--color-line);
 }
@@ -68,7 +73,7 @@
   display: grid;
   grid-template-rows: 0fr;
   margin: 0 calc(var(--space-48) * -1);
-  transition: grid-template-rows var(--time-slow) var(--ease);
+  transition: grid-template-rows var(--time-medium) var(--ease);
 }
 
 [data-open="true"] > .fold {
@@ -80,7 +85,7 @@
   padding: 0 var(--space-48);
   overflow: hidden;
   visibility: hidden;
-  transition: visibility 0s var(--time-slow);
+  transition: visibility 0s var(--time-medium);
 }
 
 [data-open="true"] .clip {
@@ -95,31 +100,17 @@
   gap: var(--space-32);
   padding: var(--space-16) 0 var(--space-48) 112px;
   opacity: 0;
-  transform: translateY(-6px) scale(0.98);
+  translate: var(--closed);
   transition:
-    opacity 220ms,
-    transform var(--time-medium);
+    opacity var(--time-quick) ease-out,
+    translate var(--time-quick) ease-out;
 }
 
+/* First the row makes room, then the case comes in like the menu of the header. It never changes its size on the way. */
 [data-open="true"] .case {
   opacity: 1;
-  transform: none;
-}
-
-/* Only after a click, never while the page loads. */
-[data-touched] [data-open="true"] .case {
-  animation: rise var(--time-slow) var(--ease);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.955);
-  }
-
-  27% {
-    opacity: 1;
-  }
+  translate: none;
+  transition-delay: 180ms;
 }
 
 .window {
@@ -139,13 +130,6 @@
   aspect-ratio: 792 / 495;
   object-fit: cover;
   object-position: top;
-}
-
-/* The picture of a closed project only loads once someone reaches for its row. */
-@media (scripting: enabled) {
-  .list [data-open="false"]:not([data-near]) .window img {
-    display: none;
-  }
 }
 
 .facts {
@@ -274,7 +258,7 @@
 
   .list .case {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
 
   .thumb,

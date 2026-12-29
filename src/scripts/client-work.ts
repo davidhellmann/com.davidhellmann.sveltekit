@@ -1,62 +1,57 @@
-import { find, findAll } from "./env.js";
+import { find, findAll, motion, wait } from "./env.js";
 
-/* A little longer than the fold takes to open or close. */
-const SETTLE = 1000;
+/** As long as a row takes to open (`--time-medium`). */
+const DURATION = 500;
+
+const isOpen = ({ dataset }: HTMLElement) => dataset.open === "true";
+const toggle = (row: HTMLElement, willOpen: boolean) => {
+  row.dataset.open = String(willOpen);
+  const button = find("button", row);
+  if (button) button.ariaExpanded = String(willOpen);
+};
 
 /**
- * At most one project is open. When one closes above the row that was clicked, the page scrolls along, so the row stays
- * under the pointer.
+ * Closes a project above the one that was clicked, and the page scrolls along. A page only scrolls by whole pixels, so
+ * the project shrinks by whole pixels as well. With fractions all words below would tremble.
  */
+function closeAbove(row: HTMLElement) {
+  const { style: page } = document.documentElement;
+  const { style, offsetHeight } = find("[data-fold]", row) ?? row;
+  const start = performance.now();
+  let height = offsetHeight;
+  page.overflowAnchor = style.transition = "none";
+  toggle(row, false);
+
+  const step = () => {
+    const rest = motion.matches ? Math.max(0, 1 - (performance.now() - start) / DURATION) : 0;
+    const next = Math.round(offsetHeight * rest ** 4);
+    style.gridTemplateRows = `${next}px`;
+    scrollBy({ top: next - height, behavior: "instant" });
+    height = next;
+    if (next) requestAnimationFrame(step);
+    else page.overflowAnchor = style.cssText = "";
+  };
+  step();
+}
+
+/** At most one project is open. It opens where it stands, then the page scrolls as far as it takes to see it. */
 export function initClientWork() {
-  const list = find("[data-client-work]");
-  if (!list) return;
-
-  const root = document.documentElement;
-  const rows = findAll("[data-project]", list);
-  let frame = 0;
-
-  const toggle = (row: HTMLElement, isOpen: boolean) => {
-    row.dataset.open = String(isOpen);
-    const button = find("[data-project-toggle]", row);
-    if (button) button.ariaExpanded = String(isOpen);
-  };
-
-  /** Balances every pixel the closing fold loses. */
-  const keepInPlace = (fold: HTMLElement) => {
-    const end = performance.now() + SETTLE;
-    let height = fold.offsetHeight;
-    root.style.overflowAnchor = "none";
-
-    const step = () => {
-      const now = fold.offsetHeight;
-      if (now !== height) scrollBy({ top: now - height, behavior: "instant" });
-      height = now;
-      if (performance.now() < end) frame = requestAnimationFrame(step);
-      else root.style.overflowAnchor = "";
-    };
-    frame = requestAnimationFrame(step);
-  };
+  const rows = findAll("[data-client-work] [data-project]");
 
   for (const [i, row] of rows.entries()) {
     // Without JavaScript every project is open, so the page itself tells no one that some are closed.
-    toggle(row, i === 0);
+    toggle(row, !i);
 
-    // The picture is on its way before the row opens.
-    for (const type of ["pointerenter", "focusin"]) {
-      row.addEventListener(type, () => row.toggleAttribute("data-near", true));
-    }
+    find("button", row)?.addEventListener("click", async () => {
+      const open = rows.findIndex(isOpen);
+      const other = rows[open];
+      toggle(row, open !== i);
+      if (other && open < i) closeAbove(other);
+      else if (other) toggle(other, false);
 
-    find("[data-project-toggle]", row)?.addEventListener("click", () => {
-      const willOpen = row.dataset.open !== "true";
-      const before = rows.findIndex((other) => other !== row && other.dataset.open === "true");
-      const fold = rows[before] && find("[data-fold]", rows[before]);
-
-      cancelAnimationFrame(frame);
-      root.style.overflowAnchor = "";
-      list.toggleAttribute("data-touched", true);
-      if (fold && before < i) keepInPlace(fold);
-      if (rows[before]) toggle(rows[before], false);
-      toggle(row, willOpen);
+      const { matches: isMoving } = motion;
+      if (isMoving) await wait(DURATION);
+      if (isOpen(row)) row.scrollIntoView({ block: "nearest", behavior: isMoving ? "smooth" : "instant" });
     });
   }
 }
