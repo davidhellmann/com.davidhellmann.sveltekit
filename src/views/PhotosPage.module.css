@@ -120,12 +120,16 @@
     padding-top: var(--space-48);
   }
 
+  /* Above the edge of the month below it */
   .year h2 {
-    position: static;
+    position: relative;
+    z-index: 2;
+    top: auto;
     width: auto;
     height: auto;
     margin-bottom: var(--space-4);
     padding: 0;
+    background: none;
   }
 
   .months {
@@ -144,6 +148,8 @@
     margin: 0;
     padding: var(--space-8) 0;
     background: var(--color-paper);
+    /* Reaches over the edge of the window: iPhones place it a pixel or two too low while scrolling. */
+    box-shadow: 0 -16px var(--color-paper);
   }
 
   .month a {
