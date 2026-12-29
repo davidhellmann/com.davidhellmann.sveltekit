@@ -42,17 +42,16 @@ const host = link && URL.canParse(link) ? new URL(link).host.replace(/^www\./, "
 const facts = [
   { icon: "building", label: "Client", value: client },
   { icon: "people", label: "Made at", value: entry.agency?.[0]?.title },
+  { icon: "calendar", label: "Year", value: year },
+  { icon: "globe", label: "Website", value: host, href: link },
   {
     icon: "pencil",
     label: "My part",
-    isLong: true,
     value: entry.workAreas
       ?.map((area) => area?.title)
       .filter(Boolean)
       .join(", ")
-  },
-  { icon: "calendar", label: "Year", value: year },
-  { icon: "globe", label: "Website", value: host, href: link }
+  }
 ] as const;
 
 const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>

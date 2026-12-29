@@ -6,8 +6,6 @@ export interface Fact {
   icon: IconName;
   label: string;
   value?: string;
-  /** Takes a whole row when the number of facts is odd. */
-  isLong?: boolean;
   href?: string;
 }
 
@@ -16,12 +14,11 @@ interface Props {
 }
 
 const facts = Astro.props.facts.filter(({ value }) => value);
-const isOdd = facts.length % 2 === 1;
 ---
 
 <dl class={styles.facts}>
-  {facts.map(({ icon, label, value, href, isLong }) => (
-    <div class:list={[isLong && isOdd && styles.row]}>
+  {facts.map(({ icon, label, value, href }) => (
+    <div>
       <Icon name={icon} size={22} />
       <dt>{label}</dt>
       <dd>
