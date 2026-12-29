@@ -14,7 +14,7 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 ## Vor dem Livegang, in dieser Reihenfolge
 
-- [ ] nginx komprimiert `text/javascript` und `application/rss+xml`.
+- [ ] nginx komprimiert auch JavaScript, RSS und Markdown. Der Block steht in [forge-node-deployment.md](forge-node-deployment.md#nginx), für Stage und Produktion.
 - [ ] Zuerst auf `stage.davidhellmann.com` deployen.
 - [ ] Dort prüfen, mit den Inhalten aus dem Live-Craft:
   - [ ] jede Art von Seite, auch `/legal-notice`, `/privacy-policy` und die Galerien
@@ -28,4 +28,5 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 ## Aufräumen
 
 - [ ] `pnpm dev:demo` und `pnpm preview:demo` lesen die Inhalte der alten Seite und gehen nicht mehr, sobald sie weg ist. Sie brauchen dann ein paar gespeicherte Inhalte oder kommen weg.
+- [ ] `docs/nginx-link-headers.conf` stammt aus der Zeit mit statischen Markdown-Dateien. Auf dem Node-Server würde der Block 404 auslösen. Löschen?
 - [ ] `.pi/alias-usage.txt` ist von der alten Seite übrig. Behalten oder löschen?

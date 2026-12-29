@@ -103,6 +103,23 @@ location / {
 
 Use port `3000` in production. Keep staging's `X-Robots-Tag` rules. Test with `sudo nginx -t` before reloading Nginx.
 
+The site sends everything uncompressed, nginx does that part. Put this into the `server` block, above `location /`:
+
+```nginx
+gzip on;
+gzip_vary on;
+gzip_proxied any;
+gzip_comp_level 5;
+gzip_min_length 1024;
+gzip_types text/css text/javascript application/javascript application/json application/manifest+json application/xml application/rss+xml text/plain text/markdown image/svg+xml;
+```
+
+`text/html` is always part of it. Afterwards a script from `/_astro/`, `/rss.xml` and `/about.md` must answer with `content-encoding: gzip`:
+
+```bash
+curl -sI -H 'Accept-Encoding: gzip' https://stage.davidhellmann.com/rss.xml | grep -i content-encoding
+```
+
 The proxy must own every application request. Remove the old route and file-serving blocks for:
 
 - `/about`, `/blog/*`, and `/work/*`
