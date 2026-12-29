@@ -1,3 +1,8 @@
+/* Room above the row when the page scrolls to an open project. */
+.list li {
+  scroll-margin-top: var(--space-24);
+}
+
 .list li + li {
   border-top: 1px solid var(--color-line);
 }
@@ -68,7 +73,7 @@
   display: grid;
   grid-template-rows: 0fr;
   margin: 0 calc(var(--space-48) * -1);
-  transition: grid-template-rows var(--time-slow) var(--ease);
+  transition: grid-template-rows var(--time-medium) var(--ease);
 }
 
 [data-open="true"] > .fold {
@@ -80,7 +85,7 @@
   padding: 0 var(--space-48);
   overflow: hidden;
   visibility: hidden;
-  transition: visibility 0s var(--time-slow);
+  transition: visibility 0s var(--time-medium);
 }
 
 [data-open="true"] .clip {
