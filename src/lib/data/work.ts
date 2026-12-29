@@ -1,12 +1,9 @@
 /*
- * What Craft does not know about the projects yet: the opening sentence, the team, names of the screens and
+ * What Craft does not know about the projects yet: the team, names of the screens and
  * which part of a screenshot the overview shows. Every value is optional, a new project works without an entry here.
  */
 
 export interface WorkNote {
-  /** The opening sentence: the first part stands in ink, the rest in grey. */
-  lead?: string;
-  text?: string;
   team?: string;
   /** File name of the screenshot in the large window, when it is not the main picture. */
   hero?: string;
@@ -21,11 +18,7 @@ export interface WorkNote {
 const leipzig = (number: string) => `rb-leipzig-website-relaunch-2017-image-${number}`;
 
 export const workNotes: Record<string, WorkNote> = {
-  "zahnarzt-wernitz": {
-    text: "is the website of a dental practice. I designed and built it in 2023."
-  },
   "rb-leipzig": {
-    text: "relaunched its website in 2017. I worked on design and frontend at Red Bull Creative.",
     team: "Matthias, Stefan, Roland",
     hero: leipzig("02"),
     hidden: [leipzig("01"), "red-bull_die-roten-bullen-design-v1", "red-bull_die-roten-bullen-design-v2"],
@@ -61,27 +54,12 @@ export const workNotes: Record<string, WorkNote> = {
     )
   },
   "auto-raum-zeit-salzburg": {
-    text: "needed a new website. I designed and built it in 2016.",
     phoneBar: ["#0b274f", "#ffffff"]
   },
-  "red-bull-world": {
-    text: "in Salzburg needed a website that works on every screen. I built it in 2016 at Red Bull Creative."
-  },
   "hospitality-die-roten-bullen": {
-    text: "is a small one-page site about VIP tickets and events at RB Leipzig. I designed and built it in 2016.",
     phoneBar: ["#0b1e46", "#ffffff"]
   },
-  fanatic: {
-    text: "relaunched its website for surfers in 2016. I worked on design and frontend at Fork Unstable Media."
-  },
-  "concept-schwarzkopf": {
-    text: "is a pitch from 2010 that never went online. I designed it at nexum AG."
-  },
-  "best-website-gallery": {
-    text: "collects the best websites. It is one of my largest side projects, online since 2008."
-  },
   "best-website-gallery-2026": {
-    text: "got a new design in 2026. I have run this gallery of hand-picked websites since 2008.",
     screens: {
       "best-website-gallery-2026-01-home": "Home",
       "best-website-gallery-2026-02-sites": "Sites",
@@ -91,25 +69,11 @@ export const workNotes: Record<string, WorkNote> = {
       "best-website-gallery-2026-06-mobile": "Home on a phone"
     }
   },
-  "initiative-ich-kann-was": {
-    text: "wanted a fresh look with little effort behind it. I worked on design and frontend at Fork Unstable Media."
-  },
-  millhaus: {
-    text: "wanted a website in black and white. I designed and built it at Fork Unstable Media."
-  },
-  "home-on-earth": {
-    text: "is about nature and beautiful things. I designed and built the website."
-  },
   betterdoc: {
-    text: "went online in 2013. I worked on the design and on parts of the frontend.",
     team: "Frank, Thomas"
   },
   "deutsches-obst-und-gemuse": {
-    text: "got a website with earthy colours, wood and grass. I designed it as a freelancer in 2012.",
     team: "Christian, Indra"
-  },
-  stempelwiese: {
-    text: "wanted a very feminine website, with pink in it. I designed and built it in 2011."
   }
 };
 

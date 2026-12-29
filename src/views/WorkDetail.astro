@@ -1,7 +1,7 @@
 ---
 import { detectLanguage } from "#lib/content/article.js";
 import { cleanHtml } from "#lib/content/blocks.js";
-import { getClientName, getFileKey, getScreens, getYear, splitStory } from "#lib/content/work.js";
+import { getClientName, getFileKey, getOpening, getScreens, getYear, splitStory } from "#lib/content/work.js";
 import { workNotes } from "#lib/data/work.js";
 import type { ImageAsset, WorkSingleEntry } from "#lib/types/content.js";
 import BackLink from "../components/BackLink.astro";
@@ -31,6 +31,7 @@ const hero = pages.find((image) => getFileKey(image) === note.hero) ?? pages[0];
 const others = pages.filter((image) => image !== hero);
 const getName = (image: ImageAsset) => note.screens?.[getFileKey(image)];
 
+const opening = getOpening(entry.description);
 const { intro, rest } = splitStory(entry.projectDescription);
 const language = detectLanguage([{ type: "text", html: `${intro} ${rest}` }]);
 const words = cleanHtml(entry.clientWords);
@@ -67,8 +68,14 @@ const toNeighbour = (neighbour: WorkSingleEntry["prev"]) =>
 <div class="wrap">
   <BackLink href="/work">All work</BackLink>
   <Sentence class={styles.sentence}>
-    <b>{note.lead ?? title}</b>
-    {note.text ?? `${client && client !== title ? `for ${client}, ` : ""}${year}.`}
+    {opening ? (
+      <Fragment set:html={opening} />
+    ) : (
+      <>
+        <b>{title}</b> {client && client !== title && `for ${client}, `}
+        {year}.
+      </>
+    )}
   </Sentence>
   {hero && (
     <div class={styles.hero}>

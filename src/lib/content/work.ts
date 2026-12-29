@@ -63,6 +63,14 @@ export const getFileKey = ({ url }: Pick<ImageAsset, "url">) =>
     .at(-1)
     ?.replace(/\.\w+$/, "") ?? "";
 
+/** The description as one line for the large opening sentence. What is bold in Craft stands in ink, the rest in grey. */
+export function getOpening(html: string | null | undefined) {
+  const root = parse(cleanHtml(html) ?? "");
+  for (const strong of root.querySelectorAll("strong")) strong.replaceWith(`<b>${strong.innerHTML}</b>`);
+  for (const paragraph of root.querySelectorAll("p")) paragraph.replaceWith(`${paragraph.innerHTML} `);
+  return root.toString().trim() || undefined;
+}
+
 /** The first paragraph introduces the story and stands larger than the rest. */
 export function splitStory(html: string | null | undefined) {
   const paragraphs = parse(cleanHtml(html) ?? "")
