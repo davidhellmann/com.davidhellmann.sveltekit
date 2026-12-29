@@ -6,7 +6,6 @@ Was der neuen Seite noch fehlt. Erledigtes fliegt raus, Neues kommt dazu.
 
 - [ ] Alt-Texte der Screenshots in den Projekten gegenlesen. Sie sind aus den Bildern entstanden.
 - [ ] Alt-Texte für die Bilder in den Foto-Galerien. Nicht dringend.
-- [ ] 763 von 784 Seiten haben keine Beschreibung für Suchmaschinen, auf der alten Seite war das genauso. Entscheiden, ob sie aus dem Text entstehen soll.
 
 ## Bilder
 

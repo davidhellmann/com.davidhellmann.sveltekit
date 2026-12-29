@@ -22,7 +22,8 @@
     "verify": "pnpm verify:quick && pnpm build && node scripts/verify-guardrails.mjs --bundle",
     "gql:schema": "node --env-file=.env scripts/gql-schema.mjs",
     "gql:turbo": "gql.tada generate output && gql.tada generate turbo",
-    "images": "node scripts/build-images.mjs"
+    "images": "node scripts/build-images.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
