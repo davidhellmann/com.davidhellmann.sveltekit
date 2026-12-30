@@ -1,0 +1,74 @@
+---
+/* The photos of the page one after the other, on a mat like in a frame. Its code only loads when someone starts it. */
+import Icon from "./Icon.astro";
+import styles from "./Slideshow.module.css";
+---
+
+<dialog class={styles.show} aria-label="Slideshow" data-slideshow>
+  <div class={styles.stage} tabindex="-1" data-stage>
+    <div class={styles.area} data-area></div>
+    <div class={styles.bar} role="group" aria-label="Slideshow controls" data-bar>
+      <button type="button" aria-label="Previous photo" data-do="previous">
+        <Icon name="previous" size={22} />
+      </button>
+      <button type="button" aria-label="Pause" data-do="hold">
+        <Icon name="pause" size={22} class={styles.pause} />
+        <Icon name="play" size={22} class={styles.play} />
+      </button>
+      <button type="button" aria-label="Next photo" data-do="next">
+        <Icon name="next" size={22} />
+      </button>
+      <button type="button" data-do="time">
+        <span class={styles.clock}>
+          <span class={styles.level} data-level></span>
+          <span data-seconds></span>
+        </span>
+      </button>
+      <button type="button" aria-label="Close" data-do="close">
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+  </div>
+  <template data-slide-template>
+    <figure class={styles.photo}>
+      <div class={styles.opening}>
+        <img alt="" />
+      </div>
+      <figcaption class={styles.caption}>
+        <b data-value></b>
+        <span class={styles.lens} data-value></span>
+        <span class={styles.values}>
+          <span data-value></span>
+          <span class={styles.shutter} data-value></span>
+          <span class={styles.iso} data-value></span>
+        </span>
+      </figcaption>
+    </figure>
+  </template>
+</dialog>
+<script>
+  const load = () => import("../scripts/slideshow.js");
+  const button = document.querySelector<HTMLElement>("[data-slideshow-start]");
+
+  // The first touch, hover or focus fetches the code, so the click opens at once.
+  for (const type of ["pointerover", "focus"]) {
+    button?.addEventListener(type, () => load().catch(() => {}), { once: true, passive: true });
+  }
+
+  const start = async () => {
+    try {
+      (await load()).openSlideshow(button);
+    } catch {
+      // The site was updated since this page was opened, and the code has another address now.
+      location.reload();
+    }
+  };
+  button?.addEventListener("click", start);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "s" || event.repeat || event.metaKey || event.ctrlKey || event.altKey || !button) return;
+    // Not while someone writes, and not on top of the lightbox.
+    if ((event.target as Element).closest("input, textarea, select") || document.querySelector(".pswp")) return;
+    start();
+  });
+</script>

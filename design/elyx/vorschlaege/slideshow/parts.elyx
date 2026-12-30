@@ -1,0 +1,412 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/radius.elyx" as rad
+import "design/system/tokens/type.elyx" as font
+import "design/system/surfaces.elyx" as surface
+import "./mat.elyx" as m
+import "resources/images/icon-sets/controls/left.svg" as signLeft
+import "resources/images/icon-sets/controls/right.svg" as signRight
+import "resources/images/icon-sets/controls/pause.svg" as signPause
+import "resources/images/icon-sets/controls/play.svg" as signPlay
+import "resources/images/icon-sets/controls/close.svg" as signClose
+import "design/website/photos/parts/close.svg" as signCloseLight
+import "resources/images/icon-sets/controls/home-light.svg" as signHome
+import "resources/images/icon-sets/controls/work.svg" as signWork
+import "resources/images/icon-sets/controls/projects.svg" as signProjects
+import "resources/images/icon-sets/controls/blog.svg" as signBlog
+import "resources/images/icon-sets/controls/photos.svg" as signPhotos
+import "resources/images/icon-sets/controls/about.svg" as signAbout
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008257.jpg" as school
+
+export print = frame {
+  left: 0px,
+  top: 0px,
+  width: 700px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  children: [opening, progress, caption],
+
+  opening = frame {
+    width: 100%,
+    height: 466px,
+    fill: .white,
+    shadow: [
+      {
+        drop-shadow: {
+          color: m.mat.edge,
+          offset: point(0px, 0px),
+          blur-radius: 0px,
+          spread: 1px
+        }
+      },
+      {
+        inner-shadow: {
+          color: oklch(35%, 0.02, 80deg, 28%),
+          offset: point(0px, 1px),
+          blur-radius: 2px,
+          spread: 0px
+        }
+      }
+    ],
+    children: picture,
+
+    picture = frame {
+      left: 5px,
+      top: 5px,
+      right: 5px,
+      bottom: 5px,
+      fill: {image: {ref: school}},
+      shadow: {
+        inner-shadow: {
+          color: oklch(20%, 0.02, 80deg, 40%),
+          offset: point(0px, 2px),
+          blur-radius: 4px,
+          spread: 0px
+        }
+      }
+    }
+  }
+
+  progress = frame {
+    doc: "Fortschritt: ein Strich so breit wie das Bild. Er füllt sich in 5, 10 oder 15 Sekunden, dann kommt das nächste Foto.",
+    width: 100%,
+    height: 2px,
+    layout: {stack: {}},
+    padding: [0px, 5px],
+    children: track,
+
+    track = frame {
+      width: 100%,
+      height: 2px,
+      fill: opacity(m.mat.edge, 60%),
+      children: done,
+
+      done = frame {
+        left: 0px,
+        top: 0px,
+        width: 40%,
+        height: 2px,
+        fill: opacity(m.mat.soft, 60%)
+      }
+    }
+  }
+
+  caption = frame {
+    width: 100%,
+    height: 20px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding: [0px, 5px],
+    children: [gear, values],
+
+    gear = frame {
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [camera, lens],
+
+      camera = text {
+        fill: m.mat.ink,
+        contents: "Leica M11-P",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "SemiBold",
+        line-height: font.leading.text
+      }
+
+      lens = text {
+        fill: m.mat.soft,
+        contents: "Summilux-M 1:1.4/50 ASPH.",
+        font-size: font.size.x2s,
+        font-family: "Figtree",
+        font-style: "Regular",
+        line-height: font.leading.text
+      }
+    }
+
+    values = text {
+      fill: m.mat.soft,
+      contents: "ƒ/2.8  1/1250 s  ISO 64",
+      font-size: 13,
+      font-family: "JetBrains Mono",
+      font-style: "Regular",
+      line-height: font.leading.text
+    }
+  }
+}
+
+control = frame {
+  left: 900px,
+  top: 600px,
+  width: 44px,
+  height: 44px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  children: sign,
+
+  sign = asset {
+    width: 22px,
+    height: 22px,
+    contents: signLeft
+  }
+}
+
+export controls = frame : surface.card {
+  doc: "Steht immer im Rand, nie auf dem Foto: im Querformat rechts, im Hochformat unten. Kommt mit Maus, Tippen oder Tab und geht nach 2 Sekunden wieder. Pfeiltasten blättern, Leertaste hält an, Escape beendet. Die Zeit wechselt per Klick: 5, 10, 15 Sekunden.",
+  left: 1000px,
+  top: 0px,
+  width: .auto,
+  height: .auto,
+  corner-radius: 28px,
+  corner-smoothing: 0,
+  padding-top: 6px,
+  padding-left: 6px,
+  padding-bottom: 6px,
+  padding-right: 6px,
+  layout.stack.align-items: .center,
+  layout.stack.direction: .column,
+  overrides: [
+    insert(previous, after = .nil),
+    insert(hold, after = previous),
+    insert(following, after = hold),
+    insert(seconds, after = following),
+    insert(dismiss, after = seconds)
+  ],
+
+  previous = frame : control {}
+
+  hold = frame : control {
+    sign {
+      contents: signPause
+    }
+  }
+
+  following = frame : control {
+    sign {
+      contents: signRight
+    }
+  }
+
+  seconds = frame {
+    width: 44px,
+    height: 44px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: time,
+
+    time = text {
+      fill: c.t.ink,
+      contents: "10 s",
+      font-size: 12,
+      font-family: "JetBrains Mono",
+      font-style: "Regular",
+      line-height: font.leading.text
+    }
+  }
+
+  dismiss = frame : control {
+    sign {
+      contents: signClose
+    }
+  }
+}
+
+export controlsAcross = frame : controls {
+  left: 1600px,
+  layout.stack.direction: .row
+}
+
+export startButton = frame : surface.button {
+  left: 1600px,
+  top: 300px,
+  width: .auto,
+  height: 44px,
+  padding-left: 14px,
+  padding-right: 18px,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: 8px,
+  overrides: [insert(sign, after = .nil), insert(label, after = sign)],
+
+  sign = asset {
+    width: 20px,
+    height: 20px,
+    contents: signPlay
+  }
+
+  label = text {
+    fill: c.t.ink,
+    contents: "Slideshow",
+    font-size: font.size.sm,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.text,
+    letter-spacing: font.tracking.text
+  }
+}
+
+menuRow = frame {
+  left: 900px,
+  top: 900px,
+  height: 44px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  padding-right: 3px,
+  children: [name, tile],
+
+  name = frame {
+    layout: {stack: {}},
+    fill: opacity(c.t.white, 84%),
+    corner-radius: rad.r.round,
+    padding: [2px, 8px],
+    children: word,
+
+    word = text {
+      fill: c.t.ink,
+      contents: "Home",
+      font-size: 12,
+      font-family: "Figtree",
+      font-style: "SemiBold",
+      line-height: font.leading.text
+    }
+  }
+
+  tile = frame : surface.button {
+    width: 38px,
+    height: 38px,
+    layout.stack.align-items: .center,
+    layout.stack.justify-content: .center,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = asset {
+      width: 18px,
+      height: 18px,
+      contents: signHome
+    }
+  }
+}
+
+export quickMenu = frame {
+  left: 1600px,
+  top: 600px,
+  layout: {stack: {direction: .column, align-items: .end}},
+  children: [
+    slideshow,
+    space,
+    home,
+    work,
+    projects,
+    blog,
+    photos,
+    about,
+    gap,
+    toggle
+  ],
+
+  slideshow = frame : menuRow {
+    doc: "Auf einer Galerie laufen ihre Fotos. Überall sonst laufen Fotos aus den neuesten Galerien, gemischt.",
+
+    tile {
+      sign {
+        contents: signPlay
+      }
+    }
+
+    name {
+      word {
+        contents: "Slideshow"
+      }
+    }
+  }
+
+  space = frame {
+    width: 44px,
+    height: 12px
+  }
+
+  home = frame : menuRow {}
+
+  work = frame : menuRow {
+    tile {
+      sign {
+        contents: signWork
+      }
+    }
+
+    name {
+      word {
+        contents: "Work"
+      }
+    }
+  }
+
+  projects = frame : menuRow {
+    tile {
+      sign {
+        contents: signProjects
+      }
+    }
+
+    name {
+      word {
+        contents: "Projects"
+      }
+    }
+  }
+
+  blog = frame : menuRow {
+    tile {
+      sign {
+        contents: signBlog
+      }
+    }
+
+    name {
+      word {
+        contents: "Blog"
+      }
+    }
+  }
+
+  photos = frame : menuRow {
+    tile {
+      sign {
+        contents: signPhotos
+      }
+    }
+
+    name {
+      word {
+        contents: "Photos"
+      }
+    }
+  }
+
+  about = frame : menuRow {
+    tile {
+      sign {
+        contents: signAbout
+      }
+    }
+
+    name {
+      word {
+        contents: "About"
+      }
+    }
+  }
+
+  gap = frame {
+    width: 44px,
+    height: 4px
+  }
+
+  toggle = frame : surface.pill {
+    width: 44px,
+    height: 44px,
+    corner-radius: rad.r.round,
+    layout.stack.align-items: .center,
+    layout.stack.justify-content: .center,
+    overrides: [insert(sign, after = .nil)],
+
+    sign = asset {
+      width: 22px,
+      height: 22px,
+      fill: c.t.white,
+      contents: signCloseLight
+    }
+  }
+}

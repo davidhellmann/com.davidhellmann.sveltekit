@@ -1,0 +1,7 @@
+// Die Farben des Passepartouts, wie in Fieldbook.
+export mat = tokens {
+  cream: oklch(95.6034%, 0.0115, 84.5787deg),
+  edge: oklch(88.0619%, 0.0175, 84.5893deg),
+  ink: oklch(32.6812%, 0.0133, 81.7241deg),
+  soft: oklch(49.099%, 0.0201, 84.5829deg)
+}

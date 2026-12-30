@@ -1,0 +1,277 @@
+.show {
+  --margin-x: 96px;
+  --margin-y: 56px;
+  --time-fade: 400ms;
+
+  /* On the page, not on the window: Chrome on iPhones paints over both ends of a fixed layer. See slideshow.ts. */
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-mat);
+  opacity: 0;
+  transition:
+    opacity var(--time-fade) ease-out,
+    display var(--time-fade) allow-discrete,
+    overlay var(--time-fade) allow-discrete;
+}
+
+.show[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .show[open] {
+    opacity: 0;
+  }
+}
+
+.show::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  background: var(--color-mat);
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.stage[data-awake] {
+  cursor: default;
+}
+
+/* The focus of the site rounds corners. These two are the whole screen. */
+.show:focus-visible,
+.stage:focus-visible {
+  border-radius: 0;
+  outline: 0;
+}
+
+.area {
+  position: absolute;
+  inset: max(var(--margin-y), env(safe-area-inset-top)) max(var(--margin-x), env(safe-area-inset-right))
+    max(var(--margin-y), env(safe-area-inset-bottom)) max(var(--margin-x), env(safe-area-inset-left));
+  container-type: size;
+}
+
+/*
+ * --ratio comes from the photo, --size, --x and --y from slide-places.ts. Place = free room × stop, so a turned phone or
+ * another window needs no script.
+ */
+.photo {
+  --edge: 5px;
+  --caption: 34px;
+  --part: var(--size);
+  --left: var(--x);
+  --top: var(--y);
+  --w: calc(min(100cqw - 2 * var(--edge), (100cqh - 2 * var(--edge) - var(--caption)) * var(--ratio)) * var(--part));
+  --h: calc(var(--w) / var(--ratio));
+
+  position: absolute;
+  top: calc((100cqh - var(--h) - 2 * var(--edge) - var(--caption)) * var(--top));
+  left: calc((100cqw - var(--w) - 2 * var(--edge)) * var(--left));
+  width: calc(var(--w) + 2 * var(--edge));
+  height: calc(var(--h) + 2 * var(--edge) + var(--caption));
+  container-type: inline-size;
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+}
+
+.photo[data-shown] {
+  opacity: 1;
+  transition: opacity 1000ms 300ms ease-in-out;
+}
+
+/* Someone turns the pages by hand */
+.stage[data-quick] .photo {
+  transition-duration: 180ms;
+  transition-delay: 0s;
+}
+
+/* The white cut of the mat. It lies a little higher than the photo and throws a shadow on it. */
+.opening {
+  position: relative;
+  height: calc(100% - var(--caption));
+  padding: var(--edge);
+  background: var(--color-white);
+  box-shadow:
+    0 0 0 1px var(--color-mat-edge),
+    inset 0 1px 2px oklch(35% 0.02 80 / 0.28);
+}
+
+.opening::after {
+  content: "";
+  position: absolute;
+  inset: var(--edge);
+  box-shadow: inset 0 2px 4px oklch(20% 0.02 80 / 0.4);
+}
+
+.opening img {
+  width: 100%;
+  height: 100%;
+}
+
+.caption {
+  display: flex;
+  gap: var(--space-12);
+  align-items: baseline;
+  height: var(--caption);
+  padding: 14px var(--edge) 0;
+  color: var(--color-mat-text);
+  font-size: var(--text-2xs);
+  line-height: 20px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.caption b {
+  color: var(--color-mat-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.values {
+  display: flex;
+  gap: var(--space-16);
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.caption :empty {
+  display: none;
+}
+
+@container (width < 500px) {
+  .lens,
+  .shutter {
+    display: none;
+  }
+}
+
+@container (width < 220px) {
+  .iso {
+    display: none;
+  }
+}
+
+/* Stands in the margin, never on the photo. Only there while the mouse moves, after a tap and for the keyboard. */
+.bar {
+  position: absolute;
+  top: 50%;
+  right: max((var(--margin-x) - 56px) / 2, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 28px;
+  corner-shape: round;
+  background: var(--fill-card);
+  box-shadow: var(--shadow-card);
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+
+.stage[data-awake] .bar,
+.bar:has(:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: var(--time-quick);
+}
+
+.bar button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.bar button:focus-visible {
+  outline-offset: -4px;
+}
+
+.stage:not([data-paused]) .play,
+.stage[data-paused] .pause {
+  display: none;
+}
+
+/* Pressed into the bar. A light grey runs across it. When it is full, the next photo follows. */
+.clock {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  overflow: clip;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--color-mist);
+  box-shadow: var(--shadow-well);
+  font-family: var(--font-mono);
+  font-size: var(--text-3xs);
+  letter-spacing: 0;
+}
+
+.level {
+  position: absolute;
+  inset: 0;
+  background: oklch(var(--shade) / 0.05);
+  transform-origin: left;
+}
+
+@media (hover: hover) {
+  .bar button:not([data-do="time"]):hover {
+    background: var(--color-mist);
+  }
+}
+
+@media (orientation: portrait) {
+  .show {
+    --margin-x: 48px;
+    --margin-y: 96px;
+  }
+
+  .bar {
+    top: auto;
+    right: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 50%;
+    flex-direction: row;
+    translate: -50%;
+  }
+}
+
+/* Small windows have no room to play with: every photo is as large as it can be and stands in the middle. */
+@media (width <= 790px), (height <= 600px) {
+  .show {
+    --margin-x: 20px;
+    --margin-y: 84px;
+  }
+
+  .photo {
+    --part: 1;
+    --left: 0.5;
+    --top: 0.5;
+  }
+}
+
+@media (height <= 600px) and (orientation: landscape) {
+  .show {
+    --margin-x: 84px;
+    --margin-y: var(--space-16);
+  }
+}
