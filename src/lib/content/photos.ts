@@ -1,3 +1,4 @@
+import { toColumns } from "#lib/utils/columns.js";
 import type { ImageAsset } from "#lib/types/content.js";
 
 /** Any asset. Only pictures bring EXIF data along. */
@@ -83,37 +84,14 @@ export type Masonry = {
   rows: number;
 };
 
-const TAIL = 9;
-
 /**
- * Puts every photo into the shortest column. The last nine are spread so that all columns end almost level, and the
- * small rest is cropped away. The result only holds proportions, the pixels come from the style sheet.
+ * Spreads the photos over the columns. The small rest at their ends is cropped away. The result only holds proportions,
+ * the pixels come from the style sheet.
  */
 export const toMasonry = (images: readonly Pick<ImageAsset, "width" | "height">[], columns: number): Masonry => {
   const ratios = images.map(({ width, height }) => (height || 1) / (width || 1));
   const heights = Array<number>(columns).fill(0);
-  const tail = Math.min(TAIL, ratios.length);
-  const placed = ratios.slice(0, ratios.length - tail).map((ratio) => {
-    const column = heights.indexOf(Math.min(...heights));
-    heights[column] = (heights[column] ?? 0) + ratio;
-    return column;
-  });
-  const rest = ratios.slice(ratios.length - tail);
-
-  let best: number[] = [];
-  let smallest = Infinity;
-  for (let plan = 0; plan < columns ** tail; plan++) {
-    const ends = [...heights];
-    const choice = rest.map((ratio, i) => {
-      const column = Math.floor(plan / columns ** i) % columns;
-      ends[column] = (ends[column] ?? 0) + ratio;
-      return column;
-    });
-    const difference = Math.max(...ends) - Math.min(...ends);
-    if (difference < smallest - 0.001) [smallest, best] = [difference, choice];
-  }
-
-  const where = [...placed, ...best];
+  const where = toColumns(ratios, heights);
   const total = (column: number) => ratios.reduce((sum, ratio, i) => sum + (where[i] === column ? ratio : 0), 0);
   const totals = heights.map((_, column) => total(column));
   const counts = heights.map((_, column) => where.filter((item) => item === column).length);
