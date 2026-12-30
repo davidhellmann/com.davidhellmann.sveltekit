@@ -5,9 +5,10 @@ type Slide = { image: HTMLImageElement; width: number; height: number; values: s
 
 /** Seconds per photo. A click on the clock leads to the next one. */
 const TIMES = [10, 15, 5];
-/** How long the controls stay after the mouse has stopped, and after a tap. */
+/** How long the controls stay after the mouse has stopped, after a tap, and at the start. */
 const AWAKE = 2000;
 const AWAKE_TAP = 4000;
+const AWAKE_START = 3000;
 /** A photo that leaves has faded by then (Slideshow.module.css). */
 const LEAVE = 600;
 const SWIPE = 40;
@@ -240,6 +241,8 @@ function setup(dialog: HTMLDialogElement) {
     for (const type of ["scroll", "resize"]) addEventListener(type, fit);
     stage.focus({ preventScroll: true });
     setPaused(false);
+    // Whoever starts it sees once what there is to press.
+    wake(AWAKE_START);
     fillScreen();
     holdScreen();
     show(0);
