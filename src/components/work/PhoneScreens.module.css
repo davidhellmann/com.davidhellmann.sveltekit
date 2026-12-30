@@ -44,7 +44,8 @@
 }
 
 .window img {
-  max-height: calc(var(--w) * 2.2);
+  /* What a phone shows of a page between its bars. */
+  max-height: calc(var(--w) * 16 / 9);
   object-fit: cover;
   object-position: top;
 }
