@@ -60,6 +60,8 @@ export interface Showcase {
   action: string;
   /** Background of the tiles, a token. */
   fill: string;
+  /** Background of the dark tiles and the dark card, a token. Black without it. */
+  ground?: string;
   /** The large tile first, then the two small ones. */
   tiles: readonly Tile[];
 }
@@ -170,6 +172,63 @@ export const showcases: readonly Showcase[] = [
       },
       { isDark: true, drawing: "aperture" },
       { isDark: true, drawing: "exposure" }
+    ]
+  },
+  {
+    slug: "casquette",
+    title: "Casquette",
+    label: "Open source",
+    text: "A training dashboard for your Strava rides.",
+    url: "https://casquette.es",
+    action: "Visit website",
+    fill: "--fill-casquette",
+    ground: "--ground-casquette",
+    tiles: [
+      {
+        isDark: true,
+        glow: "--glow-casquette",
+        arrows: "Casquette page",
+        views: [
+          {
+            name: "Casquette",
+            alt: "Casquette in a browser",
+            names: ["Dashboard", "Ride", "Map"],
+            layers: [
+              {
+                frame: "browser",
+                address: "casquette.es",
+                wide: [64, 64, 1000, 680, 18],
+                phone: [24, 28, 440, 360, 14],
+                inside: [
+                  {
+                    picture: ["casquette-dashboard", "casquette-ride", "casquette-map"],
+                    wide: [0, 0, 1000, 625],
+                    phone: [0, 0, 540, 337.5]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        isDark: true,
+        glow: "--glow-casquette",
+        ...still({
+          frame: "window",
+          wide: [48, 48, 640, 400, 16],
+          phone: [16, 24, 260, 260, 12],
+          inside: [{ picture: "casquette-streams", wide: [-214, -40, 1080, 675], phone: [-88, -18, 480, 300] }]
+        })
+      },
+      {
+        isDark: true,
+        glow: "--glow-casquette",
+        ...still(
+          iPhone("casquette-phone-ride", [216, 76, 232], [78, 52, 118]),
+          iPhone("casquette-phone-dashboard", [48, 32, 232], [14, 20, 118])
+        )
+      }
     ]
   },
   {

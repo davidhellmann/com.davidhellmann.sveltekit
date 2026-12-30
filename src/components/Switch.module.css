@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(var(--count), 1fr);
   height: var(--control-size);
   padding: var(--space-4);
   border-radius: var(--radius-round);
@@ -15,7 +15,8 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: var(--space-4) 50% var(--space-4) var(--space-4);
+  inset: var(--space-4) auto var(--space-4) var(--space-4);
+  width: calc((100% - 2 * var(--space-4)) / var(--count));
   border-radius: calc(var(--radius-round) - var(--space-4));
   corner-shape: round;
   background: var(--fill-pill);
@@ -23,8 +24,12 @@
   transition: transform var(--time-slow) var(--ease);
 }
 
-.switch:has(:last-child[aria-pressed="true"])::before {
+.switch:has(:nth-child(2)[aria-pressed="true"])::before {
   transform: translateX(100%);
+}
+
+.switch:has(:nth-child(3)[aria-pressed="true"])::before {
+  transform: translateX(200%);
 }
 
 .switch button {

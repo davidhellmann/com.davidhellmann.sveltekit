@@ -35,7 +35,7 @@
 }
 
 .tile[data-dark] {
-  background: var(--color-black);
+  background: var(--ground, var(--color-black));
   box-shadow: var(--shadow-window);
 }
 

@@ -64,6 +64,76 @@
       1680
     ]
   },
+  "casquette-dashboard": {
+    "width": 2200,
+    "height": 1375,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1440,
+      2200
+    ]
+  },
+  "casquette-map": {
+    "width": 2200,
+    "height": 1375,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1440,
+      2200
+    ]
+  },
+  "casquette-phone-dashboard": {
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1170
+    ]
+  },
+  "casquette-phone-ride": {
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1170
+    ]
+  },
+  "casquette-ride": {
+    "width": 2200,
+    "height": 1375,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1440,
+      2200
+    ]
+  },
+  "casquette-streams": {
+    "width": 2200,
+    "height": 1375,
+    "widths": [
+      160,
+      320,
+      640,
+      960,
+      1440,
+      2200
+    ]
+  },
   "david": {
     "width": 1280,
     "height": 1500,

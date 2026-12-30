@@ -1,5 +1,5 @@
 ---
-/* Two views to choose from. The dark pill slides to the active one. */
+/* Two or three views to choose from. The dark pill slides to the active one. */
 import styles from "./Switch.module.css";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 const { label, options } = Astro.props;
 ---
 
-<div class={styles.switch} role="group" aria-label={label} data-switch>
+<div class={styles.switch} role="group" aria-label={label} style={`--count:${options.length}`} data-switch>
   {options.map((option, i) => (
     <button type="button" aria-pressed={i === 0 ? "true" : "false"}>
       {option}

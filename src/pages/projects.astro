@@ -19,12 +19,12 @@ const projects = toProjects(projectEntries);
       <b>Projects</b>
     </Sentence>
     <div class={styles.list}>
-      {projects.map(({ slug, title, label, text, url, action, fill, tiles, image }, index) => (
+      {projects.map(({ slug, title, label, text, url, action, fill, ground, tiles, image }, index) => (
         <section
           class:list={[styles.project, index % 2 === 1 && styles.flipped]}
           id={slug}
           aria-labelledby={`${slug}-title`}
-          style={`--fill:var(${fill})`}
+          style={`--fill:var(${fill})${ground ? `;--ground:var(${ground})` : ""}`}
         >
           <div class={styles.names}>
             <ProjectIcon slug={slug} class={styles.icon} />

@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { card, project, index } = Astro.props;
-const { slug, title, label, text, url, fill } = project;
+const { slug, title, label, text, url, fill, ground } = project;
 const { views, arrows, switchLabel, tileScale } = card;
 const id = `deck-${slug}`;
 const href = card.isExternal ? url : `/projects#${slug}`;
@@ -26,7 +26,7 @@ const href = card.isExternal ? url : `/projects#${slug}`;
 
 <article
   class={styles.card}
-  style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}`}
+  style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}${ground ? `;--ground:var(${ground})` : ""}`}
   aria-labelledby={id}
   data-card
   data-dark={card.isDark}

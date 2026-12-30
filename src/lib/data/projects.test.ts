@@ -49,9 +49,10 @@ describe("the look of the projects", () => {
   const tokens = readFileSync("src/styles/tokens.css", "utf8");
   const hasToken = (name = "") => tokens.includes(`${name}:`);
 
-  it.each(showcases)("$slug has an icon, a fill and lights that exist", ({ slug, fill, tiles }) => {
+  it.each(showcases)("$slug has an icon, a fill and lights that exist", ({ slug, fill, ground, tiles }) => {
     expect(isPicture(`icon-${slug}`) || existsSync(`src/assets/icons/icon-${slug}.svg`)).toBe(true);
     expect(hasToken(fill)).toBe(true);
+    expect(!ground || hasToken(ground)).toBe(true);
     expect(tiles.filter(({ glow }) => glow && !hasToken(glow))).toEqual([]);
   });
 

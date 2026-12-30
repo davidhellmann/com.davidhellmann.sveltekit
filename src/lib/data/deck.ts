@@ -90,6 +90,54 @@ export const deck: readonly DeckCard[] = [
     ]
   },
   {
+    slug: "casquette",
+    action: "View project",
+    isDark: true,
+    glow: "--glow-casquette",
+    tileScale: 0.8,
+    switchLabel: "Casquette page",
+    views: [
+      {
+        name: "Dashboard",
+        alt: "Casquette, the dashboard with key figures and the fitness chart",
+        isTile: true,
+        layers: [
+          {
+            frame: "browser",
+            address: "casquette.es",
+            wide: WINDOW,
+            phone: [0, 0, 428, 480, 17],
+            inside: [{ picture: "casquette-dashboard", wide: PAGE, phone: [-136, 0, 768, 480] }]
+          }
+        ]
+      },
+      {
+        name: "Ride",
+        alt: "Casquette, a ride with its route coloured by power zone",
+        layers: [
+          {
+            frame: "browser",
+            address: "casquette.es",
+            wide: WINDOW,
+            inside: [{ picture: "casquette-ride", wide: PAGE }]
+          }
+        ]
+      },
+      {
+        name: "Map",
+        alt: "Casquette, all routes on one map",
+        layers: [
+          {
+            frame: "browser",
+            address: "casquette.es",
+            wide: WINDOW,
+            inside: [{ picture: "casquette-map", wide: PAGE }]
+          }
+        ]
+      }
+    ]
+  },
+  {
     slug: "orrery",
     action: "View project",
     isDark: true,

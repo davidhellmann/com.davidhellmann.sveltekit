@@ -25,7 +25,7 @@
 
 /* ---- Swiping. The same condition stands in DeckCard.module.css and src/scripts/env.ts. ---- */
 
-@media (width <= 1000px), (height < 820px), (pointer: coarse) {
+@media (width <= 1000px), (height < 874px), (pointer: coarse) {
   /* As wide as the window. The room above and below is for the shadows, which would be cut off otherwise. */
   .box {
     width: 100%;
