@@ -22,6 +22,18 @@
     scrollbar-color: oklch(var(--shade) / 0.28) var(--color-white);
   }
 
+  /* The slideshow lies on the page, which rests below it. The place of the scrollbar turns into mat as well. */
+  html:has([data-slideshow][open]) {
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+    background: var(--color-mat);
+  }
+
+  /* In full screen there is no scrollbar, so nothing stays free for it. */
+  html:has([data-slideshow] :fullscreen) {
+    scrollbar-gutter: auto;
+  }
+
   /* The page rests below the open menu of phones. In a flat window it still scrolls, or the last links would be cut off. */
   @media (width <= 790px) and (height > 440px) {
     html:has([data-menu]:popover-open) {
@@ -119,6 +131,7 @@
     [data-belt-next],
     [data-copy],
     [data-aperture],
+    [data-slideshow-start],
     [data-code-switch] {
       display: none !important;
     }

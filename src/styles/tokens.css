@@ -34,6 +34,11 @@
     --color-haze: color-mix(in oklch, var(--color-paper) 35%, transparent);
     --blur-haze: blur(6px);
     --color-dim: oklch(81.25% 0.0125 259.82);
+    /* The mat around a photo in the slideshow, the same as in Fieldbook */
+    --color-mat: oklch(95.6% 0.0113 87.5);
+    --color-mat-edge: oklch(88% 0.0168 87.5);
+    --color-mat-ink: oklch(32.5% 0.0123 84.6);
+    --color-mat-text: oklch(49% 0.0187 84.6);
 
     /* Colour: code, the light side of Synthwave '84 */
     --code-text: oklch(53% 0.21 345);

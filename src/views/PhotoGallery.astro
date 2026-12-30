@@ -5,10 +5,12 @@ import { getGalleryTitle, getGear, readExif, toMasonry } from "#lib/content/phot
 import type { PhotoSingleEntry, PhotoTeaserEntry } from "#lib/types/content.js";
 import { formatDate } from "#lib/utils/date.js";
 import BackLink from "../components/BackLink.astro";
+import Button from "../components/Button.astro";
 import EntryNav from "../components/EntryNav.astro";
 import ExifCard from "../components/ExifCard.astro";
 import Lightbox from "../components/Lightbox.astro";
 import Sentence from "../components/Sentence.astro";
+import Slideshow from "../components/Slideshow.astro";
 import ZoomImage from "../components/ZoomImage.astro";
 import styles from "./PhotoGallery.module.css";
 
@@ -50,13 +52,20 @@ const readNeighbour = ({ title, postDate, images }: PhotoTeaserEntry) => ({
 });
 ---
 
-<div class="wrap">
+<div class:list={["wrap", styles.page]}>
   <BackLink href="/photos">All photos</BackLink>
   <Sentence class={styles.sentence}>
     <b>{getGalleryTitle(gallery.title)}.</b>
     {count(images.length)}, taken {taken}.
   </Sentence>
-  {lenses.length > 0 && <p class={styles.lenses}>{lenses.join(", ")}</p>}
+  <div class={styles.gear}>
+    {lenses.length > 0 && <p class={styles.lenses}>{lenses.join(", ")}</p>}
+    {images.length > 1 && (
+      <Button class={styles.start} size="small" icon="play" iconSide="start" data-slideshow-start>
+        Slideshow
+      </Button>
+    )}
+  </div>
   <div class={styles.frame}>
     <div
       class={styles.photos}
@@ -64,17 +73,21 @@ const readNeighbour = ({ title, postDate, images }: PhotoTeaserEntry) => ({
     >
       {images.map((image, i) => {
         const data = readExif(image);
+        const iso = data.iso && `ISO ${data.iso}`;
         return (
-          <div class={styles.photo} style={getPlace(i)} data-reveal={i > 2 ? "" : undefined}>
+          <div
+            class={styles.photo}
+            style={getPlace(i)}
+            data-reveal={i > 2 ? "" : undefined}
+            data-slide={[data.camera, data.lens, data.aperture, data.shutter, iso].join("\n")}
+          >
             <ZoomImage
               class={styles.zoom}
               image={image}
               sizes="(width <= 790px) 92vw, (width <= 1000px) 45vw, min(30vw, 445px)"
               priority={i === 0}
               isFirst={i < 3}
-              caption={[data.focal, data.aperture, data.shutter, data.iso && `ISO ${data.iso}`]
-                .filter(Boolean)
-                .join("\n")}
+              caption={[data.focal, data.aperture, data.shutter, iso].filter(Boolean).join("\n")}
             >
               <ExifCard data={data} />
             </ZoomImage>
@@ -91,3 +104,4 @@ const readNeighbour = ({ title, postDate, images }: PhotoTeaserEntry) => ({
   next={toNeighbour(gallery.next, readNeighbour)}
 />
 <Lightbox />
+{images.length > 1 && <Slideshow />}

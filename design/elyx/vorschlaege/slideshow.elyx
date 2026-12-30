@@ -1,0 +1,1765 @@
+use "resources/fonts/Figtree-var.ttf"
+
+import "design/system/tokens/colors.elyx" as c
+import "design/system/tokens/type.elyx" as font
+import "vorschlaege/slideshow/mat.elyx" as m
+import "vorschlaege/slideshow/parts.elyx" as ui
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008257.jpg" as i8257
+import "design/website/photos/detail-1728.elyx" as wide
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008261.jpg" as i8261
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008276.jpg" as i8276
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008281.jpg" as i8281
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008285.jpg" as i8285
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008298.jpg" as i8298
+import "resources/images/gallery/vockla/LEICA-M11-P_L1008300.jpg" as i8300
+import "design/website/photos/detail-390.elyx" as phone
+import "design/website/home/home-1728.elyx" as home
+import "design/website/blog/overview-390.elyx" as homePhone
+
+System = frame {
+  doc: "Das System: Platz ergibt sich aus Fenster und Fotoformat, die Lage aus Größe und Haltepunkt.",
+  left: 0px,
+  top: 0px,
+  width: 1728px,
+  height: 1080px,
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [
+    h1,
+    p1,
+    wideWide,
+    wideTall,
+    tallWide,
+    tallTall,
+    sideWide,
+    h2,
+    p2,
+    sizes,
+    h3,
+    p3,
+    stopsS,
+    h4,
+    p4,
+    r0,
+    r1,
+    r2,
+    r3
+  ],
+
+  h1 = text {
+    left: 96px,
+    top: 88px,
+    fill: c.t.ink,
+    contents: "1. Fenster und Foto vergleichen",
+    font-size: font.size.x2,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.text
+  }
+
+  p1 = text {
+    left: 96px,
+    top: 132px,
+    width: 760px,
+    fill: c.t.muted,
+    contents: "Das Foto wird nie beschnitten. Wo nach dem Einpassen Platz bleibt, darf es wandern: quer im hohen Fenster nach oben und unten, hoch im breiten Fenster nach links und rechts.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  wideWide = frame {
+    left: 96px,
+    top: 232px,
+    width: 345.6px,
+    height: 216px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [stop0, stop1, stop2, stop3, photo],
+
+    photo = frame {
+      left: 23.4px,
+      top: 11.2px,
+      width: 290.8px,
+      height: 193.6px,
+      fill: {image: {ref: i8257}}
+    }
+
+    stop0 = frame {
+      left: 19.2px,
+      top: 11.2px,
+      width: 290.8px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 27.4px,
+      top: 11.2px,
+      width: 290.8px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop2 = frame {
+      left: 31.6px,
+      top: 11.2px,
+      width: 290.8px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop3 = frame {
+      left: 35.6px,
+      top: 11.2px,
+      width: 290.8px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  wideTall = frame {
+    left: 490px,
+    top: 232px,
+    width: 345.6px,
+    height: 216px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [stop0, stop1, stop2, stop3, photo],
+
+    photo = frame {
+      left: 63.8px,
+      top: 11.2px,
+      width: 129px,
+      height: 193.6px,
+      fill: {image: {ref: i8261}}
+    }
+
+    stop0 = frame {
+      left: 19.2px,
+      top: 11.2px,
+      width: 129px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 108.2px,
+      top: 11.2px,
+      width: 129px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop2 = frame {
+      left: 152.8px,
+      top: 11.2px,
+      width: 129px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop3 = frame {
+      left: 197.4px,
+      top: 11.2px,
+      width: 129px,
+      height: 193.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  tallWide = frame {
+    left: 884px,
+    top: 232px,
+    width: 99.8px,
+    height: 216.1px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [stop0, stop1, stop2, stop3, photo],
+
+    photo = frame {
+      left: 5.1px,
+      top: 49.9px,
+      width: 89.6px,
+      height: 59.6px,
+      fill: {image: {ref: i8257}}
+    }
+
+    stop0 = frame {
+      left: 5.1px,
+      top: 21.5px,
+      width: 89.6px,
+      height: 59.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 5.1px,
+      top: 78.1px,
+      width: 89.6px,
+      height: 59.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop2 = frame {
+      left: 5.1px,
+      top: 106.5px,
+      width: 89.6px,
+      height: 59.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop3 = frame {
+      left: 5.1px,
+      top: 134.9px,
+      width: 89.6px,
+      height: 59.6px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  tallTall = frame {
+    left: 1032px,
+    top: 232px,
+    width: 99.8px,
+    height: 216.1px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [stop0, stop1, stop2, stop3, photo],
+
+    photo = frame {
+      left: 5.1px,
+      top: 31.2px,
+      width: 89.6px,
+      height: 134.4px,
+      fill: {image: {ref: i8261}}
+    }
+
+    stop0 = frame {
+      left: 5.1px,
+      top: 21.5px,
+      width: 89.6px,
+      height: 134.4px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 5.1px,
+      top: 41px,
+      width: 89.6px,
+      height: 134.4px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop2 = frame {
+      left: 5.1px,
+      top: 50.4px,
+      width: 89.6px,
+      height: 134.4px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop3 = frame {
+      left: 5.1px,
+      top: 60.2px,
+      width: 89.6px,
+      height: 134.4px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  sideWide = frame {
+    left: 1180px,
+    top: 232px,
+    width: 346px,
+    height: 159.9px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [stop0, stop1, stop2, stop3, photo],
+
+    photo = frame {
+      left: 50px,
+      top: 8.2px,
+      width: 215.7px,
+      height: 143.5px,
+      fill: {image: {ref: i8257}}
+    }
+
+    stop0 = frame {
+      left: 34.4px,
+      top: 8.2px,
+      width: 215.7px,
+      height: 143.5px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 65.2px,
+      top: 8.2px,
+      width: 215.7px,
+      height: 143.5px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop2 = frame {
+      left: 80.8px,
+      top: 8.2px,
+      width: 215.7px,
+      height: 143.5px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop3 = frame {
+      left: 95.9px,
+      top: 8.2px,
+      width: 215.7px,
+      height: 143.5px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  h2 = text {
+    left: 96px,
+    top: 532px,
+    fill: c.t.ink,
+    contents: "2. Größe wählen",
+    font-size: font.size.x2,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.text
+  }
+
+  p2 = text {
+    left: 96px,
+    top: 576px,
+    width: 500px,
+    fill: c.t.muted,
+    contents: "Drei Größen: 100, 78 und 58 Prozent vom größtmöglichen Maß. Am Handy nur 100 und 82, sonst wird es zu klein.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  sizes = frame {
+    left: 96px,
+    top: 680px,
+    width: 501.1px,
+    height: 313.2px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [stop0, stop1, photo],
+
+    photo = frame {
+      left: 27.8px,
+      top: 16.2px,
+      width: 244.5px,
+      height: 162.7px,
+      fill: {image: {ref: i8276}}
+    }
+
+    stop0 = frame {
+      left: 27.8px,
+      top: 16.2px,
+      width: 328.9px,
+      height: 218.9px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 27.8px,
+      top: 16.2px,
+      width: 421.7px,
+      height: 280.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  h3 = text {
+    left: 680px,
+    top: 532px,
+    fill: c.t.ink,
+    contents: "3. Haltepunkt wählen",
+    font-size: font.size.x2,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.text
+  }
+
+  p3 = text {
+    left: 680px,
+    top: 576px,
+    width: 500px,
+    fill: c.t.muted,
+    contents: "Fünf Haltepunkte je Richtung: 0, 25, 50, 75 und 100 Prozent vom freien Platz. Beim Drehen des Geräts bleibt der Haltepunkt gleich.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  stopsS = frame {
+    left: 680px,
+    top: 680px,
+    width: 501.1px,
+    height: 313.2px,
+    fill: m.mat.cream,
+    shadow: {
+      drop-shadow: {
+        color: m.mat.edge,
+        offset: point(0px, 0px),
+        blur-radius: 0px,
+        spread: 1px
+      }
+    },
+    children: [
+      stop0,
+      stop1,
+      stop2,
+      stop3,
+      stop4,
+      stop5,
+      stop6,
+      stop7,
+      stop8,
+      stop9,
+      photo
+    ],
+
+    photo = frame {
+      left: 280.4px,
+      top: 104.7px,
+      width: 108.5px,
+      height: 162.7px,
+      fill: {image: {ref: i8300}}
+    }
+
+    stop0 = frame {
+      left: 27.8px,
+      top: 16.2px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop1 = frame {
+      left: 27.8px,
+      top: 134.3px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop2 = frame {
+      left: 111.9px,
+      top: 16.2px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop3 = frame {
+      left: 111.9px,
+      top: 134.3px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop4 = frame {
+      left: 196.3px,
+      top: 16.2px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop5 = frame {
+      left: 196.3px,
+      top: 134.3px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop6 = frame {
+      left: 280.4px,
+      top: 16.2px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop7 = frame {
+      left: 280.4px,
+      top: 134.3px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop8 = frame {
+      left: 364.8px,
+      top: 16.2px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+
+    stop9 = frame {
+      left: 364.8px,
+      top: 134.3px,
+      width: 108.5px,
+      height: 162.7px,
+      border: opacity(m.mat.soft, 55%)
+    }
+  }
+
+  h4 = text {
+    left: 1264px,
+    top: 532px,
+    fill: c.t.ink,
+    contents: "4. Abwechseln",
+    font-size: font.size.x2,
+    font-family: "Figtree",
+    font-style: "SemiBold",
+    line-height: font.leading.tight,
+    letter-spacing: font.tracking.text
+  }
+
+  p4 = text {
+    left: 1264px,
+    top: 576px,
+    width: 370px,
+    fill: c.t.muted,
+    contents: "Zufällig, aber mit Regeln. Der Name der Galerie bestimmt die Folge, sie ist also bei jedem Besuch gleich und Zurück führt zum selben Bild.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Regular",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  r0 = text {
+    left: 1264px,
+    top: 712px,
+    width: 370px,
+    fill: c.t.ink,
+    contents: "Das erste Foto ist groß und in der Mitte.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  r1 = text {
+    left: 1264px,
+    top: 756px,
+    width: 370px,
+    fill: c.t.ink,
+    contents: "Nie zweimal derselbe Haltepunkt.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  r2 = text {
+    left: 1264px,
+    top: 800px,
+    width: 370px,
+    fill: c.t.ink,
+    contents: "Nach einem kleinen Foto kommt ein großes.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+
+  r3 = text {
+    left: 1264px,
+    top: 844px,
+    width: 370px,
+    fill: c.t.ink,
+    contents: "Zwei links, dann muss es nach rechts.",
+    font-size: font.size.base,
+    font-family: "Figtree",
+    font-style: "Medium",
+    line-height: font.leading.loose,
+    letter-spacing: font.tracking.text
+  }
+}
+
+V1_1 = frame {
+  doc: "V1, frei: drei Größen, viel Luft. Die Folge wechselt zwischen groß und klein, links und rechts.",
+  left: 0px,
+  top: 1500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 171px,
+    top: 56px,
+    width: 1386px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8257
+      }
+
+      height: 926px
+    }
+
+    progress {
+      track {
+        done {
+          width: 12%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2.8  1/1250 s  ISO 64"
+      }
+    }
+  }
+}
+
+V1_2 = frame {
+  left: 2160px,
+  top: 1500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 358px,
+    top: 258px,
+    width: 486px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8261
+      }
+
+      height: 724px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2  1/2500 s  ISO 64"
+      }
+    }
+  }
+}
+
+V1_3 = frame {
+  left: 4320px,
+  top: 1500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 640px,
+    top: 152px,
+    width: 811px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8298
+      }
+
+      height: 541px
+    }
+
+    progress {
+      track {
+        done {
+          width: 64%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/1.4  1/2500 s  ISO 64"
+      }
+    }
+  }
+}
+
+V1_4 = frame {
+  doc: "Mit Maus: Steuerung im rechten Rand.",
+  left: 6480px,
+  top: 1500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: [photo, bar],
+
+  photo = frame : ui.print {
+    left: 691px,
+    top: 56px,
+    width: 743px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8281
+      }
+
+      height: 926px
+    }
+
+    progress {
+      track {
+        done {
+          width: 30%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2  1/750 s  ISO 64"
+      }
+    }
+  }
+
+  bar = frame : ui.controls {
+    left: 1652px,
+    top: 424px
+  }
+}
+
+V1_5 = frame {
+  left: 8640px,
+  top: 1500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 96px,
+    top: 207px,
+    width: 1083px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8285
+      }
+
+      height: 724px
+    }
+
+    progress {
+      track {
+        done {
+          width: 85%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/1.4  1/3200 s  ISO 64"
+      }
+    }
+  }
+}
+
+V1_6 = frame {
+  left: 10800px,
+  top: 1500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 975px,
+    top: 345px,
+    width: 364px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8300
+      }
+
+      height: 541px
+    }
+
+    progress {
+      track {
+        done {
+          width: 52%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2.8  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_1 = frame {
+  doc: "V1 am Handy: dieselben sechs Fotos mit denselben Haltepunkten wie am Desktop.",
+  left: 0px,
+  top: 2900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 283px,
+    width: 350px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8257
+      }
+
+      height: 236px
+    }
+
+    progress {
+      track {
+        done {
+          width: 12%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2.8  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_2 = frame {
+  left: 760px,
+  top: 2900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 35px,
+    top: 290px,
+    width: 289px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8261
+      }
+
+      height: 428px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_3 = frame {
+  left: 1520px,
+  top: 2900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 66px,
+    top: 194px,
+    width: 289px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8298
+      }
+
+      height: 195px
+    }
+
+    progress {
+      track {
+        done {
+          width: 64%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/1.4  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_4 = frame {
+  doc: "Nach Antippen: Steuerung im unteren Rand.",
+  left: 2280px,
+  top: 2900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: [photo, bar],
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 134px,
+    width: 350px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8281
+      }
+
+      height: 435px
+    }
+
+    progress {
+      track {
+        done {
+          width: 30%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2  ISO 64"
+      }
+    }
+  }
+
+  bar = frame : ui.controlsAcross {
+    left: 79px,
+    top: 774px
+  }
+}
+
+V1_Handy_5 = frame {
+  left: 3040px,
+  top: 2900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 413px,
+    width: 289px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8285
+      }
+
+      height: 196px
+    }
+
+    progress {
+      track {
+        done {
+          width: 85%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/1.4  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_6 = frame {
+  left: 3800px,
+  top: 2900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 66px,
+    top: 238px,
+    width: 289px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8300
+      }
+
+      height: 428px
+    }
+
+    progress {
+      track {
+        done {
+          width: 52%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2.8  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_quer_1 = frame {
+  doc: "V1, Handy gedreht: Foto 5 und 6, gleicher Haltepunkt, neue Lage.",
+  left: 5000px,
+  top: 2900px,
+  width: 844px,
+  height: 390px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 84px,
+    top: 60px,
+    width: 377px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8285
+      }
+
+      height: 254px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/1.4  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Handy_quer_2 = frame {
+  left: 5000px,
+  top: 3354px,
+  width: 844px,
+  height: 390px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: [photo, bar],
+
+  photo = frame : ui.print {
+    left: 461px,
+    top: 60px,
+    width: 173px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8300
+      }
+
+      height: 254px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2.8"
+      }
+    }
+  }
+
+  bar = frame : ui.controls {
+    left: 774px,
+    top: 79px
+  }
+}
+
+V1_Tablet_1 = frame {
+  doc: "V1 am Tablet: Foto 3 und 4.",
+  left: 6300px,
+  top: 2900px,
+  width: 834px,
+  height: 1194px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 277px,
+    top: 263px,
+    width: 432px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8298
+      }
+
+      height: 290px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/1.4  ISO 64"
+      }
+    }
+  }
+}
+
+V1_Tablet_2 = frame {
+  left: 7600px,
+  top: 2900px,
+  width: 834px,
+  height: 1194px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 48px,
+    top: 106px,
+    width: 738px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8281
+      }
+
+      height: 920px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2  1/750 s  ISO 64"
+      }
+    }
+  }
+}
+
+V2_1 = frame {
+  doc: "V2, groß: jedes Foto so groß wie möglich, nur die Seite wechselt. Ruhiger, dafür weniger überraschend.",
+  left: 0px,
+  top: 4500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 96px,
+    top: 56px,
+    width: 1386px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8257
+      }
+
+      height: 926px
+    }
+
+    progress {
+      track {
+        done {
+          width: 12%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2.8  1/1250 s  ISO 64"
+      }
+    }
+  }
+}
+
+V2_2 = frame {
+  left: 2160px,
+  top: 4500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 325px,
+    top: 56px,
+    width: 621px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8261
+      }
+
+      height: 926px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2  1/2500 s  ISO 64"
+      }
+    }
+  }
+}
+
+V2_3 = frame {
+  left: 4320px,
+  top: 4500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 246px,
+    top: 56px,
+    width: 1386px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8276
+      }
+
+      height: 926px
+    }
+
+    progress {
+      track {
+        done {
+          width: 64%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/11  1/200 s  ISO 250"
+      }
+    }
+  }
+}
+
+V2_4 = frame {
+  left: 6480px,
+  top: 4500px,
+  width: 1728px,
+  height: 1080px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 782px,
+    top: 56px,
+    width: 621px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8300
+      }
+
+      height: 926px
+    }
+
+    progress {
+      track {
+        done {
+          width: 30%
+        }
+      }
+    }
+
+    caption {
+      values {
+        contents: "ƒ/2.8  1/3000 s  ISO 64"
+      }
+    }
+  }
+}
+
+V2_Handy_1 = frame {
+  left: 0px,
+  top: 5900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 183px,
+    width: 350px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8257
+      }
+
+      height: 236px
+    }
+
+    progress {
+      track {
+        done {
+          width: 12%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2.8  ISO 64"
+      }
+    }
+  }
+}
+
+V2_Handy_2 = frame {
+  left: 760px,
+  top: 5900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 198px,
+    width: 350px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8261
+      }
+
+      height: 520px
+    }
+
+    progress {
+      track {
+        done {
+          width: 40%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2  ISO 64"
+      }
+    }
+  }
+}
+
+V2_Handy_3 = frame {
+  left: 1520px,
+  top: 5900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 382px,
+    width: 350px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8276
+      }
+
+      height: 236px
+    }
+
+    progress {
+      track {
+        done {
+          width: 64%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/11  ISO 250"
+      }
+    }
+  }
+}
+
+V2_Handy_4 = frame {
+  left: 2280px,
+  top: 5900px,
+  width: 390px,
+  height: 844px,
+  fill: m.mat.cream,
+  overflow: .clip,
+  children: photo,
+
+  photo = frame : ui.print {
+    left: 20px,
+    top: 84px,
+    width: 350px,
+
+    opening {
+      picture {
+        fill[0].image.ref: i8300
+      }
+
+      height: 520px
+    }
+
+    progress {
+      track {
+        done {
+          width: 30%
+        }
+      }
+    }
+
+    caption {
+      gear {
+        lens {
+          display: .none
+        }
+      }
+
+      values {
+        contents: "ƒ/2.8  ISO 64"
+      }
+    }
+  }
+}
+
+Aufruf_A = frame {
+  doc: "Aufruf A: Knopf auf jeder Galerie, gegenüber vom Objektiv. Klick öffnet das Vollbild mit dem ersten Foto. Taste S macht dasselbe.",
+  left: 0px,
+  top: 7100px,
+  width: 1728px,
+  height: 1080px,
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [gallery, start],
+
+  gallery = frame : wide.Vockla {
+    doc: .nil,
+    left: 0px,
+    top: 0px
+  }
+
+  start = frame : ui.startButton {
+    left: 1422px,
+    top: 507px
+  }
+}
+
+Aufruf_A_Handy = frame {
+  left: 2160px,
+  top: 7100px,
+  width: 390px,
+  height: 844px,
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [gallery, start],
+
+  gallery = frame : phone.VocklaPhone {
+    doc: .nil,
+    left: 0px,
+    top: 0px
+  }
+
+  start = frame : ui.startButton {
+    left: 234px,
+    top: 104px
+  }
+}
+
+Aufruf_B = frame {
+  doc: "Aufruf B: von überall über das runde Menü unten rechts.",
+  left: 3100px,
+  top: 7100px,
+  width: 1728px,
+  height: 1080px,
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [site, veil, menu],
+
+  site = frame : home.Home {
+    doc: .nil,
+    left: 0px,
+    top: -900px
+  }
+
+  veil = frame {
+    left: 0px,
+    top: 0px,
+    width: 1728px,
+    height: 1080px,
+    fill: opacity(c.t.paper, 35%),
+    filter: {type: .background-blur, radius: 6px}
+  }
+
+  menu = frame : ui.quickMenu {
+    right: 32px,
+    bottom: 32px
+  }
+}
+
+Aufruf_B_Handy = frame {
+  left: 5260px,
+  top: 7100px,
+  width: 390px,
+  height: 844px,
+  fill: c.t.paper,
+  overflow: .clip,
+  children: [site, veil, menu],
+
+  site = frame : homePhone.BlogOverviewPhone {
+    doc: .nil,
+    left: 0px,
+    top: -500px
+  }
+
+  veil = frame {
+    left: 0px,
+    top: 0px,
+    width: 390px,
+    height: 844px,
+    fill: opacity(c.t.paper, 35%),
+    filter: {type: .background-blur, radius: 6px}
+  }
+
+  menu = frame : ui.quickMenu {
+    right: 24px,
+    bottom: 24px
+  }
+}

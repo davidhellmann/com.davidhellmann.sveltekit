@@ -15,7 +15,7 @@
 | `design/website/home/parts/` | Bausteine der Startseite |
 | `design/logo/` | Logoblatt |
 | `design/system/` | Tokens, Oberflächen mit Schatten, Icons, Logo, Geräte |
-| `vorschlaege/` | Die Projektkarten der Startseite, von David freigegeben und so gebaut. |
+| `vorschlaege/` | Die Projektkarten der Startseite, von David freigegeben und so gebaut. `slideshow.elyx`: Fotos im Vollbild. Gebaut ist V1 mit Aufruf A; der Strich unter dem Foto ist weggefallen, die Zeit füllt den Knopf in der Leiste. V2 und Aufruf B wurden verworfen. |
 | `resources/` | Bilder, Schriften, Icons. Nur was die Entwürfe wirklich benutzen. |
 
 Bei jeder Seite ist `…-1728` die Basis, `…-1440` eine Instanz davon, `…-390` das Handy. Entworfen wird von groß nach klein.
