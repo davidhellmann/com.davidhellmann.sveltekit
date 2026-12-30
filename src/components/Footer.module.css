@@ -92,8 +92,9 @@
 
   .columns {
     display: grid;
-    grid-template-columns: max-content max-content;
-    gap: var(--space-48) var(--space-64);
+    /* The second column starts just right of the middle. */
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-48) var(--space-24);
     width: auto;
   }
 
