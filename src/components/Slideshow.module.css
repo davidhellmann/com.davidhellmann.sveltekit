@@ -166,7 +166,7 @@
   }
 }
 
-/* Stands in the margin, never on the photo. Only there while the mouse moves, after a tap and for the keyboard. */
+/* Stands in the margin, never on the photo. Only there at the start, while the mouse moves, after a tap and for the keyboard. */
 .bar {
   position: absolute;
   top: 50%;
