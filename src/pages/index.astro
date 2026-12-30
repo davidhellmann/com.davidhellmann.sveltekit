@@ -1,7 +1,6 @@
 ---
 import { cleanHtml, getOpening } from "#lib/content/blocks.js";
 import { getImages } from "#lib/content/images.js";
-import { isSideProject } from "#lib/content/work.js";
 import { toProjects } from "#lib/data/projects.js";
 import { getHomePage, getProjectsPage } from "#lib/graphql/cms-content.js";
 import Asset from "../components/Asset.astro";
@@ -26,7 +25,6 @@ const words = (home.entry.customTitle || "David Hellmann").split("$");
 const opening = getOpening(home.entry.description);
 const [avatar] = getImages(home.about?.avatar);
 const introText = cleanHtml(home.about?.introText);
-const clientWork = home.workEntries.filter((entry) => !isSideProject(entry));
 ---
 
 <Page title="David Hellmann" seo={home.entry.seomatic}>
@@ -44,9 +42,9 @@ const clientWork = home.workEntries.filter((entry) => !isSideProject(entry));
 
   <ProjectDeck projects={toProjects(projectEntries)} />
 
-  <section class="wrap" aria-label="Client work">
-    <SectionHead title="Client work" href="/work" link="All work" />
-    <ClientWork entries={clientWork} />
+  <section class="wrap" aria-label="Work">
+    <SectionHead title="Work" href="/work" link="All work" />
+    <ClientWork entries={home.workEntries} />
   </section>
 
   <PhotoRows entries={home.photoEntries} />
