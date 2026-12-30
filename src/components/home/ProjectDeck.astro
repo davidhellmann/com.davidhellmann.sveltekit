@@ -16,9 +16,9 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const cards = deck.flatMap((card) => {
-  const project = projects.find(({ slug }) => slug === card.slug);
-  return project ? [{ card, project }] : [];
+const cards = deck.flatMap(({ slug }) => {
+  const project = projects.find((item) => item.slug === slug);
+  return project?.card ? [{ card: project.card, project }] : [];
 });
 ---
 

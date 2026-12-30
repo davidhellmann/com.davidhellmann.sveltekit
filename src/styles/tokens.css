@@ -73,6 +73,8 @@
     --fill-well-dark: oklch(22.77% 0.0057 285.93);
     --fill-fieldbook: linear-gradient(oklch(93.15% 0.0115 252.09), oklch(89.41% 0.0151 251.17));
     --fill-sunny: linear-gradient(oklch(97.87% 0.0095 93.57), oklch(94.87% 0.0137 92.98));
+    --fill-casquette: linear-gradient(oklch(38% 0.045 266), oklch(33% 0.043 266));
+    --ground-casquette: linear-gradient(oklch(29% 0.045 266), oklch(23% 0.038 267));
     --fill-gallery: linear-gradient(oklch(94.51% 0.0034 247.86), oklch(91.44% 0.0052 247.88));
     --fill-primer: linear-gradient(var(--color-white), oklch(97% 0.0029 264.54));
     --fill-orrery: linear-gradient(oklch(32.01% 0.0098 260.71), oklch(25.99% 0.008 264.43));
@@ -89,6 +91,7 @@
     /* Colour: light behind the devices on the project cards */
     --glow-white: oklch(100% 0 0 / 0.8);
     --glow-sunny: oklch(88% 0.09 85 / 0.6);
+    --glow-casquette: oklch(58% 0.07 266 / 0.5);
     --glow-orrery: oklch(62% 0.03 260 / 0.55);
     --glow-primer: oklch(88% 0.05 255 / 0.7);
 

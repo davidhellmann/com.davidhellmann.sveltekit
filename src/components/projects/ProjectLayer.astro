@@ -1,11 +1,12 @@
 ---
 /* One layer of a project tile: a picture, or a device or window that holds more layers. */
 import type { Box, Layer } from "#lib/data/showcases.js";
+import type { ImageAsset } from "#lib/types/content.js";
+import Asset from "../Asset.astro";
 import BrowserBar from "../BrowserBar.astro";
-import Picture from "../Picture.astro";
 import styles from "./ProjectLayer.module.css";
 
-type Props = Layer & {
+type Props = Layer<ImageAsset> & {
   priority?: boolean;
   /** For the home page: takes over the `phone` box up to 600 px instead of 790 px, at this scale. */
   tileScale?: number;
@@ -44,9 +45,12 @@ const pictures = picture ? [picture].flat() : [];
 const sizes = `(width <= ${tileScale ? 600 : 790}px) ${Math.round(phone[2] * (tileScale ?? 1.15))}px, ${Math.round(wide[2])}px`;
 ---
 
-{pictures.map((name, i) => (
-  <Picture
-    name={name}
+{pictures.map((image, i) => (
+  <Asset
+    image={image}
+    alt=""
+    isScaled
+    isCutOut
     sizes={sizes}
     priority={priority && i === 0}
     hidden={i > 0}

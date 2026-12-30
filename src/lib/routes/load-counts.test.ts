@@ -22,7 +22,7 @@ describe("loadCounts", () => {
   it("counts the projects the page shows, not unfinished entries", async () => {
     vi.mocked(getSectionCounts).mockResolvedValue(counts);
     vi.mocked(getProjectsPage).mockResolvedValue({ projectsEntry: undefined, projectEntries: [] });
-    expect((await loadCounts())["/projects"]).toEqual({ total: 5, recent: 0 });
+    expect((await loadCounts())["/projects"]).toEqual({ total: 0, recent: 0 });
   });
 
   it("goes on without numbers when the CMS is slow or broken", async () => {

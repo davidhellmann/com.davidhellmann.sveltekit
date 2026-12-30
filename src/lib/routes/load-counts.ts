@@ -28,13 +28,12 @@ export const loadCounts = async (now = new Date()): Promise<Record<string, Secti
   if (!data) return {};
   const [counts, { projectEntries }] = data;
 
-  // The projects page leaves out unfinished entries and has its own when Craft has none, so count what it shows.
-  const projects = toProjects(projectEntries);
-  const fromCraft = projects.filter(({ slug }) => projectEntries.some((entry) => entry.slug === slug)).length;
+  // The projects page leaves out unfinished entries, so count what it shows.
+  const projects = toProjects(projectEntries).length;
 
   return {
     "/work": { total: counts.work, recent: counts.workNew },
-    "/projects": { total: projects.length, recent: Math.min(counts.projectsNew, fromCraft) },
+    "/projects": { total: projects, recent: Math.min(counts.projectsNew, projects) },
     "/blog": { total: counts.blog, recent: counts.blogNew },
     "/photos": { total: counts.photos, recent: counts.photosNew }
   };

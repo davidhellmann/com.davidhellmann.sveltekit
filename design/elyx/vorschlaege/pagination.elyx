@@ -1,9 +1,10 @@
 use "resources/fonts/Figtree-var.ttf"
+use "resources/fonts/Inter-var.ttf"
 
 import "design/system/tokens/colors.elyx" as c
 import "design/system/tokens/space.elyx" as space
-import "design/system/tokens/radius.elyx" as rad
 import "design/system/tokens/type.elyx" as font
+import "design/system/tokens/radius.elyx" as rad
 import "design/system/surfaces.elyx" as surface
 import "resources/icons/chevron-left-outline.svg" as left
 import "resources/icons/chevron-right-outline.svg" as right

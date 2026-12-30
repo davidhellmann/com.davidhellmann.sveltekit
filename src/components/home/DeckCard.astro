@@ -2,6 +2,7 @@
 import type { DeckCard } from "#lib/data/deck.js";
 import type { Project } from "#lib/data/projects.js";
 import { countFrames } from "#lib/data/showcases.js";
+import type { ImageAsset } from "#lib/types/content.js";
 import Icon from "../Icon.astro";
 import MoreLink from "../MoreLink.astro";
 import PhoneRow from "./PhoneRow.astro";
@@ -12,13 +13,13 @@ import Switch from "../Switch.astro";
 import styles from "./DeckCard.module.css";
 
 interface Props {
-  card: DeckCard;
+  card: DeckCard<ImageAsset>;
   project: Project;
   index: number;
 }
 
 const { card, project, index } = Astro.props;
-const { slug, title, label, text, url, fill } = project;
+const { slug, title, label, text, url, fill, ground, icon } = project;
 const { views, arrows, switchLabel, tileScale } = card;
 const id = `deck-${slug}`;
 const href = card.isExternal ? url : `/projects#${slug}`;
@@ -26,20 +27,20 @@ const href = card.isExternal ? url : `/projects#${slug}`;
 
 <article
   class={styles.card}
-  style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}`}
+  style={`--index:${index};--fill:var(${fill});--glow:var(${card.glow ?? "--glow-white"});--tile-scale:${tileScale}${ground ? `;--ground:var(${ground})` : ""}`}
   aria-labelledby={id}
   data-card
   data-dark={card.isDark}
 >
   <button class={styles.tab} type="button" data-tab inert>
-    <ProjectIcon slug={slug} class={styles.tabIcon} />
+    <ProjectIcon image={icon} class={styles.tabIcon} />
     <b>{title}</b>
     <span>{text}</span>
     <Icon name="plus" size={22} />
   </button>
   <div class={styles.stage} data-stage>
     <div class={styles.copy}>
-      <ProjectIcon slug={slug} class={styles.icon} />
+      <ProjectIcon image={icon} class={styles.icon} />
       <div class={styles.title}>
         <h2 id={id} tabindex="-1" data-title>
           {title}

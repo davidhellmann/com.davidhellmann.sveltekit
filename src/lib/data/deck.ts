@@ -1,21 +1,21 @@
 /*
- * The project cards on the home page. Texts come from Craft, this is what the cards show and how they are operated.
+ * The project cards on the home page. Texts and screenshots come from Craft, this is what the cards show and
+ * how they are operated.
  *
  * Sizes are pixels of the design. The stage for the pictures is 796 × 496 px, at the right and lower edge of a card
  * of 1296 × 560 px. All of them start at its left edge and are 836 px wide, so the cards share one grid and the right
  * edge cuts off just a little. At the bottom they run out of the card.
  */
-import type { PictureName } from "#lib/content/pictures.js";
 import type { View } from "./showcases.js";
 
-export interface DeckView extends View {
+export interface DeckView<Picture = string> extends View<Picture> {
   /** Screens of an iPhone. They stand in a row that moves on by one phone per step, instead of any layers. */
-  phones?: readonly PictureName[];
+  phones?: readonly Picture[];
   /** The one view the card shows up to 1000 px. */
   isTile?: boolean;
 }
 
-export interface DeckCard {
+export interface DeckCard<Picture = string> {
   slug: string;
   /** Text of the link. */
   action: string;
@@ -30,14 +30,12 @@ export interface DeckCard {
   /** A switch chooses between the views, arrows leaf through the open one. */
   switchLabel?: string;
   arrows?: string;
-  views: readonly DeckView[];
+  views: readonly DeckView<Picture>[];
 }
 
 const WINDOW = [0, 0, 836, 640, 18] as const;
 /** A page of 16:10 that fills the window. */
 const PAGE = [0, 0, 836, 522.5] as const;
-
-const shots = <Name extends string>(...names: Name[]) => names.map((name) => `fieldbook-screen${name}` as const);
 
 export const deck: readonly DeckCard[] = [
   {
@@ -51,7 +49,7 @@ export const deck: readonly DeckCard[] = [
         name: "iPhone",
         alt: "Fieldbook on iPhone",
         isTile: true,
-        phones: shots("Filter", "Photo", "Gear", "Stats", "Select", "Share", "Camera", "Activity", "Review", "Year")
+        phones: ["filter", "photo", "gear", "stats", "select", "share", "camera", "activity", "review", "year"]
       },
       {
         name: "iPad",
@@ -62,7 +60,7 @@ export const deck: readonly DeckCard[] = [
             wide: [0, 0, 836, 594, 33.5],
             inside: [
               {
-                picture: ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
+                picture: ["ipad", "ipad-dusk", "ipad-gate", "ipad-sea"],
                 wide: [16.5, 16.5, 803, 561, 17]
               }
             ]
@@ -82,10 +80,56 @@ export const deck: readonly DeckCard[] = [
         name: "Looks",
         alt: "The four looks of Sunny16 on iPhone",
         isTile: true,
-        phones: (["paper-sky", "top-plate", "iris", "postcards"] as const).map(
-          (look) => `sunny16-${look}-main` as const
-        ),
+        phones: ["paper-sky", "top-plate", "iris", "postcards"],
         names: ["Paper Sky", "Top Plate", "Iris", "Postcards"]
+      }
+    ]
+  },
+  {
+    slug: "casquette",
+    action: "View project",
+    isDark: true,
+    glow: "--glow-casquette",
+    tileScale: 0.8,
+    switchLabel: "Casquette page",
+    views: [
+      {
+        name: "Dashboard",
+        alt: "Casquette, the dashboard with key figures and the fitness chart",
+        isTile: true,
+        layers: [
+          {
+            frame: "browser",
+            address: "casquette.es",
+            wide: WINDOW,
+            phone: [0, 0, 428, 480, 17],
+            inside: [{ picture: "dashboard", wide: PAGE, phone: [-136, 0, 768, 480] }]
+          }
+        ]
+      },
+      {
+        name: "Ride",
+        alt: "Casquette, a ride with its route coloured by power zone",
+        layers: [
+          {
+            frame: "browser",
+            address: "casquette.es",
+            wide: WINDOW,
+            inside: [{ picture: "ride", wide: PAGE }]
+          }
+        ]
+      },
+      {
+        name: "Map",
+        alt: "Casquette, all routes on one map",
+        layers: [
+          {
+            frame: "browser",
+            address: "casquette.es",
+            wide: WINDOW,
+            inside: [{ picture: "map", wide: PAGE }]
+          }
+        ]
       }
     ]
   },
@@ -108,7 +152,7 @@ export const deck: readonly DeckCard[] = [
             address: "Orrery",
             wide: WINDOW,
             phone: [0, 0, 440, 480, 18],
-            inside: [{ picture: "orrery-banner-16x10", wide: [-690, -190, 1560, 975], phone: [-560, -170, 1240, 775] }]
+            inside: [{ picture: "graph", wide: [-690, -190, 1560, 975], phone: [-560, -170, 1240, 775] }]
           }
         ]
       },
@@ -121,7 +165,7 @@ export const deck: readonly DeckCard[] = [
             isDark: true,
             address: "Orrery",
             wide: WINDOW,
-            inside: [{ picture: "orrery-screenshot-layout", wide: PAGE }]
+            inside: [{ picture: "layout", wide: PAGE }]
           }
         ]
       }
@@ -144,7 +188,7 @@ export const deck: readonly DeckCard[] = [
             address: "Primer",
             wide: WINDOW,
             isWideOnly: true,
-            inside: [{ picture: "primer-1-index", wide: PAGE }]
+            inside: [{ picture: "index", wide: PAGE }]
           },
           {
             frame: "window",
@@ -152,7 +196,7 @@ export const deck: readonly DeckCard[] = [
             phone: [0, 0, 419, 370, 16],
             inside: [
               {
-                picture: "primer-3-preset-slideout",
+                picture: "preset-slideout",
                 wide: [-631, 0, 1400, 875],
                 phone: [-573, 0, 1273, 795]
               }
@@ -168,7 +212,7 @@ export const deck: readonly DeckCard[] = [
             frame: "browser",
             address: "Primer",
             wide: WINDOW,
-            inside: [{ picture: "primer-2-new-entry-filled", wide: PAGE }]
+            inside: [{ picture: "new-entry", wide: PAGE }]
           }
         ]
       }
@@ -191,7 +235,7 @@ export const deck: readonly DeckCard[] = [
             address: "bestwebsite.gallery",
             wide: WINDOW,
             phone: [0, 0, 428, 480, 17],
-            inside: [{ picture: "best-website-gallery-home", wide: [0, 0, 836, 783.75], phone: [0, 0, 428, 401] }]
+            inside: [{ picture: "home", wide: [0, 0, 836, 783.75], phone: [0, 0, 428, 401] }]
           }
         ]
       }
