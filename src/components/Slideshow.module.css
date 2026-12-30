@@ -209,7 +209,7 @@
   display: none;
 }
 
-/* A light grey runs across it. When it is full, the next photo follows. */
+/* Pressed into the bar. A light grey runs across it. When it is full, the next photo follows. */
 .clock {
   position: relative;
   display: grid;
@@ -219,8 +219,8 @@
   overflow: clip;
   border-radius: 50%;
   corner-shape: round;
-  background: var(--color-white);
-  box-shadow: var(--shadow-thumb);
+  background: var(--color-mist);
+  box-shadow: var(--shadow-well);
   font-family: var(--font-mono);
   font-size: var(--text-3xs);
   letter-spacing: 0;
