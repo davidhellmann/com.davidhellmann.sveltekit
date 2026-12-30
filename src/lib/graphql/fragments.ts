@@ -256,6 +256,13 @@ export const ProjectCardFragment = graphql(
       image {
         ...image
       }
+      icon {
+        ...image
+      }
+      screens {
+        title
+        ...image
+      }
       hyperLink {
         ...link
       }

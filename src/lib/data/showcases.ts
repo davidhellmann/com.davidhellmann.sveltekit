@@ -1,50 +1,49 @@
 /*
- * How the side projects look on /projects and on the home page. Titles, texts and links come from Craft
- * (see projects.ts), the values here are the fallback and everything Craft does not know.
+ * How the side projects look on /projects. Titles, texts, links, icons and screenshots come from Craft (see
+ * projects.ts). Here a picture is only the name of a screen, screens.ts puts the image in its place.
  *
  * Every picture is a crop: `wide` and `phone` say where it lies in its tile, in pixels of the design. The tiles are
  * 916 and 452 px wide there, on the phone 342 and 165 px. On the page everything grows and shrinks with the tile.
  */
-import type { PictureName } from "#lib/content/pictures.js";
-
 export type Box = readonly [x: number, y: number, width: number, height: number, radius?: number];
 
-export interface Layer {
+/** `Picture` is the name of a screen, or its image once screens.ts has found it. */
+export interface Layer<Picture = string> {
   wide: Box;
   phone?: Box;
-  /** A frame holds other layers, a picture is a file from src/assets/images. Of several pictures one shows at a time. */
+  /** A frame holds other layers, a picture is a screen from Craft. Of several pictures one shows at a time. */
   frame?: "phone" | "tablet" | "window" | "browser";
   /** What stands in the address bar of a browser. */
   address?: string;
   isDark?: boolean;
-  picture?: PictureName | readonly PictureName[];
-  inside?: readonly Layer[];
+  picture?: Picture | readonly Picture[];
+  inside?: readonly Layer<Picture>[];
   /** Left out on small screens. */
   isWideOnly?: boolean;
 }
 
 /** One of several looks of a tile or card. */
-export interface View {
+export interface View<Picture = string> {
   /** What the switch calls it. */
   name: string;
   /** Read out for the whole picture. */
   alt: string;
-  layers?: readonly Layer[];
+  layers?: readonly Layer<Picture>[];
   /** What the pictures are called that a layer has to leaf through. */
   names?: readonly string[];
 }
 
 /** How many pictures there are to leaf through. */
-export const countFrames = (layers: readonly Layer[] = []): number =>
+export const countFrames = (layers: readonly Layer<unknown>[] = []): number =>
   Math.max(1, ...layers.map(({ picture, inside }) => (Array.isArray(picture) ? picture.length : countFrames(inside))));
 
-export interface Tile {
+export interface Tile<Picture = string> {
   isDark?: boolean;
   /** The light behind the devices, a token. */
   glow?: string;
   /** A tile that is drawn and reacts, see src/components/projects/Sunny*.astro. */
   drawing?: "aperture" | "exposure";
-  views?: readonly View[];
+  views?: readonly View<Picture>[];
   /** A switch chooses between the views, arrows leaf through the pictures of the open one. */
   switchLabel?: string;
   arrows?: string;
@@ -52,10 +51,6 @@ export interface Tile {
 
 export interface Showcase {
   slug: string;
-  title: string;
-  label: string;
-  text: string;
-  url: string;
   /** Text of the button. */
   action: string;
   /** Background of the tiles, a token. */
@@ -100,20 +95,13 @@ const iPad = device("tablet", [0, 0, 895, 636, 36], [17.5, 17.5, 860, 601, 18]);
 const still = (...layers: Layer[]): Pick<Tile, "views"> => ({ views: [{ name: "", alt: "", layers }] });
 
 /** Puts another picture first, so devices next to each other never show the same one. */
-const from = (start: number, pictures: readonly PictureName[]) => [
-  ...pictures.slice(start),
-  ...pictures.slice(0, start)
-];
+const from = (start: number, pictures: readonly string[]) => [...pictures.slice(start), ...pictures.slice(0, start)];
 
-const looks = (["paper-sky", "postcards", "top-plate", "iris"] as const).map((look) => `sunny16-${look}-main` as const);
+const looks = ["paper-sky", "postcards", "top-plate", "iris"];
 
 export const showcases: readonly Showcase[] = [
   {
     slug: "fieldbook",
-    title: "Fieldbook",
-    label: "Public beta",
-    text: "Find your photos by camera, lens and place.",
-    url: "https://getfieldbook.app",
     action: "Join the beta",
     fill: "--fill-fieldbook",
     tiles: [
@@ -124,33 +112,18 @@ export const showcases: readonly Showcase[] = [
             name: "Fieldbook",
             alt: "Fieldbook on iPad and iPhone",
             layers: [
-              iPad(
-                ["fieldbook-ipad", "fieldbook-padDusk", "fieldbook-padGate", "fieldbook-padSea"],
-                [176, 56, 960],
-                [72, 24, 460]
-              ),
-              iPhone(
-                ["fieldbook-screenFilter", "fieldbook-screenPhoto", "fieldbook-screenShare", "fieldbook-screenStats"],
-                [56, 150, 268],
-                [20, 84, 132]
-              )
+              iPad(["ipad", "ipad-dusk", "ipad-gate", "ipad-sea"], [176, 56, 960], [72, 24, 460]),
+              iPhone(["filter", "photo", "share", "stats"], [56, 150, 268], [20, 84, 132])
             ]
           }
         ]
       },
-      still(
-        iPhone("fieldbook-screenGear", [216, 76, 232], [78, 52, 118]),
-        iPhone("fieldbook-screenPhoto", [48, 32, 232], [14, 20, 118])
-      ),
-      still(iPhone("fieldbook-screenStats", [92, 36, 440], [30, 24, 210]))
+      still(iPhone("gear", [216, 76, 232], [78, 52, 118]), iPhone("photo", [48, 32, 232], [14, 20, 118])),
+      still(iPhone("stats", [92, 36, 440], [30, 24, 210]))
     ]
   },
   {
     slug: "sunny16",
-    title: "Sunny16",
-    label: "Public beta",
-    text: "A trusty old photo rule in your pocket.",
-    url: "https://getsunny16.app",
     action: "Visit website",
     fill: "--fill-sunny",
     tiles: [
@@ -176,10 +149,6 @@ export const showcases: readonly Showcase[] = [
   },
   {
     slug: "casquette",
-    title: "Casquette",
-    label: "Open source",
-    text: "A training dashboard for your Strava rides.",
-    url: "https://casquette.es",
     action: "Visit website",
     fill: "--fill-casquette",
     ground: "--ground-casquette",
@@ -201,7 +170,7 @@ export const showcases: readonly Showcase[] = [
                 phone: [24, 28, 440, 360, 14],
                 inside: [
                   {
-                    picture: ["casquette-dashboard", "casquette-ride", "casquette-map"],
+                    picture: ["dashboard", "ride", "map"],
                     wide: [0, 0, 1000, 625],
                     phone: [0, 0, 540, 337.5]
                   }
@@ -218,25 +187,21 @@ export const showcases: readonly Showcase[] = [
           frame: "window",
           wide: [48, 48, 640, 400, 16],
           phone: [16, 24, 260, 260, 12],
-          inside: [{ picture: "casquette-streams", wide: [-214, -40, 1080, 675], phone: [-88, -18, 480, 300] }]
+          inside: [{ picture: "streams", wide: [-214, -40, 1080, 675], phone: [-88, -18, 480, 300] }]
         })
       },
       {
         isDark: true,
         glow: "--glow-casquette",
         ...still(
-          iPhone("casquette-phone-ride", [216, 76, 232], [78, 52, 118]),
-          iPhone("casquette-phone-dashboard", [48, 32, 232], [14, 20, 118])
+          iPhone("phone-ride", [216, 76, 232], [78, 52, 118]),
+          iPhone("phone-dashboard", [48, 32, 232], [14, 20, 118])
         )
       }
     ]
   },
   {
     slug: "best-website-gallery",
-    title: "Best Website Gallery",
-    label: "Website",
-    text: "Hand-picked web design inspiration since 2008.",
-    url: "https://bestwebsite.gallery",
     action: "Visit website",
     fill: "--fill-gallery",
     tiles: [
@@ -255,7 +220,7 @@ export const showcases: readonly Showcase[] = [
                 phone: [24, 28, 400, 340, 14],
                 inside: [
                   {
-                    picture: ["best-website-gallery-home", "best-website-gallery-site", "best-website-gallery-links"],
+                    picture: ["home", "site", "links"],
                     wide: [0, 0, 960, 900],
                     phone: [0, 0, 400, 375]
                   }
@@ -270,29 +235,21 @@ export const showcases: readonly Showcase[] = [
         address: "bestwebsite.gallery",
         wide: [40, 44, 640, 400, 14],
         phone: [16, 24, 260, 260, 10],
-        inside: [
-          { picture: "best-website-gallery-sites", wide: [-56, -408, 960, 900], phone: [-22, -161, 380, 356.25] }
-        ]
+        inside: [{ picture: "sites", wide: [-56, -408, 960, 900], phone: [-22, -161, 380, 356.25] }]
       }),
       still(
         {
           frame: "window",
           wide: [150, 60, 620, 480, 14],
           phone: [62, 40, 310, 300, 12],
-          inside: [
-            { picture: "best-website-gallery-tags", wide: [-125, -56, 1000, 625], phone: [-39, -24, 420, 262.5] }
-          ]
+          inside: [{ picture: "tags", wide: [-125, -56, 1000, 625], phone: [-39, -24, 420, 262.5] }]
         },
-        iPhone("best-website-gallery-phone", [40, 96, 210], [14, 44, 104])
+        iPhone("phone", [40, 96, 210], [14, 44, 104])
       )
     ]
   },
   {
     slug: "orrery",
-    title: "Orrery",
-    label: "Craft CMS plugin",
-    text: "A live map of your Craft CMS content model.",
-    url: "https://plugins.craftcms.com/orrery",
     action: "View in Plugin Store",
     fill: "--fill-orrery",
     tiles: [
@@ -311,9 +268,7 @@ export const showcases: readonly Showcase[] = [
                 address: "Orrery",
                 wide: [64, 64, 1000, 680, 18],
                 phone: [24, 28, 440, 360, 14],
-                inside: [
-                  { picture: "orrery-banner-16x10", wide: [-800, -210, 1760, 1100], phone: [-380, -110, 860, 537.5] }
-                ]
+                inside: [{ picture: "graph", wide: [-800, -210, 1760, 1100], phone: [-380, -110, 860, 537.5] }]
               }
             ]
           },
@@ -327,7 +282,7 @@ export const showcases: readonly Showcase[] = [
                 address: "Orrery",
                 wide: [64, 64, 1000, 680, 18],
                 phone: [24, 28, 440, 360, 14],
-                inside: [{ picture: "orrery-screenshot-layout", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
+                inside: [{ picture: "layout", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
               }
             ]
           }
@@ -342,7 +297,7 @@ export const showcases: readonly Showcase[] = [
           address: "Orrery",
           wide: [48, 44, 560, 400, 14],
           phone: [16, 24, 260, 260, 10],
-          inside: [{ picture: "orrery-layout", wide: [0, -8, 1240, 839.6], phone: [0, -4, 600, 406.25] }]
+          inside: [{ picture: "layout-detail", wide: [0, -8, 1240, 839.6], phone: [0, -4, 600, 406.25] }]
         })
       },
       {
@@ -353,17 +308,13 @@ export const showcases: readonly Showcase[] = [
           isDark: true,
           wide: [-60, -40, 440, 312, 16],
           phone: [-20, -20, 160, 200, 12],
-          inside: [{ picture: "orrery-layout", wide: [-320, -80, 1084.8, 734.5], phone: [-150, -32, 542.4, 367.3] }]
+          inside: [{ picture: "layout-detail", wide: [-320, -80, 1084.8, 734.5], phone: [-150, -32, 542.4, 367.3] }]
         })
       }
     ]
   },
   {
     slug: "primer",
-    title: "Primer",
-    label: "Craft CMS plugin",
-    text: "Set the right defaults for your entries, if needed.",
-    url: "https://plugins.craftcms.com/primer",
     action: "View in Plugin Store",
     fill: "--fill-primer",
     tiles: [
@@ -380,13 +331,13 @@ export const showcases: readonly Showcase[] = [
                 address: "Primer",
                 wide: [64, 56, 1000, 700, 18],
                 phone: [24, 28, 440, 360, 14],
-                inside: [{ picture: "primer-1-index", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
+                inside: [{ picture: "index", wide: [0, 0, 1000, 625], phone: [0, 0, 540, 337.5] }]
               },
               {
                 frame: "window",
                 wide: [400, 190, 640, 520, 18],
                 phone: [120, 104, 330, 300, 12],
-                inside: [{ picture: "primer-preset", wide: [0, 0, 768, 520], phone: [0, 0, 443, 300] }]
+                inside: [{ picture: "preset", wide: [0, 0, 768, 520], phone: [0, 0, 443, 300] }]
               }
             ]
           },
@@ -399,7 +350,7 @@ export const showcases: readonly Showcase[] = [
                 address: "Primer",
                 wide: [64, 56, 1240, 800, 18],
                 phone: [24, 28, 560, 372, 14],
-                inside: [{ picture: "primer-2-new-entry-filled", wide: [0, 0, 1240, 775], phone: [0, 0, 560, 350] }]
+                inside: [{ picture: "new-entry", wide: [0, 0, 1240, 775], phone: [0, 0, 560, 350] }]
               }
             ]
           }
@@ -411,7 +362,7 @@ export const showcases: readonly Showcase[] = [
           frame: "window",
           wide: [-40, -40, 444, 316, 16],
           phone: [-12, -12, 168, 196, 12],
-          inside: [{ picture: "primer-preset", wide: [-650, -60, 1100, 744.9], phone: [-242, -24, 412.4, 279.3] }]
+          inside: [{ picture: "preset", wide: [-650, -60, 1100, 744.9], phone: [-242, -24, 412.4, 279.3] }]
         })
       },
       {
@@ -420,7 +371,7 @@ export const showcases: readonly Showcase[] = [
           frame: "window",
           wide: [48, 48, 560, 360, 16],
           phone: [16, 24, 260, 260, 12],
-          inside: [{ picture: "primer-preset", wide: [0, -50, 1000, 677.1], phone: [0, -26, 600, 406.3] }]
+          inside: [{ picture: "preset", wide: [0, -50, 1000, 677.1], phone: [0, -26, 600, 406.3] }]
         })
       }
     ]

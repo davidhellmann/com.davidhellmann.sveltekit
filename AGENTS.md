@@ -15,7 +15,7 @@
 - **Browser code:** lives in `src/scripts` and finds its elements by data attributes, never by class. Embla (`belt.ts`) and PhotoSwipe (`lightbox.ts`) load with `import()` when they are needed. Craft access, Shiki and the HTML parser stay on the server.
 - **CSS:** tokens in `src/styles/tokens.css`, global styles in cascade layers, components in CSS Modules outside the layers.
 - **Not found:** a page returns `new Response(null, { status: 404 })`, Astro then renders `src/pages/404.astro`.
-- **Generated artifacts:** Change GraphQL fragments/operations in `src/lib/graphql/{fragments,queries}.ts` and run `pnpm gql:turbo`. A fragment only asks for what its view shows. After a change to the fields in Craft run `pnpm gql:schema` first (requires CMS access). Pictures of the site itself: change `src/assets/originals` and run `pnpm images`, never edit `src/assets/images` or `src/lib/data/images.json`.
+- **Generated artifacts:** Change GraphQL fragments/operations in `src/lib/graphql/{fragments,queries}.ts` and run `pnpm gql:turbo`. A fragment only asks for what its view shows. After a change to the fields in Craft run `pnpm gql:schema` first (requires CMS access). Pictures of the site itself: change `src/assets/originals` and run `pnpm images`, never edit `src/assets/images` or `src/lib/data/images.json`. Icons and screenshots of the projects are in Craft (`icon` and `screens` of a project), `src/lib/data/screens.ts` finds them by their title.
 
 ## Context pointers
 

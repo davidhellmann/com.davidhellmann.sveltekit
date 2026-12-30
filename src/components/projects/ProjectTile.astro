@@ -4,6 +4,7 @@
  * something to leaf through. The link repeats the button of the project, so it stays out of the way of the keyboard.
  */
 import { countFrames, type Tile } from "#lib/data/showcases.js";
+import type { ImageAsset } from "#lib/types/content.js";
 import RoundButton from "../RoundButton.astro";
 import Switch from "../Switch.astro";
 import ProjectLayer from "./ProjectLayer.astro";
@@ -11,7 +12,7 @@ import styles from "./ProjectTile.module.css";
 import SunnyAperture from "./SunnyAperture.astro";
 import SunnyExposure from "./SunnyExposure.astro";
 
-interface Props extends Tile {
+interface Props extends Tile<ImageAsset> {
   href: string;
   isLarge?: boolean;
   /** A single tile over the full width. */

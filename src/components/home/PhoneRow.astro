@@ -3,12 +3,12 @@
  * iPhones in a row. --step says how many have already left, every phone finds its place from it. The first ones stand
  * at the end once more, so the row goes round without a seam.
  */
-import type { PictureName } from "#lib/content/pictures.js";
+import type { ImageAsset } from "#lib/types/content.js";
 import ProjectLayer from "../projects/ProjectLayer.astro";
 import styles from "./PhoneRow.module.css";
 
 interface Props {
-  screens: readonly PictureName[];
+  screens: readonly ImageAsset[];
   tileScale: number;
 }
 

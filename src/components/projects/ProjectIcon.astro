@@ -1,31 +1,19 @@
 ---
-/* The icon of a project: a drawing from src/assets/icons or a picture, both called `icon-<slug>`. */
-import { isPicture } from "#lib/content/pictures.js";
-import Picture from "../Picture.astro";
+/* The icon of a project, from Craft. */
+import type { ImageAsset } from "#lib/types/content.js";
+import Asset from "../Asset.astro";
 import styles from "./ProjectIcon.module.css";
 
 interface Props {
-  slug: string;
+  image?: ImageAsset;
   class?: string;
 }
 
-const drawings = import.meta.glob<string>("../../assets/icons/*.svg", {
-  eager: true,
-  query: "?url",
-  import: "default"
-});
-
-const { slug, class: className } = Astro.props;
-const name = `icon-${slug}`;
-const drawing = drawings[`../../assets/icons/${name}.svg`];
+const { image, class: className } = Astro.props;
 ---
 
-{(drawing || isPicture(name)) && (
+{image && (
   <i class:list={[styles.icon, className]}>
-    {isPicture(name) ? (
-      <Picture name={name} sizes="64px" loading="eager" />
-    ) : (
-      <img src={drawing} width="64" height="64" alt="" decoding="async" />
-    )}
+    <Asset image={image} sizes="64px" alt="" isFirst isCutOut />
   </i>
 )}

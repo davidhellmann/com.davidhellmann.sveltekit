@@ -19,7 +19,7 @@ const projects = toProjects(projectEntries);
       <b>Projects</b>
     </Sentence>
     <div class={styles.list}>
-      {projects.map(({ slug, title, label, text, url, action, fill, ground, tiles, image }, index) => (
+      {projects.map(({ slug, title, label, text, url, action, fill, ground, icon, tiles, image }, index) => (
         <section
           class:list={[styles.project, index % 2 === 1 && styles.flipped]}
           id={slug}
@@ -27,7 +27,7 @@ const projects = toProjects(projectEntries);
           style={`--fill:var(${fill})${ground ? `;--ground:var(${ground})` : ""}`}
         >
           <div class={styles.names}>
-            <ProjectIcon slug={slug} class={styles.icon} />
+            <ProjectIcon image={icon} class={styles.icon} />
             <div class={styles.title}>
               <h2 id={`${slug}-title`}>{title}</h2>
               <span>{label}</span>

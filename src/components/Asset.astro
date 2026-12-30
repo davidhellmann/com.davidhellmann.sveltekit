@@ -13,7 +13,7 @@ interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" |
   isFirst?: boolean;
   /** For images that are laid out larger than they are shown: `sizes` counts, not the layout. */
   isScaled?: boolean;
-  /** For a drawing without background: no grey area while it loads, it would show through. */
+  /** For drawings without background and pictures inside a device: no grey area while they load and no soft start. */
   isCutOut?: boolean;
 }
 
