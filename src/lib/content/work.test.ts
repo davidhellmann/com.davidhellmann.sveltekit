@@ -65,10 +65,22 @@ describe("splitStory", () => {
 });
 
 describe("toWall", () => {
-  it("starts from left to right, then fills the shortest column", () => {
-    const image = (height: number) => ({ width: 100, height }) as Parameters<typeof toWall>[0][number];
-    const wall = toWall([image(300), image(100), image(100), image(100)]);
-    expect(wall.map((column) => column.map(({ index }) => index))).toEqual([[0], [1], [2, 3]]);
-    expect(toWall([image(100)])).toHaveLength(1);
+  const image = (height: number) => ({ width: 100, height });
+  const getColumns = (heights: number[], columns: 2 | 3) =>
+    toWall(heights.map(image), columns).map(({ column }) => column);
+
+  it("starts from left to right, then lets the columns end almost level", () => {
+    expect(getColumns([300, 100, 100, 100], 3)).toEqual([0, 1, 2, 2]);
+    expect(getColumns([500, 100, 100, 300], 2)).toEqual([0, 1, 1, 1]);
+    expect(getColumns([100], 3)).toEqual([0]);
+  });
+
+  it("puts every page right below the one above it", () => {
+    expect(toWall([500, 100, 200, 100].map(image), 2)).toEqual([
+      { column: 0, index: 0, offset: 0 },
+      { column: 1, index: 0, offset: 0.2 },
+      { column: 1, index: 1, offset: 1.2 },
+      { column: 1, index: 2, offset: 3.2 }
+    ]);
   });
 });

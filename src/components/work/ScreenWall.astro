@@ -13,7 +13,13 @@ interface Props {
 }
 
 const { pages, host } = Astro.props;
-const columns = toWall(pages);
+const wide = toWall(pages, 3);
+const narrow = toWall(pages, 2);
+
+const getPlace = (page: number) =>
+  Object.entries({ 3: wide[page], 2: narrow[page] })
+    .map(([n, tile]) => `--c${n}:${(tile?.column ?? 0) + 1};--i${n}:${tile?.index};--o${n}:${tile?.offset.toFixed(4)}`)
+    .join(";");
 ---
 
 <section class={styles.section} aria-labelledby="pages">
@@ -23,20 +29,18 @@ const columns = toWall(pages);
   </div>
   <div class={styles.wall} data-wall>
     <div class={styles.cut} id="wall" tabindex="-1" data-wall-cut>
-      <div class={styles.columns}>
-        {columns.map((column) => (
-          <div>
-            {column.map(({ image, index }) => (
-              <ZoomImage
-                class={styles.sheet}
-                image={image}
-                sizes="(width <= 790px) 44vw, 410px"
-                screen="page"
-                host={host}
-                order={index}
-                label={image.alt ? undefined : `Enlarge page ${index + 1}`}
-              />
-            ))}
+      <div class={styles.columns} style={`--n3:${Math.min(3, pages.length)};--n2:${Math.min(2, pages.length)}`}>
+        {pages.map((image, index) => (
+          <div class={styles.place} style={getPlace(index)}>
+            <ZoomImage
+              class={styles.sheet}
+              image={image}
+              sizes="(width <= 790px) 44vw, 410px"
+              screen="page"
+              host={host}
+              order={index}
+              label={image.alt ? undefined : `Enlarge page ${index + 1}`}
+            />
           </div>
         ))}
       </div>

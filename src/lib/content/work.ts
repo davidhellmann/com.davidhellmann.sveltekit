@@ -1,5 +1,6 @@
 import { parse } from "node-html-parser";
 import type { ImageAsset, WorkCardEntry, WorkSingleEntry, WorkTeaserEntry } from "#lib/types/content.js";
+import { toColumns } from "#lib/utils/columns.js";
 import { formatDate } from "#lib/utils/date.js";
 import { cleanHtml } from "./blocks.js";
 import { getName, getNames, getTitle } from "./entry.js";
@@ -78,24 +79,28 @@ export function splitStory(html: string | null | undefined) {
 }
 
 export interface WallTile {
-  /** Position in the list of pages. */
+  column: number;
+  /** How many pages stand above it. */
   index: number;
-  image: ImageAsset;
+  /** Where it starts without the gaps, in column widths. */
+  offset: number;
 }
 
 /* The columns of the wall start at different heights, given in column widths. */
-const STARTS = [0, 0.3, 0.1];
+const STARTS: Record<2 | 3, number[]> = { 2: [0, 0.2], 3: [0, 0.3, 0.1] };
 const GAP = 0.08;
 
-/** The first row keeps its order from left to right, then every page goes into the column that is shortest. */
-export function toWall(images: readonly ImageAsset[]): WallTile[][] {
-  const heights = STARTS.slice(0, images.length);
-  const columns = heights.map((): WallTile[] => []);
+/** The first row keeps its order from left to right, the other pages fill the columns so that they end almost level. */
+export function toWall(images: readonly Pick<ImageAsset, "width" | "height">[], columns: 2 | 3): WallTile[] {
+  const ratios = images.map(({ width, height }) => (height || 1) / (width || 1));
+  const starts = STARTS[columns].slice(0, images.length);
+  const row = starts.map((start, column) => start + (ratios[column] ?? 0) + GAP);
+  const where = [...starts.keys(), ...toColumns(ratios.slice(starts.length), row, GAP)];
 
-  images.forEach((image, index) => {
-    const column = index < columns.length ? index : heights.indexOf(Math.min(...heights));
-    columns[column]?.push({ index, image });
-    heights[column] = (heights[column] ?? 0) + (image.height ?? 1) / (image.width ?? 1) + GAP;
+  const above = starts.map((offset) => ({ index: 0, offset }));
+  return where.map((column, i) => {
+    const { index, offset } = above[column] ?? { index: 0, offset: 0 };
+    above[column] = { index: index + 1, offset: offset + (ratios[i] ?? 0) };
+    return { column, index, offset };
   });
-  return columns;
 }

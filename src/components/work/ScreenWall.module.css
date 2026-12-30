@@ -52,26 +52,29 @@
   display: none;
 }
 
+/*
+ * All pages stand in one row of the grid and are pushed down to their place, so the longest column gives the height. The
+ * page brings the numbers (toWall in src/lib/content/work.ts). A margin in percent counts in column widths.
+ */
 .columns {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--space-32);
-}
+  --columns: var(--n3);
+  --gap: var(--space-32);
 
-.columns > div {
   display: grid;
-  flex: 1 1 0;
-  gap: var(--space-32);
-  max-width: 640px;
+  grid-template-columns: repeat(var(--columns), minmax(0, 640px));
+  gap: var(--gap);
+  align-items: start;
+  justify-content: center;
 }
 
-.columns > div:nth-child(2) {
-  margin-top: 120px;
-}
+.place {
+  --c: var(--c3);
+  --i: var(--i3);
+  --o: var(--o3);
 
-.columns > div:nth-child(3) {
-  margin-top: 40px;
+  grid-row: 1;
+  grid-column: var(--c);
+  margin-top: calc(var(--o) * 100% + var(--i) * var(--gap));
 }
 
 .sheet {
@@ -106,30 +109,14 @@
   }
 
   .columns {
-    flex-wrap: wrap;
+    --columns: var(--n2);
+    --gap: var(--space-12);
   }
 
-  .columns,
-  .columns > div {
-    gap: var(--space-12);
-  }
-
-  .columns > div:nth-child(2) {
-    margin-top: var(--space-32);
-  }
-
-  /* The third column continues below the other two. */
-  .columns > div:nth-child(3) {
-    display: block;
-    flex: 1 0 100%;
-    margin-top: 0;
-    columns: 2;
-    column-gap: var(--space-12);
-  }
-
-  .columns > div:nth-child(3) .sheet {
-    margin-bottom: var(--space-12);
-    break-inside: avoid;
+  .place {
+    --c: var(--c2);
+    --i: var(--i2);
+    --o: var(--o2);
   }
 
   .sheet {
