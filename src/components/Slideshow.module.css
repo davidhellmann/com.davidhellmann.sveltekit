@@ -229,7 +229,7 @@
 .level {
   position: absolute;
   inset: 0;
-  background: oklch(var(--shade) / 0.1);
+  background: oklch(var(--shade) / 0.05);
   transform-origin: left;
 }
 

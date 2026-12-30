@@ -58,7 +58,7 @@ function setup(dialog: HTMLDialogElement) {
     clock.effect?.updateTiming({ duration: value * 1000 });
     clock.currentTime = 0;
     timeButton.ariaLabel = `${value} seconds per photo`;
-    part("[data-seconds]").textContent = `${value} s`;
+    part("[data-seconds]").textContent = `${value}s`;
   };
 
   const setPaused = (value: boolean) => {
