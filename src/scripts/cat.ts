@@ -106,7 +106,7 @@ export function createCat(cat: SVGElement) {
   cat.innerHTML = `${parts.map(({ width, colour }) => path("", colour, width)).join("")}<g>${head}</g>`;
   const skull = cat.lastElementChild;
   const looks = skull?.lastElementChild;
-  const eyes = looks?.children[1];
+  const [chin, eyes] = looks?.children ?? [];
 
   return (pose: Pose, body: number, head: number, face = Math.abs(head), isAwake = true, shown = 1) => {
     const turned = turnTo(pose, body, head);
@@ -118,6 +118,8 @@ export function createCat(cat: SVGElement) {
     const [x, y] = turned[HEAD] ?? [0, 0];
     skull?.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${head < 0 ? -1 : 1} 1)`);
     looks?.setAttribute("transform", `translate(${((face - 1) * 2.4).toFixed(2)} 0)`);
+    // The shade stays in its place, or it would lie on the outline of the head.
+    chin?.setAttribute("transform", `translate(${((1 - face) * 2.4).toFixed(2)} 0)`);
     looks?.setAttribute("opacity", shown.toFixed(2));
     eyes?.setAttribute("d", isAwake ? OPEN : CLOSED);
   };
