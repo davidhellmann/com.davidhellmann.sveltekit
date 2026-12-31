@@ -13,9 +13,12 @@ const SWAT_SECONDS = 0.7;
 const SWAT_HEIGHT = 27;
 /** Size of the drawing on the page. */
 const scale = 0.68;
-/** While it runs, the cat jumps after so many units of its way, for so many units. The wool hops all the time. */
+/** While it runs, the cat jumps after so many units of its way, for so many units. */
 const JUMP = [420, 75] as const;
-const HOP = 26;
+/** The wool hops up to so many pixels, as high as that from this speed on, and falls so fast. Pixels and seconds. */
+const HOP = 6;
+const HOP_SPEED = 250;
+const GRAVITY = 420;
 
 const toRun = (phase: number): Pose => {
   const bob = Math.sin(2 * phase) * 0.9;
@@ -103,9 +106,12 @@ export function startReading(line: HTMLElement) {
   /** How far the cat has to go, and how fast the wool follows the page: not at all in a turn, then more and more. */
   let lag = 0;
   let pull = 1;
+  /** How high the wool is and how fast it goes up, below 0 down. */
+  let height = 0;
+  let rise = 0;
 
   const update = (now: number) => {
-    const { top, height } = article.getBoundingClientRect();
+    const { top, height: tall } = article.getBoundingClientRect();
     const width = line.clientWidth;
     frame = 0;
     if (!width) return;
@@ -114,7 +120,7 @@ export function startReading(line: HTMLElement) {
     last = now;
 
     // The text is read when its end comes into the window. In the calm version the cat stays at the start.
-    const length = height - innerHeight + lane;
+    const length = tall - innerHeight + lane;
     const read = length > 0 && motion.matches ? clamp((lane - top) / length, 0, 1) : 0;
     // However fast the page moves: the wool waits for the cat and always lands right behind it. Then both hurry on.
     const wantsTurn = motion.matches && (furthest - read) * way * length > TURN;
@@ -130,6 +136,7 @@ export function startReading(line: HTMLElement) {
     pull = wantsTurn || swat < 1 ? 0 : Math.min(1, pull + seconds / 0.6);
     furthest = way > 0 ? Math.max(furthest, read) : Math.min(furthest, read);
     const isLate = motion.matches && shown >= 0 && Math.abs(read - shown) * width > 0.2;
+    const passed = shown;
     shown = isLate ? shown + (read - shown) * (1 - Math.exp(-seconds * 9 * pull)) : read;
     const radius = (WOOL[0] + (WOOL[1] - WOOL[0]) * shown) * scale;
 
@@ -162,10 +169,16 @@ export function startReading(line: HTMLElement) {
     rest = isFirst || !motion.matches ? 1 : rest + (restGoal - rest) * ease;
     caught = !motion.matches ? caughtGoal : caught + (caughtGoal - caught) * ease;
 
-    const hop = Math.abs(Math.sin(wool / (HOP * scale))) * 9 * scale * (1 - rest);
+    // It only pushes off while it rolls, but it always falls. So it never hangs in the air when the page stops.
+    if (height === 0) {
+      const speed = isLate ? (Math.abs(shown - passed) * width) / Math.max(seconds, 0.001) : 0;
+      rise = Math.sqrt(2 * GRAVITY * HOP * Math.min(1, speed / HOP_SPEED));
+    }
+    rise -= GRAVITY * seconds;
+    height = motion.matches ? Math.max(0, height + rise * seconds) : 0;
     ball.setAttribute(
       "transform",
-      `translate(${wool.toFixed(2)} ${(40 - radius - Math.max(hop, 4 * flight * (1 - flight) * SWAT_HEIGHT)).toFixed(2)}) rotate(${motion.matches ? (((wool / radius) * 180) / Math.PI).toFixed(1) : 0}) scale(${(radius / 9).toFixed(3)})`
+      `translate(${wool.toFixed(2)} ${(40 - radius - Math.max(height, 4 * flight * (1 - flight) * SWAT_HEIGHT)).toFixed(2)}) rotate(${motion.matches ? (((wool / radius) * 180) / Math.PI).toFixed(1) : 0}) scale(${(radius / 9).toFixed(3)})`
     );
     const jump = ((place / scale) % JUMP[0]) / JUMP[1];
     const leap = Math.max(
@@ -183,6 +196,7 @@ export function startReading(line: HTMLElement) {
       isLate ||
       isRunning ||
       swat < 1 ||
+      height > 0 ||
       quiet < 0.5 ||
       Math.abs(restGoal - rest) + Math.abs(caughtGoal - caught) > 0.01;
     frame = isMoving ? requestAnimationFrame(update) : 0;
