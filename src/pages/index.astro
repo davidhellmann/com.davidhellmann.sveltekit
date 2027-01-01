@@ -29,7 +29,7 @@ const introText = cleanHtml(home.about?.introText);
 
 <Page title="David Hellmann" seo={home.entry.seomatic}>
   <section class={styles.intro}>
-    <Picture class={styles.portrait} name="david" sizes="92px" priority />
+    <Picture class={styles.portrait} name="david" sizes="5.75rem" priority />
     <h1>
       {words.map((word) => (
         <>
@@ -52,7 +52,7 @@ const introText = cleanHtml(home.about?.introText);
   {/* These words and the drawing are kept on the about page. */}
   {home.about?.introHeading && (
     <section class:list={["wrap", styles.about]} data-reveal>
-      {avatar && <Asset image={avatar} isCutOut sizes="(width <= 790px) 144px, 232px" />}
+      {avatar && <Asset image={avatar} isCutOut sizes="(width <= 49.375rem) 9rem, 14.5rem" />}
       <div>
         <h2>{home.about.introHeading}</h2>
         {introText && <div class={styles.text} set:html={introText} />}

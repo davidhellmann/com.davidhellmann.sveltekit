@@ -10,7 +10,7 @@
   left: 0;
   display: block;
   width: 100%;
-  height: calc(8px + 1.5vw);
+  height: calc(0.5rem + 1.5vw);
   fill: var(--color-sheet);
   pointer-events: none;
 }
@@ -24,7 +24,7 @@
   top: calc(100% - 1px);
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .sheet {
     padding: var(--space-64) 0;
   }

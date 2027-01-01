@@ -1,4 +1,4 @@
-import { find, findAll, motion } from "./env.js";
+import { find, findAll, getZoom, motion } from "./env.js";
 
 /** Marks where the reader is, folds the outline on narrow windows and leads to its headings. */
 export function initOutline() {
@@ -9,7 +9,7 @@ export function initOutline() {
   if (outline && toggle && label) {
     const links = findAll<HTMLAnchorElement>("a", outline);
     const targets = links.map(({ hash }) => document.getElementById(decodeURIComponent(hash.slice(1))));
-    const narrow = matchMedia("(width <= 1180px)");
+    const narrow = matchMedia("(width <= 73.75rem)");
     const title = label.textContent;
     let current = -1;
     let quietUntil = 0;
@@ -35,7 +35,9 @@ export function initOutline() {
     const update = () => {
       frame = 0;
       if (performance.now() < quietUntil) return;
-      const line = narrow.matches ? parseFloat(getComputedStyle(outline).top) + 98 : innerHeight * 0.3;
+      const line = narrow.matches
+        ? parseFloat(getComputedStyle(outline).top) + toggle.offsetHeight + 42 * getZoom()
+        : innerHeight * 0.3;
       mark(targets.findLastIndex((target) => target && target.getBoundingClientRect().top <= line));
     };
     const request = () => (frame ||= requestAnimationFrame(update));

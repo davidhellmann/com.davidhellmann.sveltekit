@@ -1,15 +1,15 @@
 .belt {
-  --print-height: 420px;
-  --print-border: 10px;
-  --print-radius: 26px;
-  --print-inner-radius: 16px;
+  --print-height: 26.25rem;
+  --print-border: 0.625rem;
+  --print-radius: 1.625rem;
+  --print-inner-radius: 1rem;
 
-  height: 520px;
+  height: 32.5rem;
   margin-top: var(--space-48);
 }
 
 .slide {
-  margin-right: 28px;
+  margin-right: 1.75rem;
 }
 
 .print {
@@ -34,32 +34,32 @@
 /* Six positions that repeat: every print lies a little differently. */
 .slide:nth-child(6n + 1) {
   --tilt: -2.2deg;
-  --drop: 34px;
+  --drop: 2.125rem;
 }
 
 .slide:nth-child(6n + 2) {
   --tilt: 1.4deg;
-  --drop: 20px;
+  --drop: 1.25rem;
 }
 
 .slide:nth-child(6n + 3) {
   --tilt: -1.1deg;
-  --drop: 46px;
+  --drop: 2.875rem;
 }
 
 .slide:nth-child(6n + 4) {
   --tilt: 2.4deg;
-  --drop: 26px;
+  --drop: 1.625rem;
 }
 
 .slide:nth-child(6n + 5) {
   --tilt: -1.8deg;
-  --drop: 42px;
+  --drop: 2.625rem;
 }
 
 .slide:nth-child(6n) {
   --tilt: 1.2deg;
-  --drop: 24px;
+  --drop: 1.5rem;
 }
 
 .toggle {
@@ -69,8 +69,8 @@
 @supports (corner-shape: squircle) {
   /* The inner radius keeps the white border equally wide in the corner. */
   .belt {
-    --print-radius: 44px;
-    --print-inner-radius: 24px;
+    --print-radius: 2.75rem;
+    --print-inner-radius: 1.5rem;
   }
 }
 
@@ -81,14 +81,14 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .belt {
-    --print-height: 236px;
-    --print-border: 7px;
-    --print-radius: 20px;
-    --print-inner-radius: 13px;
+    --print-height: 14.75rem;
+    --print-border: 0.4375rem;
+    --print-radius: 1.25rem;
+    --print-inner-radius: 0.8125rem;
 
-    height: 298px;
+    height: 18.625rem;
     margin-top: var(--space-24);
   }
 
@@ -106,8 +106,8 @@
 
   @supports (corner-shape: squircle) {
     .belt {
-      --print-radius: 34px;
-      --print-inner-radius: 20px;
+      --print-radius: 2.125rem;
+      --print-inner-radius: 1.25rem;
     }
   }
 }

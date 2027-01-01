@@ -6,7 +6,8 @@ Calm, light and quiet. Large type, a lot of space, real depth, small precise mov
 
 - `src/styles/tokens.css` holds every colour, distance, radius, shadow, type size and duration. Components only use these variables. A raw value belongs to one single drawing, such as the crop of a picture.
 - Colours are written in OKLCH. `--shade` and `--shine` are bare channels for shadows and light edges: `oklch(var(--shade) / 0.06)`.
-- Distances: ten steps from 4 to 128 px. Use the names by purpose where there is one (`--gap-section`, `--gap-card`, `--pad-stage`).
+- Every length is in `rem`, breakpoints included, so the whole page follows the text size of the browser. Only lines, outlines, shadows, blur, anything under 4 px and the drawn cats stay in `px`. Texts like this one name pixels at the normal text size of 16. Scripts that share a length with the style sheets multiply it by `getZoom()` (`env.ts`), components use `toRem()`.
+- Distances: ten steps from 4 to 128 px at the normal text size. Use the names by purpose where there is one (`--gap-section`, `--gap-card`, `--pad-stage`).
 - `node scripts/verify-guardrails.mjs` reports unknown variables and colours outside OKLCH.
 
 ## Layout

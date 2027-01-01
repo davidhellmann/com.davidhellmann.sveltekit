@@ -1,7 +1,7 @@
 .footer {
   position: relative;
   flex: none;
-  height: 400px;
+  height: 25rem;
   padding-top: var(--space-64);
   overflow: hidden;
   background: var(--color-dark);
@@ -13,7 +13,7 @@
 }
 
 /* On tall windows the footer lies still and the paper is pulled away from it. */
-@media (height >= 700px) {
+@media (height >= 43.75rem) {
   .footer:not(:focus-within) {
     position: sticky;
     bottom: 0;
@@ -22,9 +22,9 @@
 
 .loop {
   position: absolute;
-  top: 14px;
-  right: -68px;
-  width: 503px;
+  top: 0.875rem;
+  right: -4.25rem;
+  width: 31.4375rem;
   max-width: none;
   overflow: visible;
   color: var(--color-dark-mark);
@@ -52,7 +52,7 @@
 }
 
 .logo {
-  width: 124px;
+  width: 7.75rem;
   overflow: visible;
   color: var(--color-white);
 }
@@ -78,16 +78,16 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .footer {
-    height: 534px;
+    height: 33.375rem;
     padding-top: var(--space-48);
   }
 
   .loop {
-    top: 244px;
-    right: -92px;
-    width: 275px;
+    top: 15.25rem;
+    right: -5.75rem;
+    width: 17.1875rem;
   }
 
   .columns {

@@ -1,5 +1,5 @@
 import { blend, createCat, leg, SWAT, turning, type Pose } from "./cat.js";
-import { clamp, findAll, motion } from "./env.js";
+import { clamp, findAll, getZoom, motion } from "./env.js";
 import { DUETS, SOLOS, WALKS, type Act } from "./paper-cat-acts.js";
 import { POSES, type PoseName } from "./paper-cat-poses.js";
 
@@ -145,7 +145,10 @@ export function startPaperCats(stage: HTMLElement) {
 
   /** How far right they may go. */
   const measure = () =>
-    Math.max(0, Math.min(innerWidth * (1 - FREE), innerWidth - MENU) - CAT - stage.getBoundingClientRect().left);
+    Math.max(
+      0,
+      Math.min(innerWidth * (1 - FREE), innerWidth - MENU * getZoom()) - CAT - stage.getBoundingClientRect().left
+    );
   let room = measure();
   type Actor = ReturnType<typeof createActor>;
   const cats = [createActor(light, 0, 1, 0), createActor(dark, room * 0.62, -1, 1.9)] as const;

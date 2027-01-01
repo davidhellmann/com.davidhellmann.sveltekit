@@ -3,7 +3,7 @@
  * would let the sharp photo through on the way. One thin line between the rows, it ends before the edge.
  */
 .card {
-  --distance: 6px;
+  --distance: 0.375rem;
 
   position: absolute;
   inset: auto var(--distance) var(--distance);
@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 30px;
+  height: 1.875rem;
 }
 
 .card > *,
@@ -65,7 +65,7 @@
 }
 
 /* Fingers do not hover, the lightbox shows the values there. */
-@media (width <= 790px) or (hover: none) {
+@media (width <= 49.375rem) or (hover: none) {
   .card {
     display: none;
   }

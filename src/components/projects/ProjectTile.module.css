@@ -64,7 +64,7 @@
 .view[inert] {
   visibility: hidden;
   opacity: 0;
-  transform: translateY(24px) scale(0.98);
+  transform: translateY(1.5rem) scale(0.98);
   transition:
     opacity var(--time-quick),
     transform var(--time-medium),
@@ -121,7 +121,7 @@
   transition-duration: var(--time-press);
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .tile {
     --design: 165;
 

@@ -18,8 +18,8 @@
 .card {
   display: flex;
   gap: var(--space-16);
-  width: 344px;
-  height: 192px;
+  width: 21.5rem;
+  height: 12rem;
   padding: var(--pad-card);
   border-radius: var(--radius-card);
   background: var(--fill-card);
@@ -35,8 +35,8 @@
 
 .card img {
   flex: none;
-  width: 144px;
-  height: 168px;
+  width: 9rem;
+  height: 10.5rem;
   object-fit: cover;
   border-radius: var(--radius-image);
 }
@@ -72,7 +72,7 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .controls {
     display: none;
   }
@@ -84,13 +84,13 @@
   }
 
   .card {
-    width: 312px;
-    height: 172px;
+    width: 19.5rem;
+    height: 10.75rem;
   }
 
   .card img {
-    width: 118px;
-    height: 148px;
+    width: 7.375rem;
+    height: 9.25rem;
   }
 }
 

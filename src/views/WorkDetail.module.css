@@ -1,5 +1,5 @@
 .sentence {
-  padding-top: 40px;
+  padding-top: 2.5rem;
 }
 
 .hero {
@@ -24,7 +24,7 @@
   grid-column: 1 / -1;
 }
 
-@media (width <= 1180px) {
+@media (width <= 73.75rem) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -32,14 +32,14 @@
 
 .story {
   margin-top: var(--gap-section);
-  padding-left: 224px;
+  padding-left: 14rem;
   font-size: var(--text-lg);
   line-height: var(--leading-loose);
 }
 
 .story > p,
 .words blockquote {
-  max-width: 1000px;
+  max-width: 62.5rem;
   font-size: var(--text-2xl);
   letter-spacing: var(--tracking-snug);
 }
@@ -77,13 +77,13 @@
   font-size: var(--text-base);
 }
 
-@media (width <= 1000px) {
+@media (width <= 62.5rem) {
   .story {
     padding-left: 0;
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .sentence {
     padding-top: var(--space-32);
   }

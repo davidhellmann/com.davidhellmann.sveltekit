@@ -35,7 +35,7 @@
   }
 
   /* The page rests below the open menu of phones. In a flat window it still scrolls, or the last links would be cut off. */
-  @media (width <= 790px) and (height > 440px) {
+  @media (width <= 49.375rem) and (height > 27.5rem) {
     html:has([data-menu]:popover-open) {
       overflow-y: hidden;
       /* The place of the scrollbar stays free, so nothing moves sideways. Without this it would show the dark colour. */
@@ -60,7 +60,7 @@
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
-    border-radius: 4px;
+    border-radius: 0.25rem;
   }
 
   [tabindex="-1"]:focus {

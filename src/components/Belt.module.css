@@ -42,7 +42,7 @@
     pointer-events: none;
   }
 
-  @media (width <= 790px) {
+  @media (width <= 49.375rem) {
     .track {
       translate: var(--from-phone) 0;
     }

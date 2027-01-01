@@ -1,6 +1,7 @@
 ---
 /* Photo prints in a slowly running row, each one a little tilted. */
 import type { ImageAsset } from "#lib/types/content.js";
+import { toRem } from "#lib/utils/rem.js";
 import Asset from "../Asset.astro";
 import Belt from "../Belt.astro";
 import BeltToggle from "../BeltToggle.astro";
@@ -27,7 +28,7 @@ const getRatio = ({ width, height }: ImageAsset) => (width && height ? width / h
       <div class={styles.print} style={`--ratio:${getRatio(image).toFixed(4)}`}>
         <Asset
           image={image}
-          sizes={`(width <= 790px) ${Math.round(getRatio(image) * 236)}px, ${Math.round(getRatio(image) * 420)}px`}
+          sizes={`(width <= 49.375rem) ${toRem(getRatio(image) * 236)}, ${toRem(getRatio(image) * 420)}`}
           alt={image.alt ?? ""}
           draggable="false"
         />

@@ -3,8 +3,8 @@
   position: relative;
   flex: none;
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 4rem;
+  height: 4rem;
   overflow: hidden;
   border-radius: var(--radius-icon);
   background: var(--color-black);

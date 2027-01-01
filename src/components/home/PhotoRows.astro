@@ -45,7 +45,9 @@ const getCameras = (images: PhotoCardEntry["images"]) => {
         return (
           <li>
             <a class={styles.card} href={`/${gallery.uri}`} draggable="false">
-              {image && <Asset image={image} sizes="(width <= 790px) 118px, 144px" isScaled alt="" draggable="false" />}
+              {image && (
+                <Asset image={image} sizes="(width <= 49.375rem) 7.375rem, 9rem" isScaled alt="" draggable="false" />
+              )}
               <span>
                 <b>{getGalleryTitle(gallery.title)}</b>
                 <em>{gallery.images?.length ?? 0} photos</em>

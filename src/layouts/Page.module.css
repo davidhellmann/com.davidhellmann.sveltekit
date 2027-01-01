@@ -10,12 +10,12 @@
   padding-bottom: var(--gap-section);
   border-radius: 0 0 var(--radius-paper) var(--radius-paper);
   background: var(--color-paper);
-  --radius-paper: 34px;
+  --radius-paper: 2.125rem;
 }
 
 @supports (corner-shape: squircle) {
   .paper {
-    --radius-paper: 68px;
+    --radius-paper: 4.25rem;
   }
 }
 
@@ -32,14 +32,14 @@
   color: var(--color-white);
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .paper {
-    --radius-paper: 26px;
+    --radius-paper: 1.625rem;
   }
 
   @supports (corner-shape: squircle) {
     .paper {
-      --radius-paper: 52px;
+      --radius-paper: 3.25rem;
     }
   }
 }

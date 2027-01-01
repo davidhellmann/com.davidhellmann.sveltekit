@@ -1,15 +1,14 @@
 import PhotoSwipe, { type SlideData } from "photoswipe";
 import "photoswipe/style.css";
 import "../styles/lightbox.css";
-import { EASE, find, findAll, motion, wait } from "./env.js";
+import { EASE, find, findAll, getZoom, motion, wait, wide } from "./env.js";
 
-const isNarrow = () => innerWidth <= 790;
 type Slide = NonNullable<PhotoSwipe["currSlide"]>;
 
 /** Height of the bar on a browser window. */
-const BAR = 38;
+const getBar = () => 38 * getZoom();
 /** Space above the picture, or above the bar of its window. */
-const getSpace = () => (isNarrow() ? 76 : 64);
+const getSpace = () => (wide.matches ? 64 : 76) * getZoom();
 const HIDE_TIME = 450;
 /** The card with the camera values has as good as faded by then (`--time-quick`). */
 const CARD_TIME = 160;
@@ -63,7 +62,7 @@ function fillStrip(strip: HTMLElement, lightbox: PhotoSwipe, slides: readonly Sl
     button.type = "button";
     button.ariaLabel = `Image ${i + 1}`;
     button.addEventListener("click", () => lightbox.goTo(i));
-    Object.assign(image, { loading: "lazy", alt: "", sizes: "56px", srcset: srcset ?? "", src: msrc || src });
+    Object.assign(image, { loading: "lazy", alt: "", sizes: "3.5rem", srcset: srcset ?? "", src: msrc || src });
     button.append(image);
     return button;
   });
@@ -119,9 +118,11 @@ export async function openLightbox(link: HTMLAnchorElement) {
     secondaryZoomLevel: ({ itemData, fit }) => (isTall(itemData) ? 1 : Math.max(1, fit * 2)),
     maxZoomLevel: 3,
     paddingFn: (_, slide) => {
-      const top = getSpace() + (getScreen(slide) ? BAR : 0);
-      if (isNarrow()) return { top, bottom: 84, left: 12, right: 12 };
-      return { top, bottom: isTall(slide) ? 0 : 64, left: 168, right: 168 };
+      const top = getSpace() + (getScreen(slide) ? getBar() : 0);
+      const zoom = getZoom();
+      const side = (wide.matches ? 168 : 12) * zoom;
+      const bottom = wide.matches ? (isTall(slide) ? 0 : 64) : 84;
+      return { top, bottom: bottom * zoom, left: side, right: side };
     }
   });
 
@@ -160,8 +161,8 @@ export async function openLightbox(link: HTMLAnchorElement) {
     if (opener.isClosing || !getScreen(slide.data)) return;
     const { style } = slide.container;
     const scale = opener.isOpen ? slide.currZoomLevel / (slide.currentResolution || slide.zoomLevels.initial) : 1;
-    const scrolled = opener.isOpen ? Math.max(0, getSpace() + BAR - slide.pan.y) : 0;
-    style.setProperty("--bar", `${BAR / scale}px`);
+    const scrolled = opener.isOpen ? Math.max(0, getSpace() + getBar() - slide.pan.y) : 0;
+    style.setProperty("--bar", `${getBar() / scale}px`);
     style.setProperty("--scrolled", `${scrolled / scale}px`);
   };
   lightbox.on("zoomPanUpdate", ({ slide }) => holdBar(slide));

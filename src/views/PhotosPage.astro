@@ -47,7 +47,7 @@ const years = groupByDate(data.entries, "year").map(({ name, entries }) => ({
                           {getImages(gallery.previewImages).map((image) => (
                             <Asset
                               image={image}
-                              sizes="(width <= 790px) 24vw, 240px"
+                              sizes="(width <= 49.375rem) 24vw, 15rem"
                               isFirst={data.entries.indexOf(gallery) < 2}
                               alt=""
                             />

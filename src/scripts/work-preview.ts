@@ -1,4 +1,4 @@
-import { clamp, find, findAll, motion, wide } from "./env.js";
+import { clamp, find, findAll, getZoom, motion, wide } from "./env.js";
 
 /*
  * Pointing at a project: the others fade, its picture detaches, grows and follows the mouse. Afterwards it returns to
@@ -38,16 +38,19 @@ export function initWorkPreview() {
 
   /** Right of the pointer and on its height, but always completely inside the window. */
   const getGoal = (place: DOMRect) => {
-    const width = Math.min(WIDTH, innerWidth - 2 * EDGE, ((innerHeight - 2 * EDGE) * WIDTH) / HEIGHT);
+    const zoom = getZoom();
+    const edge = EDGE * zoom;
+    const width = Math.min(WIDTH * zoom, innerWidth - 2 * edge, ((innerHeight - 2 * edge) * WIDTH) / HEIGHT);
     const height = (width * HEIGHT) / WIDTH;
     const isStill = byKeyboard || !motion.matches;
-    const x = isStill ? place.left : mouse.x + GAP;
+    const x = isStill ? place.left : mouse.x + GAP * zoom;
     const y = isStill ? place.top + place.height / 2 : mouse.y;
     return {
+      zoom,
       width,
       height,
-      x: clamp(x, EDGE, Math.max(EDGE, innerWidth - EDGE - width)),
-      y: clamp(y - height / 2, EDGE, Math.max(EDGE, innerHeight - EDGE - height))
+      x: clamp(x, edge, Math.max(edge, innerWidth - edge - width)),
+      y: clamp(y - height / 2, edge, Math.max(edge, innerHeight - edge - height))
     };
   };
 
@@ -56,7 +59,8 @@ export function initWorkPreview() {
     view.style.width = `${mix(place.width, goal.width)}px`;
     view.style.height = `${mix(place.height, goal.height)}px`;
     view.style.transform = `translate(${mix(0, x - place.left)}px, ${mix(0, y - place.top)}px)`;
-    image.style.transform = `translate(${rest.x * (1 - progress)}px, ${rest.y * (1 - progress)}px) scale(${mix(rest.scale, goal.width / WIDTH)})`;
+    const back = (1 - progress) * goal.zoom;
+    image.style.transform = `translate(${rest.x * back}px, ${rest.y * back}px) scale(${mix(rest.scale, goal.width / (WIDTH * goal.zoom))})`;
   };
 
   const step = (now: number) => {
@@ -100,7 +104,7 @@ export function initWorkPreview() {
     const image = view && find<HTMLImageElement>("[data-picture]", view);
     if (link && place && view && image) {
       link.dataset.preview = "on";
-      image.sizes = `${WIDTH}px`;
+      image.sizes = `${WIDTH * getZoom()}px`;
 
       if (!flights.has(link)) {
         const read = (name: string) => Number(place.style.getPropertyValue(name));

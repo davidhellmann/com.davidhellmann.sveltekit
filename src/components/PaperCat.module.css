@@ -34,7 +34,7 @@
 }
 
 /* The cat of the reading line is enough for one page. The same width as there. */
-@media (width >= 768px) {
+@media (width >= 48rem) {
   :global(body):has([data-reading]) .cats {
     display: none;
   }

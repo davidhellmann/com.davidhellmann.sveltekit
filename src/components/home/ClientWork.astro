@@ -40,7 +40,7 @@ const projects = entries.map((entry) => {
         <button type="button" class={styles.row} aria-controls={id}>
           <span class={styles.year}>{year}</span>
           <span class={styles.name}>{name}</span>
-          {image && <Asset class={styles.thumb} image={image} sizes="90px" alt="" />}
+          {image && <Asset class={styles.thumb} image={image} sizes="5.625rem" alt="" />}
           <i class:list={[styles.sign, "raised"]}>
             <Icon name="plus" size={22} />
           </i>
@@ -52,7 +52,7 @@ const projects = entries.map((entry) => {
             {image && (
               <a class={styles.window} href={href} tabindex="-1" aria-hidden="true" data-hero={href}>
                 <BrowserBar />
-                <Asset image={image} sizes="(width <= 790px) 88vw, 792px" alt="" />
+                <Asset image={image} sizes="(width <= 49.375rem) 88vw, 49.5rem" alt="" />
               </a>
             )}
             <div class={styles.facts}>

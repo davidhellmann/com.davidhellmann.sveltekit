@@ -4,7 +4,7 @@
 }
 
 .portrait {
-  width: 92px;
+  width: 5.75rem;
   height: auto;
   margin: 0 auto var(--space-16);
 }
@@ -17,7 +17,7 @@
 }
 
 .intro p {
-  max-width: 840px;
+  max-width: 52.5rem;
   margin: var(--space-16) auto 0;
   color: var(--color-muted);
   font-size: var(--text-xl);
@@ -40,12 +40,12 @@
 
 .about > img {
   flex: none;
-  width: 232px;
+  width: 14.5rem;
   height: auto;
 }
 
 .about h2 {
-  max-width: 590px;
+  max-width: 36.875rem;
   font-size: var(--text-3xl);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
@@ -54,30 +54,30 @@
 }
 
 .text {
-  max-width: 605px;
+  max-width: 37.8125rem;
   margin: var(--space-24) 0;
   color: var(--color-muted);
   font-size: var(--text-lg);
   line-height: var(--leading-loose);
 }
 
-@media (790px < width <= 1000px) {
+@media (49.375rem < width <= 62.5rem) {
   .about {
     gap: var(--space-48);
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .intro {
     padding: var(--space-32) var(--space-24);
   }
 
   .portrait {
-    width: 66px;
+    width: 4.125rem;
   }
 
   .intro h1 {
-    font-size: 54px;
+    font-size: 3.375rem;
   }
 
   .intro h1 span {
@@ -95,7 +95,7 @@
   }
 
   .about > img {
-    width: 144px;
+    width: 9rem;
   }
 
   .about h2 {

@@ -15,7 +15,7 @@
 .label {
   position: relative;
   margin-top: calc(-1 * var(--space-12));
-  padding: calc(var(--space-12) + 5px) var(--space-16) 5px;
+  padding: calc(var(--space-12) + 0.3125rem) var(--space-16) 0.3125rem;
   border-radius: 0 0 var(--radius-small) var(--radius-small);
   background: var(--color-tab);
   color: var(--color-muted);

@@ -3,7 +3,7 @@
   width: max-content;
   max-width: 100%;
   margin-top: var(--space-48);
-  font-size: clamp(76px, 18.5vw, 320px);
+  font-size: clamp(4.75rem, 18.5vw, 20rem);
   font-weight: var(--weight-bold);
   line-height: 0.9;
   letter-spacing: -0.055em;
@@ -29,7 +29,7 @@
 
 .year {
   display: grid;
-  grid-template-columns: 224px 1fr;
+  grid-template-columns: 14rem 1fr;
   padding-bottom: var(--space-64);
 }
 
@@ -44,7 +44,7 @@
   letter-spacing: var(--tracking-tight);
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .word {
     margin-top: var(--space-24);
   }

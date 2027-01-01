@@ -21,17 +21,17 @@ const { image, host, name } = Astro.props;
 <div class={styles.window} data-hero-window>
   <BrowserBar address={host} />
   <div class={styles.port} data-scroll-window tabindex="0" role="region" aria-label={`${name}, scrollable`}>
-    <Asset image={image} sizes="(width <= 790px) 88vw, min(90vw, 1380px)" alt="" priority draggable="false" />
+    <Asset image={image} sizes="(width <= 49.375rem) 88vw, min(90vw, 86.25rem)" alt="" priority draggable="false" />
   </div>
   <span class={styles.thumb} data-scroll-thumb></span>
 </div>
 <div class={styles.hint} data-scroll-hint aria-hidden="true">
   <i>
-    <svg class:list={[styles.dial, styles.before]} width="24" height="24" viewBox="0 0 28 28">
+    <svg class:list={[styles.dial, styles.before]} width="1.5rem" height="1.5rem" viewBox="0 0 28 28">
       <circle cx="14" cy="14" r="10.5"></circle>
       <circle cx="14" cy="14" r="10.5" pathLength="1"></circle>
     </svg>
-    <svg class:list={[styles.arrow, styles.after]} width="24" height="24" viewBox="0 0 24 24">
+    <svg class:list={[styles.arrow, styles.after]} width="1.5rem" height="1.5rem" viewBox="0 0 24 24">
       <path d="M12 5v14m0 0-6-6m6 6 6-6"></path>
     </svg>
   </i>

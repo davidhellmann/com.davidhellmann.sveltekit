@@ -13,7 +13,7 @@
   font-weight: inherit;
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .sentence {
     padding-top: var(--space-24);
   }
