@@ -13,10 +13,8 @@ const SWAT_SECONDS = 0.7;
 const SWAT_HEIGHT = 27;
 /** Size of the drawing on the page. */
 const scale = 0.68;
-/** The cat jumps after so many pixels of its way, so high, but only when it runs faster than this. Pixels and seconds. */
-const JUMP_WAY = 285;
-const JUMP = 7;
-const JUMP_SPEED = 120;
+/** The one leap of the cat, onto the wool at the end of the text, is so many pixels high. */
+const LEAP = 7;
 /** The wool hops up to so many pixels, as high as that from this speed on. */
 const HOP = 6;
 const HOP_SPEED = 250;
@@ -116,7 +114,8 @@ export function startReading(line: HTMLElement) {
   let rest = 1;
   /** 1 as soon as it has caught the wool. */
   let caught = 0;
-  let isCaught = false;
+  /** It has caught the wool on this way and does not leap again. */
+  let hasCaught = false;
   let quiet = 0;
   /** 1 to the end of the text, -1 back to its start. */
   let way = 1;
@@ -128,7 +127,7 @@ export function startReading(line: HTMLElement) {
   let lag = 0;
   let pull = 1;
   const hop = createFall();
-  const jump = createFall();
+  const leap = createFall();
 
   const update = (now: number) => {
     const { top, height } = article.getBoundingClientRect();
@@ -152,6 +151,7 @@ export function startReading(line: HTMLElement) {
       way = -way;
       furthest = read;
       swat = 0;
+      hasCaught = false;
     }
     pull = wantsTurn || swat < 1 ? 0 : Math.min(1, pull + seconds / 0.6);
     furthest = way > 0 ? Math.max(furthest, read) : Math.min(furthest, read);
@@ -189,31 +189,29 @@ export function startReading(line: HTMLElement) {
     rest = isFirst || !motion.matches ? 1 : rest + (restGoal - rest) * ease;
     caught = !motion.matches ? caughtGoal : caught + (caughtGoal - caught) * ease;
 
-    // They only push off while they are quick enough.
-    const pace = (pixels: number) => (motion.matches ? Math.abs(pixels) / Math.max(seconds, 0.001) : 0);
-    const hopped = hop(seconds, isLate ? HOP * Math.min(1, pace((shown - passed) * width) / HOP_SPEED) : 0);
-    const isDue = Math.floor(place / JUMP_WAY) !== Math.floor(before / JUMP_WAY);
-    const isLeaping = isDue && swat === 1 && pace(step) > JUMP_SPEED;
-    const isCatching = motion.matches && caughtGoal === 1 && !isCaught && !isFirst;
-    isCaught = caughtGoal === 1;
-    const jumped = jump(seconds, isLeaping || isCatching ? JUMP : 0);
+    // The wool only pushes off while it is quick enough.
+    const pace = (Math.abs(shown - passed) * width) / Math.max(seconds, 0.001);
+    const hopped = hop(seconds, isLate ? HOP * Math.min(1, pace / HOP_SPEED) : 0);
+    const isLeaping = motion.matches && way > 0 && caughtGoal === 1 && !hasCaught && !isFirst;
+    hasCaught ||= caughtGoal === 1;
+    const leapt = leap(seconds, isLeaping ? LEAP : 0);
     ball.setAttribute(
       "transform",
       `translate(${wool.toFixed(2)} ${(40 - radius - Math.max(hopped, 4 * flight * (1 - flight) * SWAT_HEIGHT)).toFixed(2)}) rotate(${motion.matches ? (((wool / radius) * 180) / Math.PI).toFixed(1) : 0}) scale(${(radius / 9).toFixed(3)})`
     );
     cat.setAttribute(
       "transform",
-      `translate(${place.toFixed(2)} ${(40 - 38 * scale - jumped).toFixed(2)}) scale(${scale})`
+      `translate(${place.toFixed(2)} ${(40 - 38 * scale - leapt).toFixed(2)}) scale(${scale})`
     );
     const { paw, body, head } = turning(swat);
-    const run = blend(toRun(phase), toRun(STRETCHED), Math.min(1, jumped / 3));
+    const run = blend(toRun(phase), toRun(STRETCHED), Math.min(1, leapt / 3));
     draw(blend(blend(blend(run, SIT, rest), CATCH, caught), SWAT, paw), way * body, way * head);
 
     const isMoving =
       isLate ||
       isRunning ||
       swat < 1 ||
-      hopped + jumped > 0 ||
+      hopped + leapt > 0 ||
       quiet < 0.5 ||
       Math.abs(restGoal - rest) + Math.abs(caughtGoal - caught) > 0.01;
     frame = isMoving ? requestAnimationFrame(update) : 0;

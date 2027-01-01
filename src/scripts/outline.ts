@@ -15,11 +15,21 @@ export function initOutline() {
     let quietUntil = 0;
     let frame = 0;
 
+    /** A long outline scrolls along, so the active item is never out of sight. */
+    const keepInView = (link?: HTMLElement) => {
+      if (outline.scrollHeight <= outline.clientHeight) return;
+      const box = outline.getBoundingClientRect();
+      const item = link?.getBoundingClientRect();
+      const top = item ? outline.scrollTop + item.top - box.top - (box.height - item.height) / 2 : 0;
+      outline.scrollTo({ top, behavior: motion.matches ? "smooth" : "auto" });
+    };
+
     const mark = (index: number) => {
       if (index === current) return;
       current = index;
       for (const link of links) link.ariaCurrent = link === links[index] ? "location" : null;
       label.textContent = links[index]?.textContent?.trim() ?? title;
+      if (!narrow.matches) keepInView(links[index]);
     };
 
     const update = () => {

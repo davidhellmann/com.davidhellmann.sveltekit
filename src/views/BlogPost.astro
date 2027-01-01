@@ -24,7 +24,6 @@ const language = detectLanguage(blocks, title);
 const category = post.category?.[0];
 const topics = (post.topics ?? []).filter((topic) => topic?.slug);
 const date = { text: formatDate(post.postDate), iso: toIsoDate(post.postDate) };
-const outlineRows = outline.reduce((sum, { children }) => sum + 1 + children.length, 0);
 
 const readNeighbour = (entry: BlogTeaserEntry) => ({
   meta: [formatDate(entry.postDate, "date"), getName(entry.category)]
@@ -41,29 +40,31 @@ const readNeighbour = (entry: BlogTeaserEntry) => ({
   <article class:list={[styles.article, styles.reading]}>
     <ReadingProgress />
     <aside class={styles.aside}>
-      {outline.length > 1 && <Outline items={outline} />}
-      <div class:list={[styles.space, outline.length <= 1 && styles.alone]} style={`--rows:${outlineRows}`}>
-        <div class={styles.facts}>
-          <p>
-            <Icon name="calendar" size={16} />
-            <time datetime={date.iso}>{date.text}</time>
-          </p>
-          {category && (
+      <div class={styles.column}>
+        {outline.length > 1 && <Outline items={outline} />}
+        <div class:list={[styles.space, outline.length <= 1 && styles.alone]}>
+          <div class={styles.facts}>
             <p>
-              <Icon name="folder" size={16} />
-              <a href={`/blog/c/${category.slug}`}>{category.title}</a>
+              <Icon name="calendar" size={16} />
+              <time datetime={date.iso}>{date.text}</time>
             </p>
-          )}
-          {topics.length > 0 && (
-            <p>
-              <Icon name="tag" size={16} />
-              <span class={styles.topics}>
-                {topics.map((topic) => (
-                  <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
-                ))}
-              </span>
-            </p>
-          )}
+            {category && (
+              <p>
+                <Icon name="folder" size={16} />
+                <a href={`/blog/c/${category.slug}`}>{category.title}</a>
+              </p>
+            )}
+            {topics.length > 0 && (
+              <p>
+                <Icon name="tag" size={16} />
+                <span class={styles.topics}>
+                  {topics.map((topic) => (
+                    <a href={`/blog/t/${topic?.slug}`}>{topic?.title}</a>
+                  ))}
+                </span>
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </aside>
