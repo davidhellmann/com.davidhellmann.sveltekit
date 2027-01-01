@@ -20,8 +20,8 @@
 
 /* One line runs from icon to icon. `--middle` is where the middle of an icon lies in its row. */
 .list {
-  --line: 21px;
-  --pad: 6px;
+  --line: 1.3125rem;
+  --pad: 0.375rem;
   --middle: calc(var(--pad) + var(--line) / 2);
 }
 
@@ -32,9 +32,9 @@
 .list > li:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: calc(var(--middle) + 11px);
-  bottom: calc(11px - var(--middle));
-  left: 7px;
+  top: calc(var(--middle) + 0.6875rem);
+  bottom: calc(0.6875rem - var(--middle));
+  left: 0.4375rem;
   width: 1px;
   background: var(--color-line);
 }
@@ -52,7 +52,7 @@
 
 .list svg {
   flex: none;
-  margin-top: calc((var(--line) - 16px) / 2);
+  margin-top: calc((var(--line) - 1rem) / 2);
 }
 
 .list [data-line] {
@@ -99,13 +99,13 @@
 .branch li::before {
   content: "";
   position: absolute;
-  top: calc(11px - var(--middle));
-  left: -17px;
-  width: 13px;
-  height: calc(2 * var(--middle) - 11px);
+  top: calc(0.6875rem - var(--middle));
+  left: -1.0625rem;
+  width: 0.8125rem;
+  height: calc(2 * var(--middle) - 0.6875rem);
   border: solid var(--color-line);
   border-width: 0 0 1px 1px;
-  border-bottom-left-radius: 6px;
+  border-bottom-left-radius: 0.375rem;
 }
 
 .branch li:not(:last-child)::after {
@@ -113,7 +113,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -17px;
+  left: -1.0625rem;
   width: 1px;
   background: var(--color-line);
 }
@@ -128,7 +128,7 @@
  * Next to the text there is no room, so it becomes a bar that stays at the top. The list scrolls and not the bar: iPhones
  * cut off the shadow of a scrolling box while something moves in it.
  */
-@media (width <= 1180px) {
+@media (width <= 73.75rem) {
   .outline {
     position: sticky;
     z-index: 2;
@@ -155,7 +155,7 @@
     justify-content: space-between;
     gap: var(--space-16);
     width: 100%;
-    height: 56px;
+    height: 3.5rem;
     padding: 0 var(--space-16);
     font-weight: var(--weight-semibold);
   }
@@ -176,8 +176,8 @@
   }
 
   .list {
-    --line: 24px;
-    --pad: 10px;
+    --line: 1.5rem;
+    --pad: 0.625rem;
 
     display: none;
     min-height: 0;
@@ -205,7 +205,7 @@
   }
 }
 
-@media (scripting: none) and (width <= 1180px) {
+@media (scripting: none) and (width <= 73.75rem) {
   .outline {
     position: static;
     max-height: none;

@@ -96,7 +96,7 @@
   background: oklch(70% 0.18 45);
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .display {
     --text: calc(11 * var(--u));
 

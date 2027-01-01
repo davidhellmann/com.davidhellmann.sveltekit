@@ -22,7 +22,7 @@ const current = (href: string) => (isCurrent(href) ? "page" : undefined);
   <script is:inline>
     /* Before the first paint: the logo of the first page of a visit starts with the mark alone. */
     try {
-      if (!sessionStorage.logo && matchMedia("(width >= 600px) and (prefers-reduced-motion: no-preference)").matches)
+      if (!sessionStorage.logo && matchMedia("(width >= 37.5rem) and (prefers-reduced-motion: no-preference)").matches)
         document.documentElement.dataset.logoIntro = "";
       sessionStorage.logo = "shown";
     } catch {

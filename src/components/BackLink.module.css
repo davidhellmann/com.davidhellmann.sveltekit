@@ -2,7 +2,7 @@
   padding-top: var(--space-32);
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .row {
     padding-top: var(--space-24);
   }

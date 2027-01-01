@@ -5,7 +5,7 @@
   gap: var(--gap-control);
   width: max-content;
   height: var(--control-size);
-  padding: 0 18px 0 20px;
+  padding: 0 1.125rem 0 1.25rem;
   border-radius: var(--radius-round);
   corner-shape: round;
   font-weight: var(--weight-semibold);
@@ -25,9 +25,9 @@
 
 .button[data-size="large"] {
   gap: var(--space-12);
-  height: 52px;
+  height: 3.25rem;
   padding: 0 var(--space-24);
-  border-radius: 26px;
+  border-radius: 1.625rem;
 }
 
 .button[aria-disabled] {

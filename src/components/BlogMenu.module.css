@@ -207,19 +207,19 @@
   clip-path: inset(50%);
 }
 
-@media (width <= 1400px) {
+@media (width <= 87.5rem) {
   .cells {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (width <= 1000px) {
+@media (width <= 62.5rem) {
   .cells {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .line {
     gap: var(--space-16);
     padding-top: var(--space-24);
@@ -242,7 +242,7 @@
   }
 
   .cells b {
-    font-size: min(20px, 5.1vw);
+    font-size: min(1.25rem, 5.1vw);
   }
 
   .words a {

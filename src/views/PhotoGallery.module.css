@@ -1,6 +1,6 @@
 .sentence {
   max-width: 14em;
-  padding-top: 40px;
+  padding-top: 2.5rem;
   text-wrap: balance;
 }
 
@@ -23,7 +23,7 @@
 /* As high as the line of the lenses, so the photos stay where they are. */
 .start {
   flex: none;
-  margin-block: -9px;
+  margin-block: -0.5625rem;
   margin-left: auto;
 }
 
@@ -73,7 +73,7 @@
   object-fit: cover;
 }
 
-@media (width <= 1000px) {
+@media (width <= 62.5rem) {
   .photos {
     --columns: 2;
     --gap: var(--space-12);
@@ -90,7 +90,7 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .sentence {
     padding-top: var(--space-32);
   }

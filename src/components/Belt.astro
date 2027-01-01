@@ -3,6 +3,7 @@
  * A row that runs slowly and never ends. It slows down under the pointer and can be dragged (src/scripts/belt.ts).
  * Without JavaScript it is a plain row to scroll. Every slide is an <li>.
  */
+import { toRem } from "#lib/utils/rem.js";
 import styles from "./Belt.module.css";
 
 interface Props {
@@ -27,7 +28,7 @@ const { label, speed, from = [0, 0], canRest = false, class: className } = Astro
   data-speed={speed}
   data-from={from.join()}
   data-can-rest={canRest ? "" : undefined}
-  style={`--from:${from[0]}px;--from-phone:${from[1]}px`}
+  style={`--from:${toRem(from[0])};--from-phone:${toRem(from[1])}`}
 >
   <ul class={styles.track}>
     <slot />

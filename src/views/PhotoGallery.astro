@@ -84,7 +84,7 @@ const readNeighbour = ({ title, postDate, images }: PhotoTeaserEntry) => ({
             <ZoomImage
               class={styles.zoom}
               image={image}
-              sizes="(width <= 790px) 92vw, (width <= 1000px) 45vw, min(30vw, 445px)"
+              sizes="(width <= 49.375rem) 92vw, (width <= 62.5rem) 45vw, min(30vw, 27.8125rem)"
               priority={i === 0}
               isFirst={i < 3}
               caption={[data.focal, data.aperture, data.shutter, iso].filter(Boolean).join("\n")}

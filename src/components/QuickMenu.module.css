@@ -2,7 +2,7 @@
   --distance: var(--space-32);
   --right: max(var(--distance), env(safe-area-inset-right));
   --bottom: max(var(--distance), env(safe-area-inset-bottom));
-  --tile: 38px;
+  --tile: 2.375rem;
 
   /* As large as the paper. The button stays with the window inside of it and stops at its end, above the footer. */
   position: absolute;
@@ -112,7 +112,7 @@
 
 .button svg {
   position: absolute;
-  inset: 11px;
+  inset: 0.6875rem;
   transition:
     opacity var(--time-quick),
     rotate var(--time-medium) var(--ease);
@@ -163,12 +163,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  height: 44px;
+  height: 2.75rem;
   padding-right: calc((var(--control-size) - var(--tile)) / 2);
   font-size: var(--text-3xs);
   font-weight: var(--weight-semibold);
   opacity: 0;
-  translate: 0 calc((12px + var(--i) * 8px) * var(--travel));
+  translate: 0 calc((0.75rem + var(--i) * 0.5rem) * var(--travel));
   transition:
     opacity 140ms,
     translate var(--time-quick) ease-in;
@@ -187,7 +187,7 @@
 @starting-style {
   .menu:popover-open a {
     opacity: 0;
-    translate: 0 calc((12px + var(--i) * 8px) * var(--travel));
+    translate: 0 calc((0.75rem + var(--i) * 0.5rem) * var(--travel));
   }
 }
 
@@ -198,7 +198,7 @@
 }
 
 .menu span {
-  padding: 2px 8px;
+  padding: 2px 0.5rem;
   border-radius: var(--radius-round);
   corner-shape: round;
   background: var(--color-milk);
@@ -228,7 +228,7 @@
 }
 
 /* In line with the content of the page */
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .quick {
     --distance: var(--space-24);
   }

@@ -1,6 +1,7 @@
 ---
 /* The content of posts and simple pages, block by block. */
 import type { ArticleBlock } from "#lib/content/article.js";
+import { toRem } from "#lib/utils/rem.js";
 import Button from "../Button.astro";
 import ZoomImage from "../ZoomImage.astro";
 import CodeBlock from "./CodeBlock.astro";
@@ -13,7 +14,7 @@ interface Props {
 const { blocks } = Astro.props;
 const hasCode = blocks.some(({ type }) => type === "code");
 const isExternal = (url: string) => /^https?:/.test(url) && !url.includes("//davidhellmann.com");
-const getSizes = (share: number) => `(width <= 1180px) ${Math.ceil(95 * share)}vw, ${Math.ceil(1050 * share)}px`;
+const getSizes = (share: number) => `(width <= 73.75rem) ${Math.ceil(95 * share)}vw, ${toRem(1050 * share)}`;
 ---
 
 {hasCode && <script is:inline>

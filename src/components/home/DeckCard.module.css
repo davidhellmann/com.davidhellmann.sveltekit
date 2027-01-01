@@ -3,7 +3,7 @@
  * content fades. Icon and name move up into the edge that is left and shrink to the size of a tab (--morph).
  */
 .card {
-  --copy-width: min(364px, calc(var(--width) - 80px - 796 * var(--u)));
+  --copy-width: min(22.75rem, calc(var(--width) - 5rem - 796 * var(--u)));
   --way: clamp(0, (var(--covered, 0) - 0.48) * 2.2, 1);
   --morph: calc(var(--way) * var(--way) * (3 - 2 * var(--way)));
   --rest: clamp(0, (0.8 - var(--covered, 0)) * 3.3, 1);
@@ -72,13 +72,13 @@
 }
 
 .tab:focus-visible {
-  border-radius: 20px;
+  border-radius: 1.25rem;
   outline-offset: -6px;
 }
 
 .tabIcon {
-  width: 29px;
-  height: 29px;
+  width: 1.8125rem;
+  height: 1.8125rem;
   border-radius: var(--radius-small);
 }
 
@@ -127,8 +127,8 @@
 .icon {
   margin-bottom: var(--space-24);
   scale: calc(1 - var(--morph) * (1 - 29 / 64 / var(--shrink)));
-  translate: calc(var(--morph) * (24px / var(--shrink) - var(--pad-stage)))
-    calc(var(--morph) * (12.5px / var(--shrink) - var(--pad-stage)));
+  translate: calc(var(--morph) * (1.5rem / var(--shrink) - var(--pad-stage)))
+    calc(var(--morph) * (0.78125rem / var(--shrink) - var(--pad-stage)));
   transform-origin: 0 0;
 }
 
@@ -145,12 +145,12 @@
 
 /* It goes to the side first and up a little later, so it never runs into the icon. */
 .title h2 {
-  --from: calc(var(--pad-stage) + 64px + var(--space-24) + 0.5lh);
+  --from: calc(var(--pad-stage) + 4rem + var(--space-24) + 0.5lh);
 
   position: relative;
   scale: calc(1 - var(--morph) * (1 - 0.5 / var(--shrink)));
-  translate: calc(var(--morph) * (69px / var(--shrink) - var(--pad-stage)))
-    calc(var(--morph) * var(--morph) * (27px / var(--shrink) - var(--from)));
+  translate: calc(var(--morph) * (4.3125rem / var(--shrink) - var(--pad-stage)))
+    calc(var(--morph) * var(--morph) * (1.6875rem / var(--shrink) - var(--from)));
   transform-origin: 0 50%;
   font-size: var(--text-4xl);
   font-weight: var(--weight-semibold);
@@ -237,7 +237,7 @@
 .view[inert] {
   visibility: hidden;
   opacity: 0;
-  transform: translateY(24px) scale(0.98);
+  transform: translateY(1.5rem) scale(0.98);
   transition:
     opacity var(--time-quick),
     transform var(--time-medium),
@@ -253,7 +253,7 @@
 /* ---- Swiping. The same condition stands in ProjectDeck.module.css and src/scripts/env.ts. ---- */
 
 /* --depth counts the cards that have slid over this one, up to 2. It steps back a little and leaves an edge. */
-@media (width <= 1000px), (height < 874px), (pointer: coarse) {
+@media (width <= 62.5rem), (height < 54.625rem), (pointer: coarse) {
   .card {
     --morph: 0;
     --rest: 1;
@@ -263,7 +263,7 @@
     flex: none;
     width: var(--width);
     margin: 0;
-    translate: calc(var(--depth, 0) * -8px);
+    translate: calc(var(--depth, 0) * -0.5rem);
     scale: calc(1 - var(--depth, 0) * 0.02);
     transform-origin: 0 50%;
     transition: none;
@@ -275,7 +275,7 @@
 }
 
 /* Text above the devices. One view per card, without its controls. */
-@media (width <= 1000px) {
+@media (width <= 62.5rem) {
   .card {
     --pad: var(--space-32);
     --u: calc((var(--width) - var(--pad)) / 796);
@@ -298,16 +298,16 @@
 
   .copy {
     display: grid;
-    grid-template-columns: 50px 1fr;
+    grid-template-columns: 3.125rem 1fr;
     gap: var(--space-16) var(--space-12);
     align-items: center;
   }
 
   .icon {
-    width: 50px;
-    height: 50px;
+    width: 3.125rem;
+    height: 3.125rem;
     margin: 0;
-    border-radius: 12px;
+    border-radius: 0.75rem;
   }
 
   .title {
@@ -350,13 +350,13 @@
 
   @supports (corner-shape: squircle) {
     .icon {
-      border-radius: 21px;
+      border-radius: 1.3125rem;
     }
   }
 }
 
 /* The drawings for phones are made for a card of 342 px. */
-@media (width <= 600px) {
+@media (width <= 37.5rem) {
   .card {
     --pad: var(--space-24);
     --u: calc(var(--tile-scale) * var(--width) / 342);

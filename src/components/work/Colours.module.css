@@ -2,7 +2,7 @@
 .colours {
   container-type: inline-size;
   display: flex;
-  min-height: 172px;
+  min-height: 10.75rem;
   padding: var(--pad-card);
 }
 
@@ -66,11 +66,11 @@
 }
 
 .chip em {
-  translate: 0 6px;
+  translate: 0 0.375rem;
 }
 
 .chip[data-copied] u {
-  translate: 0 -6px;
+  translate: 0 -0.375rem;
 }
 
 .chip[data-copied] em {
@@ -78,8 +78,8 @@
   translate: none;
 }
 
-@media (width <= 1180px) {
+@media (width <= 73.75rem) {
   .colours {
-    min-height: 128px;
+    min-height: 8rem;
   }
 }

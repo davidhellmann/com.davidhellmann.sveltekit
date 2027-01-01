@@ -29,7 +29,7 @@
 }
 
 .cut {
-  max-height: 1080px;
+  max-height: 67.5rem;
   overflow: clip;
   padding: var(--pad-stage);
   border-radius: var(--radius-stage);
@@ -61,7 +61,7 @@
   --gap: var(--space-32);
 
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 640px));
+  grid-template-columns: repeat(var(--columns), minmax(0, 40rem));
   gap: var(--gap);
   align-items: start;
   justify-content: center;
@@ -93,19 +93,19 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .head h2 {
     font-size: var(--text-xl);
   }
 
   .cut {
-    max-height: 640px;
+    max-height: 40rem;
     padding: var(--space-16);
     border-radius: var(--radius-card);
   }
 
   .wall .more {
-    bottom: 20px;
+    bottom: 1.25rem;
   }
 
   .columns {

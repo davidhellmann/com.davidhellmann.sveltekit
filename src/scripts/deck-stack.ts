@@ -1,4 +1,4 @@
-import { clamp, find, motion, swipe } from "./env.js";
+import { clamp, find, getZoom, motion, swipe } from "./env.js";
 
 /* From here on a card counts as covered: its tab takes over and its content rests. */
 const COVERED = 0.78;
@@ -14,7 +14,8 @@ export function initStack(deck: HTMLElement, cards: readonly HTMLElement[]) {
     title: find("[data-title]", card),
     covered: -1
   }));
-  const readSize = (name: string) => parseFloat(getComputedStyle(deck).getPropertyValue(name));
+  /** The style sheet has these sizes in rem. */
+  const readSize = (name: string) => parseFloat(getComputedStyle(deck).getPropertyValue(name)) * 16 * getZoom();
   let frame = 0;
   let last = 0;
   /** The card someone chose by its tab. It gets the focus as soon as it lies open. */

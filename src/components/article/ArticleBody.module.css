@@ -11,7 +11,7 @@
 }
 
 .prose > * {
-  max-width: 720px;
+  max-width: 45rem;
 }
 
 .prose > * + * {
@@ -19,7 +19,7 @@
 }
 
 .prose > [data-opening] {
-  max-width: 1000px;
+  max-width: 62.5rem;
   font-size: var(--text-2xl);
   line-height: var(--leading-loose);
   letter-spacing: var(--tracking-snug);
@@ -100,7 +100,7 @@
 }
 
 .quote {
-  max-width: 1000px;
+  max-width: 62.5rem;
 }
 
 .quote blockquote {
@@ -117,7 +117,7 @@
 }
 
 .cta {
-  max-width: 720px;
+  max-width: 45rem;
 }
 
 .cta p {
@@ -141,13 +141,13 @@
   }
 }
 
-@media (width <= 1180px) {
+@media (width <= 73.75rem) {
   .prose h2 {
-    scroll-margin-top: calc(92px + var(--lane, 0px));
+    scroll-margin-top: calc(5.75rem + var(--lane, 0px));
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .body {
     gap: var(--space-48);
   }

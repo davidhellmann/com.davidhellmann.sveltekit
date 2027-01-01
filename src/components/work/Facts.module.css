@@ -9,7 +9,7 @@
 
 .facts div {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-columns: 1.375rem minmax(0, 1fr);
   gap: 2px var(--space-16);
 }
 
@@ -47,7 +47,7 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .facts {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-24);

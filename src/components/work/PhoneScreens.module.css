@@ -1,5 +1,5 @@
 .section {
-  --w: 300px;
+  --w: 18.75rem;
 
   margin-top: var(--gap-section);
   overflow-x: clip;
@@ -23,7 +23,7 @@
 
 /* The same window as for a whole page, only narrow. */
 .section .window {
-  --bar: 32px;
+  --bar: 2rem;
 
   display: flex;
   flex-direction: column;
@@ -51,16 +51,16 @@
 }
 
 .section .toggle {
-  margin: -26px auto 6px;
+  margin: -1.625rem auto 0.375rem;
 }
 
 .section:not(:has([data-running])) .toggle {
   display: none;
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .section {
-    --w: 232px;
+    --w: 14.5rem;
   }
 
   .slide {

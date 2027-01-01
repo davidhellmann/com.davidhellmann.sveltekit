@@ -1,9 +1,9 @@
 /* The logos stand in the free column at the left, below the portrait. */
 .career {
-  --logo: 96px;
+  --logo: 6rem;
   --pad: var(--space-32);
-  --bend: 26px;
-  --work: 104px;
+  --bend: 1.625rem;
+  --work: 6.5rem;
 
   position: relative;
   margin-top: var(--space-48);
@@ -47,7 +47,7 @@
   align-self: start;
   width: var(--logo);
   height: var(--logo);
-  padding: 13px;
+  padding: 0.8125rem;
   border-radius: var(--radius-window);
   background: var(--color-white);
 }
@@ -145,13 +145,13 @@
   }
 }
 
-@media (width <= 1480px) {
+@media (width <= 92.5rem) {
   .career {
-    --work: 84px;
+    --work: 5.25rem;
   }
 
   .career ol > li {
-    grid-template-columns: calc(var(--indent) - var(--space-24)) minmax(0, 1fr) 200px 268px;
+    grid-template-columns: calc(var(--indent) - var(--space-24)) minmax(0, 1fr) 12.5rem 16.75rem;
   }
 
   .work {
@@ -159,7 +159,7 @@
   }
 }
 
-@media (width <= 1280px) {
+@media (width <= 80rem) {
   .career ol > li {
     grid-template-columns: calc(var(--indent) - var(--space-24)) minmax(0, 1fr) minmax(0, 0.95fr);
   }
@@ -176,18 +176,18 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .career {
-    --logo: 56px;
+    --logo: 3.5rem;
     --pad: var(--space-24);
-    --bend: 20px;
+    --bend: 1.25rem;
 
     margin-top: var(--space-24);
   }
 
   .career ol > li {
     grid-template-columns: var(--logo) minmax(0, 1fr);
-    gap: var(--space-12) 20px;
+    gap: var(--space-12) 1.25rem;
     font-size: var(--text-sm);
   }
 

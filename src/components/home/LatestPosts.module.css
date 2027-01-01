@@ -32,7 +32,7 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .list a {
     display: grid;
     gap: var(--space-8);

@@ -1,6 +1,6 @@
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import AutoScroll, { type AutoScrollType } from "embla-carousel-auto-scroll";
-import { clamp, findAll, motion, wide } from "./env.js";
+import { clamp, findAll, getZoom, motion, wide } from "./env.js";
 
 /* How lazily a row reaches its speed, in ms. */
 const INERTIA = 260;
@@ -74,15 +74,16 @@ class Belt {
     const view = this.#root.clientWidth;
     if (length <= 0 || (this.#root.dataset.canRest !== undefined && length <= view)) return;
 
+    const margin = MARGIN * getZoom();
     const widest = Math.max(...slides.map(({ offsetWidth }) => offsetWidth));
-    for (let total = length; total < view + widest + MARGIN; total += length)
+    for (let total = length; total < view + widest + margin; total += length)
       this.#track.append(...slides.map(toClone));
 
     this.#root.toggleAttribute("data-running", true);
     this.#scroll = AutoScroll({ speed: 0, startDelay: 0, defaultInteraction: false });
     this.#embla = EmblaCarousel(
       this.#root,
-      { align: () => MARGIN, loop: true, dragFree: true, duration: 40, resize: false, slideChanges: false },
+      { align: () => margin, loop: true, dragFree: true, duration: 40, resize: false, slideChanges: false },
       [this.#scroll]
     );
     this.#placeAtStart();

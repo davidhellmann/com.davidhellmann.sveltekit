@@ -69,10 +69,10 @@
 .bar {
   display: flex;
   gap: 2px;
-  height: 18px;
+  height: 1.125rem;
   margin-block: var(--space-16) var(--space-8);
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 0.5625rem;
   animation: fill var(--fill) var(--glide) backwards;
 }
 
@@ -82,7 +82,7 @@
   flex: var(--months) 1 0;
   border-radius: 2px;
   background:
-    var(--grain) 0 0 / 120px,
+    var(--grain) 0 0 / 7.5rem,
     var(--color-rest);
   transition: opacity var(--time-quick);
 }
@@ -126,8 +126,8 @@
 
 .names button::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: var(--color-rest);
   transition: background-color var(--time-quick);
@@ -170,7 +170,7 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .storage {
     grid-template-columns: 1fr;
     margin-top: var(--space-16);

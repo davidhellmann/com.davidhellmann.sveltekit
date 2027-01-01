@@ -107,13 +107,13 @@
 .lens:has(.range:focus-visible)::after {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 0.375rem;
   border: 2px solid var(--color-white);
-  border-radius: calc(var(--radius-stage) - 6px);
+  border-radius: calc(var(--radius-stage) - 0.375rem);
   pointer-events: none;
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .drawing {
     top: calc(22 * var(--u));
     left: calc(12 * var(--u));

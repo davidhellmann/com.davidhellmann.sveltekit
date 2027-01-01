@@ -7,7 +7,7 @@
  * top, and each new month pushes the old one away below the year.
  */
 .year {
-  --head: 63px;
+  --head: 3.9375rem;
 
   position: relative;
 }
@@ -16,7 +16,7 @@
   position: sticky;
   z-index: 1;
   top: 0;
-  width: 200px;
+  width: 12.5rem;
   height: var(--head);
   padding-top: var(--space-24);
   background: var(--color-paper);
@@ -32,7 +32,7 @@
 
 .month {
   display: grid;
-  grid-template-columns: 224px 1fr;
+  grid-template-columns: 14rem 1fr;
   padding-bottom: var(--space-64);
 }
 
@@ -47,7 +47,7 @@
 }
 
 .month + .month h3 {
-  margin-top: 31px;
+  margin-top: 1.9375rem;
 }
 
 .month li + li {
@@ -60,7 +60,7 @@
     "title images" auto
     "meta images" 1fr / 1fr auto;
   row-gap: var(--space-8);
-  height: 208px;
+  height: 13rem;
   padding-top: var(--space-24);
 }
 
@@ -93,8 +93,8 @@
 }
 
 .images img {
-  width: 128px;
-  height: 160px;
+  width: 8rem;
+  height: 10rem;
   border-radius: var(--radius-image);
   object-fit: cover;
 }
@@ -105,9 +105,9 @@
   }
 }
 
-@media (791px <= width <= 1080px) {
+@media (49.4375rem <= width <= 67.5rem) {
   .month {
-    grid-template-columns: 160px 1fr;
+    grid-template-columns: 10rem 1fr;
   }
 
   .images img:nth-child(n + 3) {
@@ -115,7 +115,7 @@
   }
 }
 
-@media (width <= 790px) {
+@media (width <= 49.375rem) {
   .list {
     padding-top: var(--space-48);
   }
