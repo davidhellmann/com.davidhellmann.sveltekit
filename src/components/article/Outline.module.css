@@ -1,10 +1,11 @@
+/* A long outline scrolls and fades out at the bottom. The padding keeps its end out of the fade. */
 .outline {
-  position: sticky;
-  z-index: 2;
-  top: var(--outline-top);
-  max-height: calc(100dvh - var(--outline-top) - var(--space-32));
+  min-height: 0;
+  padding-bottom: var(--space-24);
   overflow-y: auto;
+  scroll-padding-bottom: var(--space-24);
   scrollbar-width: none;
+  mask-image: linear-gradient(to top, transparent, black var(--space-24));
 }
 
 .title {
@@ -129,10 +130,15 @@
  */
 @media (width <= 1180px) {
   .outline {
+    position: sticky;
+    z-index: 2;
     top: calc(var(--space-12) + var(--lane, 0px));
     display: flex;
     flex-direction: column;
+    max-height: calc(100dvh - var(--outline-top) - var(--space-32));
+    padding-bottom: 0;
     overflow: visible;
+    mask-image: none;
     border-radius: var(--radius-card);
     background: var(--fill-card);
     box-shadow: var(--shadow-card);

@@ -9,6 +9,9 @@ interface Props {
 }
 
 const { items } = Astro.props;
+
+/** Lets the path of a file break after a slash or a dot and not within a word. */
+const toBreakable = (path: string) => path.replace(/[/.](?=.)/g, "$&\u200B");
 ---
 
 <nav class={styles.outline} aria-label="In this post" data-outline>
@@ -32,8 +35,8 @@ const { items } = Astro.props;
               <li>
                 <a href={`#${child.id}`}>
                   <Icon name="code" size={16} />
-                  <span class={styles.label} data-label={child.label}>
-                    <span>{child.label}</span>
+                  <span class={styles.label} data-label={toBreakable(child.label)}>
+                    <span>{toBreakable(child.label)}</span>
                   </span>
                 </a>
               </li>

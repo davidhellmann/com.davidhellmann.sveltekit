@@ -41,22 +41,26 @@
   width: 250px;
 }
 
-/* At the end of the post the outline stops above them. */
-@media (width > 1180px) {
-  .aside > nav {
-    margin-bottom: 160px;
-  }
-}
-
-/* Date, category and topics stick to the bottom of the window but never climb over the outline. */
-.space {
-  position: absolute;
-  inset: 0;
+/*
+ * As high as the window. The outline takes what it needs and scrolls when there is not enough, the facts always keep
+ * their place below it.
+ */
+.column {
+  position: sticky;
+  top: var(--outline-top);
   display: flex;
   flex-direction: column;
+  height: calc(100dvh - var(--outline-top) - var(--space-32));
+  max-height: 100%;
+}
+
+/* Date, category and topics stick to the bottom of the window, here in what the outline leaves. */
+.space {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
   justify-content: flex-end;
-  padding-top: calc(var(--rows) * 34px + 72px);
-  pointer-events: none;
+  padding-top: var(--space-16);
 }
 
 .facts {
@@ -74,11 +78,6 @@
   padding-top: 0;
 }
 
-.alone .facts {
-  top: var(--outline-top);
-  bottom: auto;
-}
-
 .facts p {
   display: flex;
   gap: var(--gap-control);
@@ -87,10 +86,6 @@
 .facts svg {
   flex: none;
   margin-top: 2.5px;
-}
-
-.facts a {
-  pointer-events: auto;
 }
 
 .facts a,
@@ -127,19 +122,19 @@
   }
 }
 
-/* In a low window both would not fit, so these wait at the end of the post. */
-@media (height <= 640px) {
-  .space:not(.alone) .facts {
-    position: static;
-  }
-}
-
-@media (width <= 1180px) {
+/* No room next to the text or below the outline: the facts stand under the headline and at the end of the post. */
+@media (width <= 1180px) or (height <= 640px) {
   .posted,
   .below {
     display: flex;
   }
 
+  .space {
+    display: none;
+  }
+}
+
+@media (width <= 1180px) {
   .article {
     --pad-top: var(--space-64);
 
@@ -148,15 +143,12 @@
   }
 
   /* The outline has to stick to the whole article, so its frame disappears. */
-  .aside {
+  .aside,
+  .column {
     display: contents;
   }
 
-  .space {
-    display: none;
-  }
-
-  .aside:has(> nav) + .content {
+  .aside:has(nav) + .content {
     margin-top: var(--space-48);
   }
 }
@@ -173,7 +165,7 @@
     margin-top: var(--space-32);
   }
 
-  .aside:has(> nav) + .content {
+  .aside:has(nav) + .content {
     margin-top: var(--space-32);
   }
 }
