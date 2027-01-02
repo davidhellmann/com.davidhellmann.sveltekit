@@ -14,7 +14,7 @@ const isCurrent = (href: string) => isWithin(pathname, href);
 const current = (href: string) => (isCurrent(href) ? "page" : undefined);
 ---
 
-<header class:list={["wrap", styles.bar]}>
+<header class:list={["wrap", styles.bar]} data-stand-in>
   <a class={styles.logo} href="/" data-logo-link>
     <Logo class={styles.full} />
     <Logo class={styles.mark} variant="mark" />

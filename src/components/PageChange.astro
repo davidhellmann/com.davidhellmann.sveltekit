@@ -1,0 +1,103 @@
+---
+/*
+ * Lets people click on the new page while it still comes in. What a page change captures is only a picture, and a click
+ * on it is lost. So only the old page is captured and fades out on top, the new one is there from the start and moves as
+ * an ordinary animation (transitions.css).
+ *
+ * Header, window of a project and menu of the blog stand still or travel on their own, for that they have to be
+ * captured. Copies of them do it: `[data-stage]` lies beside the body, so it neither shrinks nor fades with it. The
+ * real ones (`data-stand-in`) lie below, unseen but ready for a click.
+ *
+ * It stands in the head, because the event comes before the first paint. Without it, or when something in it fails,
+ * the browser changes the pages on its own with the same look. Nothing here hides a page for longer than its animation.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    let change, stage;
+
+    /* The page shrinks towards the middle of the window, wherever it is scrolled to. */
+    const aim = () => root.style.setProperty("--middle", `${scrollY + innerHeight / 2}px`);
+
+    /* The real parts take over from their copies. */
+    const clear = () => {
+      stage?.remove();
+      stage = undefined;
+      delete root.dataset.arriving;
+    };
+
+    const end = () => {
+      clear();
+      change = undefined;
+      delete root.dataset.entering;
+      root.style.removeProperty("--middle");
+      removeEventListener("scroll", aim);
+    };
+
+    const isNamed = (element) => getComputedStyle(element).viewTransitionName !== "none";
+
+    const copy = (part) => {
+      const { left, top, width, height } = part.getBoundingClientRect();
+      const double = part.cloneNode(true);
+      Object.assign(double.style, {
+        position: "absolute",
+        left: `${left + scrollX}px`,
+        top: `${top + scrollY}px`,
+        width: `${width}px`,
+        height: `${height}px`,
+        margin: 0
+      });
+      return double;
+    };
+
+    addEventListener("pagereveal", ({ viewTransition }) => {
+      end();
+      if (!viewTransition || !document.body) return;
+      change = viewTransition;
+
+      /* A part that is still on its way from the server has nothing after it yet. It comes in with the page. */
+      const parts = [...document.querySelectorAll("[data-stand-in]")].filter(
+        (part) =>
+          (part.nextElementSibling || document.readyState !== "loading") &&
+          [part, ...part.querySelectorAll("*")].some(isNamed)
+      );
+      stage = document.createElement("div");
+      stage.dataset.stage = "";
+      stage.inert = true;
+      stage.append(...parts.map(copy));
+      for (const part of document.querySelectorAll("[data-stand-in]"))
+        part.dataset.standIn = parts.includes(part) ? "on" : "";
+      root.append(stage);
+
+      aim();
+      addEventListener("scroll", aim, { passive: true });
+      root.dataset.arriving = root.dataset.entering = "";
+
+      const started = viewTransition;
+      viewTransition.ready.then(
+        /* Both pages start together, capturing the old one took a moment. */
+        () => {
+          if (change === started) for (const animation of document.body.getAnimations()) animation.currentTime = 0;
+        },
+        () => change === started && end()
+      );
+    });
+
+    addEventListener("animationend", ({ target, animationName }) => {
+      if (target === document.body && animationName === "page-forward") end();
+    });
+
+    /* A button changes something on this page, and a copy would hide that. */
+    addEventListener("click", ({ target }) => {
+      if (!change || !(target instanceof Element) || !target.closest("button")) return;
+      change.skipTransition();
+      end();
+    });
+
+    /* The next page change captures the real parts. The page itself goes on from where it is. */
+    addEventListener("pageswap", clear);
+    addEventListener("pagehide", end);
+  })();
+</script>

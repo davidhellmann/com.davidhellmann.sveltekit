@@ -30,12 +30,13 @@ const isCurrent = (href: string) =>
     aria-expanded={isOpen ? "true" : "false"}
     aria-controls="blog-menu"
     data-blog-menu-toggle
+    data-stand-in
   >
     {name} <Icon name="plus" size={18} />
   </Button>
   <slot />
 </div>
-<div class={styles.fold} id="blog-menu" data-blog-menu={isOpen ? "kept" : ""}>
+<div class={styles.fold} id="blog-menu" data-blog-menu={isOpen ? "kept" : ""} data-stand-in>
   <div class={styles.clip}>
     <div class={styles.card}>
       <i class={styles.surface}></i>
