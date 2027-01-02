@@ -13,6 +13,11 @@
   display: block;
 }
 
+/* The logo draws itself anew while it jumps, and a click on a part that is gone would be lost. The link takes it. */
+.logo svg {
+  pointer-events: none;
+}
+
 .full,
 .mark {
   display: block;

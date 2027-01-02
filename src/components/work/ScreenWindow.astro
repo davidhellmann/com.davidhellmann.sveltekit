@@ -18,7 +18,7 @@ interface Props {
 const { image, host, name } = Astro.props;
 ---
 
-<div class={styles.window} data-hero-window>
+<div class={styles.window} data-hero-window data-stand-in>
   <BrowserBar address={host} />
   <div class={styles.port} data-scroll-window tabindex="0" role="region" aria-label={`${name}, scrollable`}>
     <Asset image={image} sizes="(width <= 49.375rem) 88vw, min(90vw, 86.25rem)" alt="" priority draggable="false" />

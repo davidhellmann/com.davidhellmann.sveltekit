@@ -50,6 +50,11 @@
     flex-direction: column;
     min-height: 100svh;
     margin: 0;
+  }
+
+  /* The stage holds copies of parts of the page while it changes, see PageChange.astro. */
+  body,
+  [data-stage] {
     color: var(--color-ink);
     font: var(--weight-regular) var(--text-base) / var(--leading-text) var(--font-sans);
     letter-spacing: var(--tracking-text);

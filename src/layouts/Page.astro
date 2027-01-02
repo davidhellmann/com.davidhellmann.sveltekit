@@ -4,6 +4,7 @@ import figtree from "../assets/fonts/figtree-latin.woff2?url";
 import BrandSprite from "../components/BrandSprite.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import PageChange from "../components/PageChange.astro";
 import PaperCat from "../components/PaperCat.astro";
 import QuickMenu from "../components/QuickMenu.astro";
 import Seo from "../components/Seo.astro";
@@ -35,6 +36,7 @@ const speculation = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f3f4f5" />
+    <PageChange />
     <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
   </head>
   <body>

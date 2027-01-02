@@ -1,4 +1,5 @@
 /* Page changes. The old page steps back and fades, the new one comes forward from there. Named parts move on their own. */
+/* With src/components/PageChange.astro only the old page is captured. Without it both are, and look the same. */
 @layer motion {
   ::view-transition {
     background: var(--color-paper);
@@ -33,15 +34,52 @@
       page-forward var(--time-enter) var(--ease) var(--wait) both;
   }
 
+  /*
+   * The new page is not a picture but the page itself, so it takes clicks from the start. The old one fades out on top
+   * of it and lets them through.
+   */
+  [data-arriving]::view-transition {
+    background: none;
+    pointer-events: none;
+  }
+
+  [data-arriving],
+  [data-arriving] body,
+  [data-arriving] body * {
+    view-transition-name: none !important;
+  }
+
+  /* Their copies on the stage are seen instead, see PageChange.astro. */
+  [data-arriving] [data-stand-in="on"] {
+    opacity: 0 !important;
+  }
+
+  [data-entering] body {
+    --wait: calc(var(--time-leave) * 0.62);
+
+    transform-origin: 50% var(--middle, 50vh);
+    animation:
+      page-fade-in calc(var(--time-enter) * 0.47) ease-out var(--wait) both,
+      page-forward var(--time-enter) var(--ease) var(--wait) both;
+  }
+
+  /* The dark footer lies below the paper, and would show as a fine line beside it while the page is scaled. */
+  [data-entering] [data-paper] {
+    box-shadow:
+      -1px 0 var(--color-paper),
+      1px 0 var(--color-paper);
+  }
+
   @keyframes page-fade-out {
     to {
       opacity: 0;
     }
   }
 
+  /* Not quite zero: browsers put off what nobody can see, and the page would come in without its pictures. */
   @keyframes page-fade-in {
     from {
-      opacity: 0;
+      opacity: 0.001;
     }
   }
 
@@ -62,7 +100,7 @@
    * asked for here: a header went missing there after a page change. It fades along with its page instead.
    */
   @supports not (-webkit-touch-callout: none) {
-    [data-paper] > header {
+    :is([data-paper], [data-stage]) > header {
       view-transition-name: site-header;
     }
   }
