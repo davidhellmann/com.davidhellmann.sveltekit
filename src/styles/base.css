@@ -52,9 +52,9 @@
     margin: 0;
   }
 
-  /* The stage holds copies of parts of the page while it changes, see PageChange.astro. */
+  /* Copies of parts of the page while it changes, see PageChange.astro. */
   body,
-  [data-stage] {
+  [data-copies] {
     color: var(--color-ink);
     font: var(--weight-regular) var(--text-base) / var(--leading-text) var(--font-sans);
     letter-spacing: var(--tracking-text);

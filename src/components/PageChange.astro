@@ -5,7 +5,7 @@
  * an ordinary animation (transitions.css).
  *
  * Header, window of a project and menu of the blog stand still or travel on their own, for that they have to be
- * captured. Copies of them do it: `[data-stage]` lies beside the body, so it neither shrinks nor fades with it. The
+ * captured. Copies of them do it: `[data-copies]` lies beside the body, so it neither shrinks nor fades with it. The
  * real ones (`data-stand-in`) lie below, unseen but ready for a click.
  *
  * It stands in the head, because the event comes before the first paint. Without it, or when something in it fails,
@@ -16,15 +16,15 @@
 <script is:inline>
   (() => {
     const root = document.documentElement;
-    let change, stage;
+    let change, copies;
 
     /* The page shrinks towards the middle of the window, wherever it is scrolled to. */
     const aim = () => root.style.setProperty("--middle", `${scrollY + innerHeight / 2}px`);
 
     /* The real parts take over from their copies. */
     const clear = () => {
-      stage?.remove();
-      stage = undefined;
+      copies?.remove();
+      copies = undefined;
       delete root.dataset.arriving;
     };
 
@@ -63,13 +63,13 @@
           (part.nextElementSibling || document.readyState !== "loading") &&
           [part, ...part.querySelectorAll("*")].some(isNamed)
       );
-      stage = document.createElement("div");
-      stage.dataset.stage = "";
-      stage.inert = true;
-      stage.append(...parts.map(copy));
+      copies = document.createElement("div");
+      copies.dataset.copies = "";
+      copies.inert = true;
+      copies.append(...parts.map(copy));
       for (const part of document.querySelectorAll("[data-stand-in]"))
         part.dataset.standIn = parts.includes(part) ? "on" : "";
-      root.append(stage);
+      root.append(copies);
 
       aim();
       addEventListener("scroll", aim, { passive: true });

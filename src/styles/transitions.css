@@ -49,7 +49,7 @@
     view-transition-name: none !important;
   }
 
-  /* Their copies on the stage are seen instead, see PageChange.astro. */
+  /* Their copies are seen instead, see PageChange.astro. */
   [data-arriving] [data-stand-in="on"] {
     opacity: 0 !important;
   }
@@ -100,7 +100,7 @@
    * asked for here: a header went missing there after a page change. It fades along with its page instead.
    */
   @supports not (-webkit-touch-callout: none) {
-    :is([data-paper], [data-stage]) > header {
+    :is([data-paper], [data-copies]) > header {
       view-transition-name: site-header;
     }
   }
